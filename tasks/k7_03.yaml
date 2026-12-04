@@ -1,0 +1,56 @@
+title: Taschenrechner mit switch
+difficulty: 3
+question: |
+  Schreibe einen Taschenrechner für ganze Zahlen:
+
+  1. Lies zwei ganze Zahlen und ein Rechenzeichen (`+`, `-`, `*`, `/`, `%`) ein.
+  2. Werte das Rechenzeichen mit **`switch`** aus und gib die vollständige Rechnung aus, z. B. `7 * 6 = 42`.
+  3. Bei `/` und `%` darf **nicht durch 0** geteilt werden – gib stattdessen eine Meldung aus.
+  4. Ein unbekanntes Rechenzeichen führt zur Meldung `Unbekanntes Rechenzeichen.`
+  5. Ist eine der beiden Zahlen keine gültige Ganzzahl, soll das Programm das melden und gar nicht erst rechnen.
+tip: |
+  `/` und `%` haben dieselbe Schutzprüfung. Du kannst die Prüfung **vor** den `switch` ziehen: `if ((zeichen == "/" || zeichen == "%") && b == 0)`.
+solution: |
+  ```csharp
+  Console.Write("Erste Zahl: ");
+  bool okA = int.TryParse(Console.ReadLine(), out int a);
+  Console.Write("Rechenzeichen: ");
+  string? zeichen = Console.ReadLine();
+  Console.Write("Zweite Zahl: ");
+  bool okB = int.TryParse(Console.ReadLine(), out int b);
+
+  if (!okA || !okB)
+  {
+      Console.WriteLine("Bitte nur ganze Zahlen eingeben.");
+  }
+  else if ((zeichen == "/" || zeichen == "%") && b == 0)
+  {
+      Console.WriteLine("Division durch 0 ist nicht möglich.");
+  }
+  else
+  {
+      switch (zeichen)
+      {
+          case "+":
+              Console.WriteLine(a + " + " + b + " = " + (a + b));
+              break;
+          case "-":
+              Console.WriteLine(a + " - " + b + " = " + (a - b));
+              break;
+          case "*":
+              Console.WriteLine(a + " * " + b + " = " + (a * b));
+              break;
+          case "/":
+              Console.WriteLine(a + " / " + b + " = " + (a / b));
+              break;
+          case "%":
+              Console.WriteLine(a + " % " + b + " = " + (a % b));
+              break;
+          default:
+              Console.WriteLine("Unbekanntes Rechenzeichen.");
+              break;
+      }
+  }
+  ```
+
+  Achte auf die Klammern um `(a + b)`: Ohne sie würde `+` nur Texte verketten (Kapitel 6.1). Bei `7 / 2` erscheint `3` – Ganzzahldivision.

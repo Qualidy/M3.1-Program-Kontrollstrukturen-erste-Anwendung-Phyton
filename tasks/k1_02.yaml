@@ -1,0 +1,12 @@
+title: Der Weg vom Quellcode zum Programm
+difficulty: 2
+question: |
+  Erkläre einer Person ohne IT-Kenntnisse in **5–6 Sätzen**, was passiert, wenn du in Visual Studio ein C#-Programm startest.
+
+  Verwende dabei die Begriffe **Quellcode**, **Compiler**, **IL**, **CLR** und **Maschinencode**.
+tip: |
+  Orientiere dich am Diagramm in Abschnitt 1.3. Ein Vergleich aus dem Alltag hilft – z. B. ein Buch, das erst in eine Zwischensprache und dann vor Ort für das Publikum übersetzt wird.
+solution: |
+  Mögliche Lösung:
+
+  Ich schreibe mein Programm als **Quellcode** – das ist Text, den Menschen lesen können. Beim Erstellen übersetzt der **Compiler** diesen Text in einen Zwischencode namens **IL** und prüft dabei, ob ich Fehler gemacht habe. Dieser Zwischencode ist noch nicht an einen bestimmten Computer gebunden. Wenn ich das Programm starte, übernimmt die **CLR**, die Laufzeitumgebung von .NET. Sie übersetzt den Zwischencode genau in dem Moment, in dem er gebraucht wird, in **Maschinencode** für meinen Rechner. Erst diesen Maschinencode führt der Prozessor tatsächlich aus.

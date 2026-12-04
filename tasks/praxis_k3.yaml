@@ -1,0 +1,299 @@
+titel: Die geerbte Getränkekasse
+dauer: ca. 3 Stunden
+intro: |
+  Ein Kollege ist kurzfristig ausgefallen und hat dir sein Programm für die Getränkekasse des Sportvereins hinterlassen: Es soll abfragen, wie viele Flaschen Wasser (2 Euro) und Saft (3 Euro) gekauft werden, und den Betrag ausgeben. Leider lässt es sich nicht einmal erstellen – und schön zu lesen ist es auch nicht.
+
+  Du bringst das Programm in diesem Praxis-Teil Schritt für Schritt in Ordnung: erst das Grundgerüst verstehen, dann die Compilerfehler systematisch beheben, dann testen und aufräumen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen ein Fehlerprotokoll, ein Testprotokoll und ein sauberes, laufendes Programm vor.
+etappen:
+  - title: Das Grundgerüst aus dem Kopf
+    dauer: 30 min
+    question: |
+      Bevor du fremden Code reparierst, musst du das Gerüst sicher beherrschen.
+
+      1. Lege ein neues Projekt **Konsolen-App (C#)** mit dem Namen `Getraenkekasse` an (mit Häkchen bei „Keine Anweisungen der obersten Ebene verwenden").
+      2. Lösche den **gesamten** Inhalt von `Program.cs` und tippe das Grundgerüst **ohne nachzuschauen** neu: `using`-Direktive, Namensraum, Klasse, `Main` und eine Ausgabe `=== Getränkekasse ===`.
+      3. Erstelle das Projekt. Behebe Fehler erst mit der Fehlerliste, dann – falls nötig – mit einem Blick in Abschnitt 3.1.
+      4. Experiment: Entferne die Zeile `using System;` und schreibe stattdessen `System.Console.WriteLine(…)`. Läuft das Programm? Stelle danach den alten Zustand wieder her.
+      5. Öffne den Projektordner im Explorer: Rechtsklick auf das Projekt `Getraenkekasse` im Projektmappen-Explorer (die Baumansicht am rechten Rand von Visual Studio) → **„Ordner in Datei-Explorer öffnen"**. Wo liegen `.csproj` und `Program.cs`? Wo liegt nach dem Build die Assembly? Die Projektmappe (`.sln` bzw. `.slnx`) findest du im selben Ordner oder eine Ebene darüber.
+
+      **Fertig, wenn:** dein selbst getipptes Gerüst die Überschrift ausgibt und du die vier Dateien im Explorer gefunden hast.
+    tip: |
+      Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Jede `{` braucht ihre `}`. Die Assembly liegt im Ordner `bin` – klicke dich dort durch die Unterordner, bis du `Getraenkekasse.dll` siehst.
+    solution: |
+      ```csharp
+      using System;
+
+      namespace Getraenkekasse
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  Console.WriteLine("=== Getränkekasse ===");
+              }
+          }
+      }
+      ```
+
+      Zum Experiment: Das Programm läuft in beiden Fällen. Mit dem voll qualifizierten Namen `System.Console` braucht der Compiler die `using`-Direktive nicht – und in neuen Projekten wäre `System` über die impliziten usings ohnehin eingebunden.
+
+      Dateien: `.sln` (bzw. `.slnx`) und der Projektordner liegen im Ordner der Projektmappe, `.csproj` und `Program.cs` im Projektordner, die Assembly (`Getraenkekasse.dll` und `Getraenkekasse.exe`) unter `bin\Debug\net8.0` (oder der Ordner deiner .NET-Version).
+  - title: Compilerfehler mit Fehlerprotokoll beheben
+    dauer: 40 min
+    question: |
+      Ersetze den Inhalt von `Program.cs` durch den Code deines Kollegen. Tippe ihn **genau so** ab – nicht kopieren und nichts vorab korrigieren (schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):
+
+      ```csharp
+      using System
+
+      namespace Getraenkekasse
+      {
+          internal class Program
+          {
+              static void main(string[] args)
+              {
+                  Console.WriteLine("=== Getränkekasse ===");
+                  Console.Write("Wie viele Flaschen Wasser? ")
+                  int a = int.Parse(Console.ReadLine());
+                  console.Write("Wie viele Flaschen Saft? ");
+                  int b = int.Parse(Console.Readline());
+                  int x = a * 2 + b + 3;
+                  string summe = x;
+                  Console.WriteLine('Zu zahlen: ' + Summe + " Euro");
+              }
+          }
+      ```
+
+      1. Erstelle das Projekt mit ++ctrl+shift+b++ und öffne die Fehlerliste.
+      2. Gehe nach dem **Vorgehen aus Abschnitt 3.4** vor: obersten Fehler lesen, beheben, **neu erstellen**. Immer nur ein Fehler pro Durchgang.
+      3. Führe ein Protokoll: Nr., Fehlercode, Meldung (gekürzt), Zeile, Ursache, Behebung.
+      4. Ändere nur, was nötig ist, damit sich das Programm erstellen lässt – aufgeräumt wird später.
+
+      **Fertig, wenn:** die Fehlerliste keine Fehler mehr zeigt (Warnungen dürfen bleiben) und dein Protokoll mindestens neun Einträge hat.
+    tip: |
+      Es sind neun Fehler. Die Zahl der Meldungen schwankt zwischendurch – ein einziger Fehler kann viele Folgemeldungen erzeugen. Steht in der gemeldeten Zeile nichts Auffälliges, schau eine Zeile höher. Alle Meldungen, die dir hier begegnen, stehen in der Tabelle von Abschnitt 3.4 – eine davon hat keine Zeilenangabe.
+    solution: |
+      | Nr. | Zeile | Ursache | Behebung | Typische Meldung |
+      |---|---|---|---|---|
+      | 1 | 1 | Semikolon fehlt | `using System;` | CS1002: ; erwartet |
+      | 2 | 7 | `main` kleingeschrieben | `Main` | CS5001: kein geeigneter Einstiegspunkt (Meldung ohne Zeilenangabe) |
+      | 3 | 10 | Semikolon fehlt | `…Wasser? ");` | CS1002: ; erwartet |
+      | 4 | 12 | `console` kleingeschrieben | `Console` | CS0103: Name nicht vorhanden |
+      | 5 | 13 | `Readline` statt `ReadLine` | `ReadLine` | CS0117: „Console" enthält keine Definition für „Readline" |
+      | 6 | 15 | Zahl in `string`-Variable | `int summe = x;` | CS0029: Typ kann nicht implizit konvertiert werden |
+      | 7 | 16 | Text in einfachen Anführungszeichen | `"Zu zahlen: "` | CS1012: zu viele Zeichen im Zeichenliteral |
+      | 8 | 16 | `Summe` großgeschrieben | `summe` | CS0103: Name nicht vorhanden |
+      | 9 | Dateiende | schließende Klammer des Namensraums fehlt | `}` ergänzen | CS1513: } erwartet |
+
+      Reihenfolge und Zeilenangaben der Meldungen können bei dir abweichen – entscheidend ist das Vorgehen: ein Fehler, neu erstellen, nächster Fehler.
+
+      Stand nach dieser Etappe (Inhalt von `Main`):
+
+      ```csharp
+      Console.WriteLine("=== Getränkekasse ===");
+      Console.Write("Wie viele Flaschen Wasser? ");
+      int a = int.Parse(Console.ReadLine());
+      Console.Write("Wie viele Flaschen Saft? ");
+      int b = int.Parse(Console.ReadLine());
+      int x = a * 2 + b + 3;
+      int summe = x;
+      Console.WriteLine("Zu zahlen: " + summe + " Euro");
+      ```
+  - title: Läuft – aber stimmt es auch?
+    dauer: 25 min
+    question: |
+      Das Programm lässt sich erstellen. Ob es richtig rechnet, weiß der Compiler nicht.
+
+      1. Lege eine Testtabelle an: Nr., Wasser, Saft, **erwarteter Betrag**, tatsächlicher Betrag. Zur Erinnerung: Wasser kostet 2 Euro, Saft 3 Euro.
+      2. Rechne für mindestens **vier Testfälle** den erwarteten Betrag von Hand aus – darunter „nichts gekauft" und „nur Saft".
+      3. Führe die Tests durch. Wo weicht das Ergebnis ab?
+      4. Finde die fehlerhafte Zeile, behebe sie und teste **alle** Fälle erneut.
+      5. Gib zum Schluss einmal `zwei` statt einer Zahl ein. Was passiert?
+      6. Ordne zu: Welchen der Fehler aus Etappe 2 und 3 nennt man **Compilerfehler**, welchen **Logikfehler**, welchen **Laufzeitfehler**?
+
+      **Fertig, wenn:** alle vier Testfälle den erwarteten Betrag liefern und du die drei Fehlerarten je einem Beispiel zugeordnet hast.
+    tip: |
+      Der Test „nichts gekauft" ist besonders verräterisch: Wer nichts kauft, sollte auch nichts bezahlen.
+    solution: |
+      | Nr. | Wasser | Saft | Erwartet | Vor der Korrektur |
+      |---|---|---|---|---|
+      | 1 | 2 | 1 | 7 Euro | 8 Euro |
+      | 2 | 0 | 0 | 0 Euro | 3 Euro |
+      | 3 | 0 | 4 | 12 Euro | 7 Euro |
+      | 4 | 5 | 0 | 10 Euro | 13 Euro |
+
+      Der Fehler steckt in der Berechnung: `a * 2 + b + 3` zählt die Saftflaschen nur einfach und addiert pauschal 3 Euro. Richtig ist:
+
+      ```csharp
+      int x = a * 2 + b * 3;
+      ```
+
+      Zuordnung: Die neun Fehler aus Etappe 2 sind **Compilerfehler** (Build schlägt fehl). Die falsche Formel ist ein **Logikfehler** (Programm läuft, rechnet aber falsch). Die Eingabe `zwei` führt zu einem **Laufzeitfehler**: Das Programm bricht mit einer `FormatException` ab.
+  - title: Aufräumen – Namen, Kommentare, Form
+    dauer: 30 min
+    question: |
+      Das Programm funktioniert, aber niemand möchte es pflegen.
+
+      1. Gib den Variablen `a`, `b` und `x` **sprechende Namen** in camelCase. Tipp: Cursor auf den Namen, dann ++ctrl+r++ und noch einmal ++ctrl+r++ – Visual Studio benennt alle Stellen gleichzeitig um.
+      2. Die Variable `summe` ist überflüssig geworden. Vereinfache.
+      3. Die Preise `2` und `3` stehen als nackte Zahlen in der Formel. Lege dafür zwei eigene Variablen mit sprechenden Namen an.
+      4. Ergänze **zwei bis drei sinnvolle Kommentare**, die das *Warum* erklären – und keinen, der nur den Code nacherzählt.
+      5. Lass Visual Studio die Einrückung korrigieren (++ctrl+k++, dann ++ctrl+d++) und gliedere `Main` mit Leerzeilen in Eingabe, Verarbeitung und Ausgabe.
+      6. Führe deine vier Testfälle aus Etappe 3 **erneut** durch – Aufräumen darf das Verhalten nicht ändern.
+
+      **Fertig, wenn:** kein Variablenname mehr aus nur einem Buchstaben besteht, die Formel ohne nackte Zahlen auskommt und alle Tests weiterhin stimmen.
+    tip: |
+      Ein guter Name beantwortet die Frage „Was steckt drin?" – `anzahlWasser` statt `a`. Ein überflüssiger Kommentar wäre `// addiert die Beträge`.
+    solution: |
+      Vollständiges Programm:
+
+      ```csharp
+      using System;
+
+      namespace Getraenkekasse
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  // Preise in ganzen Euro pro Flasche – bei Preisänderungen nur hier anpassen
+                  int preisWasser = 2;
+                  int preisSaft = 3;
+
+                  Console.WriteLine("=== Getränkekasse ===");
+                  Console.Write("Wie viele Flaschen Wasser? ");
+                  int anzahlWasser = int.Parse(Console.ReadLine());
+                  Console.Write("Wie viele Flaschen Saft? ");
+                  int anzahlSaft = int.Parse(Console.ReadLine());
+
+                  int summe = anzahlWasser * preisWasser + anzahlSaft * preisSaft;
+
+                  Console.WriteLine("Zu zahlen: " + summe + " Euro");
+              }
+          }
+      }
+      ```
+  - title: Zweiter Fall – die Pfandkasse
+    dauer: 30 min
+    question: |
+      Vom selben Vorgänger stammt ein zweites Programm. Diesmal bekommst du keine Hinweise – wende an, was du in den Etappen 2 bis 4 geübt hast.
+
+      1. Lege ein neues Konsolenprojekt `Pfandkasse` an und ersetze den Inhalt von `Program.cs` durch diesen Code:
+
+          ```csharp
+          namespace Pfandkasse
+          {
+              internal class Program
+              {
+                  static void Main(string[] args)
+                  {
+                      // Pfand in Euro pro Stück
+                      int pfandFlasche = 25;
+                      int pfandDose = 25;
+
+                      Console.Write("Wie viele Flaschen? ");
+                      int anzahlFlaschen = int.Parse(Console.ReadLine());
+                      Console.Write("Wie viele Dosen? ")
+                      int anzahlDosen = int.parse(Console.ReadLine());
+
+                      // Flaschen und Dosen werden addiert
+                      int pfand = anzahlFlaschen * pfandFlasche - anzahlDosen * pfandDose;
+
+                      Console.WriteLine("Pfand: " + Pfand + " Cent");
+                  }
+              }
+          }
+          ```
+
+      2. Im Programm stecken **fünf Fehler**: drei Compilerfehler, ein Logikfehler und ein irreführender Kommentar. Behebe zuerst die Compilerfehler nach dem Vorgehen aus Abschnitt 3.4.
+      3. Lege eine Testtabelle mit **vier Testfällen** und von Hand berechneten Erwartungswerten an (25 Cent Pfand pro Stück) und finde damit den Logikfehler.
+      4. Lies den Code Zeile für Zeile und finde den Kommentar, der nicht stimmt.
+      5. Notiere zu jedem der fünf Fehler, **wodurch** du ihn gefunden hast: Fehlerliste, Test oder Lesen.
+
+      **Fertig, wenn:** das Programm läuft, alle vier Testfälle stimmen und zu jedem der fünf Fehler notiert ist, wie du ihn gefunden hast.
+    tip: |
+      Nicht jeder Fehler steht in der Fehlerliste. Ein Testfall mit **mehr Dosen als Flaschen** ist besonders verräterisch.
+    solution: |
+      | Nr. | Zeile | Fehler | Behebung | Gefunden durch |
+      |---|---|---|---|---|
+      | 1 | 13 | Semikolon fehlt (CS1002) | `Console.Write("Wie viele Dosen? ");` | Fehlerliste |
+      | 2 | 14 | `int.parse` – die Methode heißt `Parse` mit großem P (CS0117) | `int.Parse(…)` | Fehlerliste |
+      | 3 | 19 | Der Name `Pfand` ist nicht vorhanden (CS0103) – die Variable heißt `pfand` | `pfand` | Fehlerliste |
+      | 4 | 17 | Logikfehler: Dosen werden **abgezogen** statt addiert | `+` statt `-` | Test |
+      | 5 | 7 | Kommentar sagt „Euro", gerechnet und ausgegeben wird in **Cent** | `// Pfand in Cent pro Stück` | Lesen |
+
+      Testtabelle:
+
+      | Nr. | Flaschen | Dosen | Erwartet | Vor der Korrektur |
+      |---|---|---|---|---|
+      | 1 | 2 | 3 | 125 Cent | -25 Cent |
+      | 2 | 0 | 0 | 0 Cent | 0 Cent |
+      | 3 | 4 | 0 | 100 Cent | 100 Cent |
+      | 4 | 0 | 2 | 50 Cent | -50 Cent |
+
+      Die Testfälle 2 und 3 hätten den Logikfehler **nicht** aufgedeckt – deshalb braucht es mehrere, unterschiedliche Testfälle.
+
+      Die Erkenntnis: **Compilerfehler** zeigt die Fehlerliste. **Logikfehler** findet nur, wer mit bekannten Erwartungswerten **testet**. **Falsche Kommentare** findet nur, wer den Code wirklich liest – der Compiler ignoriert sie.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis anhand dieser Checkliste:
+
+      - Das Fehlerprotokoll der Getränkekasse ist vollständig – zu jedem Fehler stehen Meldung, Ursache und Behebung.
+      - Beide Programme lassen sich ohne Fehler erstellen, und alle Testfälle liefern die erwarteten Werte.
+      - Die Getränkekasse hat sprechende Namen und nur noch Kommentare, die stimmen und weiterhelfen.
+      - Du kannst für Compilerfehler, Logikfehler und Laufzeitfehler je ein Beispiel von heute nennen.
+
+      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Welcher Fehler war am schwersten zu finden – und warum? Was machst du beim nächsten Mal anders?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion unter dem Fehlerprotokoll steht.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Ein gutes Beispiel für die Reflexion ist das fehlende Semikolon: Der Compiler bemerkt es oft erst am Beginn der Folgezeile, die gemeldete Zeile ist also nicht immer die Zeile der Ursache. Und fast immer gilt: Der schwerste Fehler war einer, den die Fehlerliste nicht kennt.
+  - title: Dasselbe Programm in Kurzform
+    dauer: 15 min
+    bonus: true
+    question: |
+      1. Lege ein zweites Projekt an – diesmal **ohne** das Häkchen bei „Keine Anweisungen der obersten Ebene verwenden".
+      2. Übertrage dein aufgeräumtes Programm in die Kurzform mit Top-Level-Statements.
+      3. Vergleiche beide Fassungen: Welche Zeilen sind weggefallen? Was ergänzt der Compiler unsichtbar?
+
+      **Fertig, wenn:** beide Programme dieselbe Ausgabe liefern und du die weggefallenen Zeilen benennen kannst.
+    solution: |
+      ```csharp
+      // Preise in ganzen Euro pro Flasche – bei Preisänderungen nur hier anpassen
+      int preisWasser = 2;
+      int preisSaft = 3;
+
+      Console.WriteLine("=== Getränkekasse ===");
+      Console.Write("Wie viele Flaschen Wasser? ");
+      int anzahlWasser = int.Parse(Console.ReadLine());
+      Console.Write("Wie viele Flaschen Saft? ");
+      int anzahlSaft = int.Parse(Console.ReadLine());
+
+      int summe = anzahlWasser * preisWasser + anzahlSaft * preisSaft;
+
+      Console.WriteLine("Zu zahlen: " + summe + " Euro");
+      ```
+
+      Weggefallen sind die `using`-Direktive (implizite usings), `namespace`, `class Program` und der Kopf von `Main` samt aller zugehörigen Klammern. Der Compiler ergänzt Klasse und `Main` unsichtbar – das Programm beginnt trotzdem in `Main`.
+  - title: Eigener Fehler-Spickzettel
+    dauer: 15 min
+    bonus: true
+    question: |
+      Erstelle aus deinem Fehlerprotokoll einen persönlichen Spickzettel:
+
+      1. Eine Tabelle mit den Spalten **Meldung**, **bedeutet meistens**, **zuerst nachschauen**.
+      2. Nimm mindestens fünf Meldungen auf, die dir heute begegnet sind.
+      3. Lege den Spickzettel dort ab, wo du ihn beim Programmieren schnell findest.
+
+      **Fertig, wenn:** dein Spickzettel fünf Einträge hat.
+    solution: |
+      | Meldung | Bedeutet meistens | Zuerst nachschauen |
+      |---|---|---|
+      | ; erwartet | Semikolon vergessen | Ende der Zeile **darüber** |
+      | } erwartet | Klammer nicht geschlossen | Klammerpaare von außen nach innen zählen |
+      | Der Name „x" ist … nicht vorhanden | Tippfehler oder falsche Groß-/Kleinschreibung | Schreibweise mit der Deklaration vergleichen |
+      | Typ … kann nicht implizit konvertiert werden | Wert passt nicht zum Datentyp | Typ links und Wert rechts vom `=` |
+      | … enthält keine Definition für … | Tippfehler hinter dem Punkt | Vorschlagsliste von Visual Studio nutzen |

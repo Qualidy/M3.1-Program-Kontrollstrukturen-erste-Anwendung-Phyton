@@ -1,0 +1,56 @@
+title: Eintrittspreise im Schwimmbad
+difficulty: 2
+question: |
+  Ein Schwimmbad hat folgende Preise:
+
+  | Alter | Preis |
+  |---|---|
+  | unter 6 Jahre | frei |
+  | 6 bis 17 Jahre | 3 Euro |
+  | 18 bis 64 Jahre | 6 Euro |
+  | ab 65 Jahre | 4 Euro |
+
+  1. Schreibe ein Programm, das das Alter einliest und den Preis ausgibt.
+  2. Ungültige Eingaben (kein Zahlwert oder negatives Alter) sollen mit einer Fehlermeldung beantwortet werden – das Programm darf **nicht abstürzen**.
+  3. Erstelle eine **Testfalltabelle** mit allen Grenzwerten.
+tip: |
+  Lies mit `int.TryParse` ein und prüfe die Gültigkeit **zuerst**. Wenn du die Kette aufsteigend sortierst (`< 6`, `< 18`, `< 65`, sonst), brauchst du keine Bedingungen mit `&&`.
+solution: |
+  ```csharp
+  Console.Write("Alter: ");
+
+  if (!int.TryParse(Console.ReadLine(), out int alter) || alter < 0)
+  {
+      Console.WriteLine("Ungültige Eingabe.");
+  }
+  else if (alter < 6)
+  {
+      Console.WriteLine("Eintritt frei.");
+  }
+  else if (alter < 18)
+  {
+      Console.WriteLine("Preis: 3 Euro");
+  }
+  else if (alter < 65)
+  {
+      Console.WriteLine("Preis: 6 Euro");
+  }
+  else
+  {
+      Console.WriteLine("Preis: 4 Euro");
+  }
+  ```
+
+  Die erste Bedingung nutzt die Kurzschlussauswertung: Schlägt `TryParse` fehl, wird `alter < 0` gar nicht mehr geprüft.
+
+  | Eingabe | Warum | Erwartet |
+  |---|---|---|
+  | `5` | unter der Grenze 6 | Eintritt frei. |
+  | `6` | Grenze | Preis: 3 Euro |
+  | `17` | unter der Grenze 18 | Preis: 3 Euro |
+  | `18` | Grenze | Preis: 6 Euro |
+  | `64` | unter der Grenze 65 | Preis: 6 Euro |
+  | `65` | Grenze | Preis: 4 Euro |
+  | `0` | kleinster gültiger Wert | Eintritt frei. |
+  | `-1` | ungültig | Ungültige Eingabe. |
+  | `abc` | ungültig | Ungültige Eingabe. |

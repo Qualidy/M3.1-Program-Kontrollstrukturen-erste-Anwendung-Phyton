@@ -1,0 +1,29 @@
+title: Schaltjahr als logischer Ausdruck
+difficulty: 3
+question: |
+  Ein Jahr ist ein **Schaltjahr**, wenn es durch 4 teilbar ist – außer es ist durch 100 teilbar. Ist es allerdings durch 400 teilbar, ist es doch ein Schaltjahr.
+
+  1. Formuliere die Regel als **einen einzigen** `bool`-Ausdruck mit `%`, `==`, `!=`, `&&` und `||`.
+  2. Schreibe ein Programm, das eine Jahreszahl einliest und `True` oder `False` ausgibt – **ohne** `if`.
+  3. Teste mit 2024, 2023, 1900 und 2000. Welche Ergebnisse erwartest du?
+  4. Welche Klammern in deinem Ausdruck sind technisch nötig, welche dienen nur der Lesbarkeit?
+tip: |
+  „Teilbar durch 4" heißt: `jahr % 4 == 0`. Zerlege die Regel in zwei Fälle, die mit ODER verbunden sind.
+solution: |
+  ```csharp
+  Console.Write("Jahr: ");
+  int jahr = Convert.ToInt32(Console.ReadLine());
+
+  bool istSchaltjahr = (jahr % 4 == 0 && jahr % 100 != 0) || jahr % 400 == 0;
+
+  Console.WriteLine(istSchaltjahr);
+  ```
+
+  | Jahr | durch 4 | durch 100 | durch 400 | Ergebnis |
+  |---|---|---|---|---|
+  | 2024 | ja | nein | nein | `True` |
+  | 2023 | nein | nein | nein | `False` |
+  | 1900 | ja | ja | nein | `False` |
+  | 2000 | ja | ja | ja | `True` |
+
+  **Zu 4:** Die Klammern um den UND-Teil sind technisch **nicht nötig**, weil `&&` ohnehin stärker bindet als `||`. Sie machen aber sofort sichtbar, was zusammengehört – deshalb bleiben sie stehen.

@@ -1,0 +1,26 @@
+title: Pseudocode und Testfälle für eine Summe
+difficulty: 1
+question: |
+  Ein Programm soll **drei ganze Zahlen** einlesen und ihre **Summe** ausgeben.
+
+  1. Schreibe den Ablauf als **Pseudocode** (Schlüsselwörter groß, eine Anweisung pro Zeile, sprechende Namen).
+  2. Markiere am Rand, welche Zeilen zu **E**, **V** und **A** gehören.
+  3. Leite **drei Testfälle** ab (Eingaben + erwartete Ausgabe). Mindestens einer soll ein Grenzfall sein.
+tip: |
+  Grenzfälle sind z. B. die Zahl 0, negative Zahlen oder sehr große Zahlen.
+solution: |
+  Mögliche Lösung:
+
+  ```text
+  EINGABE zahl1                      (E)
+  EINGABE zahl2                      (E)
+  EINGABE zahl3                      (E)
+  summe ← zahl1 + zahl2 + zahl3      (V)
+  AUSGABE "Summe: ", summe           (A)
+  ```
+
+  | Nr. | Eingaben | Erwartete Ausgabe | Art |
+  |---|---|---|---|
+  | 1 | 2, 3, 5 | Summe: 10 | Normalfall |
+  | 2 | 0, 0, 0 | Summe: 0 | Grenzfall Null |
+  | 3 | -4, 10, -6 | Summe: 0 | negative Zahlen |

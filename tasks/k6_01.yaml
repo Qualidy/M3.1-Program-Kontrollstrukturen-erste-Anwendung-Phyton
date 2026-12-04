@@ -1,0 +1,26 @@
+title: Ausdrücke von Hand auswerten
+difficulty: 1
+question: |
+  Bestimme **ohne Computer** Wert und Datentyp der folgenden Ausdrücke. Prüfe dein Ergebnis anschließend im Ausdrucks-Labor (Abschnitt 6.4).
+
+  1. `20 / 6`
+  2. `20 % 6`
+  3. `20 / 6.0 > 3`
+  4. `4 + 6 / 2 * 3`
+  5. `(4 + 6) / (2 * 3)`
+  6. `10 > 5 && 3 > 7 || 2 == 2`
+  7. `!(4 < 2) && 9 % 3 == 0`
+tip: |
+  Arbeite in der Reihenfolge der Prioritäten: Klammern → Punktrechnung → Strichrechnung → Vergleiche → `&&` → `||`. Schreibe nach jedem Schritt den verkürzten Ausdruck neu auf.
+solution: |
+  | Ausdruck | Zwischenschritte | Wert | Typ |
+  |---|---|---|---|
+  | `20 / 6` | Ganzzahldivision | `3` | `int` |
+  | `20 % 6` | 20 = 3 · 6 + 2 | `2` | `int` |
+  | `20 / 6.0 > 3` | 3,33… > 3 | `true` | `bool` |
+  | `4 + 6 / 2 * 3` | 4 + 3 * 3 → 4 + 9 | `13` | `int` |
+  | `(4 + 6) / (2 * 3)` | 10 / 6 | `1` | `int` |
+  | `10 > 5 && 3 > 7 ¦¦ 2 == 2` | true && false ¦¦ true → false ¦¦ true | `true` | `bool` |
+  | `!(4 < 2) && 9 % 3 == 0` | !false && 0 == 0 → true && true | `true` | `bool` |
+
+  (In der Tabelle steht `¦¦` für das logische ODER.)

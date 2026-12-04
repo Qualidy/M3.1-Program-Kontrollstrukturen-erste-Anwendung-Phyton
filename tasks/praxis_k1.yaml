@@ -1,0 +1,205 @@
+titel: Technologie-Beratung im Softwarehaus
+dauer: ca. 2,5 Stunden
+intro: |
+  Du arbeitest in einem kleinen Softwarehaus. Bevor programmiert wird, müssen Kunden beraten werden: Welche Sprache passt zu welchem Vorhaben – und warum? In diesem Praxis-Teil baust du dir Schritt für Schritt die Grundlage dafür auf und gibst am Ende eine begründete Empfehlung ab.
+
+  Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Lege ein Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende liegt eine überarbeitete, begründete Empfehlung für drei Kunden vor. Eine Entwicklungsumgebung brauchst du heute noch nicht.
+etappen:
+  - title: Sprach-Steckbriefe recherchieren
+    dauer: 30 min
+    question: |
+      Erstelle zwei Steckbriefe: einen für **C#** und einen für eine zweite Sprache deiner Wahl aus dieser Liste: Python, JavaScript, Java, C, PowerShell.
+
+      1. Lege für jede Sprache eine Tabelle mit diesen Zeilen an: **Erscheinungsjahr**, **entwickelt von**, **typische Einsatzgebiete** (mindestens drei), **kompiliert oder interpretiert**, **statisch oder dynamisch typisiert**, **unterstützte Paradigmen**, **ein bekanntes Produkt, das damit entwickelt wurde**.
+      2. Die Angaben zu C# stehen fast alle in diesem Kapitel (Abschnitte 1.2 bis 1.5). Den Rest und die zweite Sprache recherchierst du im Netz: Als Quellen genügen der **Wikipedia-Artikel** der Sprache und ihre **offizielle Webseite bzw. Dokumentation**. Suchbegriffe: „<Sprache> Programmiersprache", „<Sprache> Typisierung", „<Sprache> Paradigmen", „mit <Sprache> entwickelt". Notiere zu jeder Angabe, **woher** sie stammt (Link oder Abschnitt im Wiki).
+      3. Markiere zwei Angaben, bei denen du unterschiedliche oder unklare Aussagen gefunden hast.
+
+      **Fertig, wenn:** beide Steckbriefe vollständig sind und jede Zeile eine Quelle hat.
+    tip: |
+      In Wikipedia-Artikeln stehen Erscheinungsjahr, Entwickler, Typisierung und Paradigmen meist gesammelt im Infokasten rechts oben. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Abschnitt 1.3).
+    solution: |
+      Mustersteckbrief C#:
+
+      | Merkmal | C# |
+      |---|---|
+      | Erscheinungsjahr | 2002 |
+      | Entwickelt von | Microsoft |
+      | Einsatzgebiete | Geschäftsanwendungen, Web-Backends (ASP.NET Core), Spiele (Unity), Cloud-Dienste |
+      | Kompiliert / interpretiert | kompiliert: Quellcode → IL → Maschinencode (JIT) |
+      | Typisierung | statisch |
+      | Paradigmen | imperativ, objektorientiert, funktional |
+      | Bekanntes Produkt | viele Unity-Spiele, die Webseite Stack Overflow |
+
+      Kurzfassung für die zweite Sprache:
+
+      | Sprache | Jahr | Entwickelt von | Einsatzgebiete | Übersetzung | Typisierung | Paradigmen | Bekanntes Produkt |
+      |---|---|---|---|---|---|---|---|
+      | Python | 1991 | Guido van Rossum | Datenanalyse, KI, Automatisierung | interpretiert (intern über Bytecode) | dynamisch | imperativ, objektorientiert, funktional | Backend von Instagram |
+      | JavaScript | 1995 | Brendan Eich (Netscape) | Webseiten im Browser, Web-Server (Node.js), Apps | interpretiert, in modernen Browsern mit JIT | dynamisch | imperativ, objektorientiert, funktional | Weboberflächen wie Google Maps |
+      | Java | 1995 | Sun Microsystems (heute Oracle) | Unternehmenssoftware, Web-Backends, Android-Apps | kompiliert zu Bytecode, der in der JVM läuft – ähnlich wie C# | statisch | objektorientiert, imperativ, funktional | Minecraft (Java Edition) |
+      | C | 1972 | Dennis Ritchie (Bell Labs) | Betriebssysteme, Treiber, Embedded | kompiliert direkt zu Maschinencode | statisch | imperativ / prozedural | Linux-Kernel |
+      | PowerShell | 2006 | Microsoft | Systemadministration, Automatisierung, Cloud-Verwaltung | interpretiert | dynamisch | imperativ, objektorientiert | Verwaltungsskripte für Windows-Netzwerke |
+
+      Bewertungskriterien: alle Zeilen ausgefüllt, Quellen angegeben, mindestens drei unterschiedliche Einsatzgebiete, Mischformen bei der Übersetzung erkannt.
+  - title: Fremden Code lesen und vergleichen
+    dauer: 30 min
+    question: |
+      Ein Kollege hat dieselbe kleine Aufgabe in zwei Sprachen gelöst:
+
+      ```csharp
+      // C#
+      int preis = 4;
+      int anzahl = 3;
+      int summe = preis * anzahl;
+      if (summe > 10)
+      {
+          Console.WriteLine("Versandkostenfrei");
+      }
+      Console.WriteLine("Summe: " + summe);
+      ```
+
+      ```python
+      # Python
+      preis = 4
+      anzahl = 3
+      summe = preis * anzahl
+      if summe > 10:
+          print("Versandkostenfrei")
+      print("Summe: " + str(summe))
+      ```
+
+      Lesehilfe: `*` bedeutet „mal", `>` „größer als". `str(…)` wandelt in Python eine Zahl in Text um; die Zeile unter `if` wird nur ausgeführt, wenn die Bedingung stimmt.
+
+      1. Beschreibe in zwei Sätzen, **was** das Programm tut, und notiere die **Ausgabe**.
+      2. Finde mindestens **fünf Unterschiede** in der Schreibweise und trage sie in eine Tabelle ein (Spalten: Merkmal, C#, Python).
+      3. Gedankenexperiment: In beiden Programmen wird die erste Zeile so geändert, dass `preis` den Text `"vier"` statt der Zahl `4` bekommt. Was passiert jeweils – und **wann** fällt das Problem auf?
+
+      **Fertig, wenn:** Ausgabe, Unterschiedstabelle und die Antwort zum Gedankenexperiment im Dokument stehen.
+    tip: |
+      Achte auf: Zeilenende, Blöcke, Angabe von Datentypen, Kommentarzeichen, Name des Ausgabebefehls. Für Teil 3 hilft die Kurzübung „Statisch oder dynamisch?".
+    solution: |
+      **Ausgabe (beide Programme):**
+
+      ```text
+      Versandkostenfrei
+      Summe: 12
+      ```
+
+      | Merkmal | C# | Python |
+      |---|---|---|
+      | Datentyp | wird angegeben (`int preis`) | wird nicht angegeben |
+      | Anweisungsende | Semikolon | Zeilenende |
+      | Blöcke | geschweifte Klammern | Doppelpunkt und Einrückung |
+      | Bedingung | in runden Klammern | ohne Klammern |
+      | Ausgabe | `Console.WriteLine(…)` | `print(…)` |
+      | Kommentar | `//` | `#` |
+      | Zahl an Text hängen | geht direkt mit `+` | braucht `str(…)` |
+
+      **Gedankenexperiment:** In C# meldet der **Compiler** schon beim Build einen Fehler – ein Text passt nicht in eine `int`-Variable; das Programm startet gar nicht. In Python startet das Programm und bricht erst **zur Laufzeit** ab, sobald mit dem Text wie mit einer Zahl gearbeitet wird. (Für Neugierige, das musstest du nicht wissen: `"vier" * 3` ergibt in Python sogar den Text `vierviervier`; der Abbruch mit `TypeError` kommt erst beim Vergleich `summe > 10`.)
+  - title: Den Weg des Codes erklären
+    dauer: 25 min
+    question: |
+      Der Geschäftsführer eines Kunden fragt: „Warum müssen Sie das Programm erst ‚bauen'? Bei unserem Excel-Makro tippt man einfach los."
+
+      1. Zeichne ein Schaubild (Papier, Whiteboard-Tool oder Folie), das den Weg eines C#-Programms vom **Quellcode** bis zum **laufenden Programm** zeigt. Es muss die Begriffe **Compiler**, **IL**, **CLR/JIT** und **Maschinencode** enthalten.
+      2. Schreibe darunter eine Erklärung in **höchstens sechs Sätzen** – ohne Fachbegriff, der nicht im selben Satz erklärt wird.
+      3. Ergänze zwei Vorteile und einen Nachteil des Build-Schritts aus Sicht des Kunden.
+
+      **Fertig, wenn:** eine Person ohne IT-Kenntnisse dein Schaubild in einer Minute nacherzählen könnte.
+    tip: |
+      Ein Alltagsvergleich hilft: Ein Bauplan wird vor Baubeginn vom Statiker geprüft – Fehler fallen auf, bevor das Haus steht.
+    solution: |
+      Schaubild: **Quellcode (.cs)** → *Compiler beim Build* → **IL (.dll/.exe)** → *CLR mit JIT beim Start* → **Maschinencode** → Programm läuft.
+
+      Mögliche Erklärung: „Wir schreiben das Programm als Text, den Menschen lesen können. Ein Übersetzungsprogramm, der Compiler, prüft diesen Text vollständig und wandelt ihn in eine Zwischenform um. Findet er dabei Fehler, erfahren wir das sofort – nicht erst Ihre Mitarbeitenden. Beim Start übersetzt die Laufzeitumgebung die Zwischenform in die Sprache genau Ihres Rechners."
+
+      Vorteile: Viele Fehler fallen vor der Auslieferung auf; das Programm läuft schnell. Nachteil: Jede Änderung braucht einen zusätzlichen Schritt, bevor man sie ausprobieren kann.
+  - title: Drei Kunden, drei Empfehlungen
+    dauer: 30 min
+    question: |
+      Drei Kunden fragen an:
+
+      - **Kunde A – Tischlerei (12 Mitarbeitende):** möchte eine Windows-Anwendung zur Auftragsverwaltung, die mindestens zehn Jahre genutzt werden soll.
+      - **Kunde B – Marktforschungsinstitut:** möchte Umfragedaten aus Excel-Dateien auswerten und Diagramme erzeugen. Die Auswertungen ändern sich fast wöchentlich.
+      - **Kunde C – IT-Abteilung eines Mittelständlers:** möchte, dass jede Nacht automatisch Benutzerkonten aus einer Liste angelegt werden.
+
+      1. Empfiehl für jeden Kunden eine Sprache und begründe in **2–3 Sätzen**. Verwende je mindestens zwei dieser Kriterien: Typisierung, Wartbarkeit, Entwicklungsgeschwindigkeit, Plattform, vorhandene Bibliotheken.
+      2. Nenne für jeden Kunden **eine Alternative** und erkläre, warum du sie nicht gewählt hast.
+      3. Formuliere pro Kunde **eine Rückfrage**, die du vor der endgültigen Entscheidung stellen würdest.
+
+      **Fertig, wenn:** für alle drei Kunden Empfehlung, Alternative und Rückfrage im Dokument stehen.
+    tip: |
+      Es gibt nicht die eine richtige Lösung – entscheidend ist die Begründung. Denke auch daran, wer die Software später pflegen soll. Deine Steckbriefe aus Etappe 1 liefern die Argumente.
+    solution: |
+      | Kunde | Empfehlung | Begründung | Alternative |
+      |---|---|---|---|
+      | A | **C#** (.NET) | Langlebige Windows-Fachanwendung: statische Typisierung und gute Werkzeuge erleichtern die Wartung über viele Jahre | Python – schneller begonnen, aber Typfehler fallen erst zur Laufzeit auf |
+      | B | **Python** | Häufig wechselnde Auswertungen: schnelles Ausprobieren, starke Bibliotheken für Daten und Diagramme | C# – möglich, aber für wöchentlich neue Einmal-Auswertungen zu aufwendig |
+      | C | **PowerShell** | Administrative Automatisierung unter Windows: direkter Zugriff auf die Benutzerverwaltung, wenige Zeilen genügen | C# – für ein kurzes nächtliches Skript überdimensioniert |
+
+      Sinnvolle Rückfragen zielen auf Rahmenbedingungen: vorhandene Systeme, Kenntnisse im Haus, Budget, Betriebssystem, wer die Lösung später pflegt.
+  - title: Die eigenen Empfehlungen auf die Probe stellen
+    dauer: 20 min
+    question: |
+      Mach eine kurze Pause und lies deine drei Empfehlungen danach so, als hätte sie jemand anderes geschrieben.
+
+      1. Prüfe je Kunde: Sind **zwei Kriterien** genannt? Ist die Begründung **nachvollziehbar** oder nur behauptet („ist besser", „ist moderner")?
+      2. Schlüpfe in die Rolle des Kunden: Schreibe zu jeder Empfehlung **ein Gegenargument** oder **eine kritische Nachfrage** auf.
+      3. Überarbeite deine Empfehlungen so, dass sie diese Einwände beantworten oder offen benennen.
+
+      **Fertig, wenn:** zu jeder Empfehlung ein Einwand notiert ist und du deine Fassung mindestens an einer Stelle verbessert hast.
+    tip: |
+      Gute Einwände sind konkret: nicht „zu teuer?", sondern „Wer im Betrieb kann die Anwendung in fünf Jahren noch pflegen?"
+    solution: |
+      Kriterien für die Selbstprüfung: Jede Empfehlung nennt zwei Kriterien, und Behauptungen wie „ist besser" sind durch eine Begründung ersetzt.
+
+      Typische Einwände:
+
+      | Kunde | Möglicher Einwand | Mögliche Antwort |
+      |---|---|---|
+      | A | „C# kennt bei uns niemand." | Die Anwendung pflegt das Softwarehaus; entscheidend ist die langfristige Wartbarkeit |
+      | B | „Unsere Leute arbeiten nur mit Excel." | Python liest Excel-Dateien direkt; für einfache Auswertungen kann Excel vorerst genügen – als Rückfrage festhalten |
+      | C | „Läuft das auch auf unseren Linux-Servern?" | PowerShell gibt es auch für Linux; reine Linux-Umgebungen nutzen eher Bash – als Rückfrage festhalten |
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Dokument anhand dieser Checkliste:
+
+      - Die Steckbriefe aus Etappe 1 sind vollständig.
+      - Der Codevergleich aus Etappe 2 enthält die Ausgabe, mindestens fünf Unterschiede und die Antwort zum Gedankenexperiment.
+      - Das Schaubild aus Etappe 3 kommt ohne unerklärte Fachbegriffe aus.
+      - Jede der drei Empfehlungen nennt Sprache, zwei Kriterien, eine verworfene Alternative und eine Rückfrage.
+
+      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion im Dokument steht.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Eine gute Empfehlung nennt zuerst die Empfehlung, dann die Begründung – nicht umgekehrt. Sie kommt ohne unerklärte Fachbegriffe aus und sagt offen, was noch geklärt werden muss.
+  - title: Ein vierter Kunde
+    dauer: 20 min
+    bonus: true
+    question: |
+      **Kunde D – Start-up:** möchte ein Spiel für PC und Konsole entwickeln und sucht dafür eine Engine samt Sprache.
+
+      1. Recherchiere zwei verbreitete Spiele-Engines und die Sprachen, mit denen man in ihnen programmiert. Eine Engine kennst du aus Abschnitt 1.4 (Unity). Suchbegriffe: „Spiele-Engine Vergleich", „Unity Programmiersprache", „Unreal Engine Programmiersprache"; als Quellen genügen die Webseiten der Hersteller und die Wikipedia-Artikel der Engines.
+      2. Gib eine Empfehlung ab – nach demselben Muster wie in Etappe 4.
+
+      **Fertig, wenn:** Empfehlung, Alternative und Rückfrage für Kunde D im Dokument stehen.
+    solution: |
+      Naheliegend: **Unity mit C#** – große Community, viele Lernmaterialien, automatische Speicherverwaltung. Alternative: **Unreal Engine mit C++** – sehr leistungsfähig, aber deutlich steilere Lernkurve. Rückfrage: Welche Vorkenntnisse hat das Team, und wie anspruchsvoll soll die Grafik werden?
+  - title: Paradigmen im eigenen Alltag
+    dauer: 15 min
+    bonus: true
+    question: |
+      Beschreibe einen Ablauf aus deinem Alltag (z. B. Kaffee kochen, Wäsche waschen) auf zwei Arten:
+
+      1. **Imperativ:** als nummerierte Folge von Anweisungen.
+      2. **Objektorientiert:** Welche „Objekte" gibt es, welche Eigenschaften haben sie, was können sie tun?
+
+      **Fertig, wenn:** beide Beschreibungen vorliegen und du in einem Satz sagen kannst, worin sie sich unterscheiden.
+    solution: |
+      Beispiel Kaffee kochen. **Imperativ:** 1. Wasser einfüllen, 2. Filter einsetzen, 3. Pulver einfüllen, 4. Maschine einschalten, 5. warten, 6. Kaffee eingießen. **Objektorientiert:** Die `Kaffeemaschine` hat einen Wasserstand und einen Zustand (an/aus) und kann `Bruehen`; die `Tasse` hat ein Fassungsvermögen und kann gefüllt werden.
+
+      Unterschied: Imperativ steht die **Reihenfolge der Schritte** im Mittelpunkt, objektorientiert die **beteiligten Dinge** mit ihren Daten und Fähigkeiten.

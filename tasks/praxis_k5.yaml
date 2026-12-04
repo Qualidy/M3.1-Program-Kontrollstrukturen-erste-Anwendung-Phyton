@@ -1,0 +1,331 @@
+titel: Fahrtkostenrechner, der nicht abstürzt
+dauer: ca. 3 Stunden
+intro: |
+  Eine Fahrgemeinschaft möchte wissen, was eine Fahrt pro Person kostet. Das Programm wird von Menschen bedient, die sich vertippen – am Ende darf es bei **keiner Texteingabe abstürzen**. Du planst zuerst, leitest Testfälle ab und baust das Programm dann in drei Ausbaustufen: erst mit `Parse`, dann robust mit `TryParse`, zuletzt mit optionalen Angaben und `null`. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat.
+etappen:
+  - title: Ablauf und Datentypen planen
+    dauer: 25 min
+    question: |
+      Das Programm fragt diese Angaben ab:
+
+      | Eingabe | Beispiel |
+      |---|---|
+      | Name der Fahrerin / des Fahrers | `Samira` |
+      | Strecke in Kilometern (ganze Zahl) | `240` |
+      | Verbrauch in Litern pro 100 km | `6,4` |
+      | Spritpreis pro Liter in Euro | `1,79` |
+      | Anzahl Mitfahrende (optional – leer lassen, wenn niemand mitfährt) | `2` |
+
+      Ausgegeben werden: benötigte Liter, Gesamtkosten und Kosten pro Person (Fahrer plus Mitfahrende).
+
+      Die Formeln: Liter = Kilometer × Verbrauch ÷ 100, Gesamtkosten = Liter × Spritpreis, Kosten pro Person = Gesamtkosten ÷ Personenzahl.
+
+      1. Schreibe den Ablauf als **Pseudocode** nach dem EVA-Prinzip. Noch kein C#.
+      2. Lege für jede Eingabe und jedes Ergebnis **Variablenname und Datentyp** fest und begründe den Typ in einem Halbsatz.
+      3. Markiere im Pseudocode jede Stelle, an der **Text in eine Zahl** umgewandelt werden muss.
+
+      **Fertig, wenn:** Pseudocode und Typentabelle stehen und jede Umwandlungsstelle markiert ist.
+    tip: |
+      Denke bei den Typen an Kapitel 4: Geld gehört in `decimal`, Messwerte in `double`. Und: Welcher Typ kann „keine Angabe" ausdrücken?
+    solution: |
+      ```text
+      AUSGABE "Name: "
+      EINGABE name
+      AUSGABE "Strecke in km: "
+      EINGABE kilometer                  ← Text → ganze Zahl
+      AUSGABE "Verbrauch (l/100 km): "
+      EINGABE verbrauch                  ← Text → Kommazahl
+      AUSGABE "Spritpreis (EUR/l): "
+      EINGABE literpreis                 ← Text → Geldbetrag
+      AUSGABE "Mitfahrende: "
+      EINGABE mitfahrende                ← Text → ganze Zahl oder „keine Angabe"
+      liter ← kilometer * verbrauch / 100
+      gesamt ← liter * literpreis
+      personen ← 1 + mitfahrende
+      proPerson ← gesamt / personen
+      AUSGABE liter, gesamt, proPerson
+      ```
+
+      | Wert | Variable | Typ | Begründung |
+      |---|---|---|---|
+      | Name | `name` | `string` | Text |
+      | Strecke | `kilometer` | `int` | ganze Zahl laut Vorgabe |
+      | Verbrauch | `verbrauch` | `double` | Messwert mit Nachkommastellen |
+      | Spritpreis | `literpreis` | `decimal` | Geld |
+      | Mitfahrende | `mitfahrende` | `int?` | ganze Zahl, darf fehlen |
+      | Liter | `liter` | `double` | ergibt sich aus Messwerten |
+      | Gesamtkosten, Kosten pro Person | `gesamt`, `proPerson` | `decimal` | Geld |
+
+  - title: Testfälle ableiten – vor dem Programmieren
+    dauer: 25 min
+    question: |
+      1. Lege eine Testtabelle an mit den Spalten *Nr. – Eingaben (Name / km / Verbrauch / Preis / Mitfahrende) – erwartetes Ergebnis – tatsächliches Ergebnis*. Die letzte Spalte bleibt vorerst leer.
+      2. Trage mindestens **sechs** Testfälle ein. Pflicht sind: ein Normalfall, `6.4` statt `6,4` beim Verbrauch, Text statt Zahl bei der Strecke, leere Eingabe bei den Mitfahrenden, Text bei den Mitfahrenden, leere Eingabe beim Spritpreis.
+      3. Rechne die erwarteten Ergebnisse **mit dem Taschenrechner** aus. Für Fehleingaben notierst du, wie sich das fertige Programm verhalten soll.
+      4. Prüfe im Parse-Labor (Abschnitt 5.2), was `double.Parse` auf einem deutschen System aus `6.4` macht, und trage das Ergebnis für diesen Testfall ein.
+
+      **Fertig, wenn:** sechs Testfälle mit ausgerechneten erwarteten Ergebnissen in der Tabelle stehen.
+    tip: |
+      Nimm für die Fehlerfälle einfache Zahlen (100 km, 5 Liter, 2 Euro) – dann erkennst du auf einen Blick, ob das Ergebnis stimmt.
+    solution: |
+      | Nr. | Eingaben (Name / km / Verbrauch / Preis / Mitfahrende) | Erwartet |
+      |---|---|---|
+      | 1 | Samira / 240 / 6,4 / 1,79 / 2 | 15,36 Liter; 27,4944 EUR gesamt; 9,1648 EUR pro Person (3 Personen) |
+      | 2 | Samira / 240 / **6.4** / 1,79 / 2 | Verbrauch wird als **64** gelesen → 153,6 Liter; 274,944 EUR; 91,648 EUR pro Person |
+      | 3 | Samira / **viel** / … | Meldung „keine gültige ganze Zahl", keine Rechnung, kein Absturz |
+      | 4 | Tom / 100 / 5 / 2 / (leer) | 5 Liter; 10 EUR gesamt; 10 EUR pro Person (1 Person) |
+      | 5 | Tom / 100 / 5 / 2 / **zwei** | wie Fall 4 – eine ungültige optionale Angabe zählt als „keine" |
+      | 6 | Tom / 100 / 5 / (leer) | Meldung „Spritpreis ungültig", keine Rechnung, kein Absturz |
+
+      Fall 2 ist kein Rechenfehler: Auf einem deutschen System ist der Punkt das Tausendertrennzeichen.
+
+  - title: Erste Version mit Parse
+    dauer: 30 min
+    question: |
+      1. Lege ein Konsolenprojekt `Fahrtkosten` an.
+      2. Setze deinen Pseudocode um – zunächst **ohne** die Mitfahrenden. Wandle die Eingaben mit `int.Parse`, `double.Parse` und `decimal.Parse` um (`decimal.Parse` funktioniert genauso wie die beiden anderen).
+      3. Berechne Liter und Gesamtkosten und gib beide aus. Der Compiler verlangt an einer Stelle einen **Cast** – finde heraus, wo und warum.
+      4. Führe Testfall 1 und Testfall 2 durch und trage die tatsächlichen Ergebnisse ein.
+      5. Führe Testfall 3 durch. Notiere den Namen der Ausnahme und die Zeile, in der das Programm abbricht.
+
+      **Fertig, wenn:** Testfall 1 die erwarteten Werte liefert und du für Testfall 3 die Ausnahme notiert hast.
+    tip: |
+      `double` und `decimal` lassen sich nicht direkt miteinander verrechnen (Abschnitt 5.1). Wandle den `double`-Wert mit `(decimal)` um, bevor du mit dem Preis multiplizierst.
+    solution: |
+      ```csharp
+      namespace Fahrtkosten
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  Console.Write("Name: ");
+                  string? name = Console.ReadLine();
+
+                  Console.Write("Strecke in km: ");
+                  int kilometer = int.Parse(Console.ReadLine());
+
+                  Console.Write("Verbrauch (l/100 km): ");
+                  double verbrauch = double.Parse(Console.ReadLine());
+
+                  Console.Write("Spritpreis (EUR/l): ");
+                  decimal literpreis = decimal.Parse(Console.ReadLine());
+
+                  double liter = kilometer * verbrauch / 100;
+                  decimal gesamt = (decimal)liter * literpreis;
+
+                  Console.WriteLine("Fahrt von " + name);
+                  Console.WriteLine("Benötigt: " + liter + " Liter");
+                  Console.WriteLine("Gesamt:   " + gesamt + " EUR");
+              }
+          }
+      }
+      ```
+
+      - Testfall 1: `15,36 Liter` und `27,4944 EUR`.
+      - Testfall 2: `153,6 Liter` und `274,944 EUR` – das Programm rechnet „richtig" mit der falsch gelesenen 64.
+      - Testfall 3: Das Programm bricht in der Zeile `int kilometer = int.Parse(…)` mit einer **`FormatException`** ab.
+
+      Die grünen Wellenlinien bei `Parse(Console.ReadLine())` sind Warnungen, weil `ReadLine()` auch `null` liefern kann. Sie verschwinden in der nächsten Etappe.
+
+  - title: Robust mit TryParse
+    dauer: 40 min
+    question: |
+      1. Ersetze alle drei `Parse`-Aufrufe durch das `TryParse`-Muster aus Abschnitt 5.3: „wenn die Umwandlung klappt … sonst Meldung".
+      2. Das Programm soll nach der **ersten** ungültigen Angabe eine klare Meldung ausgeben und nicht weiterfragen. Dafür schachtelst du die Muster ineinander: Die nächste Frage steht jeweils im „hat geklappt"-Block.
+      3. Ergänze in den Eingabeaufforderungen ein Beispiel, z. B. `Verbrauch (l/100 km, z. B. 6,4): `.
+      4. Rücke sauber ein (++ctrl+k++, dann ++ctrl+d++) und prüfe, dass zu jedem `if` genau ein `else` mit einer passenden Meldung gehört.
+      5. Führe die Testfälle 1, 3 und 6 durch und trage die Ergebnisse ein.
+
+      **Fertig, wenn:** das Programm bei Text oder leerer Eingabe in allen drei Zahlenfeldern eine Meldung zeigt, statt abzustürzen.
+    tip: |
+      Baue von außen nach innen: erst nur die Strecke mit `if … else`, starten, testen. Dann den Verbrauch **in** den `if`-Block setzen, wieder testen. Das `if` lernst du in Kapitel 7 genau kennen – hier genügt das Muster.
+    solution: |
+      Der Teil nach der Namenseingabe:
+
+      ```csharp
+      Console.Write("Strecke in km: ");
+      if (int.TryParse(Console.ReadLine(), out int kilometer))
+      {
+          Console.Write("Verbrauch (l/100 km, z. B. 6,4): ");
+          if (double.TryParse(Console.ReadLine(), out double verbrauch))
+          {
+              Console.Write("Spritpreis (EUR/l, z. B. 1,79): ");
+              if (decimal.TryParse(Console.ReadLine(), out decimal literpreis))
+              {
+                  double liter = kilometer * verbrauch / 100;
+                  decimal gesamt = (decimal)liter * literpreis;
+
+                  Console.WriteLine("Fahrt von " + name);
+                  Console.WriteLine("Benötigt: " + liter + " Liter");
+                  Console.WriteLine("Gesamt:   " + gesamt + " EUR");
+              }
+              else
+              {
+                  Console.WriteLine("Der Spritpreis war keine gültige Zahl.");
+              }
+          }
+          else
+          {
+              Console.WriteLine("Der Verbrauch war keine gültige Zahl.");
+          }
+      }
+      else
+      {
+          Console.WriteLine("Die Strecke war keine gültige ganze Zahl.");
+      }
+      ```
+
+      `TryParse` kommt mit `null` zurecht – deshalb sind die Warnungen aus Etappe 3 verschwunden. Die tiefe Verschachtelung ist unschön; in Kapitel 8 lernst du, wie das Programm stattdessen einfach **noch einmal fragt**.
+
+  - title: Optionale Angaben und null
+    dauer: 30 min
+    question: |
+      1. **Mitfahrende:** Lege `int? mitfahrende = null;` an und frage die Anzahl ab. Nur wenn `TryParse` gelingt, bekommt die Variable einen Wert – hier darfst du den `else`-Teil des Musters einfach weglassen. Berechne daraus die Personenzahl (Fahrer plus Mitfahrende) – mit `??` kommst du sicher an eine Zahl. Setze den `??`-Ausdruck dabei in Klammern: `1 + (mitfahrende ?? 0)`. Ohne Klammern würde C# zuerst addieren und erst danach `??` anwenden.
+      2. Gib die Kosten pro Person und die Personenzahl aus, außerdem mit `HasValue`, ob eine Angabe gemacht wurde.
+      3. **Name:** Ändere die Namenseingabe so, dass `name` den Typ `string` (ohne Fragezeichen) hat und trotzdem keine Warnung entsteht.
+      4. Untersuche: Liefert `Console.ReadLine()` bei einem einfachen ++enter++ den Wert `null` oder den leeren Text `""`? Gib zur Probe `name.Length` (die Anzahl der Zeichen) aus.
+      5. Führe die Testfälle 4 und 5 durch.
+
+      **Fertig, wenn:** das Programm ohne Warnungen baut und bei leerer Mitfahrer-Angabe mit einer Person rechnet.
+    tip: |
+      `mitfahrende ?? 0` bedeutet: „der Wert – oder 0, falls keine Angabe". Für den Namen hilft der Kasten zur grünen Wellenlinie in Abschnitt 5.5: `Console.ReadLine() ?? "Unbekannt"`. Die Abfrage der Mitfahrenden gehört in den innersten „hat geklappt"-Block, vor die Berechnung.
+    solution: |
+      Vollständiges Programm:
+
+      ```csharp
+      namespace Fahrtkosten
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  Console.Write("Name: ");
+                  string name = Console.ReadLine() ?? "Unbekannt";
+
+                  Console.Write("Strecke in km: ");
+                  if (int.TryParse(Console.ReadLine(), out int kilometer))
+                  {
+                      Console.Write("Verbrauch (l/100 km, z. B. 6,4): ");
+                      if (double.TryParse(Console.ReadLine(), out double verbrauch))
+                      {
+                          Console.Write("Spritpreis (EUR/l, z. B. 1,79): ");
+                          if (decimal.TryParse(Console.ReadLine(), out decimal literpreis))
+                          {
+                              Console.Write("Mitfahrende (leer = keine): ");
+                              int? mitfahrende = null;
+                              if (int.TryParse(Console.ReadLine(), out int anzahl))
+                              {
+                                  mitfahrende = anzahl;
+                              }
+
+                              double liter = kilometer * verbrauch / 100;
+                              decimal gesamt = (decimal)liter * literpreis;
+                              int personen = 1 + (mitfahrende ?? 0);
+                              decimal proPerson = gesamt / personen;
+
+                              Console.WriteLine("Fahrt von " + name);
+                              Console.WriteLine("Benötigt:   " + liter + " Liter");
+                              Console.WriteLine("Gesamt:     " + gesamt + " EUR");
+                              Console.WriteLine("Pro Person: " + proPerson + " EUR (" + personen + " Personen)");
+                              Console.WriteLine("Mitfahrende angegeben: " + mitfahrende.HasValue);
+                          }
+                          else
+                          {
+                              Console.WriteLine("Der Spritpreis war keine gültige Zahl.");
+                          }
+                      }
+                      else
+                      {
+                          Console.WriteLine("Der Verbrauch war keine gültige Zahl.");
+                      }
+                  }
+                  else
+                  {
+                      Console.WriteLine("Die Strecke war keine gültige ganze Zahl.");
+                  }
+              }
+          }
+      }
+      ```
+
+      Zu 4: Ein einfaches Enter liefert den **leeren Text** `""` – `name.Length` ist dann `0`, und „Unbekannt" erscheint nicht. `null` kommt von `ReadLine()` nur, wenn gar keine Eingabe mehr möglich ist. `null` und `""` sind zwei verschiedene Dinge; einen leeren Namen abzufangen gelingt mit den Verzweigungen aus Kapitel 7.
+
+      Testfälle 4 und 5: jeweils `5 Liter`, `10 EUR` gesamt, `10 EUR` pro Person bei 1 Person; `Mitfahrende angegeben: False`.
+
+  - title: Testprotokoll, Grenzfälle und Abschluss-Check
+    dauer: 30 min
+    question: |
+      1. **Testen (15 min):** Führe alle sechs Testfälle noch einmal mit dem fertigen Programm durch und fülle die Spalte „tatsächliches Ergebnis" vollständig aus. Vergleiche jede Ausgabe Zeichen für Zeichen mit deiner Erwartung.
+      2. Ergänze zwei Grenzfälle und probiere sie aus: Mitfahrende `-1` und Strecke `0`. Was passiert? Notiere, ob das ein Fehler des Programms ist.
+      3. Beantworte schriftlich: Bei `6.4` rechnet das Programm mit 64. Ist das ein Programmfehler? Nenne zwei Möglichkeiten, die Benutzer davor zu schützen.
+      4. **Abschluss-Check (15 min):** Denke dir drei weitere „gemeine" Eingaben aus, probiere sie aus und trage sie ins Protokoll ein. Hake danach ab:
+         - Bei keiner Texteingabe stürzt das Programm ab.
+         - Jede Meldung sagt, **welche** Eingabe ungültig war.
+         - Das Testprotokoll ist vollständig; jede Abweichung ist erklärt.
+         - Das Programm baut ohne Warnungen.
+
+      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+
+      **Fertig, wenn:** dein Testprotokoll vollständig ist, jede Abweichung zwischen erwartet und tatsächlich erklärt ist und deine Reflexion notiert ist.
+    solution: |
+      **Zu 2:**
+
+      - Mitfahrende `-1`: Die Personenzahl wird `0`, die Division `gesamt / personen` löst eine **`DivideByZeroException`** aus – das Programm stürzt ab. `TryParse` prüft nur, ob der Text eine Zahl **ist**, nicht, ob sie **sinnvoll** ist. Das ist eine echte Lücke; schließen lässt sie sich mit einer Bedingung aus Kapitel 7.
+      - Strecke `0`: `0 Liter` und Kosten von 0 Euro – rechnerisch korrekt, fachlich sinnlos, aber kein Absturz.
+
+      **Zu 3:** Das Programm arbeitet korrekt nach den Regeln der deutschen Kultur – für die Benutzer ist das Ergebnis trotzdem falsch. Schutzmöglichkeiten: das Format in der Eingabeaufforderung nennen („z. B. 6,4"), den gelesenen Wert zur Kontrolle wieder ausgeben oder Werte auf Plausibilität prüfen (ein Verbrauch über 30 l/100 km ist unrealistisch).
+
+      **Zu 4:** Lohnende „gemeine" Eingaben sind zum Beispiel nur Leerzeichen, ein Minuszeichen allein oder eine Zahl mit Einheit (`240 km`). `TryParse` lehnt sie alle ab, ohne dass das Programm abstürzt.
+
+      **Merke:** „Stürzt nicht ab" und „rechnet das Richtige" sind zwei verschiedene Qualitätsziele. Für beide brauchst du Testfälle.
+
+  - title: Auf ganze Euro runden
+    dauer: 20 min
+    bonus: true
+    question: |
+      Die Fahrgemeinschaft möchte zusätzlich einen glatten Betrag sehen.
+
+      1. Gib die Gesamtkosten zusätzlich einmal mit `(int)gesamt` und einmal mit `Convert.ToInt32(gesamt)` aus.
+      2. Sage für diese drei Eingaben **vorher** beide Werte voraus und probiere sie dann aus (Strecke / Verbrauch / Preis):
+         - `240` / `6,4` / `1,79`
+         - `100` / `5` / `2,7`
+         - `100` / `5` / `2,5`
+      3. Erkläre die Unterschiede mit der Vergleichstabelle aus Abschnitt 5.4.
+
+      **Fertig, wenn:** du erklären kannst, warum 13,5 und 12,5 unterschiedlich behandelt werden.
+    solution: |
+      ```csharp
+      Console.WriteLine("Abgeschnitten: " + (int)gesamt + " EUR");
+      Console.WriteLine("Gerundet:      " + Convert.ToInt32(gesamt) + " EUR");
+      ```
+
+      | Gesamt | `(int)gesamt` | `Convert.ToInt32(gesamt)` |
+      |---|---|---|
+      | 27,4944 | 27 | 27 |
+      | 13,5 | 13 | 14 |
+      | 12,5 | 12 | 12 |
+
+      Der Cast schneidet immer ab. `Convert` rundet – und bei genau ,5 zur **geraden** Zahl (*Banker's Rounding*): 13,5 → 14, aber 12,5 → 12.
+
+  - title: Kontrollausgabe gegen Tippfehler
+    dauer: 15 min
+    bonus: true
+    question: |
+      1. Gib direkt nach den drei Zahleneingaben eine Kontrollzeile aus, z. B. `Gelesen: 240 km, 6,4 l/100 km, 1,79 EUR/l`. Wandle die Zahlen dafür ausdrücklich mit `ToString()` in Text um.
+      2. Starte mit dem Verbrauch `6.4`. Woran erkennt die Benutzerin jetzt den Fehler?
+      3. Starte mit dem Spritpreis `1.799`. Was zeigt die Kontrollzeile, und warum?
+
+      **Fertig, wenn:** die Kontrollzeile bei `6.4` den Wert `64` zeigt.
+    solution: |
+      ```csharp
+      Console.WriteLine("Gelesen: " + kilometer.ToString() + " km, "
+          + verbrauch.ToString() + " l/100 km, "
+          + literpreis.ToString() + " EUR/l");
+      ```
+
+      Zu 2: In der Kontrollzeile steht `64 l/100 km` – der Tippfehler ist sofort sichtbar.
+
+      Zu 3: Die Kontrollzeile zeigt `1799 EUR/l`. Der Punkt gilt auf einem deutschen System als Tausendertrennzeichen und wird beim Einlesen einfach überlesen.

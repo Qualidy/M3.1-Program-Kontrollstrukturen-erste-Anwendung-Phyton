@@ -1,0 +1,134 @@
+variable_leben:
+  type: trace
+  title: "Tracer: Das Leben einer Variable"
+  intro: "Beobachte, wie `punkte` erst angelegt, dann befüllt und schließlich überschrieben wird."
+  code: |
+    int punkte;
+    punkte = 10;
+    int bonus = 5;
+    punkte = punkte + bonus;
+    Console.WriteLine(punkte);
+  steps:
+    - line: 1
+      set: { punkte: "(noch kein Wert)" }
+      note: "**Deklaration:** Die Variable existiert jetzt, hat aber noch keinen Wert. Lesen dürftest du sie an dieser Stelle noch nicht."
+    - line: 2
+      set: { punkte: "10" }
+      note: "**Zuweisung:** `punkte` bekommt zum ersten Mal einen Wert – das nennt man Initialisierung."
+    - line: 3
+      set: { bonus: "5" }
+      note: Deklaration und Initialisierung in einer Zeile – so schreibt man es normalerweise.
+    - line: 4
+      set: { punkte: "15" }
+      note: "Erst wird die rechte Seite berechnet: 10 + 5 = 15. Dann wird das Ergebnis in `punkte` gespeichert. Der alte Wert 10 ist weg."
+    - line: 5
+      out: "15\n"
+      note: Ausgegeben wird der aktuelle Wert der Variable.
+
+typwahl:
+  type: sort
+  title: Welcher Datentyp passt?
+  prompt: "Wähle für jede Information den am besten geeigneten Typ."
+  categories: [int, double, decimal, string, bool, char]
+  items:
+    - text: Alter einer Person in Jahren
+      cat: int
+    - text: Preis eines Artikels in Euro
+      cat: decimal
+      explain: "Geldbeträge immer in `decimal` – `double` rechnet bei Dezimalbrüchen nicht exakt."
+    - text: Nachname einer Kundin
+      cat: string
+    - text: Postleitzahl (z. B. 01067)
+      cat: string
+      explain: "Mit Postleitzahlen rechnet man nicht, und die führende Null muss erhalten bleiben."
+    - text: Ist der Newsletter abonniert?
+      cat: bool
+    - text: Energieeffizienzklasse als einzelner Buchstabe (A–G)
+      cat: char
+    - text: Außentemperatur in Grad Celsius (z. B. −3,5)
+      cat: double
+      explain: "Ein Messwert mit Nachkommastellen – winzige Rundungsabweichungen sind hier unkritisch."
+    - text: Anzahl der Artikel im Warenkorb
+      cat: int
+    - text: Telefonnummer
+      cat: string
+      explain: "Enthält oft `+`, Leerzeichen oder führende Nullen – und gerechnet wird damit nie."
+
+referenzkopie:
+  type: trace
+  title: "Tracer: Array kopieren – ein Objekt, zwei Namen"
+  intro: "Achte rechts auf den Bereich **Heap**: Dort liegt das Array. Die Variablen enthalten nur einen Verweis (→) darauf."
+  code: |
+    int[] a = { 1, 2, 3 };
+    int[] b = a;
+    b[0] = 99;
+    Console.WriteLine(a[0]);
+    Console.WriteLine(b[0]);
+  steps:
+    - line: 1
+      set: { a: "→ #1" }
+      heap: { "#1": "{ 1, 2, 3 }" }
+      note: "Das Array wird auf dem Heap angelegt. In `a` steht nicht das Array selbst, sondern ein **Verweis** darauf."
+    - line: 2
+      set: { b: "→ #1" }
+      note: "Kopiert wird nur der **Verweis**. Es gibt weiterhin genau ein Array – `a` und `b` zeigen beide darauf."
+    - line: 3
+      heap: { "#1": "{ 99, 2, 3 }" }
+      note: "Über `b` wird das erste Element geändert. Es ist dasselbe Array, auf das auch `a` zeigt."
+    - line: 4
+      out: "99\n"
+      note: "Überraschung: Auch über `a` sieht man die 99 – obwohl `a` nie angefasst wurde."
+    - line: 5
+      out: "99\n"
+
+abschlussquiz:
+  type: quiz
+  title: "Abschlussquiz: Variablen und Datentypen"
+  questions:
+    - q: Warum meldet der Compiler hier einen Fehler?
+      code: |
+        int summe;
+        Console.WriteLine(summe);
+      options:
+        - "`summe` hat noch keinen Wert bekommen"
+        - "`int` kann man nicht ausgeben"
+        - "Der Name `summe` ist ein Schlüsselwort"
+      correct: 0
+      explain: "Fehler CS0165: Lokale Variablen müssen einen Wert haben, bevor man sie liest."
+    - q: Welcher Typ ist für den Rechnungsbetrag 149,95 € am besten geeignet?
+      options:
+        - "`int`"
+        - "`decimal`"
+        - "`double`"
+        - "`string`"
+      correct: 1
+      explain: "Geldbeträge gehören in `decimal`, weil dort Dezimalbrüche exakt gespeichert werden: `149.95m`."
+    - q: Was gibt dieses Programm aus?
+      code: |
+        int[] x = { 10, 20 };
+        int[] y = x;
+        y[1] = 0;
+        Console.WriteLine(x[1]);
+      options:
+        - "20"
+        - "10"
+        - "0"
+        - "Es gibt einen Compilerfehler"
+      correct: 2
+      explain: "Arrays sind Referenztypen: `x` und `y` zeigen auf dasselbe Array. Die Änderung über `y` ist auch über `x` sichtbar."
+    - q: Welche Aussagen über `var` stimmen?
+      options:
+        - "Der Compiler leitet den Typ aus dem zugewiesenen Wert ab"
+        - "Eine `var`-Variable kann später einen Wert eines anderen Typs aufnehmen"
+        - "`var x;` ohne Wert ist nicht erlaubt"
+        - "`var` macht das Programm langsamer"
+      correct: [0, 2]
+      explain: "`var` ist nur eine Schreibabkürzung. Der Typ steht beim Build fest – ohne Startwert kann der Compiler ihn nicht ableiten."
+    - q: "Welches Literal passt zum Typ `char`?"
+      options:
+        - "`\"A\"`"
+        - "`'A'`"
+        - "`A`"
+        - "`'AB'`"
+      correct: 1
+      explain: "Ein `char` ist genau ein Zeichen in einfachen Anführungszeichen. `\"A\"` wäre ein `string`."

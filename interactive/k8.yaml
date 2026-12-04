@@ -1,0 +1,193 @@
+while_trace:
+  type: trace
+  title: Countdown mit while
+  intro: Achte darauf, wie oft Zeile 2 ausgeführt wird – die Bedingung wird vor **jedem** Durchlauf geprüft.
+  code: |
+    int zahl = 3;
+    while (zahl > 0)
+    {
+        Console.WriteLine(zahl);
+        zahl--;
+    }
+    Console.WriteLine("Start!");
+  steps:
+    - line: 1
+      set: { zahl: "3" }
+      note: Der Startwert wird einmal vor der Schleife festgelegt.
+    - line: 2
+      note: "Bedingung prüfen: `3 > 0` ist **true** – der Rumpf wird ausgeführt."
+    - line: 4
+      out: "3\n"
+    - line: 5
+      set: { zahl: "2" }
+      note: "`zahl--` verringert den Wert um 1. Danach geht es zurück zum Schleifenkopf."
+    - line: 2
+      note: "`2 > 0` ist **true** – nächster Durchlauf."
+    - line: 4
+      out: "2\n"
+    - line: 5
+      set: { zahl: "1" }
+    - line: 2
+      note: "`1 > 0` ist **true** – nächster Durchlauf."
+    - line: 4
+      out: "1\n"
+    - line: 5
+      set: { zahl: "0" }
+    - line: 2
+      note: "`0 > 0` ist **false** – die Schleife endet. Die Bedingung wurde viermal geprüft, der Rumpf dreimal ausgeführt."
+    - line: 7
+      out: "Start!\n"
+      note: Das Programm läuft hinter der schließenden Klammer der Schleife weiter.
+
+break_continue_trace:
+  type: trace
+  title: break und continue im Zusammenspiel
+  intro: Welche Zahlen werden ausgegeben? Überlege erst selbst und prüfe dann Schritt für Schritt.
+  code: |
+    for (int i = 1; i <= 6; i++)
+    {
+        if (i == 2)
+        {
+            continue;
+        }
+        if (i == 5)
+        {
+            break;
+        }
+        Console.WriteLine(i);
+    }
+    Console.WriteLine("Fertig");
+  steps:
+    - line: 1
+      set: { i: "1" }
+      note: "Initialisierung `int i = 1`, dann Bedingung: `1 <= 6` ist **true**."
+    - line: 3
+      note: "`1 == 2` ist false – der Block wird übersprungen."
+    - line: 7
+      note: "`1 == 5` ist false."
+    - line: 11
+      out: "1\n"
+    - line: 1
+      set: { i: "2" }
+      note: "Schritt `i++`, dann Bedingung: `2 <= 6` ist **true**."
+    - line: 3
+      note: "`2 == 2` ist **true**."
+    - line: 5
+      note: "`continue`: Der Rest dieses Durchlaufs wird übersprungen – es geht direkt zum Schritt `i++`."
+    - line: 1
+      set: { i: "3" }
+      note: "`3 <= 6` ist **true**. Die 2 wurde nicht ausgegeben."
+    - line: 3
+      note: "`3 == 2` ist false."
+    - line: 7
+      note: "`3 == 5` ist false."
+    - line: 11
+      out: "3\n"
+    - line: 1
+      set: { i: "4" }
+      note: "`4 <= 6` ist **true**."
+    - line: 3
+      note: "`4 == 2` ist false."
+    - line: 7
+      note: "`4 == 5` ist false."
+    - line: 11
+      out: "4\n"
+    - line: 1
+      set: { i: "5" }
+      note: "`5 <= 6` ist **true**."
+    - line: 3
+      note: "`5 == 2` ist false."
+    - line: 7
+      note: "`5 == 5` ist **true**."
+    - line: 9
+      note: "`break`: Die Schleife wird sofort komplett verlassen – obwohl `i <= 6` noch gelten würde."
+    - line: 13
+      del: [i]
+      out: "Fertig\n"
+      note: Die Zählvariable `i` existiert nach der Schleife nicht mehr. Die 5 und die 6 wurden nie ausgegeben.
+
+schleifen_bughunt:
+  type: bughunt
+  title: Drei Schleifen, drei Fehler
+  prompt: Jede der drei Schleifen enthält genau einen Fehler. Der Code lässt sich kompilieren – die Fehler zeigen sich erst beim Ausführen.
+  code: |
+    int i = 0;
+    while (i < 5);
+    {
+        Console.WriteLine(i);
+        i++;
+    }
+
+    int[] werte = { 10, 20, 30 };
+    for (int k = 0; k <= werte.Length; k++)
+    {
+        Console.WriteLine(werte[k]);
+    }
+
+    int n = 10;
+    while (n > 0)
+    {
+        Console.WriteLine(n);
+        n++;
+    }
+  bugs:
+    - line: 2
+      explain: Das Semikolon hinter dem Schleifenkopf ist ein leerer Rumpf. Die Schleife wiederholt „nichts“, `i` bleibt 0 – eine Endlosschleife. Der Block darunter wird nie erreicht.
+    - line: 9
+      explain: "Off-by-one: Gültige Indizes sind 0, 1 und 2. Mit `<=` wird auch `werte[3]` gelesen – das führt zu einer `IndexOutOfRangeException`. Richtig ist `k < werte.Length`."
+    - line: 18
+      explain: "`n` wird größer statt kleiner – die Bedingung `n > 0` bleibt wahr. Für einen Countdown muss es `n--` heißen."
+  explain: Alle drei Fehler findet der Compiler nicht (beim Semikolon gibt es höchstens eine Warnung). Deshalb lohnt es sich, bei jeder Schleife Start, Ende und Veränderung bewusst zu prüfen.
+
+abschlussquiz:
+  type: quiz
+  title: Kapitel 8 im Überblick
+  questions:
+    - q: Wie oft wird „Hallo“ ausgegeben?
+      code: |
+        for (int i = 0; i < 4; i++)
+        {
+            Console.WriteLine("Hallo");
+        }
+      options:
+        - 3-mal
+        - 4-mal
+        - 5-mal
+      correct: 1
+      explain: "`i` nimmt die Werte 0, 1, 2 und 3 an – das sind vier Durchläufe. Bei `i <= 4` wären es fünf."
+    - q: Was unterscheidet `do-while` von `while`?
+      options:
+        - "`do-while` prüft die Bedingung erst nach dem Rumpf und läuft deshalb mindestens einmal"
+        - "`do-while` ist schneller"
+        - "`do-while` kann nicht mit `break` verlassen werden"
+      correct: 0
+      explain: "`while` ist kopfgesteuert (eventuell kein Durchlauf), `do-while` fußgesteuert (mindestens ein Durchlauf)."
+    - q: Was bewirkt `continue` in einer Schleife?
+      options:
+        - Die Schleife wird sofort komplett beendet
+        - Das Programm wird beendet
+        - Der Rest des aktuellen Durchlaufs wird übersprungen, die Schleife läuft mit dem nächsten Durchlauf weiter
+      correct: 2
+      explain: "`continue` überspringt nur den aktuellen Durchlauf. Komplett verlassen wird die Schleife mit `break`."
+    - q: "Ein Array hat 5 Elemente: `int[] a = { 1, 2, 3, 4, 5 };`. Welche Schleifenköpfe durchlaufen es korrekt?"
+      options:
+        - "`for (int i = 0; i < a.Length; i++)`"
+        - "`for (int i = 0; i <= a.Length; i++)`"
+        - "`foreach (int wert in a)`"
+        - "`for (int i = 1; i < a.Length; i++)`"
+      correct: [0, 2]
+      explain: "Gültige Indizes sind 0 bis 4. `<=` greift auf den nicht vorhandenen Index 5 zu, der Start bei 1 lässt das erste Element aus."
+    - q: Was gibt dieses Programm aus?
+      code: |
+        int x = 1;
+        while (x < 20)
+        {
+            x = x * 2;
+        }
+        Console.WriteLine(x);
+      options:
+        - "16"
+        - "20"
+        - "32"
+      correct: 2
+      explain: "`x` wird 2, 4, 8, 16 – und weil `16 < 20` noch wahr ist, ein weiteres Mal verdoppelt: 32. Erst dann ist die Bedingung falsch."

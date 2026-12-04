@@ -1,0 +1,26 @@
+title: Vier Wege, ein Ziel
+difficulty: 3
+question: |
+  Fülle die Tabelle aus: Was liefert der jeweilige Ausdruck – einen Wert (welchen?), eine Ausnahme (welche?) oder einen Compilerfehler? Gehe von einem **deutschen Windows** aus.
+
+  | Ausgangswert | `(int)x` | `int.Parse(x)` | `int.TryParse(x, out int n)` | `Convert.ToInt32(x)` |
+  |---|---|---|---|---|
+  | `double x = 4.5;` | | | | |
+  | `double x = 5.5;` | | | | |
+  | `string x = "17";` | | | | |
+  | `string x = "17,0";` | | | | |
+  | `string? x = null;` | | | | |
+
+  Formuliere anschließend in **zwei Sätzen** eine Empfehlung, wann man welche Variante nimmt.
+tip: |
+  `Parse` und `TryParse` gibt es nur für Text. Der Cast funktioniert nur zwischen Zahlentypen. Denke bei `Convert` an die Rundungsregel für genau ,5.
+solution: |
+  | Ausgangswert | `(int)x` | `int.Parse(x)` | `int.TryParse(x, out int n)` | `Convert.ToInt32(x)` |
+  |---|---|---|---|---|
+  | `double x = 4.5;` | `4` | Compilerfehler | Compilerfehler | `4` (zur geraden Zahl) |
+  | `double x = 5.5;` | `5` | Compilerfehler | Compilerfehler | `6` (zur geraden Zahl) |
+  | `string x = "17";` | Compilerfehler | `17` | `true`, n = 17 | `17` |
+  | `string x = "17,0";` | Compilerfehler | `FormatException` | `false`, n = 0 | `FormatException` |
+  | `string? x = null;` | Compilerfehler | `ArgumentNullException` | `false`, n = 0 | `0` |
+
+  **Empfehlung:** Zwischen Zahlentypen verwendet man den Cast, wenn Abschneiden gewünscht ist, und `Convert`, wenn gerundet werden soll. Text aus Benutzereingaben wandelt man immer mit `TryParse` um; `Parse` und `Convert` nur dann, wenn der Text garantiert gültig ist.

@@ -1,0 +1,445 @@
+titel: Der Notenrechner – eine Anwendung von der Idee bis zum Test
+dauer: ca. 3 Stunden
+intro: |
+  Eine Dozentin möchte nach jeder Klausur schnell sehen, wie eine Lerngruppe abgeschnitten hat. Du entwickelst dafür eine kleine, vollständige Konsolenanwendung nach dem Muster **Eingabe → Verarbeitung → Ausgabe** – und zwar so, wie man es im Beruf tut: erst planen, dann Testfälle festlegen, dann Methode für Methode umsetzen, dokumentieren und testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **dokumentiertes Programm** und ein **ausgefülltes Testprotokoll** vor.
+
+  | Anforderung | Inhalt |
+  |---|---|
+  | Eingabe | Anzahl der Noten (1 bis 20), danach jede Note einzeln (ganze Zahl von 1 bis 6) |
+  | Verarbeitung | Durchschnitt, beste Note, schlechteste Note; **bestanden** ist, wer einen Durchschnitt bis einschließlich 4,0 hat |
+  | Ausgabe | Durchschnitt (auf höchstens zwei Nachkommastellen gerundet), beste und schlechteste Note, `bestanden` oder `nicht bestanden` |
+  | Robustheit | Keine Eingabe bringt das Programm zum Absturz; bei ungültiger Eingabe wird erneut gefragt |
+  | Wiederholung | Nach der Auswertung fragt das Programm `Noch einmal? (j/n)` |
+etappen:
+  - title: Planen – EVA-Übersicht, Pseudocode und Testfälle
+    dauer: 40 min
+    question: |
+      Noch kein Visual Studio – erst der Plan.
+
+      1. Erstelle eine **EVA-Übersicht** als Tabelle: Was wird eingegeben, was verarbeitet, was ausgegeben? Notiere darunter, welche Eingaben **ungültig** sind.
+      2. Schreibe den Ablauf als **Pseudocode**. Überlege dabei: Wie findest du die beste und die schlechteste Note, ohne alle Noten zu speichern?
+      3. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Art · Eingabe · Erwartetes Ergebnis · Tatsächlich · OK?** an und trage mindestens **6 Testfälle** ein: Normalfall, Grenzwerte (eine einzige Note; Durchschnitt genau 4,0 und knapp darüber), Rundung und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.
+
+      **Fertig, wenn:** dein Pseudocode alle fünf Anforderungen enthält und jeder Testfall ein von Hand berechnetes erwartetes Ergebnis hat.
+    tip: |
+      Beste und schlechteste Note: Starte `beste` beim **schlechtesten** möglichen Wert (6) und `schlechteste` beim **besten** (1). Jede eingelesene Note wird damit verglichen und ersetzt den gemerkten Wert, wenn sie besser bzw. schlechter ist.
+    solution: |
+      **EVA-Übersicht**
+
+      | Eingabe | Verarbeitung | Ausgabe |
+      |---|---|---|
+      | Anzahl der Noten (1–20) | Summe bilden | Durchschnitt |
+      | Je eine Note (1–6) | Beste und schlechteste Note ermitteln | Beste und schlechteste Note |
+      | Wiederholen? (j/n) | Durchschnitt berechnen, bestanden prüfen | `bestanden` / `nicht bestanden` |
+
+      Ungültig: Text statt Zahl, Anzahl außerhalb 1–20, Note außerhalb 1–6.
+
+      **Pseudocode**
+
+      ```text
+      WIEDERHOLE
+          anzahl ← LiesGanzzahlImBereich("Wie viele Noten?", 1, 20)
+          summe ← 0, beste ← 6, schlechteste ← 1
+          FÜR i VON 1 BIS anzahl
+              note ← LiesGanzzahlImBereich("Note i", 1, 6)
+              summe ← summe + note
+              WENN note < beste DANN beste ← note
+              WENN note > schlechteste DANN schlechteste ← note
+          ENDE FÜR
+          durchschnitt ← summe / anzahl
+          AUSGABE durchschnitt, beste, schlechteste
+          WENN durchschnitt <= 4,0 DANN AUSGABE "bestanden" SONST AUSGABE "nicht bestanden"
+          antwort ← EINGABE "Noch einmal? (j/n)"
+      SOLANGE antwort = "j"
+      ```
+
+      **Testfälle**
+
+      | Nr. | Art | Eingabe | Erwartetes Ergebnis |
+      |---|---|---|---|
+      | 1 | Normalfall | 3 Noten: 2, 3, 1 – dann `n` | Durchschnitt 2, beste 1, schlechteste 3, bestanden |
+      | 2 | Grenzwert Anzahl | 1 Note: 4 | Durchschnitt 4, beste 4, schlechteste 4, bestanden |
+      | 3 | Grenzwert Bestehen | 2 Noten: 4, 5 | Durchschnitt 4,5, nicht bestanden |
+      | 4 | Rundung | 3 Noten: 1, 2, 2 | Durchschnitt 1,67 |
+      | 5 | Fehleingabe Anzahl | `0`, `21`, `abc`, dann `1` und Note 2 | Dreimal Hinweis, danach normale Auswertung |
+      | 6 | Fehleingabe Note | Anzahl 1; Noten `7`, `0`, `x`, dann `6` | Dreimal Hinweis, Durchschnitt 6, nicht bestanden |
+      | 7 | Wiederholung | nach der Auswertung `j` | Programm fragt erneut nach der Anzahl |
+  - title: Main als Inhaltsverzeichnis und leere Methoden
+    dauer: 30 min
+    question: |
+      Jetzt in Visual Studio: neues Konsolenprojekt `Notenrechner`. Du schreibst zuerst das **Gerüst** – so, wie du `Main` später gern lesen würdest.
+
+      1. Lege aus deinem Pseudocode die **Methoden** fest: Name, Parameter, Rückgabetyp. Du brauchst mindestens eine Eingabe-Methode, zwei Verarbeitungs-Methoden und eine Ausgabe-Methode.
+      2. Schreibe `Main` mit den **Aufrufen** dieser Methoden und den Kommentaren `// Eingabe`, `// Verarbeitung`, `// Ausgabe`. Das Einlesen der einzelnen Noten lässt du noch weg.
+      3. Lege jede Methode als **Platzhalter** an: Der Rumpf gibt nur einen festen Wert zurück bzw. einen Hinweistext aus.
+      4. Erstelle und starte das Programm.
+
+      **Fertig, wenn:** das Programm ohne Fehler startet und die Platzhalter-Texte ausgibt.
+    tip: |
+      Eine Methode mit Rückgabetyp **muss** etwas zurückgeben, sonst meldet der Compiler einen Fehler. Für den Platzhalter genügt `return 0;`, `return false;` oder `return min;`.
+    solution: |
+      | Methode | Aufgabe | Art |
+      |---|---|---|
+      | `int LiesGanzzahlImBereich(string frage, int min, int max)` | fragt, bis eine gültige Zahl kommt | Eingabe |
+      | `double BerechneDurchschnitt(int summe, int anzahl)` | berechnet den Durchschnitt | Verarbeitung |
+      | `bool IstBestanden(double durchschnitt)` | prüft die Bestehensgrenze | Verarbeitung |
+      | `void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)` | gibt das Ergebnis aus | Ausgabe |
+
+      ```csharp
+      namespace Notenrechner
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  // Eingabe
+                  int anzahl = LiesGanzzahlImBereich("Wie viele Noten (1-20)? ", 1, 20);
+                  int summe = 0;
+                  int beste = 6;
+                  int schlechteste = 1;
+                  // Das Einlesen der einzelnen Noten folgt in Etappe 3
+
+                  // Verarbeitung
+                  double durchschnitt = BerechneDurchschnitt(summe, anzahl);
+
+                  // Ausgabe
+                  ZeigeAuswertung(durchschnitt, beste, schlechteste);
+              }
+
+              static int LiesGanzzahlImBereich(string frage, int min, int max)
+              {
+                  Console.WriteLine("(Eingabe fehlt noch: " + frage + ")");
+                  return min;
+              }
+
+              static double BerechneDurchschnitt(int summe, int anzahl)
+              {
+                  return 0;
+              }
+
+              static bool IstBestanden(double durchschnitt)
+              {
+                  return false;
+              }
+
+              static void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)
+              {
+                  Console.WriteLine("(Auswertung fehlt noch)");
+              }
+          }
+      }
+      ```
+
+      Ausgabe: `(Eingabe fehlt noch: Wie viele Noten (1-20)? )` und `(Auswertung fehlt noch)`.
+  - title: Die Eingabe – abgesichert einlesen
+    dauer: 30 min
+    question: |
+      Der erste Platzhalter wird echt.
+
+      1. Implementiere `LiesGanzzahlImBereich` mit dem Muster aus Abschnitt 9.5: `do-while` mit `int.TryParse` – erweitert um die Prüfung auf `min` und `max`. Der Hinweistext nennt die erlaubten Grenzen.
+      2. Ergänze in `Main` die `for`-Schleife, die jede Note einliest, zur Summe addiert und beste sowie schlechteste Note fortschreibt.
+      3. Gib **vorübergehend** eine Kontrollzeile aus: Summe, beste und schlechteste Note.
+      4. Teste mit den Noten 2, 3, 1 und mit den Fehleingaben aus deinen Testfällen 5 und 6.
+
+      **Fertig, wenn:** für die Noten 2, 3, 1 die Kontrollzeile Summe 6, beste 1 und schlechteste 3 zeigt und Fehleingaben abgelehnt werden.
+    tip: |
+      Dieselbe Methode liest **beides**: die Anzahl (Grenzen 1 und 20) und jede Note (Grenzen 1 und 6). Genau dafür sind Parameter da.
+    solution: |
+      Neue Methode:
+
+      ```csharp
+      static int LiesGanzzahlImBereich(string frage, int min, int max)
+      {
+          int zahl;
+          bool gueltig;
+          do
+          {
+              Console.Write(frage);
+              gueltig = int.TryParse(Console.ReadLine(), out zahl) && zahl >= min && zahl <= max;
+              if (!gueltig)
+              {
+                  Console.WriteLine("Bitte eine ganze Zahl von " + min + " bis " + max + " eingeben.");
+              }
+          } while (!gueltig);
+          return zahl;
+      }
+      ```
+
+      Ergänzung in `Main` (anstelle des Kommentars aus Etappe 2):
+
+      ```csharp
+      for (int i = 1; i <= anzahl; i++)
+      {
+          int note = LiesGanzzahlImBereich("Note " + i + " (1-6): ", 1, 6);
+          summe += note;
+          if (note < beste)
+          {
+              beste = note;
+          }
+          if (note > schlechteste)
+          {
+              schlechteste = note;
+          }
+      }
+
+      // Kontrollzeile – wird in Etappe 4 wieder entfernt
+      Console.WriteLine("Summe: " + summe + ", beste: " + beste + ", schlechteste: " + schlechteste);
+      ```
+
+      Ausgabe für 2, 3, 1: `Summe: 6, beste: 1, schlechteste: 3`.
+  - title: Verarbeitung und Ausgabe
+    dauer: 35 min
+    question: |
+      Die übrigen Platzhalter werden gefüllt.
+
+      1. `BerechneDurchschnitt` gibt den Durchschnitt als **Kommazahl** zurück. Achtung: `summe / anzahl` wäre eine Ganzzahl-Division – die Abhilfe kennst du aus Abschnitt 6.1.
+      2. `IstBestanden` gibt `true` zurück, wenn der Durchschnitt höchstens 4,0 beträgt.
+      3. `ZeigeAuswertung` gibt Durchschnitt, beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür `IstBestanden` auf. Zum Runden nutzt du eine fertige Methode aus .NET: `Math.Round(durchschnitt, 2)` gibt den Wert auf zwei Nachkommastellen gerundet zurück (aus 1,6666… wird 1,67) – du kannst den Aufruf direkt in die Ausgabe einbauen.
+      4. Entferne die Kontrollzeile aus Etappe 3.
+      5. Lege um den Inhalt von `Main` eine `do-while`-Schleife: Nach der Auswertung fragt das Programm `Noch einmal? (j/n): `, liest die Antwort als Text ein und läuft bei `j` erneut.
+
+      **Fertig, wenn:** die Noten 4 und 5 den Durchschnitt `4,5` und `nicht bestanden` liefern und `j` einen neuen Durchgang startet.
+    tip: |
+      Mit `(double)summe / anzahl` wird zuerst die Summe in eine Kommazahl umgewandelt – dann rechnet C# mit Nachkommastellen. Die Variable `antwort` muss **vor** dem `do` deklariert werden, damit die Schleifenbedingung sie kennt.
+    solution: |
+      Vollständiges Programm:
+
+      ```csharp
+      namespace Notenrechner
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  string? antwort;
+                  do
+                  {
+                      // Eingabe
+                      int anzahl = LiesGanzzahlImBereich("Wie viele Noten (1-20)? ", 1, 20);
+                      int summe = 0;
+                      int beste = 6;              // startet beim schlechtesten möglichen Wert
+                      int schlechteste = 1;       // startet beim besten möglichen Wert
+
+                      for (int i = 1; i <= anzahl; i++)
+                      {
+                          int note = LiesGanzzahlImBereich("Note " + i + " (1-6): ", 1, 6);
+                          summe += note;
+                          if (note < beste)
+                          {
+                              beste = note;
+                          }
+                          if (note > schlechteste)
+                          {
+                              schlechteste = note;
+                          }
+                      }
+
+                      // Verarbeitung
+                      double durchschnitt = BerechneDurchschnitt(summe, anzahl);
+
+                      // Ausgabe
+                      ZeigeAuswertung(durchschnitt, beste, schlechteste);
+
+                      Console.Write("Noch einmal? (j/n): ");
+                      antwort = Console.ReadLine();
+                  } while (antwort == "j");
+              }
+
+              static int LiesGanzzahlImBereich(string frage, int min, int max)
+              {
+                  int zahl;
+                  bool gueltig;
+                  do
+                  {
+                      Console.Write(frage);
+                      gueltig = int.TryParse(Console.ReadLine(), out zahl) && zahl >= min && zahl <= max;
+                      if (!gueltig)
+                      {
+                          Console.WriteLine("Bitte eine ganze Zahl von " + min + " bis " + max + " eingeben.");
+                      }
+                  } while (!gueltig);
+                  return zahl;
+              }
+
+              static double BerechneDurchschnitt(int summe, int anzahl)
+              {
+                  return (double)summe / anzahl;      // Cast, sonst Ganzzahl-Division
+              }
+
+              static bool IstBestanden(double durchschnitt)
+              {
+                  return durchschnitt <= 4.0;
+              }
+
+              static void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)
+              {
+                  Console.WriteLine("Durchschnitt:       " + Math.Round(durchschnitt, 2));
+                  Console.WriteLine("Beste Note:         " + beste);
+                  Console.WriteLine("Schlechteste Note:  " + schlechteste);
+
+                  if (IstBestanden(durchschnitt))
+                  {
+                      Console.WriteLine("Ergebnis:           bestanden");
+                  }
+                  else
+                  {
+                      Console.WriteLine("Ergebnis:           nicht bestanden");
+                  }
+              }
+          }
+      }
+      ```
+
+      Auf einem deutschen Windows erscheint der Durchschnitt mit **Komma** (`4,5`).
+  - title: Dokumentieren, testen und selbst prüfen
+    dauer: 30 min
+    question: |
+      Ein Programm ist erst fertig, wenn andere es verstehen und du belegen kannst, dass es stimmt.
+
+      1. **Dokumentieren:** Ergänze ganz oben einen **Kopfkommentar** (Programmname, Autor, Datum, Beschreibung in einem Satz) und über jeder Methode **einen Satz**, der sagt, was sie tut.
+      2. **Testen:** Führe alle Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein. Bei einer Abweichung: Fehler beheben und **alle** Testfälle wiederholen.
+      3. **Selbst-Review:** Lies nur `Main` – ohne in die Methoden zu schauen. Verstehst du den Ablauf allein aus den Methodennamen? Benenne um, was unklar ist, und notiere zwei Stellen, die du verbessert hast.
+      4. Halte in zwei Sätzen fest, **welche Schritte** du von der Anforderung bis zum getesteten Programm gegangen bist.
+
+      **Fertig, wenn:** jede Methode kommentiert ist und in der Spalte **OK?** überall „ja" steht.
+    tip: |
+      Ein guter Methodenkommentar beschreibt das **Was**, nicht das Wie: „Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde" – nicht „do-while-Schleife mit TryParse".
+    solution: |
+      **Kopfkommentar und Methodenkommentare:**
+
+      ```csharp
+      // ------------------------------------------------------------
+      // Programm:     Notenrechner
+      // Autor:        Vorname Nachname
+      // Datum:        TT.MM.JJJJ
+      // Beschreibung: Liest Noten ein und gibt Durchschnitt, beste
+      //               und schlechteste Note sowie das Ergebnis aus.
+      // ------------------------------------------------------------
+
+      // Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde
+      static int LiesGanzzahlImBereich(string frage, int min, int max)
+
+      // Berechnet den Durchschnitt als Kommazahl
+      static double BerechneDurchschnitt(int summe, int anzahl)
+
+      // Prüft, ob der Durchschnitt zum Bestehen reicht
+      static bool IstBestanden(double durchschnitt)
+
+      // Gibt die Auswertung auf der Konsole aus
+      static void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)
+      ```
+
+      **Testprotokoll:**
+
+      | Nr. | Art | Eingabe | Erwartetes Ergebnis | Tatsächlich | OK? |
+      |---|---|---|---|---|---|
+      | 1 | Normalfall | 3 Noten: 2, 3, 1 – dann `n` | Durchschnitt 2, beste 1, schlechteste 3, bestanden | wie erwartet | ja |
+      | 2 | Grenzwert Anzahl | 1 Note: 4 | Durchschnitt 4, beste 4, schlechteste 4, bestanden | wie erwartet | ja |
+      | 3 | Grenzwert Bestehen | 2 Noten: 4, 5 | Durchschnitt 4,5, nicht bestanden | wie erwartet | ja |
+      | 4 | Rundung | 3 Noten: 1, 2, 2 | Durchschnitt 1,67 | wie erwartet | ja |
+      | 5 | Fehleingabe Anzahl | `0`, `21`, `abc`, dann `1` und Note 2 | Dreimal Hinweis, danach normale Auswertung | wie erwartet | ja |
+      | 6 | Fehleingabe Note | Anzahl 1; Noten `7`, `0`, `x`, dann `6` | Dreimal Hinweis, Durchschnitt 6, nicht bestanden | wie erwartet | ja |
+      | 7 | Wiederholung | nach der Auswertung `j` | Programm fragt erneut nach der Anzahl | wie erwartet | ja |
+
+      **Die Schritte:** Anforderungen klären (EVA) → Pseudocode → Testfälle ableiten → Gerüst mit Platzhaltern → Methode für Methode umsetzen und jeweils starten → dokumentieren → testen und protokollieren.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+
+      - `Main` ist kurz und liest sich wie ein Inhaltsverzeichnis: **Eingabe → Verarbeitung → Ausgabe**.
+      - Es gibt mindestens drei sinnvoll benannte Methoden, davon eine mit Rückgabewert.
+      - Das Programm läuft mit **gültigen Eingaben**, und keine **Fehleingabe** führt zum Absturz.
+      - Kopfkommentar und Methodenkommentare sind vorhanden; das **Testprotokoll** ist vollständig.
+
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Woran man ein gelungenes Ergebnis erkennt: `Main` ist kurz und liest sich wie ein Inhaltsverzeichnis; es gibt mindestens drei sinnvoll benannte Methoden, davon eine mit Rückgabewert; keine Eingabe führt zum Absturz; die Grenzwerte sind getestet; Pseudocode und Programm passen zusammen; das Testprotokoll ist vollständig.
+  - title: Eine Überladung ergänzen
+    dauer: 15 min
+    bonus: true
+    question: |
+      In beiden Aufrufen von `LiesGanzzahlImBereich` ist die untere Grenze 1. Das lässt sich abkürzen.
+
+      1. Schreibe eine **zweite Methode mit demselben Namen**, die nur `frage` und `max` entgegennimmt und als untere Grenze 1 verwendet. Sie soll die vorhandene Methode **aufrufen**, nicht kopieren.
+      2. Stelle beide Aufrufe in `Main` auf die neue Variante um.
+      3. Erkläre in einem Satz, woran der Compiler erkennt, welche der beiden Methoden gemeint ist.
+
+      **Fertig, wenn:** das Programm sich unverändert verhält und beide Aufrufe nur noch zwei Argumente haben.
+    solution: |
+      ```csharp
+      // Überladung: untere Grenze ist 1
+      static int LiesGanzzahlImBereich(string frage, int max)
+      {
+          return LiesGanzzahlImBereich(frage, 1, max);
+      }
+      ```
+
+      Aufrufe in `Main`:
+
+      ```csharp
+      int anzahl = LiesGanzzahlImBereich("Wie viele Noten (1-20)? ", 20);
+      int note = LiesGanzzahlImBereich("Note " + i + " (1-6): ", 6);
+      ```
+
+      Der Compiler unterscheidet die beiden Methoden an ihrer **Signatur**: gleicher Name, aber zwei statt drei Parameter.
+  - title: Den Durchschnitt in Worten ausgeben
+    dauer: 20 min
+    bonus: true
+    question: |
+      Ergänze die Auswertung um eine Zeile wie `In Worten:          gut`.
+
+      1. Schreibe eine Methode `ErmittleNotentext`, die den Durchschnitt entgegennimmt und einen Text zurückgibt: bis 1,5 `sehr gut` · bis 2,5 `gut` · bis 3,5 `befriedigend` · bis 4,0 `ausreichend` · darüber `nicht ausreichend`.
+      2. Rufe sie in `ZeigeAuswertung` auf.
+      3. Ergänze dein Testprotokoll um drei Testfälle für die neuen Grenzen.
+
+      **Fertig, wenn:** die Noten 1 und 2 `sehr gut` ergeben und die Noten 4 und 5 `nicht ausreichend`.
+    tip: |
+      Eine `else if`-Kette von der besten zur schlechtesten Stufe genügt – wie bei den Gewichtsbereichen im Versandkostenrechner.
+    solution: |
+      ```csharp
+      // Übersetzt den Durchschnitt in eine Notenstufe
+      static string ErmittleNotentext(double durchschnitt)
+      {
+          string text;
+          if (durchschnitt <= 1.5)
+          {
+              text = "sehr gut";
+          }
+          else if (durchschnitt <= 2.5)
+          {
+              text = "gut";
+          }
+          else if (durchschnitt <= 3.5)
+          {
+              text = "befriedigend";
+          }
+          else if (durchschnitt <= 4.0)
+          {
+              text = "ausreichend";
+          }
+          else
+          {
+              text = "nicht ausreichend";
+          }
+          return text;
+      }
+      ```
+
+      Neue Zeile in `ZeigeAuswertung`:
+
+      ```csharp
+      Console.WriteLine("In Worten:          " + ErmittleNotentext(durchschnitt));
+      ```
+
+      | Noten | Durchschnitt | Erwartet |
+      |---|---|---|
+      | 1, 2 | 1,5 | sehr gut |
+      | 2, 3 | 2,5 | gut |
+      | 1, 2, 2 | 1,67 | gut |
+      | 4 | 4 | ausreichend |
+      | 4, 5 | 4,5 | nicht ausreichend |

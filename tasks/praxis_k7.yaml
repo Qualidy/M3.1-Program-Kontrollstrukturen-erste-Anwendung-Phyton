@@ -1,0 +1,354 @@
+titel: Versandkostenrechner für einen Online-Shop
+dauer: ca. 3 Stunden
+intro: |
+  Ein Online-Shop für Fahrradteile möchte die Versandkosten automatisch berechnen. Du baust den Rechner Schritt für Schritt: erst planen, dann Testfälle festlegen, dann programmieren und am Ende systematisch testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+
+  Die Fachabteilung liefert diese Regeln (Gewicht und Warenwert sind **ganze Zahlen** in kg bzw. Euro):
+
+  | Regel | Inhalt |
+  |---|---|
+  | Gewicht | bis 2 kg: 4 Euro · über 2 bis 10 kg: 7 Euro · über 10 bis 30 kg: 15 Euro · über 30 kg: kein Versand möglich |
+  | Zielland | `DE`: kein Aufschlag · `AT` oder `CH`: 5 Euro Aufschlag · alle anderen Länder: 12 Euro Aufschlag |
+  | Express | auf Wunsch (`j`/`n`): 8 Euro Aufschlag |
+  | Gratisversand | Ab 100 Euro Warenwert entfällt der **Gewichtspreis** – aber nur bei Versand nach `DE`. Aufschläge bleiben. |
+etappen:
+  - title: Regeln verstehen und Ablauf planen
+    dauer: 30 min
+    question: |
+      Noch kein Visual Studio – erst denken, dann tippen.
+
+      1. Rechne **von Hand** drei Beispiele aus: (a) 5 kg, 20 Euro, `DE`, kein Express · (b) 5 kg, 20 Euro, `FR`, Express · (c) 5 kg, 150 Euro, `CH`, Express.
+      2. Erstelle eine **EVA-Übersicht**: Welche vier Eingaben gibt es? Welche Teilbeträge werden berechnet? Was wird ausgegeben?
+      3. Schreibe den Ablauf als **Pseudocode**. Markiere am Rand, wo du in C# `if`/`else if` und wo du `switch` einsetzen willst – und warum.
+      4. Notiere **zwei Fragen an die Fachabteilung**, die die Regeln offenlassen.
+
+      **Fertig, wenn:** die drei Beispielergebnisse feststehen und dein Pseudocode alle vier Regeln enthält.
+    tip: |
+      Zerlege das Ergebnis in drei Teilbeträge: `gewichtspreis`, `laenderaufschlag`, `expressaufschlag`. Jeder Teilbetrag bekommt seine eigene Verzweigung, am Ende wird addiert.
+    solution: |
+      **Beispiele:** (a) 7 + 0 + 0 = **7 Euro** · (b) 7 + 12 + 8 = **27 Euro** · (c) 7 + 5 + 8 = **20 Euro** (Gratisversand gilt nur für `DE`).
+
+      **EVA:** Eingabe: Gewicht, Warenwert, Zielland, Express · Verarbeitung: Gewichtspreis, Länderaufschlag, Expressaufschlag, Gratisversand prüfen, Summe · Ausgabe: Versandkosten oder Hinweis.
+
+      **Pseudocode:**
+
+      ```text
+      EINGABE gewicht, warenwert, land, express
+      WENN gewicht > 30 DANN
+          AUSGABE "kein Versand möglich"
+      SONST
+          WENN gewicht <= 2 DANN gewichtspreis ← 4          (else-if-Kette: Bereiche)
+          SONST WENN gewicht <= 10 DANN gewichtspreis ← 7
+          SONST gewichtspreis ← 15
+
+          FALLS land                                         (switch: feste Einzelwerte)
+              "DE": laenderaufschlag ← 0
+              "AT", "CH": laenderaufschlag ← 5
+              sonst: laenderaufschlag ← 12
+
+          WENN warenwert >= 100 UND land = "DE" DANN gewichtspreis ← 0
+          WENN express = "j" DANN expressaufschlag ← 8 SONST expressaufschlag ← 0
+
+          AUSGABE gewichtspreis + laenderaufschlag + expressaufschlag
+      ENDE WENN
+      ```
+
+      **Mögliche Rückfragen:** Was gilt bei `de` in Kleinbuchstaben? Was, wenn bei Express etwas anderes als `j` oder `n` eingegeben wird? Sind 0 kg oder ein negativer Warenwert erlaubt?
+  - title: Testfälle ableiten
+    dauer: 30 min
+    question: |
+      Lege **vor dem Programmieren** fest, woran du später erkennst, dass dein Programm stimmt.
+
+      1. Lege eine Tabelle mit den Spalten **Gewicht · Warenwert · Land · Express · Warum dieser Test? · Erwartete Ausgabe · Tatsächliche Ausgabe · OK?** an. Die letzten beiden Spalten bleiben noch leer.
+      2. Trage mindestens **12 Testfälle** ein. Sie müssen abdecken: alle Gewichtsgrenzen (je einmal **auf** und **knapp über** der Grenze: 2/3, 10/11, 30/31), alle drei Ländergruppen, Express ja und nein, den Gratisversand (99 und 100 Euro, `DE` und nicht `DE`) und mindestens zwei ungültige Eingaben.
+      3. Rechne jede erwartete Ausgabe **von Hand** aus.
+      4. Gegenprobe: Geh die Regeltabelle aus der Einleitung Zeile für Zeile durch und hake ab, welcher deiner Testfälle die Regel prüft. Ergänze, was fehlt.
+
+      **Fertig, wenn:** jede Regel und jede Grenze durch mindestens einen Testfall abgedeckt ist.
+    tip: |
+      Ändere pro Testfall möglichst nur **eine** Sache gegenüber einem Normalfall (z. B. 5 kg, 20 Euro, `DE`, `n`). So siehst du später sofort, welche Regel kaputt ist.
+    solution: |
+      | Gewicht | Wert | Land | Express | Warum | Erwartet |
+      |---|---|---|---|---|---|
+      | 2 | 20 | DE | n | Grenze 2 kg | 4 Euro |
+      | 3 | 20 | DE | n | knapp über 2 kg | 7 Euro |
+      | 10 | 20 | DE | n | Grenze 10 kg | 7 Euro |
+      | 11 | 20 | DE | n | knapp über 10 kg | 15 Euro |
+      | 30 | 20 | DE | n | Grenze 30 kg | 15 Euro |
+      | 31 | 20 | DE | n | zu schwer | kein Versand |
+      | 5 | 20 | AT | n | Aufschlag AT/CH | 12 Euro |
+      | 5 | 20 | FR | j | sonstiges Land + Express | 27 Euro |
+      | 5 | 100 | DE | n | Gratisversand, Grenze 100 | 0 Euro |
+      | 5 | 99 | DE | n | knapp unter 100 | 7 Euro |
+      | 5 | 150 | CH | j | Gratisversand gilt nur DE | 20 Euro |
+      | abc | 20 | DE | n | keine Zahl | Ungültige Eingabe. |
+      | 0 | 20 | DE | n | Gewicht nicht positiv | Ungültige Eingabe. |
+  - title: Eingaben absichern und Gewichtspreis berechnen
+    dauer: 35 min
+    question: |
+      Jetzt in Visual Studio: neues Konsolenprojekt `Versandkosten`.
+
+      1. Lies **Gewicht** und **Warenwert** mit `int.TryParse` ein und merke dir jeweils in einer `bool`-Variable, ob die Umwandlung geklappt hat.
+      2. Prüfe zuerst die **ungültigen Fälle**: keine Zahl, Gewicht ≤ 0 oder negativer Warenwert → Ausgabe `Ungültige Eingabe.`
+      3. Prüfe danach den Sonderfall **über 30 kg** → `Pakete über 30 kg können nicht verschickt werden.`
+      4. Berechne im letzten `else`-Zweig den **Gewichtspreis** mit einer `else if`-Kette und gib ihn aus.
+      5. Teste mit den Gewichten 2, 3, 10, 11, 30, 31, 0 und `abc`.
+
+      **Fertig, wenn:** die Gewichts-Testfälle aus Etappe 2 den richtigen Gewichtspreis liefern und keine Eingabe das Programm abstürzen lässt.
+    tip: |
+      Achte auf die **Reihenfolge** der Bedingungen: Nach `gewicht <= 2` genügt `gewicht <= 10` – dass das Gewicht über 2 liegt, steht an dieser Stelle schon fest.
+    solution: |
+      ```csharp
+      Console.Write("Gewicht in kg: ");
+      bool okGewicht = int.TryParse(Console.ReadLine(), out int gewicht);
+      Console.Write("Warenwert in Euro: ");
+      bool okWert = int.TryParse(Console.ReadLine(), out int warenwert);
+
+      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0)
+      {
+          Console.WriteLine("Ungültige Eingabe.");
+      }
+      else if (gewicht > 30)
+      {
+          Console.WriteLine("Pakete über 30 kg können nicht verschickt werden.");
+      }
+      else
+      {
+          int gewichtspreis;
+          if (gewicht <= 2)
+          {
+              gewichtspreis = 4;
+          }
+          else if (gewicht <= 10)
+          {
+              gewichtspreis = 7;
+          }
+          else
+          {
+              gewichtspreis = 15;
+          }
+
+          Console.WriteLine("Gewichtspreis: " + gewichtspreis + " Euro");
+      }
+      ```
+  - title: Zielland, Express und Gratisversand ergänzen
+    dauer: 35 min
+    question: |
+      Das Programm wächst um die übrigen drei Regeln.
+
+      1. Lies zusätzlich **Zielland** und **Express** (`j`/`n`) als Text ein – direkt nach dem Warenwert.
+      2. Bestimme den **Länderaufschlag** mit `switch`. `AT` und `CH` teilen sich einen Block.
+      3. Setze den **Gratisversand** um: Ab 100 Euro Warenwert **und** Zielland `DE` wird der Gewichtspreis 0.
+      4. Bestimme den **Expressaufschlag** und gib statt des Gewichtspreises die **Gesamtkosten** aus: `Versandkosten: … Euro`.
+      5. Probiere die drei Beispiele aus Etappe 1 aus.
+
+      **Fertig, wenn:** die Beispiele (a), (b) und (c) aus Etappe 1 die Ergebnisse 7, 27 und 20 Euro liefern.
+    tip: |
+      Jeder `case`-Block endet mit `break`. Für „alle anderen Länder" gibt es `default`. Der Gratisversand braucht eine **kombinierte** Bedingung mit `&&`.
+    solution: |
+      Vollständiges Programm (Inhalt von `Main`):
+
+      ```csharp
+      Console.Write("Gewicht in kg: ");
+      bool okGewicht = int.TryParse(Console.ReadLine(), out int gewicht);
+      Console.Write("Warenwert in Euro: ");
+      bool okWert = int.TryParse(Console.ReadLine(), out int warenwert);
+      Console.Write("Zielland (z. B. DE): ");
+      string? land = Console.ReadLine();
+      Console.Write("Express (j/n): ");
+      string? express = Console.ReadLine();
+
+      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0)
+      {
+          Console.WriteLine("Ungültige Eingabe.");
+      }
+      else if (gewicht > 30)
+      {
+          Console.WriteLine("Pakete über 30 kg können nicht verschickt werden.");
+      }
+      else
+      {
+          int gewichtspreis;
+          if (gewicht <= 2)
+          {
+              gewichtspreis = 4;
+          }
+          else if (gewicht <= 10)
+          {
+              gewichtspreis = 7;
+          }
+          else
+          {
+              gewichtspreis = 15;
+          }
+
+          int laenderaufschlag;
+          switch (land)
+          {
+              case "DE":
+                  laenderaufschlag = 0;
+                  break;
+              case "AT":
+              case "CH":
+                  laenderaufschlag = 5;
+                  break;
+              default:
+                  laenderaufschlag = 12;
+                  break;
+          }
+
+          if (warenwert >= 100 && land == "DE")
+          {
+              gewichtspreis = 0;
+          }
+
+          int expressaufschlag = 0;
+          if (express == "j")
+          {
+              expressaufschlag = 8;
+          }
+
+          int gesamt = gewichtspreis + laenderaufschlag + expressaufschlag;
+          Console.WriteLine("Versandkosten: " + gesamt + " Euro");
+      }
+      ```
+  - title: Testprotokoll ausfüllen und Code selbst prüfen
+    dauer: 30 min
+    question: |
+      Jetzt zeigt sich, ob Plan und Programm zusammenpassen.
+
+      1. Führe **alle** Testfälle aus Etappe 2 durch und trage die **tatsächliche Ausgabe** und **OK?** ein.
+      2. Weicht etwas ab: Entscheide zuerst, ob das **Programm** oder der **Testfall** falsch ist. Behebe den Fehler und führe danach **alle** Testfälle erneut durch – nicht nur den einen.
+      3. Notiere mindestens **eine Abweichung**, die du gefunden hast, mit Ursache und Behebung.
+      4. **Selbst-Review:** Lies dein Programm von oben nach unten, als hätte es jemand anderes geschrieben, und beantworte schriftlich: Sind alle Namen sprechend? Ist die Einrückung sauber (++ctrl+k++, ++ctrl+d++)? Gibt es überflüssige oder überlappende Bedingungen? Ist jeder Zweig erreichbar? Halte **zwei Verbesserungen** fest und setze sie um.
+
+      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du zwei Verbesserungen aus dem Selbst-Review umgesetzt hast.
+    tip: |
+      Typische Funde: `<` statt `<=` an einer Grenze, der Gratisversand wird **vor** der Gewichtsberechnung geprüft und danach wieder überschrieben, oder ein vergessenes `break`.
+    solution: |
+      Mit dem Programm aus Etappe 4 liefern alle 13 Testfälle aus Etappe 2 die erwartete Ausgabe. Die ausgegebenen Texte lauten vollständig z. B. `Versandkosten: 27 Euro` bzw. `Pakete über 30 kg können nicht verschickt werden.`
+
+      Beispiel für einen dokumentierten Fehler:
+
+      | Testfall | Erwartet | Tatsächlich | Ursache | Behebung |
+      |---|---|---|---|---|
+      | 10 kg, 20 Euro, DE, n | 7 Euro | 15 Euro | `gewicht < 10` statt `gewicht <= 10` | Vergleichsoperator korrigiert, alle Tests wiederholt |
+
+      **Review-Kriterien:** Pseudocode und Programm haben denselben Aufbau; `if` für Bereiche, `switch` für feste Werte; jede Variable hat einen sprechenden Namen; kein Zweig ist unerreichbar.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+
+      - Der **Pseudocode** aus Etappe 1 und das Programm haben denselben Aufbau.
+      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
+      - Das Programm läuft mit einem **Normalfall** und reagiert auf eine **ungültige Eingabe** mit einer Meldung statt mit einem Absturz.
+      - Du kannst an einer Stelle im Code begründen, warum dort `if` bzw. `switch` steht.
+
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Was** würdest du beim nächsten Mal anders machen?
+
+      Zum Mitnehmen: Die offenen Fragen aus Etappe 1 (Kleinschreibung, unbekannte Express-Eingabe) sind **Lücken in den Anforderungen**. Die klärt man mit der Fachabteilung – nicht stillschweigend im Code.
+  - title: Eingaben toleranter machen
+    dauer: 20 min
+    bonus: true
+    question: |
+      Bisher zählt `de` als „anderes Land", und bei Express gilt alles außer `j` als nein.
+
+      1. Sorge dafür, dass die Länderkürzel `DE`, `AT` und `CH` auch komplett in **Kleinbuchstaben** (`de`, `at`, `ch`) erkannt werden. Mischformen wie `De` musst du nicht abdecken.
+      2. Bei Express sollen nur `j`, `J`, `n` und `N` gültig sein – alles andere führt zu `Ungültige Eingabe.`
+      3. Ergänze dein Testprotokoll um mindestens **drei** passende Testfälle.
+
+      **Fertig, wenn:** `de` überall wie `DE` behandelt wird – auch beim Gratisversand –, `J` als Express zählt und die Express-Eingabe `x` abgelehnt wird.
+    tip: |
+      Mehrere `case`-Marken dürfen sich einen Block teilen – das gilt auch für `"DE"` und `"de"`. Für Express kombinierst du Vergleiche mit `||` bzw. `&&`. Achtung: Das Länderkürzel wird an **zwei** Stellen deines Programms geprüft.
+    solution: |
+      Geänderte Stellen – der Rest des Programms bleibt unverändert:
+
+      ```csharp
+      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0
+          || (express != "j" && express != "J" && express != "n" && express != "N"))
+      {
+          Console.WriteLine("Ungültige Eingabe.");
+      }
+      ```
+
+      ```csharp
+      switch (land)
+      {
+          case "DE":
+          case "de":
+              laenderaufschlag = 0;
+              break;
+          case "AT":
+          case "at":
+          case "CH":
+          case "ch":
+              laenderaufschlag = 5;
+              break;
+          default:
+              laenderaufschlag = 12;
+              break;
+      }
+
+      if (warenwert >= 100 && (land == "DE" || land == "de"))
+      {
+          gewichtspreis = 0;
+      }
+
+      int expressaufschlag = 0;
+      if (express == "j" || express == "J")
+      {
+          expressaufschlag = 8;
+      }
+      ```
+
+      Die Klammern um `land == "DE" || land == "de"` sind nötig, weil `&&` stärker bindet als `||` (Kapitel 6.4).
+
+      | Gewicht | Wert | Land | Express | Warum | Erwartet |
+      |---|---|---|---|---|---|
+      | 5 | 20 | de | n | Kleinschreibung | 7 Euro |
+      | 5 | 100 | de | n | Gratisversand mit Kleinschreibung | 0 Euro |
+      | 5 | 20 | DE | J | großes J | 15 Euro |
+      | 5 | 20 | DE | x | unbekannte Express-Eingabe | Ungültige Eingabe. |
+  - title: Kostenaufstellung ausgeben
+    dauer: 15 min
+    bonus: true
+    question: |
+      Kundinnen und Kunden wollen sehen, **wie** sich die Versandkosten zusammensetzen.
+
+      1. Gib vor der Gesamtsumme die drei Teilbeträge einzeln aus.
+      2. Ist der Gewichtspreis wegen des Gratisversands entfallen, erscheint dahinter der Hinweis `(Gratisversand)`.
+
+      **Fertig, wenn:** für 5 kg, 150 Euro, `DE`, Express die Zeilen `Gewichtspreis: 0 Euro (Gratisversand)`, `Länderaufschlag: 0 Euro`, `Expressaufschlag: 8 Euro` und `Versandkosten: 8 Euro` erscheinen.
+    solution: |
+      Merke dir in einer `bool`-Variable, ob der Gratisversand gegriffen hat, und ersetze die Ausgabe am Ende (hast du die vorige Zusatz-Etappe umgesetzt, bleibt deine erweiterte Länderprüfung in der ersten Zeile stehen):
+
+      ```csharp
+      bool gratis = warenwert >= 100 && land == "DE";
+      if (gratis)
+      {
+          gewichtspreis = 0;
+      }
+
+      // … Expressaufschlag wie bisher …
+
+      int gesamt = gewichtspreis + laenderaufschlag + expressaufschlag;
+
+      if (gratis)
+      {
+          Console.WriteLine("Gewichtspreis: 0 Euro (Gratisversand)");
+      }
+      else
+      {
+          Console.WriteLine("Gewichtspreis: " + gewichtspreis + " Euro");
+      }
+      Console.WriteLine("Länderaufschlag: " + laenderaufschlag + " Euro");
+      Console.WriteLine("Expressaufschlag: " + expressaufschlag + " Euro");
+      Console.WriteLine("Versandkosten: " + gesamt + " Euro");
+      ```

@@ -1,0 +1,116 @@
+casts:
+  type: predict
+  title: "Vorhersage: Was macht der Cast?"
+  code: |
+    double preis = 3.99;
+    int euro = (int)preis;
+    int negativ = (int)-2.7;
+    int summe = (int)(2.5 + 2.4);
+    Console.WriteLine(euro);
+    Console.WriteLine(negativ);
+    Console.WriteLine(summe);
+  answer: |
+    3
+    -2
+    4
+  hint: "Ein Cast rundet nicht – er schneidet die Nachkommastellen ab."
+  explain: "`(int)3.99` → 3 und `(int)-2.7` → −2: Abgeschnitten wird immer **in Richtung 0**. In Zeile 4 wird zuerst die Klammer berechnet (`2.5 + 2.4` = 4.9), dann abgeschnitten: 4."
+
+tryparse_ablauf:
+  type: trace
+  title: "Tracer: TryParse mit gültiger und ungültiger Eingabe"
+  intro: "Zwei Eingaben, zwei Versuche. Beobachte die `bool`-Variablen und was in `zahl1` und `zahl2` landet."
+  code: |
+    string eingabe1 = "42";
+    string eingabe2 = "zwölf";
+    bool ok1 = int.TryParse(eingabe1, out int zahl1);
+    bool ok2 = int.TryParse(eingabe2, out int zahl2);
+    Console.WriteLine(ok1 + ": " + zahl1);
+    Console.WriteLine(ok2 + ": " + zahl2);
+  steps:
+    - line: 1
+      set: { eingabe1: '"42"' }
+      note: Ein Text, der wie eine Zahl aussieht.
+    - line: 2
+      set: { eingabe2: '"zwölf"' }
+      note: Ein Text, der keine Zahl in Ziffern ist.
+    - line: 3
+      set: { zahl1: "42", ok1: "true" }
+      note: "Die Umwandlung gelingt: `TryParse` schreibt 42 in `zahl1` und gibt `true` zurück."
+    - line: 4
+      set: { zahl2: "0", ok2: "false" }
+      note: "Die Umwandlung scheitert – aber **ohne Absturz**. `TryParse` gibt `false` zurück und setzt `zahl2` auf 0."
+    - line: 5
+      out: "True: 42\n"
+      note: "`bool`-Werte erscheinen in der Ausgabe als `True` bzw. `False`."
+    - line: 6
+      out: "False: 0\n"
+      note: "Achtung: Die 0 ist kein echtes Ergebnis. Ob `zahl2` brauchbar ist, verrät nur `ok2`."
+
+nullable_predict:
+  type: predict
+  title: "Vorhersage: null, ?? und ?."
+  code: |
+    int? punkte = null;
+    Console.WriteLine(punkte.HasValue);
+    Console.WriteLine(punkte ?? 0);
+    punkte = 7;
+    Console.WriteLine(punkte.HasValue);
+    Console.WriteLine(punkte.Value + 1);
+    string? name = null;
+    Console.WriteLine(name?.Length ?? -1);
+  answer: |
+    False
+    0
+    True
+    8
+    -1
+  hint: "`bool`-Werte werden mit großem Anfangsbuchstaben ausgegeben. Was liefert `?.`, wenn links `null` steht?"
+  explain: "Solange `punkte` `null` ist, liefert `HasValue` `False` und `??` den Ersatzwert 0. In der letzten Zeile ist `name` `null` – `name?.Length` ergibt deshalb `null` (statt abzustürzen), und `??` ersetzt das durch −1."
+
+abschlussquiz:
+  type: quiz
+  title: "Abschlussquiz: Konvertierungen und Null-Werte"
+  questions:
+    - q: Welche Konvertierung führt der Compiler automatisch durch?
+      options:
+        - "`double` → `int`"
+        - "`int` → `double`"
+        - "`string` → `int`"
+        - "`long` → `int`"
+      correct: 1
+      explain: "Implizit geht es nur, wenn garantiert nichts verloren geht – jeder `int` lässt sich als `double` darstellen."
+    - q: "Auf einem deutschen Windows: Was ergibt `double.Parse(\"2.5\")`?"
+      options:
+        - "2,5"
+        - "25"
+        - "Eine FormatException"
+      correct: 1
+      explain: "In der Kultur de-DE ist der Punkt das Tausendertrennzeichen und wird überlesen. Die Kommazahl müsste als \"2,5\" eingegeben werden."
+    - q: Was passiert bei diesem Code, wenn der Benutzer `abc` eingibt?
+      code: |
+        string? eingabe = Console.ReadLine();
+        bool ok = int.TryParse(eingabe, out int wert);
+        Console.WriteLine(ok + " " + wert);
+      options:
+        - "Das Programm stürzt mit einer FormatException ab"
+        - "Ausgabe: False 0"
+        - "Ausgabe: True abc"
+        - "Das Programm lässt sich nicht kompilieren"
+      correct: 1
+      explain: "`TryParse` wirft keine Ausnahme. Es gibt `false` zurück und setzt die `out`-Variable auf 0."
+    - q: Worin unterscheiden sich `""` und `null`?
+      options:
+        - "Gar nicht – beides bedeutet leerer Text"
+        - "`\"\"` ist ein vorhandener Text ohne Zeichen, `null` bedeutet, dass es gar keinen Text gibt"
+        - "`null` ist die Zahl 0"
+      correct: 1
+      explain: "Bei `\"\"` liefert `.Length` den Wert 0. Bei `null` führt derselbe Zugriff zu einer `NullReferenceException`."
+    - q: Welche Aussagen über `int?` stimmen?
+      options:
+        - "Eine `int?`-Variable kann `null` enthalten"
+        - "`.HasValue` verrät, ob ein Wert vorhanden ist"
+        - "`int?` ist dasselbe wie `string`"
+        - "`.Value` ist immer gefahrlos möglich"
+      correct: [0, 1]
+      explain: "`int?` ist ein `int` mit der zusätzlichen Möglichkeit „kein Wert“. `.Value` wirft eine Ausnahme, wenn `null` drinsteht – sicherer ist `??`."

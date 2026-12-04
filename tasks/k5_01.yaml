@@ -1,0 +1,30 @@
+title: Kompiliert das – und was kommt heraus?
+difficulty: 1
+question: |
+  Entscheide für jede Zeile **ohne Visual Studio**: Kompiliert sie? Wenn ja – welchen Wert hat die Variable danach?
+
+  ```csharp
+  int a = 7;
+  double b = a;
+  int c = 9.5;
+  int d = (int)9.5;
+  long e = a;
+  int f = (int)-0.9;
+  string g = a;
+  string h = a.ToString();
+  ```
+
+  Prüfe deine Antworten anschließend in Visual Studio.
+tip: |
+  Frage dich bei jeder Zeile: Kann bei dieser Umwandlung etwas verloren gehen? Wenn ja, verlangt der Compiler einen Cast.
+solution: |
+  | Zeile | Kompiliert? | Wert / Grund |
+  |---|---|---|
+  | `int a = 7;` | ja | `7` |
+  | `double b = a;` | ja | `7.0` – implizit, verlustfrei |
+  | `int c = 9.5;` | **nein** | `double` → `int` geht nicht implizit (CS0266) |
+  | `int d = (int)9.5;` | ja | `9` – abgeschnitten, nicht gerundet |
+  | `long e = a;` | ja | `7` – implizit |
+  | `int f = (int)-0.9;` | ja | `0` – abgeschnitten in Richtung 0 |
+  | `string g = a;` | **nein** | `int` → `string` geht nicht implizit (CS0029) |
+  | `string h = a.ToString();` | ja | `"7"` |

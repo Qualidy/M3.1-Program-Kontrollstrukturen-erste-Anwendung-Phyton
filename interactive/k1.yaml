@@ -1,0 +1,154 @@
+paradigmen:
+  type: sort
+  title: Welches Paradigma steckt dahinter?
+  prompt: Ordne jede Aussage dem passenden Begriff zu.
+  categories: [Imperativ, Objektorientiert, Funktional, Skriptsprache]
+  items:
+    - text: Das Programm ist eine Folge von Anweisungen, die Variablen Schritt für Schritt verändern.
+      cat: Imperativ
+    - text: Daten und das zugehörige Verhalten werden in Klassen und Objekten gebündelt.
+      cat: Objektorientiert
+    - text: Funktionen bilden Eingaben auf Ausgaben ab – möglichst ohne vorhandene Daten zu verändern.
+      cat: Funktional
+    - text: Ein Admin schreibt 15 Zeilen PowerShell, die jede Nacht alte Logdateien löschen.
+      cat: Skriptsprache
+      explain: Kurz, zweckgebunden, wird direkt ausgeführt – der klassische Einsatz einer Skriptsprache.
+    - text: "„Erst die Eingabe lesen, dann den Wert verdoppeln, dann das Ergebnis ausgeben.“"
+      cat: Imperativ
+      explain: Eine feste Abfolge von Befehlen – das ist imperatives Denken.
+    - text: Ein `Kunde` hat einen Namen und eine Adresse und kann selbst eine `Bestellung` aufgeben.
+      cat: Objektorientiert
+    - text: Haskell und F# sind typische Vertreter.
+      cat: Funktional
+
+compiler_quiz:
+  type: quiz
+  title: Compiler, Interpreter und .NET
+  questions:
+    - q: Du vertippst dich und schreibst `Console.WriteLin("Hallo");`. Wann fällt der Fehler in C# auf?
+      options:
+        - Erst wenn der Kunde das Programm benutzt
+        - Beim Build – der Compiler meldet den Fehler, bevor das Programm startet
+        - Gar nicht, C# korrigiert solche Tippfehler automatisch
+      correct: 1
+      explain: Der C#-Compiler prüft den gesamten Code vor dem Start. Unbekannte Methoden wie `WriteLin` verhindern den Build.
+    - q: Was erzeugt der C#-Compiler beim Build?
+      options:
+        - Direkt Maschinencode für genau deinen Prozessor
+        - Zwischencode (IL), der in einer .dll- oder .exe-Datei liegt
+        - Eine Python-Datei
+        - Gar nichts – C# wird Zeile für Zeile interpretiert
+      correct: 1
+      explain: Der Compiler erzeugt IL (Intermediate Language). Erst die CLR übersetzt diesen Zwischencode beim Start in Maschinencode.
+    - q: Welche Aufgabe hat die CLR (Common Language Runtime)?
+      options:
+        - Sie ist der Editor, in dem man C#-Code schreibt
+        - Sie führt den IL-Code aus und übersetzt ihn per JIT-Compiler in Maschinencode
+        - Sie prüft die Rechtschreibung in Kommentaren
+      correct: 1
+      explain: Die CLR ist die Laufzeitumgebung von .NET. Sie führt Programme aus, verwaltet den Speicher und übersetzt IL „just in time“.
+    - q: Welche Aussagen über .NET stimmen?
+      options:
+        - .NET läuft nur unter Windows
+        - .NET bringt eine große Klassenbibliothek mit (z. B. `Console`, `Math`)
+        - .NET ist kostenlos und Open Source
+        - .NET ist eine eigene Programmiersprache
+      correct: [1, 2]
+      explain: .NET ist eine Plattform (keine Sprache), läuft auf Windows, Linux und macOS und ist Open Source. C# ist die wichtigste Sprache für .NET.
+
+erstes_programm:
+  type: trace
+  title: Ein erstes C#-Programm
+  intro: "Klicke auf **Weiter** und beobachte rechts die Variablen und die Konsole."
+  code: |
+    string name = "Ada";
+    int geburtsjahr = 1990;
+    int jahr = 2026;
+    int alter = jahr - geburtsjahr;
+    Console.WriteLine("Hallo " + name + "!");
+    Console.WriteLine("Du wirst dieses Jahr " + alter + ".");
+  steps:
+    - line: 1
+      set: { name: '"Ada"' }
+      note: Eine Variable `name` vom Typ `string` (Text) wird angelegt und bekommt den Wert "Ada".
+    - line: 2
+      set: { geburtsjahr: "1990" }
+      note: "`int` steht für ganze Zahlen. Der Typ steht in C# immer **vor** dem Variablennamen."
+    - line: 3
+      set: { jahr: "2026" }
+      note: Noch eine ganze Zahl.
+    - line: 4
+      set: { alter: "36" }
+      note: "Erst wird rechts gerechnet: 2026 − 1990 = 36. Dann wird das Ergebnis in `alter` gespeichert."
+    - line: 5
+      out: "Hallo Ada!\n"
+      note: "`Console.WriteLine` schreibt eine Zeile in die Konsole. Mit `+` werden Texte aneinandergehängt."
+    - line: 6
+      out: "Du wirst dieses Jahr 36.\n"
+      note: Die Zahl 36 wird beim Zusammenfügen automatisch in Text umgewandelt.
+
+csharp_vs_python:
+  type: sort
+  title: C#, Python – oder beide?
+  prompt: Auf welche Sprache trifft die Aussage zu?
+  categories: ["C#", Python, Beide]
+  items:
+    - text: Der Datentyp einer Variable wird bei der Deklaration festgelegt und ändert sich nie.
+      cat: "C#"
+      explain: Statische Typisierung – `int alter` bleibt für immer eine ganze Zahl.
+    - text: Blöcke werden durch Einrückung gebildet.
+      cat: Python
+    - text: Blöcke werden durch geschweifte Klammern gebildet.
+      cat: "C#"
+    - text: Anweisungen enden mit einem Semikolon.
+      cat: "C#"
+    - text: Typfehler fallen häufig erst auf, wenn die betroffene Zeile ausgeführt wird.
+      cat: Python
+      explain: Dynamische Typisierung – der Typ wird erst zur Laufzeit geprüft.
+    - text: Unterstützt objektorientierte Programmierung.
+      cat: Beide
+      explain: Beide Sprachen sind Multiparadigmen-Sprachen und kennen Klassen und Objekte.
+    - text: Läuft auf Windows, Linux und macOS.
+      cat: Beide
+    - text: Vor dem Start gibt es einen Build-Schritt, der den gesamten Code prüft.
+      cat: "C#"
+
+abschlussquiz:
+  type: quiz
+  title: Kapitel 1 im Überblick
+  questions:
+    - q: Was bedeutet „statisch typisiert“?
+      options:
+        - Variablen können ihren Wert nie ändern
+        - Der Datentyp jeder Variable steht schon vor der Ausführung fest und wird vom Compiler geprüft
+        - Das Programm läuft nur auf einem bestimmten Rechner
+      correct: 1
+      explain: Der *Wert* darf sich ändern, der *Typ* nicht. Genau das prüft der Compiler beim Build.
+    - q: Ein Team soll eine große Lagerverwaltung entwickeln, die viele Jahre gewartet wird. Was spricht für C#?
+      options:
+        - C# braucht keinen Compiler
+        - Strenge Typprüfung, gute Werkzeuge und eine große Klassenbibliothek
+        - C#-Programme sind immer kürzer als Python-Programme
+      correct: 1
+      explain: Bei großen, langlebigen Anwendungen zahlen sich Typsicherheit und Werkzeugunterstützung aus.
+    - q: Eine Datenanalystin möchte schnell eine CSV-Datei auswerten und ein Diagramm erzeugen. Welche Sprache liegt nahe?
+      options:
+        - Python
+        - C
+        - SQL allein
+      correct: 0
+      explain: Für explorative Datenanalyse ist Python mit seinen Bibliotheken das übliche Werkzeug.
+    - q: Welche Paradigmen unterstützt C#?
+      options:
+        - Nur objektorientiert
+        - Nur imperativ
+        - Imperativ, objektorientiert und funktional
+      correct: 2
+      explain: C# ist eine Multiparadigmen-Sprache. Wir starten imperativ.
+    - q: In welcher Reihenfolge entsteht ein laufendes C#-Programm?
+      options:
+        - Quellcode → Maschinencode → IL
+        - Quellcode → IL → Maschinencode
+        - IL → Quellcode → Maschinencode
+      correct: 1
+      explain: Der Compiler erzeugt IL, die CLR macht daraus per JIT Maschinencode.

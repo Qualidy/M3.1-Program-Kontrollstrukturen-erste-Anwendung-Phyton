@@ -1,0 +1,54 @@
+title: Kassenbon mit Konstante
+difficulty: 2
+question: |
+  Schreibe ein Programm, das für einen Einkauf den Bruttobetrag berechnet:
+
+  - Artikelbezeichnung: `USB-Kabel`
+  - Nettopreis pro Stück: `4,99 €`
+  - Menge: `3`
+  - Mehrwertsteuersatz: `19 %` – als **Konstante**
+
+  Berechne Nettosumme, Mehrwertsteuerbetrag und Bruttosumme und gib alle drei aus.
+
+  **Zusatzfrage:** Warum wäre `double` für die Preise hier eine schlechte Wahl?
+tip: |
+  19 % sind als Zahl `0.19`. `decimal`-Literale brauchen das Suffix `m`: `4.99m` und `0.19m`. Ein `int` darfst du direkt mit einem `decimal` multiplizieren (Abschnitt 4.3).
+solution: |
+  ```csharp
+  namespace Kassenbon
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              const decimal MwStSatz = 0.19m;
+
+              string artikel = "USB-Kabel";
+              decimal nettoPreis = 4.99m;
+              int menge = 3;
+
+              decimal nettoSumme = nettoPreis * menge;
+              decimal mwSt = nettoSumme * MwStSatz;
+              decimal bruttoSumme = nettoSumme + mwSt;
+
+              Console.WriteLine(menge + " x " + artikel);
+              Console.WriteLine("Netto:  " + nettoSumme + " EUR");
+              Console.WriteLine("MwSt:   " + mwSt + " EUR");
+              Console.WriteLine("Brutto: " + bruttoSumme + " EUR");
+          }
+      }
+  }
+  ```
+
+  Ausgabe (deutsches System):
+
+  ```
+  3 x USB-Kabel
+  Netto:  14,97 EUR
+  MwSt:   2,8443 EUR
+  Brutto: 17,8143 EUR
+  ```
+
+  Die vier Nachkommastellen sind hier in Ordnung: `decimal` rechnet exakt und zeigt das vollständige Ergebnis. Auf zwei Stellen runden musst du in dieser Aufgabe nicht.
+
+  **Zusatzfrage:** `double` speichert Dezimalbrüche wie 4,99 oder 0,19 nicht exakt. Bei vielen Rechenschritten entstehen Abweichungen im Cent-Bereich – bei Geld nicht akzeptabel. `decimal` rechnet dezimal exakt.

@@ -1,0 +1,130 @@
+grundgeruest_cloze:
+  type: cloze
+  title: Das Grundgerüst ergänzen
+  prompt: Fülle die Lücken, sodass ein vollständiges C#-Programm entsteht.
+  code: |
+    [[using]] System;
+
+    [[namespace]] MeinProjekt
+    {
+        internal [[class]] Program
+        {
+            [[static]] void [[Main]](string[] args)
+            {
+                Console.WriteLine("Hallo Welt!")[[;]]
+            }
+        }
+    }
+  explain: "`using` bindet den Namensraum ein, `namespace` und `class` bilden die äußeren Hüllen, `static void Main` ist der Einstiegspunkt – mit großem M. Jede Anweisung endet mit einem Semikolon."
+
+syntax_bughunt:
+  type: bughunt
+  title: Fünf Verstöße gegen die Syntaxregeln
+  prompt: In dieser Methode stecken fünf Syntaxfehler. Finde die betroffenen Zeilen.
+  code: |
+    static void Main(string[] args);
+    {
+        string name = "Ada"
+        console.WriteLine("Hallo " + name);
+        Console.Writeline("Wie geht es dir?");
+        Console.WriteLine('Bis bald!');
+    }
+  bugs:
+    - line: 1
+      explain: "Nach einem Blockkopf steht **kein** Semikolon – hier folgt direkt die `{`."
+    - line: 3
+      explain: "Das Semikolon am Ende der Anweisung fehlt (CS1002)."
+    - line: 4
+      explain: "`console` muss großgeschrieben werden: `Console`. C# unterscheidet Groß- und Kleinschreibung (CS0103)."
+    - line: 5
+      explain: "Die Methode heißt `WriteLine` mit großem L – `Writeline` kennt die Klasse `Console` nicht."
+    - line: 6
+      explain: "Text steht in **doppelten** Anführungszeichen. Einfache sind nur für genau ein Zeichen erlaubt, z. B. `'A'`."
+  explain: Vier dieser fünf Fehler sind reine Tipp- und Schreibweisenfehler – genau solche findet der Compiler zuverlässig für dich.
+
+programm_bughunt:
+  type: bughunt
+  title: Ein Programm, das sich nicht erstellen lässt
+  prompt: "Die Fehlerliste zeigt vier Fehler. Finde die Zeilen – und überlege jeweils, welche Meldung der Compiler ausgibt."
+  code: |
+    using System
+
+    namespace Rechner
+    {
+        internal class Program
+        {
+            static void main(string[] args)
+            {
+                int zahl = "7";
+                int doppelt = Zahl * 2;
+                Console.WriteLine("Das Doppelte: " + doppelt);
+            }
+        }
+    }
+  bugs:
+    - line: 1
+      explain: "CS1002 – `; erwartet`. Auch eine using-Direktive endet mit einem Semikolon."
+    - line: 7
+      explain: "Der Einstiegspunkt heißt `Main` mit großem M. Mit `main` findet der Compiler keinen Einstiegspunkt (CS5001)."
+    - line: 9
+      explain: "CS0029 – `\"7\"` ist ein Text-Literal und passt nicht in eine `int`-Variable. Richtig: `int zahl = 7;`"
+    - line: 10
+      explain: "CS0103 – der Name `Zahl` existiert nicht. Die Variable heißt `zahl` (klein)."
+  explain: "Nach dem Beheben gibt das Programm `Das Doppelte: 14` aus."
+
+kommentar_predict:
+  type: predict
+  title: Was bleibt übrig, wenn der Compiler die Kommentare ignoriert?
+  code: |
+    // Console.WriteLine("A");
+    Console.WriteLine("B"); // Console.WriteLine("C");
+    /* Console.WriteLine("D");
+    Console.WriteLine("E"); */
+    Console.WriteLine("// F");
+  answer: |
+    B
+    // F
+  hint: Zwei der Zeilen werden wirklich ausgeführt. Innerhalb von Anführungszeichen beginnt kein Kommentar.
+  explain: "Zeile 1 ist vollständig auskommentiert. In Zeile 2 wird nur der Teil vor `//` ausgeführt. Zeilen 3 und 4 liegen im Blockkommentar. In Zeile 5 stehen die Schrägstriche **innerhalb** eines Text-Literals – sie sind ganz normaler Text."
+
+abschlussquiz:
+  type: quiz
+  title: Kapitel 3 im Überblick
+  questions:
+    - q: Wo beginnt die Ausführung eines C#-Programms?
+      options:
+        - In der ersten Zeile der Datei
+        - In der Methode `Main`
+        - Bei der ersten `using`-Direktive
+        - Im Namensraum
+      correct: 1
+      explain: "`Main` ist der Einstiegspunkt – egal, wo die Methode in der Datei steht."
+    - q: Was bewirkt `using System;`?
+      options:
+        - Es installiert das .NET-Framework
+        - Es kopiert die Klasse `Console` in dein Projekt
+        - Es erlaubt, `Console` statt `System.Console` zu schreiben
+      correct: 2
+      explain: Eine using-Direktive ist eine Abkürzung für Namen aus einem Namensraum – mehr nicht.
+    - q: Die Fehlerliste zeigt 12 Fehler. Wie gehst du vor?
+      options:
+        - Alle zwölf Stellen nacheinander von unten nach oben korrigieren
+        - Den ersten Fehler beheben, neu erstellen und schauen, was übrig bleibt
+        - Das Projekt löschen und neu anfangen
+      correct: 1
+      explain: Ein einziger Fehler – etwa eine fehlende Klammer – zieht oft viele Folgefehler nach sich.
+    - q: Welche Aussagen stimmen? Wähle alle zutreffenden.
+      options:
+        - "`alter` und `Alter` sind zwei verschiedene Bezeichner"
+        - Die Einrückung entscheidet, welche Anweisungen zu einem Block gehören
+        - "`\"42\"` und `42` sind dasselbe Literal"
+        - Ein Bezeichner darf nicht mit einer Ziffer beginnen
+      correct: [0, 3]
+      explain: "Blöcke werden in C# durch geschweifte Klammern gebildet, nicht durch Einrückung. `\"42\"` ist Text, `42` eine Zahl."
+    - q: Ein Programm lässt sich fehlerfrei erstellen, berechnet aber einen falschen Endpreis. Welche Fehlerart ist das?
+      options:
+        - Compilerfehler
+        - Laufzeitfehler
+        - Logikfehler
+      correct: 2
+      explain: Der Compiler prüft nur die Form, nicht den Sinn. Logikfehler findet man durch Testen mit bekannten Ergebnissen.

@@ -1,0 +1,31 @@
+title: Statisch oder dynamisch?
+difficulty: 3
+question: |
+  Betrachte diese beiden Programme:
+
+  ```python
+  # Python
+  alter = 30
+  alter = "dreißig"
+  print(alter + 1)
+  ```
+
+  ```csharp
+  // C#
+  int alter = 30;
+  alter = "dreißig";
+  Console.WriteLine(alter + 1);
+  ```
+
+  Gut zu wissen: Python kann einen Text und eine Zahl **nicht** mit `+` verbinden – das führt dort zu einem Fehler (`TypeError`).
+
+  1. Was passiert jeweils – und **wann** fällt das Problem auf?
+  2. Welchen Vorteil und welchen Nachteil hat das Verhalten von C#?
+tip: |
+  Überlege für jede Zeile: Wird sie überhaupt ausgeführt? In C# entscheidet darüber schon der Build.
+solution: |
+  1. **Python:** Zeile 1 und 2 laufen problemlos – die Variable wechselt einfach ihren Typ. Erst in Zeile 3 bricht das Programm **zur Laufzeit** mit einem `TypeError` ab, weil Text und Zahl nicht addiert werden können.
+     **C#:** Das Programm startet gar nicht. Der **Compiler** meldet schon beim Build in Zeile 2 einen Fehler, weil ein `string` nicht in eine `int`-Variable passt.
+
+  2. **Vorteil:** Der Fehler wird gefunden, bevor irgendjemand das Programm benutzt – auch in Programmteilen, die selten ausgeführt werden.
+     **Nachteil:** Man muss mehr schreiben (Typen angeben) und kann nicht „mal eben" etwas ausprobieren, ohne dass der Compiler zufrieden ist.

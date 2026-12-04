@@ -1,0 +1,174 @@
+notenrechner:
+  type: trace
+  title: Notenrechner mit 73 Punkten
+  intro: "Achte darauf, welche Bedingungen geprüft werden – und welche Zeilen **gar nicht** ausgeführt werden."
+  code: |
+    int punkte = 73;
+    string note;
+    if (punkte >= 90)
+    {
+        note = "sehr gut";
+    }
+    else if (punkte >= 75)
+    {
+        note = "gut";
+    }
+    else if (punkte >= 60)
+    {
+        note = "befriedigend";
+    }
+    else
+    {
+        note = "nicht bestanden";
+    }
+    Console.WriteLine("Note: " + note);
+  steps:
+    - line: 1
+      set: { punkte: "73" }
+      note: "Die Punktzahl wird festgelegt."
+    - line: 2
+      set: { note: "(noch kein Wert)" }
+      note: "`note` wird deklariert, hat aber noch keinen Wert."
+    - line: 3
+      note: "Erste Prüfung: `73 >= 90` ist **false**. Der Block in Zeile 4–6 wird übersprungen."
+    - line: 7
+      note: "Zweite Prüfung: `73 >= 75` ist **false**. Auch dieser Block wird übersprungen."
+    - line: 11
+      note: "Dritte Prüfung: `73 >= 60` ist **true**. Jetzt geht es in den Block."
+    - line: 13
+      set: { note: '"befriedigend"' }
+      note: "Die Zuweisung wird ausgeführt."
+    - line: 19
+      out: "Note: befriedigend\n"
+      note: "Nach dem ersten Treffer ist die ganze Kette erledigt: Der `else`-Block (Zeile 15–18) wird nicht mehr angeschaut. Weiter geht es hinter der Kette."
+
+typische_fehler:
+  type: bughunt
+  title: "Drei Logikfehler in if-Anweisungen finden"
+  prompt: "Dieses Programm lässt sich starten – macht aber an drei Stellen nicht, was gemeint ist. Finde die Zeilen."
+  code: |
+    int alter = 20;
+    bool hatTicket = true;
+    if (alter >= 18);
+    {
+        Console.WriteLine("Volljährig");
+    }
+    if (hatTicket = false)
+    {
+        Console.WriteLine("Bitte Ticket kaufen");
+    }
+    if (alter > 65)
+        Console.WriteLine("Seniorentarif");
+        Console.WriteLine("Rabatt: 20 %");
+  bugs:
+    - line: 3
+      explain: "Das Semikolon beendet die `if`-Anweisung sofort. Der Block darunter gehört nicht mehr dazu und wird **immer** ausgeführt."
+    - line: 7
+      explain: "`=` weist zu: `hatTicket` wird auf `false` gesetzt, und dieser Wert ist dann die Bedingung. Gemeint war `hatTicket == false` oder kürzer `!hatTicket`."
+    - line: 13
+      explain: "Ohne geschweifte Klammern gehört nur **eine** Anweisung zum `if`. Diese Zeile wird trotz Einrückung immer ausgeführt – auch mit 20 Jahren."
+  explain: "Der Compiler gibt bei den ersten beiden Stellen nur eine Warnung aus. Lies deshalb auch Warnungen – und setze immer geschweifte Klammern."
+
+switch_ausgabe:
+  type: predict
+  title: "Was gibt dieser switch aus?"
+  code: |
+    int tag = 6;
+    switch (tag)
+    {
+        case 1:
+            Console.WriteLine("Wochenstart");
+            break;
+        case 6:
+        case 7:
+            Console.WriteLine("Wochenende");
+            break;
+        default:
+            Console.WriteLine("Arbeitstag");
+            break;
+    }
+    Console.WriteLine("Fertig");
+  answer: |
+    Wochenende
+    Fertig
+  hint: "`case 6:` hat keine eigenen Anweisungen – es teilt sich den Block mit `case 7:`."
+  explain: "Die Marken `case 6:` und `case 7:` führen zum selben Block. Das `break` springt hinter den `switch`, `default` wird nicht ausgeführt. Die letzte Zeile steht außerhalb und läuft immer."
+
+testfaelle:
+  type: quiz
+  title: "Testfälle und Grenzwerte ableiten"
+  questions:
+    - q: "Ein Kinoprogramm prüft `if (alter >= 12)`. Welche drei Eingaben sind als **Grenzwerttests** am wertvollsten?"
+      options:
+        - "5, 30 und 60"
+        - "11, 12 und 13"
+        - "0, 50 und 100"
+      correct: 1
+      explain: "Die Grenze selbst und die Werte direkt daneben decken auf, ob versehentlich `>` statt `>=` geschrieben wurde."
+    - q: "Eine `else if`-Kette hat einen `if`-Block, zwei `else if`-Blöcke und einen `else`-Block. Wie viele Testfälle brauchst du **mindestens**, damit jeder Block einmal durchlaufen wird?"
+      options:
+        - "1"
+        - "2"
+        - "4"
+        - "8"
+      correct: 2
+      explain: "Vier Blöcke – vier Pfade. Für jeden Pfad braucht es mindestens eine Eingabe, die genau dort landet. Grenzwerte kommen noch hinzu."
+    - q: "Wann trägst du die **erwartete Ausgabe** in die Testtabelle ein?"
+      options:
+        - "Nach dem Testlauf – dann weiß man, was herauskommt"
+        - "Vor dem Testlauf – abgeleitet aus Anforderung oder Pseudocode"
+        - "Gar nicht, die tatsächliche Ausgabe genügt"
+      correct: 1
+      explain: "Nur wenn die Erwartung vorher feststeht, kann der Test einen Fehler überhaupt aufdecken."
+
+abschlussquiz:
+  type: quiz
+  title: Kapitel 7 im Überblick
+  questions:
+    - q: "Welchen Datentyp muss die Bedingung in `if ( … )` haben?"
+      options:
+        - "`int` – 0 bedeutet falsch, alles andere wahr"
+        - "`bool`"
+        - "`string` mit dem Inhalt \"true\" oder \"false\""
+      correct: 1
+      explain: "C# akzeptiert ausschließlich Wahrheitswerte. Zahlen als Bedingung sind ein Compilerfehler."
+    - q: "Was wird ausgegeben?"
+      code: |
+        int punkte = 95;
+        if (punkte >= 60)
+        {
+            Console.WriteLine("befriedigend");
+        }
+        else if (punkte >= 90)
+        {
+            Console.WriteLine("sehr gut");
+        }
+      options:
+        - "sehr gut"
+        - "befriedigend und sehr gut"
+        - "befriedigend"
+        - "nichts"
+      correct: 2
+      explain: "Die erste zutreffende Bedingung gewinnt, der Rest der Kette wird übersprungen. Die Bedingungen stehen in der falschen Reihenfolge."
+    - q: "Was bewirkt `break;` in einem `switch`?"
+      options:
+        - "Es beendet das gesamte Programm"
+        - "Es beendet den aktuellen Fall und springt hinter den switch-Block"
+        - "Es springt zurück zum Anfang des switch"
+      correct: 1
+      explain: "Nach `break` geht es mit der ersten Anweisung hinter der schließenden Klammer des `switch` weiter."
+    - q: "Wann wird der `default`-Zweig ausgeführt?"
+      options:
+        - "Immer, zusätzlich zum passenden case"
+        - "Immer als Erstes"
+        - "Nur wenn kein case zum Wert passt"
+      correct: 2
+      explain: "`default` ist das Auffangnetz – vergleichbar mit dem `else` am Ende einer `else if`-Kette."
+    - q: "Welche Aussagen stimmen?"
+      options:
+        - "Jedes `switch` lässt sich auch als `else if`-Kette schreiben"
+        - "Ein Semikolon direkt nach `if (x > 0)` ist harmlos"
+        - "Ohne geschweifte Klammern gehört nur die nächste Anweisung zum `if`"
+        - "In C# läuft ein `case` ohne `break` still in den nächsten weiter"
+      correct: [0, 2]
+      explain: "Das Semikolon beendet das `if` sofort, und stilles Durchfallen verbietet der C#-Compiler."

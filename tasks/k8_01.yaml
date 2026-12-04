@@ -1,0 +1,35 @@
+title: Zählen mit for
+difficulty: 1
+question: |
+  Schreibe ein Konsolenprogramm mit drei `for`-Schleifen:
+
+  1. Gib die Zahlen von **1 bis 10** aus – jede in einer eigenen Zeile.
+  2. Gib die Zahlen von **10 bis 1** rückwärts in **einer** Zeile aus, getrennt durch Leerzeichen. Schließe die Zeile danach mit `Console.WriteLine();` ab – ohne Text in den Klammern gibt das nur den Zeilenumbruch aus.
+  3. Gib alle **geraden** Zahlen von 2 bis 20 aus.
+
+  Prüfe vor dem Start im Kopf: Was ist jeweils der erste, was der letzte ausgegebene Wert?
+tip: |
+  Rückwärts zählen: Startwert 10, Bedingung `i >= 1`, Schritt `i--`. Für die geraden Zahlen kannst du die Schrittweite ändern (`i += 2`) – oder mit `i % 2 == 0` prüfen.
+solution: |
+  ```csharp
+  // 1. Vorwärts
+  for (int i = 1; i <= 10; i++)
+  {
+      Console.WriteLine(i);
+  }
+
+  // 2. Rückwärts in einer Zeile
+  for (int i = 10; i >= 1; i--)
+  {
+      Console.Write(i + " ");
+  }
+  Console.WriteLine();
+
+  // 3. Gerade Zahlen
+  for (int i = 2; i <= 20; i += 2)
+  {
+      Console.WriteLine(i);
+  }
+  ```
+
+  Jede Schleife hat ihr eigenes `i` – die Zählvariable existiert nur innerhalb „ihrer" Schleife.

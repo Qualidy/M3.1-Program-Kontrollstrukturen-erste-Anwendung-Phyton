@@ -1,0 +1,61 @@
+title: Fehlerprotokoll führen
+difficulty: 2
+question: |
+  Lege ein neues Konsolenprojekt `Fehlersuche` an, lösche den gesamten Inhalt von `Program.cs` und tippe das folgende Programm **genau so** ab (nicht kopieren und nicht vorab korrigieren – schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):
+
+  ```csharp
+  using System;
+
+  namespace Fehlersuche
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              string stadt = "Kassel"
+              int einwohner = "200000";
+              Console.WriteLine("Stadt: " + Stadt);
+              console.WriteLine("Einwohner: " + einwohner);
+              Console.WriteLine("Fertig")
+          }
+      }
+  ```
+
+  Behebe die Fehler nach dem **Vorgehen aus Abschnitt 3.4** – immer nur den obersten Fehler, dann neu erstellen. Führe dabei ein Protokoll:
+
+  | Nr. | Fehlercode | Meldung | Zeile | Ursache | Behebung |
+  |---|---|---|---|---|---|
+tip: |
+  Es sind sechs Fehler. Die Zahl der Meldungen in der Fehlerliste kann zwischendurch größer oder kleiner sein – lass dich davon nicht irritieren.
+solution: |
+  | Nr. | Fehlercode | Meldung | Zeile | Ursache | Behebung |
+  |---|---|---|---|---|---|
+  | 1 | CS1002 | ; erwartet | 9 | Semikolon fehlt | `string stadt = "Kassel";` |
+  | 2 | CS0029 | Typ „string" kann nicht implizit in „int" konvertiert werden | 10 | Text-Literal in `int`-Variable | `int einwohner = 200000;` |
+  | 3 | CS0103 | Der Name „Stadt" ist im aktuellen Kontext nicht vorhanden | 11 | Groß-/Kleinschreibung | `stadt` |
+  | 4 | CS0103 | Der Name „console" ist im aktuellen Kontext nicht vorhanden | 12 | Groß-/Kleinschreibung | `Console` |
+  | 5 | CS1002 | ; erwartet | 13 | Semikolon fehlt | `Console.WriteLine("Fertig");` |
+  | 6 | CS1513 | } erwartet | 16 | schließende Klammer des Namensraums fehlt | `}` am Ende ergänzen |
+
+  Korrigiertes Programm:
+
+  ```csharp
+  using System;
+
+  namespace Fehlersuche
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              string stadt = "Kassel";
+              int einwohner = 200000;
+              Console.WriteLine("Stadt: " + stadt);
+              Console.WriteLine("Einwohner: " + einwohner);
+              Console.WriteLine("Fertig");
+          }
+      }
+  }
+  ```
+
+  Die Reihenfolge und die genauen Zeilenangaben der Meldungen können bei dir leicht abweichen – entscheidend ist das Vorgehen.

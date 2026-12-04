@@ -1,0 +1,161 @@
+methodenkopf_cloze:
+  type: cloze
+  title: Methodenköpfe vervollständigen
+  prompt: Ergänze Rückgabetypen, Parametertyp und das fehlende Schlüsselwort.
+  code: |
+    static [[int]] Verdopple([[int]] zahl)
+    {
+        [[return]] zahl * 2;
+    }
+
+    static [[void]] Begruesse(string name)
+    {
+        Console.WriteLine("Hallo " + name + "!");
+    }
+
+    static [[bool]] IstVolljaehrig(int alter)
+    {
+        return alter >= 18;
+    }
+  explain: "`Verdopple` liefert eine ganze Zahl zurück, `Begruesse` gibt nur etwas aus (`void`), und ein Vergleich wie `alter >= 18` ergibt immer einen `bool`."
+
+aufruf_trace:
+  type: trace
+  title: Ein Methodenaufruf Schritt für Schritt
+  intro: Beobachte, wie beim Aufruf neue Variablen entstehen – und wieder verschwinden, sobald die Methode endet.
+  code: |
+    static void Main(string[] args)
+    {
+        int x = 4;
+        int ergebnis = Quadrat(x);
+        Console.WriteLine(ergebnis);
+    }
+
+    static int Quadrat(int zahl)
+    {
+        int produkt = zahl * zahl;
+        return produkt;
+    }
+  steps:
+    - line: 1
+      note: Jedes Programm beginnt in `Main` – egal, in welcher Reihenfolge die Methoden in der Datei stehen.
+    - line: 3
+      set: { x: "4" }
+    - line: 4
+      note: "Um `ergebnis` einen Wert zu geben, muss erst die rechte Seite ausgewertet werden: Aufruf von `Quadrat` mit dem Argument `x`. `Main` pausiert an dieser Stelle."
+    - line: 8
+      set: { "Quadrat › zahl": "4" }
+      note: "Sprung in die Methode. Der Parameter `zahl` ist eine neue, lokale Variable und erhält eine **Kopie** des Arguments: 4."
+    - line: 10
+      set: { "Quadrat › produkt": "16" }
+      note: "`produkt` ist ebenfalls lokal – `Main` kennt diese Variable nicht."
+    - line: 11
+      note: "`return produkt;` beendet die Methode und gibt den Wert 16 an die Aufrufstelle zurück."
+    - line: 4
+      set: { ergebnis: "16" }
+      del: ["Quadrat › zahl", "Quadrat › produkt"]
+      note: Zurück in `Main`. Der Aufruf `Quadrat(x)` steht jetzt für den Wert 16. Die lokalen Variablen der Methode existieren nicht mehr.
+    - line: 5
+      out: "16\n"
+      note: "`Main` läuft dort weiter, wo es unterbrochen wurde."
+
+ueberladung_sort:
+  type: sort
+  title: Gültige Überladung oder Compilerfehler?
+  prompt: "In der Klasse steht bereits `static int Addiere(int a, int b)`. Darf die folgende Methode zusätzlich in dieselbe Klasse?"
+  categories: [Gültige Überladung, Compilerfehler]
+  items:
+    - text: "`static int Addiere(int a, int b, int c)`"
+      cat: Gültige Überladung
+      explain: Andere Anzahl von Parametern – andere Signatur.
+    - text: "`static double Addiere(double a, double b)`"
+      cat: Gültige Überladung
+      explain: Andere Parametertypen – andere Signatur. Dass sich auch der Rückgabetyp unterscheidet, ist erlaubt, aber nicht entscheidend.
+    - text: "`static double Addiere(int a, int b)`"
+      cat: Compilerfehler
+      explain: Nur der Rückgabetyp ist anders. Er gehört nicht zur Signatur – die Methode gilt als bereits vorhanden.
+    - text: "`static int Addiere(int x, int y)`"
+      cat: Compilerfehler
+      explain: Nur die Parameternamen sind anders. Namen gehören nicht zur Signatur.
+    - text: "`static string Addiere(string a, string b)`"
+      cat: Gültige Überladung
+      explain: "Zwei `string`-Parameter statt zwei `int` – eine andere Signatur."
+    - text: "`static double Addiere(int a, double b)`"
+      cat: Gültige Überladung
+      explain: Der zweite Parametertyp unterscheidet sich – das genügt.
+  explain: "Entscheidend sind allein Name, Anzahl, Typen und Reihenfolge der Parameter."
+
+methoden_bughunt:
+  type: bughunt
+  title: Drei Fehler rund um Methoden
+  prompt: Der Compiler meldet drei Fehler. In welchen Zeilen stecken sie?
+  code: |
+    static void Main(string[] args)
+    {
+        int flaeche = BerechneFlaeche(4);
+        string text = BerechneFlaeche(4, 5);
+        Console.WriteLine(flaeche);
+    }
+
+    static int BerechneFlaeche(int laenge, int breite)
+    {
+        int flaeche = laenge * breite;
+        return;
+    }
+  bugs:
+    - line: 3
+      explain: "Falsche Anzahl von Argumenten: Die Methode erwartet zwei Werte (`laenge` und `breite`), übergeben wird nur einer."
+    - line: 4
+      explain: "Falscher Typ: Die Methode liefert einen `int`, der sich nicht ohne Weiteres in einer `string`-Variable speichern lässt."
+    - line: 11
+      explain: "Der Rückgabetyp ist `int`, also muss `return` einen Wert liefern – richtig wäre `return flaeche;`."
+  explain: Alle drei Fehler findet der Compiler schon beim Build – ein Vorteil der statischen Typisierung aus Kapitel 1.
+
+abschlussquiz:
+  type: quiz
+  title: Wochenrückblick
+  questions:
+    - q: "Kapitel 1: Was erzeugt der C#-Compiler beim Build?"
+      options:
+        - Zwischencode (IL), den die CLR beim Start in Maschinencode übersetzt
+        - Eine Textdatei mit Pseudocode
+        - Direkt Maschinencode, der ohne .NET läuft
+      correct: 0
+      explain: Quellcode → IL → Maschinencode. Der letzte Schritt passiert erst beim Ausführen durch den JIT-Compiler der CLR.
+    - q: "Kapitel 2/3: Welche Zeile gibt einen Text aus und beginnt danach eine neue Zeile?"
+      options:
+        - "`Console.Write(\"Hallo\");`"
+        - "`console.writeline(\"Hallo\");`"
+        - "`Console.WriteLine(\"Hallo\");`"
+        - "`Console.ReadLine(\"Hallo\");`"
+      correct: 2
+      explain: "`Write` bleibt in der Zeile, `ReadLine` liest ein – und C# unterscheidet Groß- und Kleinschreibung, daher ist `console.writeline` ein Fehler."
+    - q: "Kapitel 5: Der Benutzer tippt `abc` ein. Was passiert bei `int.TryParse(eingabe, out int zahl)`?"
+      options:
+        - Das Programm stürzt mit einer `FormatException` ab
+        - Die Methode liefert `false`, `zahl` hat den Wert 0
+        - "`zahl` enthält den Text `abc`"
+      correct: 1
+      explain: "`TryParse` wirft keine Ausnahme, sondern meldet über den Rückgabewert, ob die Umwandlung geklappt hat. `int.Parse` würde abstürzen."
+    - q: "Kapitel 6: Welchen Wert hat `7 / 2 + 7 % 2`?"
+      options:
+        - "4"
+        - "4.5"
+        - "3"
+        - "5"
+      correct: 0
+      explain: "Ganzzahl-Division: `7 / 2` ergibt 3. Der Rest `7 % 2` ist 1. Zusammen: 4."
+    - q: "Kapitel 8: Wie oft läuft der Rumpf von `for (int i = 1; i <= 5; i++)`?"
+      options:
+        - 4-mal
+        - 5-mal
+        - 6-mal
+      correct: 1
+      explain: "`i` nimmt die Werte 1, 2, 3, 4 und 5 an – fünf Durchläufe."
+    - q: "Kapitel 9: Was gehört zur Signatur einer Methode?"
+      options:
+        - Name und Rückgabetyp
+        - Name sowie Anzahl, Typen und Reihenfolge der Parameter
+        - Name und die Namen der Parameter
+      correct: 1
+      explain: Rückgabetyp und Parameternamen gehören nicht dazu – deshalb genügt ein anderer Rückgabetyp nicht für eine Überladung.

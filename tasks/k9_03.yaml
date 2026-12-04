@@ -1,0 +1,101 @@
+title: Aufräumen mit Methoden
+difficulty: 3
+question: |
+  Dieses Programm funktioniert, ist aber schwer zu lesen und enthält viel doppelten Code:
+
+  ```csharp
+  static void Main(string[] args)
+  {
+      int stunden;
+      bool ok1;
+      do
+      {
+          Console.Write("Arbeitsstunden (1-60): ");
+          ok1 = int.TryParse(Console.ReadLine(), out stunden) && stunden >= 1 && stunden <= 60;
+          if (!ok1)
+          {
+              Console.WriteLine("Ungültige Eingabe.");
+          }
+      } while (!ok1);
+
+      int lohn;
+      bool ok2;
+      do
+      {
+          Console.Write("Stundenlohn in Euro (13-100): ");
+          ok2 = int.TryParse(Console.ReadLine(), out lohn) && lohn >= 13 && lohn <= 100;
+          if (!ok2)
+          {
+              Console.WriteLine("Ungültige Eingabe.");
+          }
+      } while (!ok2);
+
+      int gesamt = stunden * lohn;
+      if (stunden > 40)
+      {
+          gesamt = gesamt + (stunden - 40) * lohn / 4;
+      }
+      Console.WriteLine("Wochenlohn: " + gesamt + " Euro");
+  }
+  ```
+
+  **Aufgabe:** Strukturiere das Programm nach dem EVA-Prinzip um.
+
+  1. Schreibe eine Methode `LiesGanzzahlImBereich(string frage, int min, int max)`, die beide Eingabeblöcke ersetzt.
+  2. Lagere die Berechnung in `BerechneWochenlohn(int stunden, int lohn)` aus.
+  3. Lagere die Ausgabe in eine `void`-Methode aus.
+  4. `Main` soll danach höchstens **fünf Anweisungen** enthalten.
+  5. Überprüfe mit drei Testfällen, dass sich das Verhalten **nicht geändert** hat (darunter der Grenzwert 40 und 41 Stunden).
+tip: |
+  Vergleiche die beiden Eingabeblöcke Zeile für Zeile: Alles, was sich unterscheidet (Frage, Untergrenze, Obergrenze), wird zum Parameter. Die Regel im Programm: Jede Stunde über 40 bringt 25 % Zuschlag.
+solution: |
+  ```csharp
+  static void Main(string[] args)
+  {
+      int stunden = LiesGanzzahlImBereich("Arbeitsstunden (1-60): ", 1, 60);
+      int lohn = LiesGanzzahlImBereich("Stundenlohn in Euro (13-100): ", 13, 100);
+      int gesamt = BerechneWochenlohn(stunden, lohn);
+      ZeigeWochenlohn(gesamt);
+  }
+
+  // Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde
+  static int LiesGanzzahlImBereich(string frage, int min, int max)
+  {
+      int zahl;
+      bool gueltig;
+      do
+      {
+          Console.Write(frage);
+          gueltig = int.TryParse(Console.ReadLine(), out zahl) && zahl >= min && zahl <= max;
+          if (!gueltig)
+          {
+              Console.WriteLine("Ungültige Eingabe.");
+          }
+      } while (!gueltig);
+      return zahl;
+  }
+
+  // Berechnet den Wochenlohn; Stunden über 40 erhalten 25 % Zuschlag
+  static int BerechneWochenlohn(int stunden, int lohn)
+  {
+      int gesamt = stunden * lohn;
+      if (stunden > 40)
+      {
+          gesamt = gesamt + (stunden - 40) * lohn / 4;
+      }
+      return gesamt;
+  }
+
+  static void ZeigeWochenlohn(int gesamt)
+  {
+      Console.WriteLine("Wochenlohn: " + gesamt + " Euro");
+  }
+  ```
+
+  | Stunden | Lohn | Erwartet | Begründung |
+  |---|---|---|---|
+  | 20 | 20 | 400 Euro | Normalfall ohne Zuschlag |
+  | 40 | 20 | 800 Euro | Grenzwert: noch kein Zuschlag |
+  | 41 | 20 | 825 Euro | 820 + 1 Überstunde × 20 / 4 = 5 Euro Zuschlag |
+
+  `BerechneWochenlohn` kommt ohne `Console` aus – du kannst sie direkt mit festen Werten prüfen, z. B. `Console.WriteLine(BerechneWochenlohn(41, 20));`.

@@ -1,0 +1,86 @@
+title: Messwerte auswerten
+difficulty: 3
+question: |
+  Gegeben ist ein Array mit Temperaturmesswerten einer Woche:
+
+  ```csharp
+  int[] temperaturen = { 18, 21, 25, 19, 30, 27, 16 };
+  ```
+
+  Schreibe ein Programm, das **ohne fertige Hilfsmethoden** (kein `Max()`, `Min()`, `Sum()`) Folgendes ermittelt und ausgibt:
+
+  1. die **höchste** und die **niedrigste** Temperatur
+  2. den **Tag** (1–7), an dem die höchste Temperatur gemessen wurde
+  3. die **Anzahl der Sommertage** (25 Grad oder mehr)
+  4. den **ersten** Tag, an dem es wärmer als 24 Grad war – danach soll nicht weitergesucht werden
+
+  Begründe für jede Teilaufgabe kurz, warum du `for` oder `foreach` gewählt hast.
+tip: |
+  Starte Maximum und Minimum mit dem **ersten** Element (`temperaturen[0]`), nicht mit 0. Sobald du die Position brauchst (Teil 2 und 4), ist `for` mit Index die bessere Wahl. Für Teil 4 hilft `break`.
+solution: |
+  ```csharp
+  int[] temperaturen = { 18, 21, 25, 19, 30, 27, 16 };
+
+  // 1 + 2: Maximum, Minimum und Tag des Maximums – Index nötig, daher for
+  int max = temperaturen[0];
+  int min = temperaturen[0];
+  int tagMax = 1;
+
+  for (int i = 1; i < temperaturen.Length; i++)
+  {
+      if (temperaturen[i] > max)
+      {
+          max = temperaturen[i];
+          tagMax = i + 1;         // Index 0 ist Tag 1
+      }
+      if (temperaturen[i] < min)
+      {
+          min = temperaturen[i];
+      }
+  }
+
+  Console.WriteLine("Höchste Temperatur: " + max + " Grad an Tag " + tagMax);
+  Console.WriteLine("Niedrigste Temperatur: " + min + " Grad");
+
+  // 3: Sommertage zählen – Position egal, daher foreach
+  int sommertage = 0;
+  foreach (int temperatur in temperaturen)
+  {
+      if (temperatur >= 25)
+      {
+          sommertage++;
+      }
+  }
+  Console.WriteLine("Sommertage: " + sommertage);
+
+  // 4: Erster Tag über 24 Grad – Suche mit break beenden
+  int ersterTag = 0;              // 0 bedeutet: nicht gefunden
+  for (int i = 0; i < temperaturen.Length; i++)
+  {
+      if (temperaturen[i] > 24)
+      {
+          ersterTag = i + 1;
+          break;
+      }
+  }
+
+  if (ersterTag > 0)
+  {
+      Console.WriteLine("Erster Tag über 24 Grad: Tag " + ersterTag);
+  }
+  else
+  {
+      Console.WriteLine("Kein Tag über 24 Grad.");
+  }
+  ```
+
+  Erwartete Ausgabe:
+
+  ```
+  Höchste Temperatur: 30 Grad an Tag 5
+  Niedrigste Temperatur: 16 Grad
+  Sommertage: 3
+  Erster Tag über 24 Grad: Tag 3
+  ```
+
+  Die erste Schleife darf bei `i = 1` beginnen, weil das Element 0 bereits als Startwert verwendet wird.

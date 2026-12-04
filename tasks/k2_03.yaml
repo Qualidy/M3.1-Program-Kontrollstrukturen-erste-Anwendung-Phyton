@@ -1,0 +1,58 @@
+title: Pseudocode übersetzen und testen
+difficulty: 3
+question: |
+  Gegeben ist dieser Pseudocode für einen einfachen Bestellrechner (Preise in ganzen Euro):
+
+  ```text
+  AUSGABE "Artikel: "
+  EINGABE artikel
+  AUSGABE "Stückzahl: "
+  EINGABE stueckzahl
+  AUSGABE "Einzelpreis in Euro: "
+  EINGABE einzelpreis
+  gesamt ← stueckzahl * einzelpreis
+  AUSGABE stueckzahl, " x ", artikel, " kosten ", gesamt, " Euro."
+  ```
+
+  1. Leite **vor dem Programmieren** eine Testfalltabelle mit mindestens **vier** Testfällen ab (Normalfall, Grenzfälle, eine Fehleingabe).
+  2. Übersetze den Pseudocode **Zeile für Zeile** in C#. Übernimm die Variablennamen.
+  3. Starte das Programm für jeden Testfall mit ++ctrl+f5++ und trage ein, ob es sich wie erwartet verhält. Was passiert bei der Fehleingabe? Notiere, welche Meldung in der Konsole erscheint.
+tip: |
+  `artikel` ist Text (`string`), `stueckzahl` und `einzelpreis` sind ganze Zahlen (`int`) – dort brauchst du `int.Parse`. Die letzte Pseudocode-Zeile wird am lesbarsten mit String-Interpolation. Was bei der Fehleingabe passiert, steht im Warnkasten von Abschnitt 2.5.
+solution: |
+  **Testfälle (Beispiel):**
+
+  | Nr. | Artikel | Stückzahl | Einzelpreis | Erwartete Ausgabe | Ergebnis |
+  |---|---|---|---|---|---|
+  | 1 | Maus | 3 | 15 | `3 x Maus kosten 45 Euro.` | ✓ |
+  | 2 | Kabel | 1 | 1 | `1 x Kabel kosten 1 Euro.` | ✓ |
+  | 3 | Monitor | 0 | 200 | `0 x Monitor kosten 0 Euro.` | ✓ (fachlich fragwürdig – sollte 0 erlaubt sein?) |
+  | 4 | Maus | drei | – | *im Pseudocode nicht geregelt* | Absturz mit `System.FormatException` |
+
+  **Programm:**
+
+  ```csharp
+  namespace Bestellrechner
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              Console.Write("Artikel: ");
+              string artikel = Console.ReadLine();
+
+              Console.Write("Stückzahl: ");
+              int stueckzahl = int.Parse(Console.ReadLine());
+
+              Console.Write("Einzelpreis in Euro: ");
+              int einzelpreis = int.Parse(Console.ReadLine());
+
+              int gesamt = stueckzahl * einzelpreis;
+
+              Console.WriteLine($"{stueckzahl} x {artikel} kosten {gesamt} Euro.");
+          }
+      }
+  }
+  ```
+
+  **Erkenntnis:** Testfall 4 deckt eine Lücke im Pseudocode auf. `int.Parse` kann den Text „drei" nicht umwandeln und das Programm bricht mit einer `FormatException` ab. Wie man das abfängt, ist Thema von Kapitel 5.

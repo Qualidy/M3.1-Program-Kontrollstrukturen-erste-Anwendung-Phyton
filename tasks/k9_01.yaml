@@ -1,0 +1,61 @@
+title: Erste eigene Methoden
+difficulty: 1
+question: |
+  Schreibe ein Konsolenprogramm mit drei Methoden und rufe jede in `Main` mindestens einmal auf:
+
+  1. `Begruesse(string name)` – gibt `Hallo <name>!` aus (kein Rückgabewert).
+  2. `BerechneRechteckFlaeche(int laenge, int breite)` – gibt die Fläche **zurück**.
+  3. `IstGerade(int zahl)` – gibt `true` zurück, wenn die Zahl gerade ist, sonst `false`.
+
+  Notiere für jede Methode: Welcher Rückgabetyp? Welche Parameter?
+tip: |
+  Gibt die Methode nur etwas aus → `void`. Liefert sie ein Ergebnis → Typ des Ergebnisses und `return`. Gerade Zahlen erkennst du mit dem Modulo-Operator aus Kapitel 6.
+solution: |
+  ```csharp
+  namespace ErsteMethoden
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              Begruesse("Ada");
+
+              int flaeche = BerechneRechteckFlaeche(4, 5);
+              Console.WriteLine("Fläche: " + flaeche);
+
+              Console.WriteLine("Ist 7 gerade? " + IstGerade(7));
+              Console.WriteLine("Ist 8 gerade? " + IstGerade(8));
+          }
+
+          static void Begruesse(string name)
+          {
+              Console.WriteLine("Hallo " + name + "!");
+          }
+
+          static int BerechneRechteckFlaeche(int laenge, int breite)
+          {
+              return laenge * breite;
+          }
+
+          static bool IstGerade(int zahl)
+          {
+              return zahl % 2 == 0;
+          }
+      }
+  }
+  ```
+
+  Ausgabe:
+
+  ```
+  Hallo Ada!
+  Fläche: 20
+  Ist 7 gerade? False
+  Ist 8 gerade? True
+  ```
+
+  | Methode | Rückgabetyp | Parameter |
+  |---|---|---|
+  | `Begruesse` | `void` | `string name` |
+  | `BerechneRechteckFlaeche` | `int` | `int laenge, int breite` |
+  | `IstGerade` | `bool` | `int zahl` |

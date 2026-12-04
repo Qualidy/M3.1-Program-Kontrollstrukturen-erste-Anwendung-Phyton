@@ -1,0 +1,47 @@
+title: Steckbrief
+difficulty: 1
+question: |
+  Lege in einem neuen Konsolenprojekt Variablen für einen Steckbrief an und gib sie aus:
+
+  - Vorname (Text)
+  - Alter in Jahren
+  - Körpergröße in Metern (z. B. 1,82)
+  - Anfangsbuchstabe des Wohnorts
+  - Hat einen Führerschein? (ja/nein)
+
+  Wähle für jede Information einen passenden Datentyp. Die Ausgabe soll so aussehen:
+
+  ```
+  Name: Ada
+  Alter: 36
+  Größe: 1,82 m
+  Wohnort beginnt mit: B
+  Führerschein: True
+  ```
+tip: |
+  Im Code schreibst du Kommazahlen mit **Punkt** (`1.82`). Auf einem deutschen Windows erscheint in der Ausgabe trotzdem ein Komma.
+solution: |
+  ```csharp
+  namespace Steckbrief
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              string vorname = "Ada";
+              int alter = 36;
+              double groesse = 1.82;
+              char wohnortBuchstabe = 'B';
+              bool hatFuehrerschein = true;
+
+              Console.WriteLine("Name: " + vorname);
+              Console.WriteLine("Alter: " + alter);
+              Console.WriteLine("Größe: " + groesse + " m");
+              Console.WriteLine("Wohnort beginnt mit: " + wohnortBuchstabe);
+              Console.WriteLine("Führerschein: " + hatFuehrerschein);
+          }
+      }
+  }
+  ```
+
+  `bool`-Werte werden als `True` bzw. `False` ausgegeben – mit großem Anfangsbuchstaben.

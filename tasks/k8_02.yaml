@@ -1,0 +1,64 @@
+title: Summe bis zur Null
+difficulty: 2
+question: |
+  Schreibe ein Programm, das den Benutzer **immer wieder** nach einer ganzen Zahl fragt und alle Eingaben aufsummiert. Die Eingabe **0** beendet das Programm.
+
+  Am Ende werden ausgegeben:
+
+  - die **Summe** aller Zahlen
+  - die **Anzahl** der eingegebenen Zahlen (ohne die abschließende 0)
+  - der **Durchschnitt** – aber nur, wenn mindestens eine Zahl eingegeben wurde
+
+  **Zusatz:** Ungültige Eingaben (z. B. `abc`) sollen das Programm nicht abstürzen lassen, sondern mit einem Hinweis übersprungen werden.
+
+  Leite vor dem Programmieren **drei Testfälle** ab (Eingaben und erwartete Ausgabe).
+tip: |
+  Die Eingabe muss mindestens einmal erfolgen – welche Schleife passt? Für den Durchschnitt brauchst du eine Kommazahl: `(double)summe / anzahl`. Für den Zusatz hilft `continue`.
+solution: |
+  ```csharp
+  int summe = 0;
+  int anzahl = 0;
+  int zahl;
+
+  do
+  {
+      Console.Write("Zahl (0 = Ende): ");
+      if (!int.TryParse(Console.ReadLine(), out zahl))
+      {
+          Console.WriteLine("Das war keine ganze Zahl.");
+          zahl = -1;      // irgendein Wert ungleich 0, damit die Schleife weiterläuft
+          continue;
+      }
+
+      if (zahl != 0)
+      {
+          summe += zahl;
+          anzahl++;
+      }
+  } while (zahl != 0);
+
+  Console.WriteLine("Summe: " + summe);
+  Console.WriteLine("Anzahl: " + anzahl);
+
+  if (anzahl > 0)
+  {
+      double durchschnitt = (double)summe / anzahl;
+      Console.WriteLine("Durchschnitt: " + durchschnitt);
+  }
+  else
+  {
+      Console.WriteLine("Es wurden keine Zahlen eingegeben.");
+  }
+  ```
+
+  Bei `continue` in einer `do-while`-Schleife springt das Programm zur **Bedingung** am Ende. `TryParse` setzt `zahl` bei einer ungültigen Eingabe auf 0 – deshalb wird hier bewusst ein anderer Wert zugewiesen, sonst würde die Schleife enden.
+
+  Mögliche Testfälle:
+
+  | Eingaben | Erwartete Ausgabe |
+  |---|---|
+  | 5, 10, 15, 0 | Summe 30, Anzahl 3, Durchschnitt 10 |
+  | 0 | Summe 0, Anzahl 0, „Es wurden keine Zahlen eingegeben." |
+  | 3, abc, 4, 0 | Hinweis bei `abc`, Summe 7, Anzahl 2, Durchschnitt 3,5 |
+
+  Auf einem deutschen Windows erscheint der Durchschnitt mit **Komma** (`3,5`).

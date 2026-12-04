@@ -1,0 +1,238 @@
+titel: Renovierungsrechner
+dauer: ca. 2,75 Stunden
+intro: |
+  Ein Malerbetrieb möchte am Telefon schnell sagen können, was das Streichen eines Raums kostet. Du entwickelst dafür ein Konsolenprogramm: Es fragt die Maße des Raums und den Preis pro Quadratmeter ab und gibt Wandfläche und Kosten aus.
+
+  Du gehst dabei genau den Weg aus diesem Kapitel: **erst Pseudocode, dann Testfälle, dann C#**. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, Testprotokoll und ein laufendes Programm vor. Alle Maße sind **ganze Meter**, alle Preise **ganze Euro**.
+etappen:
+  - title: Planen mit EVA und Pseudocode
+    dauer: 30 min
+    question: |
+      Noch **kein** Visual Studio – nur Papier oder ein Textdokument.
+
+      1. Beantworte die drei EVA-Fragen in je einem Satz: Was wird eingegeben? Was wird berechnet? Was wird ausgegeben?
+      2. Das Programm soll abfragen: **Name des Raums**, **Länge**, **Breite**, **Höhe** und **Preis pro m²**.
+      3. Berechnet wird in drei Schritten: der **Umfang** des Raums (`2 * (laenge + breite)`), daraus die **Wandfläche** aller vier Wände (Umfang mal Höhe – ohne Decke; Fenster und Türen ignorieren wir) und daraus die **Kosten** (Wandfläche mal Preis pro m²).
+      4. Schreibe den vollständigen Ablauf als **Pseudocode** nach den Regeln aus Abschnitt 2.1.
+
+      **Fertig, wenn:** dein Pseudocode jede Eingabe, jede Berechnung und jede Ausgabe als eigene Zeile enthält – und kein einziges C#-Wort.
+    tip: |
+      Warum Umfang mal Höhe? Zwei Wände sind `laenge * hoehe` groß, zwei `breite * hoehe` – zusammen `2 * (laenge + breite) * hoehe`. Als Vorlage für Aufbau und Schreibweise dient der Pseudocode in Abschnitt 2.2.
+    solution: |
+      **EVA:** Eingegeben werden Raumname, Länge, Breite, Höhe und Preis pro m². Berechnet werden Wandfläche und Kosten. Ausgegeben werden Raumname, Wandfläche und Kosten.
+
+      ```text
+      AUSGABE "Für welchen Raum? "
+      EINGABE raum
+      AUSGABE "Länge in m: "
+      EINGABE laenge
+      AUSGABE "Breite in m: "
+      EINGABE breite
+      AUSGABE "Höhe in m: "
+      EINGABE hoehe
+      AUSGABE "Preis pro m² in Euro: "
+      EINGABE preisProQm
+      umfang ← 2 * (laenge + breite)
+      wandflaeche ← umfang * hoehe
+      kosten ← wandflaeche * preisProQm
+      AUSGABE "Raum: ", raum
+      AUSGABE "Wandfläche: ", wandflaeche, " m²"
+      AUSGABE "Kosten: ", kosten, " Euro"
+      ```
+  - title: Testfälle ableiten
+    dauer: 20 min
+    question: |
+      Leite aus deinem Pseudocode Testfälle ab – **bevor** du programmierst.
+
+      1. Lege eine Tabelle an: Nr., Raum, Länge, Breite, Höhe, Preis, **erwartete Wandfläche**, **erwartete Kosten**, Warum dieser Test?, tatsächliches Ergebnis (bleibt noch leer).
+      2. Trage mindestens **fünf Testfälle** ein: einen Normalfall, den kleinsten sinnvollen Raum, zwei Grenzfälle (z. B. Höhe 0, Preis 0) und eine Fehleingabe (Text statt Zahl).
+      3. Rechne die erwarteten Werte **von Hand** aus.
+
+      **Fertig, wenn:** fünf Testfälle mit handgerechneten Erwartungswerten in der Tabelle stehen.
+    tip: |
+      Wähle für den Normalfall Zahlen, die du gut im Kopf rechnen kannst. Bei der Fehleingabe darfst du als Erwartung schreiben: „im Pseudocode nicht geregelt".
+    solution: |
+      | Nr. | Raum | Länge | Breite | Höhe | Preis | Wandfläche | Kosten | Warum? |
+      |---|---|---|---|---|---|---|---|---|
+      | 1 | Wohnzimmer | 5 | 4 | 3 | 6 | 54 m² | 324 Euro | Normalfall |
+      | 2 | Kammer | 1 | 1 | 1 | 1 | 4 m² | 4 Euro | kleinster sinnvoller Raum |
+      | 3 | Keller | 4 | 3 | 0 | 6 | 0 m² | 0 Euro | Grenzfall: Höhe 0 |
+      | 4 | Flur | 4 | 3 | 2 | 0 | 28 m² | 0 Euro | Grenzfall: Preis 0 |
+      | 5 | Bad | abc | – | – | – | *nicht geregelt* | *nicht geregelt* | Fehleingabe |
+
+      Rechnung zu Test 1: Umfang 2 · (5 + 4) = 18, Wandfläche 18 · 3 = 54, Kosten 54 · 6 = 324.
+  - title: Projekt anlegen und Eingaben programmieren
+    dauer: 35 min
+    question: |
+      Jetzt in Visual Studio.
+
+      1. Lege ein neues Projekt **Konsolen-App (C#)** mit dem Namen `Renovierungsrechner` an. Setze das Häkchen bei **„Keine Anweisungen der obersten Ebene verwenden"**.
+      2. Starte das unveränderte Projekt einmal mit ++ctrl+f5++, um zu prüfen, dass alles funktioniert.
+      3. Ersetze die Zeile mit `Hello, World!` durch eine Überschrift, z. B. `=== Renovierungsrechner ===`.
+      4. Übersetze den **Eingabeteil** deines Pseudocodes Zeile für Zeile in C#: Raumname als `string`, die vier Zahlen als `int`.
+      5. Gib zur Kontrolle vorläufig alle fünf eingelesenen Werte wieder aus.
+
+      **Fertig, wenn:** das Programm alle fünf Fragen stellt und die eingegebenen Werte unverändert wieder anzeigt.
+    tip: |
+      Starte nach **jeder** neuen Frage einmal das Programm – so findest du Tippfehler sofort. Die grüne Wellenlinie unter `Console.ReadLine()` ist nur eine Warnung.
+    solution: |
+      Stand nach dieser Etappe (Inhalt von `Main`):
+
+      ```csharp
+      Console.WriteLine("=== Renovierungsrechner ===");
+      Console.Write("Für welchen Raum? ");
+      string raum = Console.ReadLine();
+      Console.Write("Länge in m: ");
+      int laenge = int.Parse(Console.ReadLine());
+      Console.Write("Breite in m: ");
+      int breite = int.Parse(Console.ReadLine());
+      Console.Write("Höhe in m: ");
+      int hoehe = int.Parse(Console.ReadLine());
+      Console.Write("Preis pro m² in Euro: ");
+      int preisProQm = int.Parse(Console.ReadLine());
+
+      // Kontrollausgabe – wird in Etappe 4 ersetzt
+      Console.WriteLine($"{raum}: {laenge} x {breite} x {hoehe} m, {preisProQm} Euro pro m²");
+      ```
+  - title: Verarbeitung und Ausgabe
+    dauer: 35 min
+    question: |
+      1. Entferne die Kontrollausgabe aus Etappe 3.
+      2. Übersetze die drei **Berechnungszeilen** deines Pseudocodes (Umfang, Wandfläche, Kosten) in C#. Lege für jedes Zwischenergebnis eine eigene `int`-Variable an.
+      3. Gib nach einer Leerzeile das Ergebnis in drei Zeilen aus: Raum, Wandfläche, Kosten. Verwende **String-Interpolation**.
+      4. Vergleiche dein Programm Zeile für Zeile mit dem Pseudocode: Stimmen Reihenfolge und Namen überein?
+
+      **Fertig, wenn:** das Programm für Wohnzimmer, 5, 4, 3 und 6 die Wandfläche 54 m² und Kosten von 324 Euro ausgibt.
+    tip: |
+      Leerzeile und Klammern in Berechnungen: siehe Abschnitte 2.4 und 2.2. Starte nach jeder neuen Zeile einmal das Programm.
+    solution: |
+      Vollständiges Programm:
+
+      ```csharp
+      namespace Renovierungsrechner
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  // Eingabe
+                  Console.WriteLine("=== Renovierungsrechner ===");
+                  Console.Write("Für welchen Raum? ");
+                  string raum = Console.ReadLine();
+                  Console.Write("Länge in m: ");
+                  int laenge = int.Parse(Console.ReadLine());
+                  Console.Write("Breite in m: ");
+                  int breite = int.Parse(Console.ReadLine());
+                  Console.Write("Höhe in m: ");
+                  int hoehe = int.Parse(Console.ReadLine());
+                  Console.Write("Preis pro m² in Euro: ");
+                  int preisProQm = int.Parse(Console.ReadLine());
+
+                  // Verarbeitung
+                  int umfang = 2 * (laenge + breite);
+                  int wandflaeche = umfang * hoehe;
+                  int kosten = wandflaeche * preisProQm;
+
+                  // Ausgabe
+                  Console.WriteLine();
+                  Console.WriteLine($"Raum: {raum}");
+                  Console.WriteLine($"Wandfläche: {wandflaeche} m²");
+                  Console.WriteLine($"Kosten: {kosten} Euro");
+              }
+          }
+      }
+      ```
+  - title: Testen und selbst gegenlesen
+    dauer: 30 min
+    question: |
+      1. Führe **alle** Testfälle aus Etappe 2 durch und trage das tatsächliche Ergebnis in die Tabelle ein.
+      2. Weicht etwas ab? Entscheide: Liegt der Fehler im **Programm** oder in deiner **Handrechnung**? Korrigiere und teste **erneut**.
+      3. Führe den Fehleingabe-Test durch (Start mit ++ctrl+f5++, die Meldung erscheint in der Konsole). Notiere, was genau passiert und welches Wort in der Meldung auf die Ursache hinweist.
+      4. Lege Pseudocode und C#-Code nebeneinander und hake ab: Findest du **jede** Pseudocode-Zeile im Code wieder – in derselben Reihenfolge? Heißen die Variablen in beiden Fassungen gleich, und sind die Namen sprechend?
+
+      **Fertig, wenn:** das Testprotokoll vollständig ausgefüllt ist und jede Pseudocode-Zeile im Code abgehakt ist.
+    tip: |
+      Das Programm soll bei der Fehleingabe heute noch abstürzen – das ist kein Fehler deiner Lösung, sondern eine Lücke im Ablauf. Wie man sie schließt, lernst du in Kapitel 5.
+    solution: |
+      Die Testfälle 1–4 liefern genau die erwarteten Werte aus Etappe 2 (54/324, 4/4, 0/0, 28/0).
+
+      Bei Testfall 5 bricht das Programm bei der Eingabe `abc` mit einer **`FormatException`** ab: `int.Parse` kann den Text nicht in eine Zahl umwandeln. Dasselbe passiert bei `3,5` – das Programm erwartet ganze Zahlen. Das ist ein **Laufzeitfehler**: Der Build war fehlerfrei, das Problem tritt erst während der Ausführung auf.
+
+      Ins Protokoll gehört: „Fehleingabe führt zum Abbruch – im Pseudocode nicht geregelt, offener Punkt."
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis anhand dieser Checkliste:
+
+      - Der Pseudocode enthält kein einziges C#-Wort.
+      - Jede Pseudocode-Zeile hat genau eine passende C#-Zeile.
+      - Das Programm lässt sich ohne Fehler erstellen und mit ++ctrl+f5++ starten.
+      - Alle Testfälle sind durchgeführt, die Ergebnisse stehen im Protokoll.
+      - Der offene Punkt „Fehleingabe" ist im Protokoll festgehalten.
+
+      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Was war schwierig? Welcher Fehler ist dir unterwegs passiert, und wie hast du ihn gefunden?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion unter dem Testprotokoll steht.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Wenn ein Punkt der Checkliste nicht erfüllt ist: zurück in die passende Etappe, korrigieren und die betroffenen Testfälle **erneut** durchführen. Eine gute Reflexion nennt einen konkreten Fehler („Semikolon vergessen, in der Fehlerliste gefunden") statt allgemeiner Aussagen.
+  - title: Decke mitstreichen
+    dauer: 20 min
+    bonus: true
+    question: |
+      Der Malerbetrieb möchte auch die Decke anbieten.
+
+      1. Ergänze **zuerst den Pseudocode**: Deckenfläche und Gesamtfläche (Wände + Decke).
+      2. Ergänze zwei Testfälle mit handgerechneten Werten.
+      3. Setze die Änderung in C# um: Die Ausgabe zeigt jetzt Wandfläche, Deckenfläche, Gesamtfläche und Kosten für die Gesamtfläche.
+
+      **Fertig, wenn:** das Programm für Wohnzimmer, 5, 4, 3 und 6 eine Gesamtfläche von 74 m² und Kosten von 444 Euro ausgibt.
+    solution: |
+      Geänderte Verarbeitung und Ausgabe:
+
+      ```csharp
+      int umfang = 2 * (laenge + breite);
+      int wandflaeche = umfang * hoehe;
+      int deckenflaeche = laenge * breite;
+      int gesamtflaeche = wandflaeche + deckenflaeche;
+      int kosten = gesamtflaeche * preisProQm;
+
+      Console.WriteLine();
+      Console.WriteLine($"Raum: {raum}");
+      Console.WriteLine($"Wandfläche: {wandflaeche} m²");
+      Console.WriteLine($"Deckenfläche: {deckenflaeche} m²");
+      Console.WriteLine($"Gesamtfläche: {gesamtflaeche} m²");
+      Console.WriteLine($"Kosten: {kosten} Euro");
+      ```
+
+      Rechnung: Wände 54 m², Decke 5 · 4 = 20 m², gesamt 74 m², Kosten 74 · 6 = 444 Euro.
+  - title: Ein Angebot wie vom Profi
+    dauer: 20 min
+    bonus: true
+    question: |
+      Gestalte die Ausgabe als kleines Angebot:
+
+      1. Frage zu Beginn zusätzlich den **Namen des Kunden** ab.
+      2. Gib das Ergebnis mit einer Überschrift, Trennlinien aus Bindestrichen und einer Anrede aus, z. B. „Angebot für Frau Demir".
+      3. Ergänze eine Zeile mit den Kosten **pro Wand** für den Fall, dass alle vier Wände gleich teuer wären (Kosten geteilt durch 4, in C# mit `/`). Teste auch mit Werten, bei denen die Kosten 30 Euro betragen – was fällt dir auf, wenn die Kosten nicht durch 4 teilbar sind? Notiere deine Beobachtung.
+
+      **Fertig, wenn:** das Angebot sauber formatiert ist und deine Beobachtung zu Schritt 3 im Protokoll steht.
+    solution: |
+      ```csharp
+      Console.Write("Name des Kunden: ");
+      string kunde = Console.ReadLine();
+      // … Eingaben und Berechnungen wie bisher …
+
+      Console.WriteLine();
+      Console.WriteLine("------------------------------");
+      Console.WriteLine($"Angebot für {kunde}");
+      Console.WriteLine("------------------------------");
+      Console.WriteLine($"Raum: {raum}");
+      Console.WriteLine($"Wandfläche: {wandflaeche} m²");
+      Console.WriteLine($"Kosten: {kosten} Euro");
+      Console.WriteLine($"Pro Wand: {kosten / 4} Euro");
+      Console.WriteLine("------------------------------");
+      ```
+
+      Beobachtung: Bei Kosten von 30 Euro zeigt das Programm 7 Euro pro Wand statt 7,50 – beim Teilen zweier ganzer Zahlen fallen die Nachkommastellen weg. Warum das so ist, klärt Kapitel 6.

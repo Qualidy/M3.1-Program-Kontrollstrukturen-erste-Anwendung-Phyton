@@ -1,0 +1,92 @@
+site_name: "M3.2 Program: C# Einführung"
+
+nav:
+  - Übersicht: index.md
+  - "Kapitel 1 – Programmiersprachen und C#": content/kapitel1.md
+  - "Kapitel 2 – Vom Pseudocode zum ersten Programm": content/kapitel2.md
+  - "Kapitel 3 – Grundgerüst und Syntax": content/kapitel3.md
+  - "Kapitel 4 – Variablen und Datentypen": content/kapitel4.md
+  - "Kapitel 5 – Konvertierungen und Null-Werte": content/kapitel5.md
+  - "Kapitel 6 – Operatoren": content/kapitel6.md
+  - "Kapitel 7 – Verzweigungen": content/kapitel7.md
+  - "Kapitel 8 – Schleifen": content/kapitel8.md
+  - "Kapitel 9 – Methoden": content/kapitel9.md
+
+theme:
+  name: material
+  palette:
+    scheme: default
+    primary: black
+    accent: orange
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font:
+    text: DM Sans
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.tracking
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.prune
+    - toc.follow
+    - toc.integrate
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - pymdownx.keys
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/theme.css
+  - stylesheets/grid.css
+  - stylesheets/logo.css
+  - stylesheets/video_admonition.css
+  - stylesheets/mermaid.css
+  - stylesheets/interactive.css
+
+extra_javascript:
+  - javascripts/interactive.js
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - macros
+
+extra:
+  social:
+    - icon: fontawesome/brands/linkedin
+      link: https://de.linkedin.com/company/qualidy
+    - icon: fontawesome/solid/globe
+      link: https://qualidy.de
+
+watch:
+  - tasks
+  - interactive
+  - main.py
+
+copyright: Copyright &copy; 2026 Qualidy GmbH

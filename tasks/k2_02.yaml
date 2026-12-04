@@ -1,0 +1,37 @@
+title: Begrüßungsprogramm in Visual Studio
+difficulty: 2
+question: |
+  Lege in Visual Studio ein neues Konsolenprojekt `Begruessung` an (Häkchen „Keine Anweisungen der obersten Ebene verwenden" setzen).
+
+  Das Programm soll:
+
+  1. nach dem **Vornamen** fragen und ihn einlesen,
+  2. nach dem **Wohnort** fragen und ihn einlesen,
+  3. ausgeben: `Hallo <Vorname> aus <Wohnort>, willkommen im C#-Kurs!`
+
+  Die Fragen sollen so ausgegeben werden, dass der Benutzer **in derselben Zeile** antwortet. Verwende für die Ausgabe **String-Interpolation**.
+
+  Starte das Programm mit ++ctrl+f5++ und teste es mit zwei verschiedenen Eingaben.
+tip: |
+  `Console.Write` für die Fragen, `Console.ReadLine()` zum Einlesen (Abschnitt 2.5 zeigt beides am Beispiel `name`). Die Variablen sind vom Typ `string`. Vor dem Anführungszeichen der Ausgabe steht ein `$`.
+solution: |
+  ```csharp
+  namespace Begruessung
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              Console.Write("Wie heißt du mit Vornamen? ");
+              string vorname = Console.ReadLine();
+
+              Console.Write("Wo wohnst du? ");
+              string wohnort = Console.ReadLine();
+
+              Console.WriteLine($"Hallo {vorname} aus {wohnort}, willkommen im C#-Kurs!");
+          }
+      }
+  }
+  ```
+
+  Die grüne Wellenlinie unter `Console.ReadLine()` ist eine Warnung und darf vorerst ignoriert werden (siehe Kapitel 5).

@@ -1,0 +1,398 @@
+titel: Der Zahlen-Werkzeugkasten
+dauer: ca. 3 Stunden
+intro: |
+  Eine Grundschullehrerin wünscht sich ein kleines Konsolenprogramm für den Matheunterricht: Es zeigt ein Menü, führt die gewählte Aktion aus und läuft so lange, bis sie es ausdrücklich beendet. Du baust das Programm Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+
+  So soll das Menü aussehen:
+
+  ```text
+  === Zahlen-Werkzeugkasten ===
+  1 - Einmaleins-Reihe anzeigen
+  2 - Summe von 1 bis n berechnen
+  3 - Countdown
+  0 - Beenden
+  Deine Wahl:
+  ```
+
+  | Menüpunkt | Anforderung |
+  |---|---|
+  | **1 Einmaleins-Reihe** | fragt nach einer Zahl von 1 bis 10 und gibt die Reihe aus (`1 x 7 = 7` bis `10 x 7 = 70`) |
+  | **2 Summe** | fragt nach `n` (mindestens 1) und gibt die Summe `1 + 2 + … + n` aus |
+  | **3 Countdown** | fragt nach einem Startwert (1 bis 20), zählt bis 1 herunter und gibt am Ende `Los!` aus |
+  | **0 Beenden** | verabschiedet sich und beendet das Programm |
+  | **Immer** | Das Menü erscheint nach jeder Aktion erneut. Jede Zahleneingabe wird abgesichert: Bei ungültiger Eingabe wird erneut gefragt. Eine unbekannte Menüauswahl führt zu einem Hinweis. |
+etappen:
+  - title: Ablauf planen und Testfälle ableiten
+    dauer: 40 min
+    question: |
+      Noch kein Visual Studio – erst der Plan.
+
+      1. Schreibe **Pseudocode** für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis `0`. Schleifen notierst du im Pseudocode als `SOLANGE bedingung … ENDE SOLANGE` (Prüfung am Anfang) oder `WIEDERHOLE … SOLANGE bedingung` (Prüfung am Ende), eine Auswahl aus festen Werten als `FALLS wahl` mit einer Zeile je Wert.
+      2. Lege für jede der folgenden Stellen die **Schleifenart** fest und begründe sie in einem Satz: (a) Menü wiederholen, (b) Eingabe so lange erfragen, bis sie gültig ist, (c) Einmaleins-Reihe, (d) Summe, (e) Countdown.
+      3. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Eingaben · Erwartetes Ergebnis · Art · Tatsächlich · OK?** an und trage mindestens **8 Testfälle** ein: Normalfälle, Grenzwerte (1, 10, 20) und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.
+
+      **Fertig, wenn:** dein Pseudocode das Beenden mit `0` enthält und die Tabelle für jeden Menüpunkt mindestens einen Normalfall und eine Fehleingabe hat.
+    tip: |
+      Frage dich bei jeder Schleife: Steht die Anzahl der Durchläufe vorher fest (→ `for`)? Muss der Rumpf mindestens einmal laufen (→ `do-while`)? Oder wird erst geprüft und dann vielleicht gar nichts getan (→ `while`)?
+    solution: |
+      **Pseudocode der Menüschleife:**
+
+      ```text
+      WIEDERHOLE
+          Menü ausgeben
+          wahl einlesen
+          FALLS wahl
+              1: Einmaleins-Reihe
+              2: Summe
+              3: Countdown
+              0: Verabschiedung
+              sonst: Hinweis "Ungültige Auswahl"
+      SOLANGE wahl ungleich 0
+      ```
+
+      **Schleifenarten:** (a) `do-while` – das Menü muss mindestens einmal erscheinen · (b) `do-while` – erst fragen, dann prüfen · (c) `for` – genau 10 Durchläufe · (d) `for` – genau n Durchläufe · (e) `while` oder `for` rückwärts – beides ist vertretbar.
+
+      **Testfälle:**
+
+      | Nr. | Eingaben | Erwartetes Ergebnis | Art |
+      |---|---|---|---|
+      | 1 | `1`, `7` | Reihe von `1 x 7 = 7` bis `10 x 7 = 70`, Menü erscheint erneut | Normalfall |
+      | 2 | `1`, `10` | Letzte Zeile `10 x 10 = 100` | Grenzwert |
+      | 3 | `1`, `11`, `abc`, `3` | Zweimal Hinweis, dann 3er-Reihe | Fehleingabe |
+      | 4 | `2`, `1` | Summe 1 | Grenzwert |
+      | 5 | `2`, `100` | Summe 5050 | Normalfall |
+      | 6 | `3`, `3` | `3`, `2`, `1`, `Los!` | Normalfall |
+      | 7 | `9` | Hinweis „Ungültige Auswahl", Menü erscheint erneut | Fehleingabe |
+      | 8 | `x` | Hinweis „Ungültige Auswahl", Menü erscheint erneut | Fehleingabe |
+      | 9 | `0` | Verabschiedung, Programm endet | Normalfall |
+  - title: Das Menügerüst
+    dauer: 30 min
+    question: |
+      Jetzt in Visual Studio: neues Konsolenprojekt `Werkzeugkasten`.
+
+      1. Gib das Menü in einer `do-while`-Schleife aus und lies die Wahl mit `int.TryParse` ein. Ist die Eingabe keine Zahl, setze `wahl` auf `-1` – `TryParse` hinterlässt bei Misserfolg eine `0`, und die würde das Programm beenden. Deklariere `wahl` **vor** dem `do`, damit die Bedingung am Ende die Variable kennt (Abschnitt 8.1).
+      2. Verzweige mit `switch`: Die Fälle 1, 2 und 3 geben vorerst nur einen Platzhalter aus (z. B. `Einmaleins – kommt noch.`), Fall 0 verabschiedet sich, `default` meldet eine ungültige Auswahl.
+      3. Die Schleife läuft, **solange** `wahl` nicht 0 ist.
+      4. Teste: `1`, `9`, `x`, `0`.
+
+      **Fertig, wenn:** das Menü nach jeder Eingabe wieder erscheint und nur `0` das Programm beendet.
+    tip: |
+      Das Gerüst: `int wahl;` – dann `do { Menü ausgeben, einlesen, switch } while (wahl != 0);`. Achtung beim Abschluss: Nach `while (wahl != 0)` steht bei `do-while` ein Semikolon.
+    solution: |
+      ```csharp
+      namespace Werkzeugkasten
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  int wahl;
+                  do
+                  {
+                      Console.WriteLine();
+                      Console.WriteLine("=== Zahlen-Werkzeugkasten ===");
+                      Console.WriteLine("1 - Einmaleins-Reihe anzeigen");
+                      Console.WriteLine("2 - Summe von 1 bis n berechnen");
+                      Console.WriteLine("3 - Countdown");
+                      Console.WriteLine("0 - Beenden");
+                      Console.Write("Deine Wahl: ");
+
+                      if (!int.TryParse(Console.ReadLine(), out wahl))
+                      {
+                          wahl = -1;      // ungültig, landet im default-Zweig
+                      }
+
+                      switch (wahl)
+                      {
+                          case 1:
+                              Console.WriteLine("Einmaleins – kommt noch.");
+                              break;
+                          case 2:
+                              Console.WriteLine("Summe – kommt noch.");
+                              break;
+                          case 3:
+                              Console.WriteLine("Countdown – kommt noch.");
+                              break;
+                          case 0:
+                              Console.WriteLine("Bis zum nächsten Mal!");
+                              break;
+                          default:
+                              Console.WriteLine("Ungültige Auswahl – bitte 0, 1, 2 oder 3 eingeben.");
+                              break;
+                      }
+                  } while (wahl != 0);
+              }
+          }
+      }
+      ```
+  - title: Menüpunkt 1 – die Einmaleins-Reihe
+    dauer: 30 min
+    question: |
+      Der erste Platzhalter wird durch echten Code ersetzt.
+
+      1. Frage in `case 1` nach der Reihe (1 bis 10). Sichere die Eingabe mit dem Muster aus Abschnitt 8.1 ab: `do-while` mit `TryParse` – und erweitere die Prüfung mit `&&` um den **erlaubten Bereich**, wie dort unter dem Beispiel gezeigt.
+      2. Gib bei ungültiger Eingabe einen Hinweis aus und frage erneut.
+      3. Gib die Reihe mit einer `for`-Schleife aus: `1 x 7 = 7` bis `10 x 7 = 70`.
+      4. Führe die Testfälle 1 bis 3 aus deiner Tabelle durch.
+
+      **Fertig, wenn:** die Eingaben `11` und `abc` abgelehnt werden und die 7er-Reihe mit `10 x 7 = 70` endet.
+    tip: |
+      `int.TryParse(…, out reihe) && reihe >= 1 && reihe <= 10` liefert genau dann `true`, wenn die Eingabe eine Zahl ist **und** im Bereich liegt. Bei `i + " x " + reihe + " = " + (i * reihe)` brauchst du die Klammern um die Multiplikation nicht zwingend – sie machen die Absicht aber sichtbar.
+    solution: |
+      Neuer Inhalt von `case 1`:
+
+      ```csharp
+      case 1:
+          int reihe;
+          bool reiheOk;
+          do
+          {
+              Console.Write("Welche Reihe (1-10)? ");
+              reiheOk = int.TryParse(Console.ReadLine(), out reihe) && reihe >= 1 && reihe <= 10;
+              if (!reiheOk)
+              {
+                  Console.WriteLine("Bitte eine ganze Zahl von 1 bis 10 eingeben.");
+              }
+          } while (!reiheOk);
+
+          for (int i = 1; i <= 10; i++)
+          {
+              Console.WriteLine(i + " x " + reihe + " = " + (i * reihe));
+          }
+          break;
+      ```
+  - title: Menüpunkte 2 und 3 – Summe und Countdown
+    dauer: 35 min
+    question: |
+      Die beiden übrigen Platzhalter folgen demselben Bauplan: erst abgesichert fragen, dann rechnen.
+
+      1. **Summe:** Frage nach `n` (mindestens 1) und berechne `1 + 2 + … + n` mit einer Schleife. Ausgabe: `Die Summe von 1 bis 100 ist 5050.`
+      2. **Countdown:** Frage nach dem Startwert (1 bis 20), zähle bis 1 herunter und gib danach `Los!` aus.
+      3. Sichere **beide** Eingaben genauso ab wie in Etappe 3. Wichtig: Alle `case`-Blöcke eines `switch` teilen sich einen Gültigkeitsbereich – Variablen, die du in verschiedenen `case`-Blöcken anlegst, brauchen deshalb unterschiedliche Namen (z. B. `reihe`, `n`, `start`).
+      4. Probiere alle Menüpunkte nacheinander in **einem** Programmlauf aus.
+
+      **Fertig, wenn:** die Summe bis 100 den Wert 5050 ergibt und der Countdown ab 3 die Zeilen `3`, `2`, `1`, `Los!` ausgibt.
+    tip: |
+      Die Summenvariable muss **vor** der Schleife mit 0 starten. Meldet der Compiler, eine Variable sei „bereits definiert", hast du denselben Namen in zwei `case`-Blöcken verwendet.
+    solution: |
+      Vollständiges Programm:
+
+      ```csharp
+      namespace Werkzeugkasten
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  int wahl;
+                  do
+                  {
+                      Console.WriteLine();
+                      Console.WriteLine("=== Zahlen-Werkzeugkasten ===");
+                      Console.WriteLine("1 - Einmaleins-Reihe anzeigen");
+                      Console.WriteLine("2 - Summe von 1 bis n berechnen");
+                      Console.WriteLine("3 - Countdown");
+                      Console.WriteLine("0 - Beenden");
+                      Console.Write("Deine Wahl: ");
+
+                      if (!int.TryParse(Console.ReadLine(), out wahl))
+                      {
+                          wahl = -1;      // ungültig, landet im default-Zweig
+                      }
+
+                      switch (wahl)
+                      {
+                          case 1:
+                              int reihe;
+                              bool reiheOk;
+                              do
+                              {
+                                  Console.Write("Welche Reihe (1-10)? ");
+                                  reiheOk = int.TryParse(Console.ReadLine(), out reihe) && reihe >= 1 && reihe <= 10;
+                                  if (!reiheOk)
+                                  {
+                                      Console.WriteLine("Bitte eine ganze Zahl von 1 bis 10 eingeben.");
+                                  }
+                              } while (!reiheOk);
+
+                              for (int i = 1; i <= 10; i++)
+                              {
+                                  Console.WriteLine(i + " x " + reihe + " = " + (i * reihe));
+                              }
+                              break;
+
+                          case 2:
+                              int n;
+                              bool nOk;
+                              do
+                              {
+                                  Console.Write("Summe von 1 bis n – n (mindestens 1)? ");
+                                  nOk = int.TryParse(Console.ReadLine(), out n) && n >= 1;
+                                  if (!nOk)
+                                  {
+                                      Console.WriteLine("Bitte eine ganze Zahl ab 1 eingeben.");
+                                  }
+                              } while (!nOk);
+
+                              int summe = 0;
+                              for (int i = 1; i <= n; i++)
+                              {
+                                  summe += i;
+                              }
+                              Console.WriteLine("Die Summe von 1 bis " + n + " ist " + summe + ".");
+                              break;
+
+                          case 3:
+                              int start;
+                              bool startOk;
+                              do
+                              {
+                                  Console.Write("Startwert (1-20)? ");
+                                  startOk = int.TryParse(Console.ReadLine(), out start) && start >= 1 && start <= 20;
+                                  if (!startOk)
+                                  {
+                                      Console.WriteLine("Bitte eine ganze Zahl von 1 bis 20 eingeben.");
+                                  }
+                              } while (!startOk);
+
+                              while (start > 0)
+                              {
+                                  Console.WriteLine(start);
+                                  start--;
+                              }
+                              Console.WriteLine("Los!");
+                              break;
+
+                          case 0:
+                              Console.WriteLine("Bis zum nächsten Mal!");
+                              break;
+
+                          default:
+                              Console.WriteLine("Ungültige Auswahl – bitte 0, 1, 2 oder 3 eingeben.");
+                              break;
+                      }
+                  } while (wahl != 0);
+              }
+          }
+      }
+      ```
+  - title: Testprotokoll ausfüllen und Code selbst prüfen
+    dauer: 30 min
+    question: |
+      1. Führe **alle** Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein.
+      2. Weicht etwas ab: Behebe den Fehler und führe danach **alle** Testfälle erneut durch.
+      3. Teste gezielt die **Grenzen**: Reihe 1 und 10, `n` = 1, Startwert 1 und 20, außerdem 0, 11 und 21.
+      4. **Härtetest:** Probiere an jeder Zahlenabfrage diese Eingaben aus und notiere, was passiert: leere Eingabe (nur ++enter++), `1.5`, `-3` und ` 2 ` mit Leerzeichen davor und dahinter.
+      5. **Selbst-Review:** Geh jede Schleife durch und beantworte schriftlich: Warum genau diese Schleifenart? Wodurch wird die Bedingung irgendwann falsch – droht irgendwo eine Endlosschleife?
+      6. Markiere in deinem Code alle Stellen, die sich **fast wörtlich wiederholen**, und zähle sie.
+
+      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du die wiederholten Blöcke gezählt hast.
+    tip: |
+      Typische Funde: Off-by-one (`i < 10` statt `i <= 10`), die Summe wird nicht bei jedem Aufruf auf 0 gesetzt, oder der Countdown gibt auch die 0 aus.
+    solution: |
+      Mit dem Programm aus Etappe 4 liefern alle neun Testfälle das erwartete Ergebnis.
+
+      Ergänzende Grenzwert-Tests:
+
+      | Eingaben | Erwartetes Ergebnis |
+      |---|---|
+      | `1`, `1` | Reihe von `1 x 1 = 1` bis `10 x 1 = 10` |
+      | `1`, `0`, `5` | einmal Hinweis, dann 5er-Reihe |
+      | `3`, `1` | `1`, `Los!` |
+      | `3`, `20` | zählt von 20 bis 1, dann `Los!` |
+      | `3`, `21`, `2` | einmal Hinweis, dann `2`, `1`, `Los!` |
+      | `2`, `0`, `4` | einmal Hinweis, dann `Die Summe von 1 bis 4 ist 10.` |
+
+      **Härtetest:** leere Eingabe → Hinweis; `1.5` → Hinweis; `-3` → Hinweis; ` 2 ` mit Leerzeichen → wird akzeptiert, weil `TryParse` Leerzeichen am Rand ignoriert.
+
+      **Beobachtung zu Schritt 6:** Der Block „fragen, prüfen, wiederholen" steht **dreimal** fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du drei Stellen ändern. Genau dieses Problem lösen in Kapitel 9 die **Methoden**.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+
+      - Ein kompletter Durchlauf klappt: ein Menüpunkt mit gültiger Eingabe, einer mit Fehleingabe, dann beenden mit `0`.
+      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
+      - Zu jeder Schleife kannst du in einem Satz sagen, warum du diese Schleifenart gewählt hast.
+      - Du hast notiert, wie oft der Block „fragen, prüfen, wiederholen" in deinem Programm steht.
+
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du als Nächstes verbessern?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Wo** würdest du es als Nächstes verbessern?
+
+      Die Zahl aus dem letzten Punkt brauchst du morgen: Kapitel 9 beginnt genau mit diesem dreifach vorhandenen Block.
+  - title: Menüpunkt 4 – Teiler einer Zahl
+    dauer: 20 min
+    bonus: true
+    question: |
+      Erweitere den Werkzeugkasten um einen vierten Menüpunkt.
+
+      1. Ergänze im Menü die Zeile `4 - Teiler einer Zahl anzeigen` und passe den Hinweis im `default`-Zweig an.
+      2. Frage abgesichert nach einer Zahl von 1 bis 100.
+      3. Gib alle Teiler in **einer Zeile** aus und darunter ihre Anzahl. Verwende in der Schleife `continue`, um Nicht-Teiler zu überspringen. Die Zeile mit den Teilern schließt du mit `Console.WriteLine();` ab – ohne Text gibt das nur den Zeilenumbruch aus.
+
+      **Fertig, wenn:** für die Zahl 12 die Zeile `1 2 3 4 6 12` und danach `Anzahl der Teiler: 6` erscheint.
+    tip: |
+      `zahl % i == 0` bedeutet: `i` teilt `zahl` ohne Rest. `Console.Write` bleibt in derselben Zeile.
+    solution: |
+      ```csharp
+      case 4:
+          int zahl;
+          bool zahlOk;
+          do
+          {
+              Console.Write("Welche Zahl (1-100)? ");
+              zahlOk = int.TryParse(Console.ReadLine(), out zahl) && zahl >= 1 && zahl <= 100;
+              if (!zahlOk)
+              {
+                  Console.WriteLine("Bitte eine ganze Zahl von 1 bis 100 eingeben.");
+              }
+          } while (!zahlOk);
+
+          int anzahlTeiler = 0;
+          for (int i = 1; i <= zahl; i++)
+          {
+              if (zahl % i != 0)
+              {
+                  continue;       // kein Teiler: weiter mit dem nächsten i
+              }
+              Console.Write(i + " ");
+              anzahlTeiler++;
+          }
+          Console.WriteLine();
+          Console.WriteLine("Anzahl der Teiler: " + anzahlTeiler);
+          break;
+      ```
+
+      Weitere Proben: 1 → `1`, Anzahl 1 · 7 → `1 7`, Anzahl 2 · 100 → `1 2 4 5 10 20 25 50 100`, Anzahl 9.
+  - title: Menüpunkt 5 – die ganze Einmaleins-Tabelle
+    dauer: 20 min
+    bonus: true
+    question: |
+      Eine Schleife **in** einer Schleife (verschachtelte Schleifen, Abschnitt 8.2): Gib das komplette kleine Einmaleins als Tabelle mit 10 Zeilen und 10 Spalten aus.
+
+      1. Ergänze den Menüpunkt `5 - Einmaleins-Tabelle`.
+      2. Die äußere Schleife läuft über die Zeilen, die innere über die Spalten; in jeder Zelle steht das Produkt aus Zeilen- und Spaltennummer.
+      3. Trenne die Werte mit einem Tabulator: Der Text `"\t"` steht für das Tabulator-Zeichen, das die nächste Ausgabe an die nächste Spaltenposition rückt. Du hängst ihn wie jeden anderen Text an, z. B. `Console.Write(wert + "\t");`.
+      4. Nach jeder Tabellenzeile folgt ein Zeilenumbruch (`Console.WriteLine();`).
+
+      **Fertig, wenn:** die erste Zeile mit `1` beginnt und mit `10` endet und die letzte Zeile mit `100` endet.
+    tip: |
+      Die innere Schleife läuft für **jeden** Durchlauf der äußeren komplett durch: 10 · 10 = 100 Ausgaben. Gib den beiden Zählvariablen sprechende Namen wie `zeile` und `spalte`.
+    solution: |
+      ```csharp
+      case 5:
+          for (int zeile = 1; zeile <= 10; zeile++)
+          {
+              for (int spalte = 1; spalte <= 10; spalte++)
+              {
+                  Console.Write(zeile * spalte + "\t");
+              }
+              Console.WriteLine();
+          }
+          break;
+      ```

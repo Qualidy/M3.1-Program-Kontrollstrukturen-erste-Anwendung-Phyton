@@ -1,0 +1,54 @@
+title: Wer zeigt worauf?
+difficulty: 3
+question: |
+  Gegeben ist dieser Code:
+
+  ```csharp
+  int startwert = 10;
+  int kopie = startwert;
+  kopie = 20;
+
+  int[] original = { 1, 2, 3 };
+  int[] zweites = original;
+  zweites[2] = 30;
+
+  Console.WriteLine(startwert);
+  Console.WriteLine(original[2]);
+  ```
+
+  1. Was wird ausgegeben? Begründe mit den Begriffen **Werttyp**, **Referenztyp** und **Verweis**.
+  2. Zeichne für den Zustand nach der letzten Zuweisung ein Bild mit allen vier Variablen und dem Heap – so wie im Tracer „Array kopieren" in Abschnitt 4.5.
+  3. Ändere den Code so, dass `zweites` ein **eigenes, unabhängiges** Array mit denselben Startwerten ist. Welche Ausgabe entsteht dann?
+tip: |
+  Zu 3: Du kennst bereits eine Schreibweise, mit der ein **neues** Array entsteht. Die Werte darfst du einzeln aus `original` übernehmen.
+solution: |
+  **1. Ausgabe:**
+
+  ```
+  10
+  30
+  ```
+
+  `int` ist ein **Werttyp**: `kopie = startwert` kopiert den Wert 10. Die spätere Änderung von `kopie` betrifft `startwert` nicht.
+  `int[]` ist ein **Referenztyp**: `zweites = original` kopiert nur den **Verweis**. Beide Variablen zeigen auf dasselbe Array, deshalb ist die Änderung über `zweites` auch über `original` sichtbar.
+
+  **2. Bild mit Variablen und Heap:**
+
+  | Variable | | Heap |
+  |---|---|---|
+  | `startwert` = 10 | | |
+  | `kopie` = 20 | | |
+  | `original` | → | `{ 1, 2, 30 }` |
+  | `zweites` | → | (dasselbe Array) |
+
+  **3. Unabhängiges Array:**
+
+  ```csharp
+  int[] original = { 1, 2, 3 };
+  int[] zweites = { original[0], original[1], original[2] };
+  zweites[2] = 30;
+
+  Console.WriteLine(original[2]);   // 3
+  ```
+
+  Jetzt liegen **zwei** Arrays auf dem Heap. Die einzelnen `int`-Elemente sind Werttypen und werden beim Anlegen des zweiten Arrays kopiert.

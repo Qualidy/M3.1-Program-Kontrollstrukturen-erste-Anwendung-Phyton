@@ -1,0 +1,137 @@
+eva:
+  type: sort
+  title: Eingabe, Verarbeitung oder Ausgabe?
+  prompt: Ein Programm berechnet den Endpreis einer Bestellung. Ordne jeden Schritt einer EVA-Phase zu.
+  categories: [Eingabe, Verarbeitung, Ausgabe]
+  items:
+    - text: Der Benutzer tippt die Stückzahl ein.
+      cat: Eingabe
+    - text: "`gesamt ← stueckzahl * einzelpreis`"
+      cat: Verarbeitung
+    - text: "In der Konsole erscheint „Zu zahlen: 45 €“."
+      cat: Ausgabe
+    - text: Das Programm prüft, ob der Bestellwert mindestens 100 € beträgt.
+      cat: Verarbeitung
+      explain: Prüfen und Entscheiden gehört zur Verarbeitung – es wird weder etwas eingelesen noch angezeigt.
+    - text: Der Einzelpreis wird von der Tastatur gelesen.
+      cat: Eingabe
+    - text: "`Console.WriteLine(gesamt);`"
+      cat: Ausgabe
+    - text: "`Console.ReadLine()`"
+      cat: Eingabe
+    - text: Vom Bestellwert werden 10 % Rabatt abgezogen.
+      cat: Verarbeitung
+
+pseudo_zu_csharp:
+  type: parsons
+  title: Vom Pseudocode zum C#-Code
+  prompt: "Bringe die C#-Zeilen in die Reihenfolge des Pseudocodes: Erst wird die **Länge** erfragt und gelesen, dann die **Breite**, danach wird gerechnet und ausgegeben."
+  lines:
+    - "Console.Write(\"Länge in cm: \");"
+    - "int laenge = int.Parse(Console.ReadLine());"
+    - "Console.Write(\"Breite in cm: \");"
+    - "int breite = int.Parse(Console.ReadLine());"
+    - "int flaeche = laenge * breite;"
+    - "Console.WriteLine(\"Fläche: \" + flaeche + \" cm²\");"
+  explain: Erst fragen, dann lesen – und rechnen kann das Programm erst, wenn beide Werte da sind. Die Reihenfolge entspricht genau dem EVA-Prinzip.
+
+write_writeline:
+  type: predict
+  title: Write oder WriteLine?
+  code: |
+    Console.Write("A");
+    Console.Write("B");
+    Console.WriteLine("C");
+    Console.WriteLine("D" + "E");
+    Console.Write("F");
+  answer: |
+    ABC
+    DE
+    F
+  hint: Nur WriteLine springt nach der Ausgabe in die nächste Zeile.
+  explain: "`Write` bleibt in der Zeile, deshalb stehen A, B und C nebeneinander. Erst das `WriteLine` nach C beendet die Zeile. `\"D\" + \"E\"` wird zu einem Text verbunden."
+
+eingabe_trace:
+  type: trace
+  title: Ein Programm mit Benutzereingabe
+  intro: "Der Benutzer tippt nacheinander `Mia`, `400` und `300`. Klicke auf **Weiter** und beobachte Variablen und Konsole."
+  code: |
+    Console.Write("Wie heißt du? ");
+    string name = Console.ReadLine();
+    Console.Write("Länge in cm: ");
+    int laenge = int.Parse(Console.ReadLine());
+    Console.Write("Breite in cm: ");
+    int breite = int.Parse(Console.ReadLine());
+    int flaeche = laenge * breite;
+    Console.WriteLine($"Hallo {name}, die Fläche beträgt {flaeche} cm².");
+  steps:
+    - line: 1
+      out: "Wie heißt du? "
+      note: "`Write` gibt die Frage aus und bleibt in derselben Zeile – der Cursor wartet direkt dahinter."
+    - line: 2
+      set: { name: '"Mia"' }
+      out: "Mia\n"
+      note: "Das Programm **hält an**, bis der Benutzer `Mia` tippt und Enter drückt. `ReadLine` liefert den Text, er wird in `name` gespeichert."
+    - line: 3
+      out: "Länge in cm: "
+      note: Die nächste Frage erscheint.
+    - line: 4
+      set: { laenge: "400" }
+      out: "400\n"
+      note: "Der Benutzer tippt `400`. `ReadLine` liefert den **Text** \"400\", `int.Parse` macht daraus die **Zahl** 400."
+    - line: 5
+      out: "Breite in cm: "
+      note: Und die dritte Frage.
+    - line: 6
+      set: { breite: "300" }
+      out: "300\n"
+      note: "Wieder Text lesen und in eine Zahl umwandeln."
+    - line: 7
+      set: { flaeche: "120000" }
+      note: "Verarbeitung: 400 · 300 = 120000. Das Ergebnis landet in `flaeche`."
+    - line: 8
+      out: "Hallo Mia, die Fläche beträgt 120000 cm².\n"
+      note: "Ausgabe mit String-Interpolation: `{name}` und `{flaeche}` werden durch die Werte der Variablen ersetzt."
+
+abschlussquiz:
+  type: quiz
+  title: Kapitel 2 im Überblick
+  questions:
+    - q: Wofür steht EVA?
+      options:
+        - Entwurf – Validierung – Abnahme
+        - Eingabe – Verarbeitung – Ausgabe
+        - Editor – Visual Studio – Assembly
+      correct: 1
+      explain: Fast jedes Programm nimmt Daten entgegen, verarbeitet sie und gibt ein Ergebnis aus.
+    - q: Was liefert `Console.ReadLine()`, wenn der Benutzer `42` eintippt?
+      options:
+        - Die ganze Zahl 42
+        - Den Text "42"
+        - Einen Fehler, weil Zahlen nicht erlaubt sind
+      correct: 1
+      explain: "`ReadLine` liefert immer Text (`string`). Zum Rechnen brauchst du `int.Parse(…)`."
+    - q: Was gibt diese Zeile aus?
+      code: |
+        string name = "Tom";
+        Console.WriteLine("Hallo {name}!");
+      options:
+        - "Hallo Tom!"
+        - "Hallo {name}!"
+        - Nichts – das ist ein Compilerfehler
+      correct: 1
+      explain: "Ohne das `$` vor dem Anführungszeichen ist es ein ganz normaler Text. Richtig wäre `$\"Hallo {name}!\"`."
+    - q: Du hast aus dem Pseudocode einen Testfall „Eingabe abc statt einer Zahl“ abgeleitet, der Pseudocode regelt diesen Fall aber nicht. Was ist die beste Reaktion?
+      options:
+        - Den Testfall streichen – er stört nur
+        - Die Lücke festhalten und den Ablauf ergänzen, bevor programmiert wird
+        - Sofort losprogrammieren, das klärt sich später
+      correct: 1
+      explain: Genau dafür leitet man Testfälle früh ab – Lücken im Ablauf fallen auf dem Papier auf und sind dort am billigsten zu schließen.
+    - q: Welche Tastenkombination erstellt und startet das Programm ohne Debugger?
+      options:
+        - "Strg + F5"
+        - "Strg + Umschalt + B"
+        - "Alt + F4"
+      correct: 0
+      explain: "Strg + F5 erstellt und startet ohne Debugger. Strg + Umschalt + B erstellt nur, Alt + F4 schließt das Fenster."

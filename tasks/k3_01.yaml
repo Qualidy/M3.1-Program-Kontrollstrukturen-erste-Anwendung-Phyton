@@ -1,0 +1,35 @@
+title: Das Grundgerüst erklären
+difficulty: 1
+question: |
+  Schreibe das Grundgerüst eines C#-Konsolenprogramms **aus dem Gedächtnis** auf (Papier oder leere Textdatei – ohne Visual Studio). Das Programm soll `Guten Morgen!` ausgeben.
+
+  Erkläre anschließend in je **einem Satz**, wozu diese Bestandteile dienen:
+
+  1. `using System;`
+  2. `namespace`
+  3. `class Program`
+  4. `static void Main(string[] args)`
+  5. die geschweiften Klammern
+tip: |
+  Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Vergleiche danach mit Abschnitt 3.1.
+solution: |
+  ```csharp
+  using System;
+
+  namespace Morgengruss
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              Console.WriteLine("Guten Morgen!");
+          }
+      }
+  }
+  ```
+
+  1. `using System;` erlaubt es, Klassen aus dem Namensraum `System` – z. B. `Console` – ohne Vorsilbe zu schreiben.
+  2. `namespace` gibt dem eigenen Code einen Namensraum und verhindert Namenskonflikte.
+  3. `class Program` ist die Klasse, in der der Code steht; in C# liegt jeder Code in einer Klasse.
+  4. `Main` ist der Einstiegspunkt: Hier beginnt die Ausführung des Programms.
+  5. Die geschweiften Klammern bilden Blöcke und zeigen, was zu Namensraum, Klasse und Methode gehört.

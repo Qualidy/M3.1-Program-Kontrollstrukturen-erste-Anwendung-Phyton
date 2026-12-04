@@ -1,0 +1,44 @@
+title: Lesbaren Code daraus machen
+difficulty: 3
+question: |
+  Dieses Programm funktioniert – aber niemand möchte es warten:
+
+  ```csharp
+  using System;namespace n{internal class Program{static void Main(string[] args){
+  // int
+  int a=4;int b=250; /* b */
+  int c=a*b; // c ist a mal b
+  Console.WriteLine("Summe: "+c);}}}
+  ```
+
+  1. Formatiere den Code so, dass **jede Anweisung in einer eigenen Zeile** steht und die Blöcke sauber **eingerückt** sind.
+  2. Ersetze `n`, `a`, `b` und `c` durch **sprechende Bezeichner** in der richtigen Schreibweise. Kontext: Ein Kunde bestellt 4 Monitore zu je 250 Euro.
+  3. Entferne **überflüssige** Kommentare und ergänze **einen hilfreichen**.
+  4. Im Programm steckt ein **Logikfehler in der Ausgabe**. Finde und behebe ihn.
+tip: |
+  Die Schreibweisen stehen in Abschnitt 3.5: Namensräume in PascalCase, lokale Variablen in camelCase. Lies den Ausgabetext genau: Stimmt das Wort mit der Rechnung überein?
+solution: |
+  ```csharp
+  using System;
+
+  namespace Bestellung
+  {
+      internal class Program
+      {
+          static void Main(string[] args)
+          {
+              int stueckzahl = 4;
+              int einzelpreis = 250;   // Nettopreis in ganzen Euro
+
+              int gesamtpreis = stueckzahl * einzelpreis;
+
+              Console.WriteLine("Gesamtpreis: " + gesamtpreis);
+          }
+      }
+  }
+  ```
+
+  - **Formatierung:** eine Anweisung pro Zeile, nach jeder `{` eine Stufe eingerückt.
+  - **Bezeichner:** `Bestellung` (PascalCase), `stueckzahl`, `einzelpreis`, `gesamtpreis` (camelCase, sprechend).
+  - **Kommentare:** `// int`, `/* b */` und `// c ist a mal b` wiederholen nur, was im Code steht. Hilfreich ist eine Angabe, die man dem Code **nicht** ansieht – z. B. Einheit oder Netto/Brutto.
+  - **Logikfehler:** Ausgegeben wurde „Summe", berechnet wird aber ein **Produkt** (der Gesamtpreis). Der Compiler kann solche inhaltlichen Fehler nicht finden.

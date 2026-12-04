@@ -1,0 +1,46 @@
+title: Positiv, negativ oder null?
+difficulty: 1
+question: |
+  Schreibe ein Programm, das eine ganze Zahl einliest und zwei Dinge ausgibt:
+
+  1. ob die Zahl **positiv**, **negativ** oder **null** ist,
+  2. ob die Zahl **gerade** oder **ungerade** ist.
+
+  Beispiel:
+
+  ```text
+  Zahl: -7
+  Die Zahl ist negativ.
+  Die Zahl ist ungerade.
+  ```
+tip: |
+  Das sind zwei voneinander unabhängige Fragen – also zwei getrennte Verzweigungen hintereinander. Für gerade/ungerade hilft `%` aus Kapitel 6.
+solution: |
+  ```csharp
+  Console.Write("Zahl: ");
+  int zahl = Convert.ToInt32(Console.ReadLine());
+
+  if (zahl > 0)
+  {
+      Console.WriteLine("Die Zahl ist positiv.");
+  }
+  else if (zahl < 0)
+  {
+      Console.WriteLine("Die Zahl ist negativ.");
+  }
+  else
+  {
+      Console.WriteLine("Die Zahl ist null.");
+  }
+
+  if (zahl % 2 == 0)
+  {
+      Console.WriteLine("Die Zahl ist gerade.");
+  }
+  else
+  {
+      Console.WriteLine("Die Zahl ist ungerade.");
+  }
+  ```
+
+  Sinnvolle Tests: `5`, `-7`, `0`, `8`.

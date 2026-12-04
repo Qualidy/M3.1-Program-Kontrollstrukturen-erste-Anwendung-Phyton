@@ -1,0 +1,29 @@
+title: Sekunden umrechnen
+difficulty: 2
+question: |
+  Schreibe ein Programm, das eine Anzahl **Sekunden** einliest und sie in **Stunden, Minuten und Sekunden** zerlegt.
+
+  Beispiel:
+
+  ```text
+  Sekunden: 3725
+  Das sind 1 h 2 min 5 s.
+  ```
+
+  Verwende nur `/` und `%` – keine Verzweigungen.
+tip: |
+  Eine Stunde hat 3600 Sekunden. Der **Rest** nach dem Abziehen der vollen Stunden ist `sekunden % 3600` – damit rechnest du weiter.
+solution: |
+  ```csharp
+  Console.Write("Sekunden: ");
+  int gesamt = Convert.ToInt32(Console.ReadLine());
+
+  int stunden = gesamt / 3600;
+  int rest = gesamt % 3600;
+  int minuten = rest / 60;
+  int sekunden = rest % 60;
+
+  Console.WriteLine("Das sind " + stunden + " h " + minuten + " min " + sekunden + " s.");
+  ```
+
+  Kontrolle mit 3725: 3725 / 3600 = 1, Rest 125 → 125 / 60 = 2, Rest 5.

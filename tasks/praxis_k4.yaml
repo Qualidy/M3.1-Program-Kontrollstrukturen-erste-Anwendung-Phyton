@@ -1,0 +1,269 @@
+titel: Mitgliedsausweis für den TSV Musterstadt
+dauer: ca. 3 Stunden
+intro: |
+  Der TSV Musterstadt möchte seine Mitgliederverwaltung digitalisieren. Du entwirfst das Datenmodell für ein Mitglied und baust daraus Schritt für Schritt ein Konsolenprogramm, das einen Mitgliedsausweis ausgibt. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen eine begründete Typentabelle, ein lauffähiges Programm `Mitgliedsausweis` und ein kleines Fehlerprotokoll vor.
+etappen:
+  - title: Datenmodell planen
+    dauer: 30 min
+    question: |
+      Zu jedem Mitglied gibt es: Mitgliedsnummer, Vor- und Nachname, Geburtsjahr, Postleitzahl, Telefonnummer, Monatsbeitrag in Euro, Körpergröße in Metern, Geschlecht als Kürzel (`m`, `w`, `d`), „aktives Mitglied?" und die Anzahl der Trainingsteilnahmen im laufenden Jahr.
+
+      1. Erstelle eine Tabelle mit den Spalten *Information – Variablenname – Datentyp – Begründung* für alle elf Angaben. Noch **kein** Code.
+      2. Verwende sprechende Namen in camelCase.
+      3. Markiere die zwei Angaben, bei denen du am längsten überlegt hast, und notiere, welche Alternative du verworfen hast.
+
+      **Fertig, wenn:** jede Angabe einen Namen, einen Typ und eine Begründung in einem Satz hat.
+    tip: |
+      Stelle dir bei jeder Angabe die Frage aus Abschnitt 4.3: „Will ich damit rechnen?" Und: Was passiert mit einer Postleitzahl wie 01067, wenn sie als Zahl gespeichert wird?
+    solution: |
+      | Information | Variablenname | Typ | Begründung |
+      |---|---|---|---|
+      | Mitgliedsnummer | `mitgliedsnummer` | `int` | fortlaufende ganze Zahl (`string` ist vertretbar, wenn Nummern Buchstaben enthalten können) |
+      | Vorname | `vorname` | `string` | Text |
+      | Nachname | `nachname` | `string` | Text |
+      | Geburtsjahr | `geburtsjahr` | `int` | ganze Zahl, das Alter lässt sich daraus berechnen |
+      | Postleitzahl | `postleitzahl` | `string` | keine Rechnung, führende Null muss erhalten bleiben |
+      | Telefonnummer | `telefonnummer` | `string` | keine Rechnung; `+`, Leerzeichen, führende Null |
+      | Monatsbeitrag | `monatsbeitrag` | `decimal` | Geldbetrag |
+      | Körpergröße | `groesseInMetern` | `double` | Messwert mit Nachkommastellen |
+      | Geschlecht | `geschlecht` | `char` | genau ein Zeichen |
+      | Aktiv? | `istAktiv` | `bool` | Ja/Nein-Aussage |
+      | Trainingsteilnahmen | `trainingsteilnahmen` | `int` | Anzahl, ganze Zahl |
+
+  - title: Variablen anlegen und Ausweis ausgeben
+    dauer: 30 min
+    question: |
+      1. Lege in Visual Studio ein Konsolenprojekt `Mitgliedsausweis` an (mit dem Häkchen aus Kapitel 2, damit `Main` sichtbar ist).
+      2. Deklariere in `Main` alle elf Variablen aus deiner Tabelle und initialisiere sie mit Beispielwerten. Schreibe die Typen **aus** (kein `var`).
+      3. Gib einen übersichtlichen Ausweis aus – eine Zeile pro Angabe, mit Beschriftung.
+      4. Starte mit ++ctrl+f5++ und vergleiche: Wie werden `decimal`, `double` und `bool` in der Konsole dargestellt?
+
+      **Fertig, wenn:** das Programm ohne Fehler und ohne Warnungen startet und alle elf Angaben anzeigt.
+    tip: |
+      Denke an die Schreibweise der Literale: `12.50m` für `decimal`, `'w'` für `char`, `"01067"` für die Postleitzahl.
+    solution: |
+      ```csharp
+      namespace Mitgliedsausweis
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  int mitgliedsnummer = 1042;
+                  string vorname = "Samira";
+                  string nachname = "Yilmaz";
+                  int geburtsjahr = 1994;
+                  string postleitzahl = "01067";
+                  string telefonnummer = "+49 351 1234567";
+                  decimal monatsbeitrag = 12.50m;
+                  double groesseInMetern = 1.74;
+                  char geschlecht = 'w';
+                  bool istAktiv = true;
+                  int trainingsteilnahmen = 37;
+
+                  Console.WriteLine("Mitglied Nr. " + mitgliedsnummer);
+                  Console.WriteLine("Name:        " + vorname + " " + nachname);
+                  Console.WriteLine("Geburtsjahr: " + geburtsjahr);
+                  Console.WriteLine("PLZ:         " + postleitzahl);
+                  Console.WriteLine("Telefon:     " + telefonnummer);
+                  Console.WriteLine("Größe:       " + groesseInMetern + " m");
+                  Console.WriteLine("Geschlecht:  " + geschlecht);
+                  Console.WriteLine("Aktiv:       " + istAktiv);
+                  Console.WriteLine("Trainings:   " + trainingsteilnahmen);
+                  Console.WriteLine("Beitrag:     " + monatsbeitrag + " EUR / Monat");
+              }
+          }
+      }
+      ```
+
+      Zu 4: Auf einem deutschen Windows erscheinen `12,50` und `1,74` mit **Komma**, obwohl im Code ein Punkt steht. `true` wird als `True` ausgegeben.
+
+  - title: Konstanten und abgeleitete Werte
+    dauer: 30 min
+    question: |
+      1. Der Verein heißt immer gleich und erhebt eine einmalige Aufnahmegebühr von 25 €. Lege beides als **Konstante** an und gib den Vereinsnamen als Kopfzeile aus.
+      2. Lege eine Konstante `AktuellesJahr` an und berechne daraus das **Alter** in einer neuen Variable.
+      3. Berechne den **Jahresbeitrag** (12 Monatsbeiträge) und die **Kosten im ersten Jahr** (Jahresbeitrag plus Aufnahmegebühr). Gib alle drei Werte aus.
+      4. Rechne die drei Ergebnisse **vor dem Start** von Hand aus und vergleiche.
+      5. Der Vorstand schlägt vor, statt des Geburtsjahrs direkt das Alter zu speichern. Notiere in zwei Sätzen, was dagegen spricht.
+
+      **Fertig, wenn:** deine von Hand berechneten Werte mit der Konsolenausgabe übereinstimmen.
+    tip: |
+      Konstanten beginnen mit einem Großbuchstaben und brauchen ihren Wert direkt bei der Deklaration. `decimal` und `int` darfst du miteinander multiplizieren – das Ergebnis ist `decimal` (Abschnitt 4.3).
+    solution: |
+      Neu am Anfang von `Main`:
+
+      ```csharp
+      const string Vereinsname = "TSV Musterstadt";
+      const decimal Aufnahmegebuehr = 25.00m;
+      const int AktuellesJahr = 2026;
+      ```
+
+      Neu nach den Variablen:
+
+      ```csharp
+      int alter = AktuellesJahr - geburtsjahr;
+      decimal jahresbeitrag = monatsbeitrag * 12;
+      decimal kostenErstesJahr = jahresbeitrag + Aufnahmegebuehr;
+
+      Console.WriteLine("=== " + Vereinsname + " ===");
+      // ... bisherige Ausgaben ...
+      Console.WriteLine("Alter:       " + alter);
+      Console.WriteLine("Jahr:        " + jahresbeitrag + " EUR");
+      Console.WriteLine("Aufnahme:    " + Aufnahmegebuehr + " EUR einmalig");
+      Console.WriteLine("1. Jahr:     " + kostenErstesJahr + " EUR");
+      ```
+
+      Mit den Beispielwerten: Alter `32` (2026 − 1994), Jahresbeitrag `150,00` (12 × 12,50), erstes Jahr `175,00` (150,00 + 25,00).
+
+      Zu 5: Das Alter ändert sich jedes Jahr – ein gespeicherter Wert wäre schnell falsch. Das Geburtsjahr bleibt immer gültig, das Alter lässt sich daraus berechnen. Grundsatz: **Speichere die unveränderliche Information, berechne die abgeleitete.**
+
+  - title: Grenzen ausloten – Fehlerprotokoll
+    dauer: 30 min
+    question: |
+      Jetzt machst du dein Programm absichtlich kaputt – immer **eine** Änderung, Build mit ++ctrl+shift+b++, Meldung notieren, Änderung zurücknehmen.
+
+      Führe ein Protokoll mit den Spalten *Experiment – meine Vermutung – Fehlercode und Meldung – Erklärung*:
+
+      1. Entferne das `m` bei `12.50m`.
+      2. Schreibe den Vornamen in einfache Anführungszeichen: `'Samira'`.
+      3. Weise der Konstante `Aufnahmegebuehr` weiter unten einen neuen Wert zu.
+      4. Deklariere `int gaeste;` ohne Wert und gib `gaeste` aus.
+      5. Ändere `trainingsteilnahmen` auf den Typ `byte` und den Wert `300`. Prüfe vorher im Datentyp-Labor (Abschnitt 4.2), was `byte` aufnehmen kann.
+      6. Kein Compilerfehler, trotzdem falsch: Lege zusätzlich `int plzAlsZahl = 01067;` an und gib die Variable aus. Was fällt auf?
+
+      **Fertig, wenn:** dein Protokoll sechs Zeilen hat und das Programm am Ende wieder fehlerfrei läuft.
+    tip: |
+      Notiere deine Vermutung wirklich **vor** dem Build – so merkst du, wo dein Bild von den Datentypen noch nicht stimmt. Die vollständige Meldung steht in der Fehlerliste.
+    solution: |
+      | Nr. | Experiment | Meldung (sinngemäß) | Erklärung |
+      |---|---|---|---|
+      | 1 | `decimal monatsbeitrag = 12.50;` | CS0664 – ein `double`-Literal kann nicht implizit in `decimal` konvertiert werden, Suffix `M` verwenden | Eine Zahl mit Punkt ist immer `double`; erst `m` macht daraus `decimal` |
+      | 2 | `string vorname = 'Samira';` | CS1012 – zu viele Zeichen im Zeichenliteral | Einfache Anführungszeichen sind für **ein** Zeichen (`char`) reserviert |
+      | 3 | `Aufnahmegebuehr = 30.00m;` | CS0131 – die linke Seite einer Zuweisung muss eine Variable sein | Konstanten dürfen nach der Deklaration nicht geändert werden |
+      | 4 | `int gaeste; Console.WriteLine(gaeste);` | CS0165 – Verwendung der nicht zugewiesenen lokalen Variablen | Erst zuweisen, dann lesen |
+      | 5 | `byte trainingsteilnahmen = 300;` | CS0031 – der Konstantenwert 300 kann nicht in `byte` konvertiert werden | `byte` reicht nur von 0 bis 255 |
+      | 6 | `int plzAlsZahl = 01067;` | keine Meldung – Ausgabe `1067` | Die führende Null geht verloren: Der Compiler prüft den Typ, nicht den Sinn. Deshalb `string`. |
+
+      Die genauen Meldungstexte können je nach Visual-Studio-Version leicht abweichen – entscheidend sind Code und Ursache.
+
+  - title: Wert kopieren oder Verweis kopieren?
+    dauer: 35 min
+    question: |
+      Der Verein möchte die Trainingsteilnahmen der letzten drei Monate festhalten und ein zweites Mitglied „als Kopie" anlegen.
+
+      1. Ergänze am Ende von `Main` den folgenden Code – **noch nicht starten**:
+
+         ```csharp
+         int nummerNeu = mitgliedsnummer;
+         nummerNeu = nummerNeu + 1;
+
+         int[] teilnahmenProMonat = { 12, 15, 10 };
+         int[] sicherung = teilnahmenProMonat;
+         sicherung[0] = 99;
+
+         Console.WriteLine(mitgliedsnummer);
+         Console.WriteLine(nummerNeu);
+         Console.WriteLine(teilnahmenProMonat[0]);
+         Console.WriteLine(sicherung[0]);
+         ```
+
+      2. Schreibe deine Vorhersage der vier Ausgabezeilen auf und zeichne für die beiden Arrays ein Bild mit Variablen und Heap – so wie im Baustein „Array kopieren" in Abschnitt 4.5.
+      3. Starte das Programm und vergleiche.
+      4. Sieh dem Programm bei der Arbeit zu: Klicke in die Zeile `int nummerNeu = …` und drücke ++f9++ – der rote Punkt am Rand ist ein **Haltepunkt**. Starte mit ++f5++; das Programm hält an dieser Zeile an. Mit ++f10++ führst du jeweils **eine** Zeile aus. Unten im Fenster **Lokal** siehst du alle Variablen mit ihren aktuellen Werten (falls es fehlt: Menü *Debuggen → Fenster → Lokal*); Arrays klappst du mit dem kleinen Pfeil auf. Beobachte, was sich bei `sicherung[0] = 99;` ändert. Mit ++shift+f5++ beendest du den Durchlauf, ein weiteres ++f9++ entfernt den Haltepunkt.
+      5. Berechne mit `teilnahmenProMonat[1]` und `teilnahmenProMonat[2]` die Summe der Monate zwei und drei und gib sie aus.
+
+      **Fertig, wenn:** du in einem Satz erklären kannst, warum sich `mitgliedsnummer` nicht geändert hat, `teilnahmenProMonat[0]` aber schon.
+    tip: |
+      `int` ist ein Werttyp, `int[]` ein Referenztyp. Frag dich bei jeder Zuweisung mit `=`: Wird hier ein **Wert** kopiert oder ein **Verweis**?
+    solution: |
+      Ausgabe:
+
+      ```text
+      1042
+      1043
+      99
+      99
+      ```
+
+      `int nummerNeu = mitgliedsnummer;` kopiert den **Wert** 1042 – danach sind es zwei unabhängige Zahlen. `int[] sicherung = teilnahmenProMonat;` kopiert nur den **Verweis**: Es gibt weiterhin ein einziges Array mit zwei Namen. Die „Sicherung" ist also keine.
+
+      Zu 5:
+
+      ```csharp
+      int summe = teilnahmenProMonat[1] + teilnahmenProMonat[2];
+      Console.WriteLine("Monat 2 und 3: " + summe);   // 25
+      ```
+
+  - title: Selbst-Review und Abschluss-Check
+    dauer: 25 min
+    question: |
+      1. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, und prüfe ihn anhand der Checkliste. Notiere **eine Stelle, die dir gut gelungen ist, und eine, die du verbessern kannst** – und setze die Verbesserung um.
+         - Sind alle Namen sprechend und in camelCase, Konstanten mit Großbuchstaben?
+         - Stehen Postleitzahl und Telefonnummer in einem `string`, der Beitrag in `decimal`?
+         - Gibt es „nackte" Zahlen im Code, die besser eine Konstante wären?
+         - Baut das Programm ohne Warnungen?
+      2. **Abschluss-Check (10 min):** Hake ab, was vorliegt:
+         - Typentabelle mit Begründung für jeden Typ
+         - lauffähiges Programm `Mitgliedsausweis`, das den Ausweis vollständig ausgibt
+         - Fehlerprotokoll mit sechs Einträgen
+         - eine Stelle im Code, an der du den Unterschied zwischen Wert- und Verweiskopie zeigen kannst
+
+      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+
+      **Fertig, wenn:** du eine Verbesserung aus deinem Selbst-Review umgesetzt und deine Reflexion notiert hast.
+    solution: |
+      Ein gutes Ergebnis erkennst du an diesen Punkten:
+
+      - Jeder Typ in der Tabelle ist begründet; Postleitzahl und Telefonnummer sind `string`, der Beitrag ist `decimal`.
+      - Vereinsname, Aufnahmegebühr und aktuelles Jahr sind Konstanten.
+      - Alter, Jahresbeitrag und Kosten im ersten Jahr werden **berechnet**, nicht eingetippt.
+      - Das Fehlerprotokoll hat sechs Einträge mit Erklärung.
+      - Du kannst den Unterschied zwischen Wert- und Verweiskopie am eigenen Code zeigen.
+
+  - title: Ausweis mit Eingabe
+    dauer: 20 min
+    bonus: true
+    question: |
+      Bisher stehen alle Werte fest im Code. Mache den Ausweis interaktiv – mit den Mitteln aus Kapitel 2:
+
+      1. Lies Vorname, Nachname und Postleitzahl mit `Console.ReadLine()` ein.
+      2. Lies das Geburtsjahr ein und wandle es mit `int.Parse(…)` in eine Zahl um.
+      3. Starte das Programm zweimal mit unterschiedlichen Personen.
+      4. Gib beim Geburtsjahr einmal `neunzehnhundert` ein. Was passiert? Notiere die Meldung – das Problem lösen wir in Kapitel 5.
+
+      **Fertig, wenn:** der Ausweis die eingegebenen Daten und das daraus berechnete Alter zeigt.
+    solution: |
+      ```csharp
+      Console.Write("Vorname: ");
+      string vorname = Console.ReadLine();
+      Console.Write("Nachname: ");
+      string nachname = Console.ReadLine();
+      Console.Write("Postleitzahl: ");
+      string postleitzahl = Console.ReadLine();
+      Console.Write("Geburtsjahr: ");
+      int geburtsjahr = int.Parse(Console.ReadLine());
+      ```
+
+      Diese Zeilen **ersetzen** die bisherigen Deklarationen der vier Variablen.
+
+      Die grünen Wellenlinien bei `ReadLine()` sind Warnungen – sie werden in Kapitel 5 erklärt. Bei der Eingabe `neunzehnhundert` bricht das Programm mit einer `FormatException` ab: `int.Parse` kann den Text nicht als Zahl lesen.
+
+  - title: Alles auf var umstellen
+    dauer: 15 min
+    bonus: true
+    question: |
+      1. Ersetze bei allen lokalen Variablen den ausgeschriebenen Typ durch `var`. Ausnahme: Die Array-Zeile mit `{ 12, 15, 10 }` behält ihren Typ `int[]` – bei dieser Kurzschreibweise lässt der Compiler `var` nicht zu.
+      2. Fahre mit der Maus über jedes `var`: Welchen Typ hat der Compiler abgeleitet?
+      3. Entferne jetzt bei `var monatsbeitrag = 12.50m;` das `m`. An welcher Stelle meldet der Compiler jetzt einen Fehler – und warum ist das tückisch?
+      4. Versuche, auch die Konstanten mit `var` zu schreiben. Was meldet der Compiler?
+
+      **Fertig, wenn:** du erklären kannst, warum `var` bei Geldbeträgen besondere Aufmerksamkeit braucht.
+    solution: |
+      Der Compiler leitet genau die Typen ab, die du vorher ausgeschrieben hattest – `var` ändert am Typ nichts. Die Zeile `int[] teilnahmenProMonat = { 12, 15, 10 };` behält den ausgeschriebenen Typ – `var` mit der Kurzschreibweise `{ … }` ist ein Compilerfehler (CS0820).
+
+      Zu 3: Ohne `m` ist `12.50` ein `double`-Literal, also wird `monatsbeitrag` still zu `double` – und `jahresbeitrag` gleich mit. In diesen Zeilen gibt es keinen Fehler mehr, der dich warnt. Erst weiter unten bei `jahresbeitrag + Aufnahmegebuehr` meldet der Compiler einen Fehler, weil `double` und `decimal` nicht gemischt werden dürfen (Abschnitt 4.3). Mit ausgeschriebenem Typ fällt der Fehler direkt dort auf, wo er entsteht.
+
+      Zu 4: `const var …` ist nicht erlaubt – bei Konstanten muss der Typ ausgeschrieben werden.

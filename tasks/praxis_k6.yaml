@@ -1,0 +1,309 @@
+titel: Wechselgeld-Rechner für einen Getränkeautomaten
+dauer: ca. 3 Stunden
+intro: |
+  Ein Getränkeautomat soll Wechselgeld mit möglichst wenigen Münzen herausgeben. Du entwickelst die Rechenlogik als Konsolenprogramm – und brauchst dafür fast jeden Operator aus diesem Kapitel: `/` und `%` für die Münzen, `+=` und `%=` zum Mitzählen, Vergleiche und logische Operatoren für die Statusanzeigen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, eine ausgefüllte Testtabelle und ein lauffähiges Programm `Wechselgeld` vor. Verzweigungen brauchst du noch nicht – Wahrheitswerte gibst du einfach aus.
+etappen:
+  - title: Von Hand rechnen und Ablauf planen
+    dauer: 25 min
+    question: |
+      Der Automat kennt die Münzen **2 €, 1 €, 50 ct, 20 ct, 10 ct, 5 ct, 2 ct und 1 ct**. Gerechnet wird ausschließlich in **Cent** (ganze Zahlen), damit keine Rundungsprobleme entstehen.
+
+      1. Ein Getränk kostet 115 Cent, eingeworfen werden 500 Cent. Zerlege das Wechselgeld **auf Papier** in Münzen – beginne mit der größten. Schreibe nach jeder Münzsorte auf, wie viel Rest übrig bleibt.
+      2. Beschreibe in einem Satz die Regel, die du dabei immer wieder angewendet hast.
+      3. Schreibe den Ablauf des Programms als **Pseudocode** (Eingabe → Verarbeitung → Ausgabe). Für die Münzen genügen die ersten beiden Sorten und „… usw."
+      4. Welche beiden Operatoren aus Abschnitt 6.1 setzen deine Regel um?
+
+      **Fertig, wenn:** deine Zerlegung von 385 Cent aufgeht (Rest 0) und der Pseudocode steht.
+    tip: |
+      Frag dich bei jeder Münze: „Wie oft passt sie **ganz** hinein?" und „Was bleibt **übrig**?" – genau das sind Ganzzahldivision und Modulo.
+    solution: |
+      Wechselgeld: 500 − 115 = **385 Cent**.
+
+      | Münze | passt wie oft? | Rest danach |
+      |---|---|---|
+      | 2 € (200) | 1 | 185 |
+      | 1 € (100) | 1 | 85 |
+      | 50 ct | 1 | 35 |
+      | 20 ct | 1 | 15 |
+      | 10 ct | 1 | 5 |
+      | 5 ct | 1 | 0 |
+      | 2 ct | 0 | 0 |
+      | 1 ct | 0 | 0 |
+
+      Regel: Anzahl = Rest **geteilt durch** Münzwert (ohne Nachkommastellen), neuer Rest = **Rest der Division**. In C#: `/` und `%`.
+
+      ```text
+      EINGABE preis
+      EINGABE eingeworfen
+      wechselgeld ← eingeworfen - preis
+      rest ← wechselgeld
+      zweiEuro ← rest GETEILT DURCH 200 (ganzzahlig)
+      rest ← REST VON rest GETEILT DURCH 200
+      einEuro ← rest GETEILT DURCH 100 (ganzzahlig)
+      rest ← REST VON rest GETEILT DURCH 100
+      … usw. bis 1 Cent
+      AUSGABE wechselgeld, Anzahl je Münzsorte
+      ```
+
+  - title: Testfälle mit erwarteten Ergebnissen
+    dauer: 20 min
+    question: |
+      1. Lege eine Testtabelle an: *Nr. – Preis – Eingeworfen – erwartetes Wechselgeld – erwartete Münzen – tatsächliches Ergebnis*.
+      2. Trage mindestens **fünf** Testfälle ein und rechne sie von Hand aus. Pflicht sind:
+         - der Fall aus Etappe 1,
+         - passend gezahlt (kein Wechselgeld),
+         - ein Wechselgeld, das nur aus Euro-Münzen besteht,
+         - ein Fall mit möglichst vielen Cent-Münzen (z. B. 99 Cent Wechselgeld),
+         - ein Fall, bei dem eine Münzsorte **zweimal** vorkommt.
+      3. Notiere zusätzlich einen sechsten Fall „zu wenig eingeworfen" (Preis 200, eingeworfen 150) – **ohne** erwartetes Ergebnis. Den untersuchst du in Etappe 6.
+
+      **Fertig, wenn:** fünf Testfälle vollständig ausgerechnet in der Tabelle stehen.
+    solution: |
+      | Nr. | Preis | Eingeworfen | Wechselgeld | Münzen |
+      |---|---|---|---|---|
+      | 1 | 115 | 500 | 3 Euro 85 Cent | 2 €, 1 €, 50, 20, 10, 5 – je einmal |
+      | 2 | 200 | 200 | 0 Euro 0 Cent | keine |
+      | 3 | 100 | 500 | 4 Euro 0 Cent | 2 × 2 € |
+      | 4 | 1 | 100 | 0 Euro 99 Cent | 50, 2 × 20, 5, 2 × 2 |
+      | 5 | 120 | 200 | 0 Euro 80 Cent | 50, 20, 10 |
+      | 6 | 200 | 150 | *offen – Etappe 6* | |
+
+      In Fall 3 kommt die 2-€-Münze zweimal vor, in Fall 4 die 20-ct- und die 2-ct-Münze.
+
+  - title: Einlesen und Wechselgeld berechnen
+    dauer: 30 min
+    question: |
+      1. Lege ein Konsolenprojekt `Wechselgeld` an.
+      2. Lies **Preis** und **eingeworfenen Betrag** in Cent ein und wandle beide in `int` um.
+      3. Berechne das Wechselgeld in Cent.
+      4. Gib es in Euro und Cent aus, z. B. `Wechselgeld: 3 Euro 85 Cent`. Verwende dafür `/` und `%`.
+      5. Schreibe die Ausgabe als **eine** `WriteLine`-Zeile mit `+`. Notiere in ein bis zwei Sätzen, warum hier keine Klammern nötig sind – nutze die Prioritätentabelle aus Abschnitt 6.4.
+      6. Prüfe mit den Testfällen 1 bis 5 die Zeile „Wechselgeld".
+
+      **Fertig, wenn:** die Wechselgeld-Zeile für alle fünf Testfälle stimmt.
+    tip: |
+      Euro = `wechselgeld / 100`, Cent = `wechselgeld % 100`. Zum Einlesen genügt `Convert.ToInt32(Console.ReadLine())`; wer mag, nimmt das `TryParse`-Muster aus Kapitel 5.
+    solution: |
+      ```csharp
+      namespace Wechselgeld
+      {
+          internal class Program
+          {
+              static void Main(string[] args)
+              {
+                  Console.Write("Preis in Cent: ");
+                  int preis = Convert.ToInt32(Console.ReadLine());
+                  Console.Write("Eingeworfen in Cent: ");
+                  int eingeworfen = Convert.ToInt32(Console.ReadLine());
+
+                  int wechselgeld = eingeworfen - preis;
+                  Console.WriteLine("Wechselgeld: " + wechselgeld / 100 + " Euro " + wechselgeld % 100 + " Cent");
+              }
+          }
+      }
+      ```
+
+      Zu 5: `/` und `%` (Rang 3) binden stärker als `+` (Rang 4). Zuerst werden also `wechselgeld / 100` und `wechselgeld % 100` ausgerechnet, erst danach wird von links nach rechts verkettet. Klammern wie in `(wechselgeld / 100)` sind erlaubt und machen die Absicht sichtbar.
+
+  - title: Münzen zerlegen und mitzählen
+    dauer: 40 min
+    question: |
+      1. Lege eine Variable `rest` an, die mit dem Wechselgeld startet.
+      2. Berechne für jede der acht Münzsorten die Anzahl mit `/` und aktualisiere danach `rest` mit dem Verbundoperator `%=`.
+      3. Gib die Anzahl jeder Münzsorte in einer eigenen Zeile aus (`2 Euro: 1` usw.).
+      4. Zähle in einer Variable `anzahlMuenzen` mit, wie viele Münzen insgesamt herausgegeben werden – verwende dafür `+=`. Gib die Summe aus.
+      5. Gib am Ende zur Kontrolle `rest` aus. Welcher Wert **muss** dort immer stehen, und warum?
+      6. Prüfe mit den Testfällen 1 bis 5 jetzt auch die Münzen.
+
+      **Fertig, wenn:** alle fünf Testfälle die erwarteten Münzen liefern.
+    tip: |
+      Arbeite Sorte für Sorte: erst nur 2 € programmieren, starten, prüfen – dann die nächste. Die acht Blöcke sehen fast gleich aus; achte beim Kopieren darauf, wirklich **beide** Zahlen anzupassen.
+    solution: |
+      Neu nach der Wechselgeld-Zeile:
+
+      ```csharp
+      int rest = wechselgeld;
+      int anzahlMuenzen = 0;
+
+      int zweiEuro = rest / 200;
+      rest %= 200;
+      anzahlMuenzen += zweiEuro;
+
+      int einEuro = rest / 100;
+      rest %= 100;
+      anzahlMuenzen += einEuro;
+
+      int fuenfzig = rest / 50;
+      rest %= 50;
+      anzahlMuenzen += fuenfzig;
+
+      int zwanzig = rest / 20;
+      rest %= 20;
+      anzahlMuenzen += zwanzig;
+
+      int zehn = rest / 10;
+      rest %= 10;
+      anzahlMuenzen += zehn;
+
+      int fuenf = rest / 5;
+      rest %= 5;
+      anzahlMuenzen += fuenf;
+
+      int zwei = rest / 2;
+      rest %= 2;
+      anzahlMuenzen += zwei;
+
+      int eins = rest;
+      rest %= 1;
+      anzahlMuenzen += eins;
+
+      Console.WriteLine("2 Euro: " + zweiEuro);
+      Console.WriteLine("1 Euro: " + einEuro);
+      Console.WriteLine("50 Cent: " + fuenfzig);
+      Console.WriteLine("20 Cent: " + zwanzig);
+      Console.WriteLine("10 Cent: " + zehn);
+      Console.WriteLine("5 Cent: " + fuenf);
+      Console.WriteLine("2 Cent: " + zwei);
+      Console.WriteLine("1 Cent: " + eins);
+      Console.WriteLine("Münzen gesamt: " + anzahlMuenzen);
+      Console.WriteLine("Rest: " + rest);
+      ```
+
+      Zu 5: `rest` muss am Ende `0` sein – jede ganze Zahl von Cent lässt sich mit 1-Cent-Münzen vollständig auszahlen.
+
+      Münzen gesamt in den Testfällen: Fall 1 → 6, Fall 2 → 0, Fall 3 → 2, Fall 4 → 6, Fall 5 → 3.
+
+  - title: Statusanzeigen mit Wahrheitswerten
+    dauer: 30 min
+    question: |
+      Der Automat hat Kontrolllämpchen. Berechne jedes als `bool`-Variable und gib es aus:
+
+      1. `genug` – wurde mindestens der Preis eingeworfen?
+      2. `passend` – wurde genau der Preis eingeworfen?
+      3. `nurEuro` – gibt es Wechselgeld **und** besteht es nur aus ganzen Euro?
+      4. `wenigeMuenzen` – wurde genug eingeworfen **und** werden höchstens drei Münzen herausgegeben?
+      5. `hinweisAnzeigen` – leuchtet, wenn **nicht** passend gezahlt wurde **oder** mehr als fünf Münzen herauskommen.
+      6. Fülle für die Testfälle 1 bis 5 **vor dem Start** eine Tabelle mit den erwarteten fünf Werten aus und vergleiche dann.
+      7. Schreibe `nurEuro` ohne Klammern und notiere, in welcher Reihenfolge C# die Operatoren auswertet.
+
+      **Fertig, wenn:** deine vorhergesagten Wahrheitswerte in allen fünf Testfällen mit der Ausgabe übereinstimmen.
+    tip: |
+      „Nur ganze Euro" heißt: Der Rest beim Teilen durch 100 ist 0. Denke an den Unterschied zwischen `=` (zuweisen) und `==` (vergleichen).
+    solution: |
+      ```csharp
+      bool genug = eingeworfen >= preis;
+      bool passend = eingeworfen == preis;
+      bool nurEuro = wechselgeld > 0 && wechselgeld % 100 == 0;
+      bool wenigeMuenzen = genug && anzahlMuenzen <= 3;
+      bool hinweisAnzeigen = !passend || anzahlMuenzen > 5;
+
+      Console.WriteLine("Genug eingeworfen: " + genug);
+      Console.WriteLine("Passend gezahlt: " + passend);
+      Console.WriteLine("Nur Euro-Münzen: " + nurEuro);
+      Console.WriteLine("Wenige Münzen: " + wenigeMuenzen);
+      Console.WriteLine("Hinweis anzeigen: " + hinweisAnzeigen);
+      ```
+
+      | Nr. | Wechselgeld | Münzen | genug | passend | nurEuro | wenigeMuenzen | hinweisAnzeigen |
+      |---|---|---|---|---|---|---|---|
+      | 1 | 385 | 6 | True | False | False | False | True |
+      | 2 | 0 | 0 | True | True | False | True | False |
+      | 3 | 400 | 2 | True | False | True | True | True |
+      | 4 | 99 | 6 | True | False | False | False | True |
+      | 5 | 80 | 3 | True | False | False | True | True |
+
+      Zu 7: In `wechselgeld > 0 && wechselgeld % 100 == 0` wird zuerst `%` ausgewertet (Rang 3), dann `>` (Rang 5), dann `==` (Rang 6) und zuletzt `&&` (Rang 7) – „Rechnen vor Vergleichen vor Logik".
+
+  - title: Grenzfall, Selbst-Review und Abschluss-Check
+    dauer: 35 min
+    question: |
+      1. **Grenzfall (10 min):** Führe Testfall 6 durch (Preis 200, eingeworfen 150). Notiere die komplette Ausgabe. Welche Zeilen sind fachlich unsinnig – und welches Lämpchen zeigt trotzdem zuverlässig an, dass etwas nicht stimmt?
+      2. Erkläre mit den Regeln für `/` und `%` bei negativen Zahlen (Abschnitt 6.1), wie die negative Münzanzahl zustande kommt.
+      3. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, prüfe ihn anhand der Checkliste und behebe, was dir auffällt:
+         - Wird ausschließlich mit ganzen Zahlen gerechnet?
+         - Stimmen in jedem Münzblock **beide** Zahlen überein (z. B. `/ 50` und `%= 50`)?
+         - Sind die `bool`-Variablen so benannt, dass man die Bedeutung ohne Kommentar versteht?
+         - Ist die Testtabelle vollständig ausgefüllt?
+      4. **Abschluss-Check (10 min):** Denke dir einen siebten Testfall aus, rechne ihn zuerst von Hand und prüfe dann das Programm. Hake danach ab: Pseudocode liegt vor, die Testtabelle ist vollständig, das Programm `Wechselgeld` läuft und baut ohne Warnungen.
+
+      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+
+      **Fertig, wenn:** deine Testtabelle sieben ausgefüllte Zeilen hat, du Testfall 6 erklären kannst und deine Reflexion notiert ist.
+    solution: |
+      Ausgabe für Preis 200, eingeworfen 150:
+
+      ```text
+      Wechselgeld: 0 Euro -50 Cent
+      2 Euro: 0
+      1 Euro: 0
+      50 Cent: -1
+      20 Cent: 0
+      10 Cent: 0
+      5 Cent: 0
+      2 Cent: 0
+      1 Cent: 0
+      Münzen gesamt: -1
+      Rest: 0
+      Genug eingeworfen: False
+      Passend gezahlt: False
+      Nur Euro-Münzen: False
+      Wenige Münzen: False
+      Hinweis anzeigen: True
+      ```
+
+      Das Wechselgeld ist `-50`. Die Ganzzahldivision schneidet zur Null hin ab (`-50 / 200` ist `0`, `-50 / 50` ist `-1`), und bei `%` behält der Rest das Vorzeichen der linken Zahl (`-50 % 200` ist `-50`, `-50 % 50` ist `0`). So entsteht „minus eine 50-Cent-Münze".
+
+      Zuverlässig ist `genug`: Es ist `False`. Ein echter Automat dürfte in diesem Fall gar nicht erst rechnen – dafür brauchst du die **Verzweigungen aus Kapitel 7**.
+
+  - title: Beträge in Euro eingeben
+    dauer: 20 min
+    bonus: true
+    question: |
+      Kundinnen denken in Euro, nicht in Cent.
+
+      1. Ändere die Eingabe so, dass Preis und eingeworfener Betrag als Kommazahl in Euro eingegeben werden (z. B. `1,15`). Lies sie als `decimal` ein (`decimal.Parse`, siehe Kapitel 5) und rechne sie in Cent um: mit 100 multiplizieren und das Ergebnis mit einem Cast in `int` umwandeln. Der Rest des Programms bleibt unverändert.
+      2. Teste mit `1,15` und `5`.
+      3. Experiment: Lies den Preis testweise als `double` ein und gib `(int)(preisEuro * 100)` aus. Was kommt bei `1,15` heraus?
+      4. Erkläre das Ergebnis mit Abschnitt 4.3.
+
+      **Fertig, wenn:** `1,15` und `5` dasselbe Ergebnis liefern wie Testfall 1.
+    solution: |
+      ```csharp
+      Console.Write("Preis in Euro (z. B. 1,15): ");
+      decimal preisEuro = decimal.Parse(Console.ReadLine());
+      int preis = (int)(preisEuro * 100);
+
+      Console.Write("Eingeworfen in Euro: ");
+      decimal eingeworfenEuro = decimal.Parse(Console.ReadLine());
+      int eingeworfen = (int)(eingeworfenEuro * 100);
+      ```
+
+      Die grüne Wellenlinie bei `Parse(Console.ReadLine())` ist die Warnung aus Abschnitt 5.5; mit `Console.ReadLine() ?? ""` verschwindet sie.
+
+      Zu 3 und 4: Mit `double` ergibt `1,15 * 100` intern `114,99999999999999` – der Cast schneidet ab, heraus kommt **114** statt 115. `double` kann viele Dezimalbrüche nicht exakt darstellen; `decimal` rechnet dezimal und liefert genau `115,00`. Deshalb gehört Geld in `decimal` – oder gleich in ganze Cent.
+
+  - title: Kurzschluss als Schutz
+    dauer: 15 min
+    bonus: true
+    question: |
+      Ein weiteres Lämpchen soll leuchten, wenn der **Durchschnittswert pro Münze** mindestens 50 Cent beträgt.
+
+      1. Berechne `grosseMuenzen` als `bool`: Wechselgeld geteilt durch Anzahl der Münzen ist mindestens 50.
+      2. Teste mit Testfall 2 (passend gezahlt). Was passiert, und warum?
+      3. Ergänze eine **Schutzbedingung** mit `&&`, sodass das Programm nicht mehr abstürzt (Abschnitt 6.3).
+      4. Vertausche die beiden Seiten von `&&` und teste Testfall 2 noch einmal. Erkläre den Unterschied.
+
+      **Fertig, wenn:** Testfall 2 `False` ausgibt, ohne abzustürzen.
+    solution: |
+      ```csharp
+      bool grosseMuenzen = anzahlMuenzen != 0 && wechselgeld / anzahlMuenzen >= 50;
+      Console.WriteLine("Große Münzen: " + grosseMuenzen);
+      ```
+
+      Zu 2: Ohne Schutzbedingung wird in Testfall 2 durch `0` geteilt – das Programm bricht mit einer `DivideByZeroException` ab.
+
+      Zu 3 und 4: Steht `anzahlMuenzen != 0` **links**, ist das Ergebnis bei 0 Münzen schon `false`, und die Division rechts wird wegen der Kurzschlussauswertung gar nicht mehr ausgeführt. Vertauscht man die Seiten, wird zuerst dividiert – der Absturz ist wieder da.
+
+      Ergebnisse: Fall 1 → `True` (385 / 6 = 64), Fall 2 → `False`, Fall 3 → `True` (200), Fall 4 → `False` (16), Fall 5 → `False` (80 / 3 = 26).

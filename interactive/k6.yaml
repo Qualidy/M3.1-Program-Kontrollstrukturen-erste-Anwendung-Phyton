@@ -1,0 +1,119 @@
+arithmetik:
+  type: predict
+  title: "Was geben / und % und + aus?"
+  code: |
+    int a = 17;
+    int b = 5;
+    Console.WriteLine(a / b);
+    Console.WriteLine(a % b);
+    Console.WriteLine("1" + 2 + 3);
+    Console.WriteLine(1 + 2 + "3");
+  answer: |
+    3
+    2
+    123
+    33
+  hint: "17 geteilt durch 5 ist 3 Rest 2. Und bei `+` zählt, ob links schon ein Text steht."
+  explain: "`17 / 5` ist eine Ganzzahldivision (3), `17 % 5` der Rest (2). In Zeile 5 steht links ein Text – ab da wird nur noch verkettet. In Zeile 6 wird erst `1 + 2` gerechnet (3), dann die `\"3\"` angehängt."
+
+zuweisung:
+  type: trace
+  title: "+=, /=, %= und ++ Schritt für Schritt"
+  intro: "Verfolge, wie sich `punkte` Zeile für Zeile verändert. Überlege vor jedem Klick, welcher Wert herauskommt."
+  code: |
+    int punkte = 10;
+    punkte += 5;
+    punkte *= 2;
+    punkte -= 4;
+    punkte /= 4;
+    punkte %= 4;
+    int a = punkte++;
+    int b = ++punkte;
+    Console.WriteLine(a + " " + b + " " + punkte);
+  steps:
+    - line: 1
+      set: { punkte: "10" }
+      note: "Die Variable wird angelegt und bekommt den Startwert 10."
+    - line: 2
+      set: { punkte: "15" }
+      note: "`punkte += 5` ist die Kurzform von `punkte = punkte + 5`: 10 + 5 = 15."
+    - line: 3
+      set: { punkte: "30" }
+      note: "15 * 2 = 30."
+    - line: 4
+      set: { punkte: "26" }
+      note: "30 − 4 = 26."
+    - line: 5
+      set: { punkte: "6" }
+      note: "26 / 4 wäre 6,5 – aber beide Operanden sind `int`. Die Nachkommastellen werden **abgeschnitten**: 6."
+    - line: 6
+      set: { punkte: "2" }
+      note: "6 geteilt durch 4 ist 1 Rest **2**. Der Rest wird gespeichert."
+    - line: 7
+      set: { a: "2", punkte: "3" }
+      note: "**Postfix:** Erst bekommt `a` den alten Wert (2), danach wird `punkte` auf 3 erhöht."
+    - line: 8
+      set: { punkte: "4", b: "4" }
+      note: "**Präfix:** Erst wird `punkte` auf 4 erhöht, dann bekommt `b` den neuen Wert (4)."
+    - line: 9
+      out: "2 4 4\n"
+      note: "Links steht nach dem ersten `+` ein Text – also wird alles verkettet."
+
+logik:
+  type: predict
+  title: "Kurzschluss: Stürzt die Division durch 0 ab?"
+  code: |
+    int nenner = 0;
+    int zahl = 10;
+    bool a = nenner != 0 && zahl / nenner > 2;
+    bool b = zahl > 5 || zahl / nenner > 2;
+    Console.WriteLine(a);
+    Console.WriteLine(b);
+    Console.WriteLine(!a && b);
+  answer: |
+    False
+    True
+    True
+  hint: "Wird die Division durch 0 überhaupt ausgeführt? `bool`-Werte erscheinen in der Konsole als `True` und `False`."
+  explain: "Zeile 3: `nenner != 0` ist false – bei `&&` steht das Ergebnis damit fest, die Division wird übersprungen. Zeile 4: `zahl > 5` ist true – bei `||` steht das Ergebnis fest, die Division wird ebenfalls übersprungen. Zeile 7: `!a` ist true, `true && true` ergibt true."
+
+abschlussquiz:
+  type: quiz
+  title: Kapitel 6 im Überblick
+  questions:
+    - q: "Was ist der Wert von `double x = 9 / 2;`?"
+      options:
+        - "4,5"
+        - "4 – die Division läuft ganzzahlig, erst danach wird in double umgewandelt"
+        - "5 – es wird gerundet"
+      correct: 1
+      explain: "Beide Operanden sind `int`, also wird ganzzahlig gerechnet (4). Dass links `double` steht, ändert daran nichts. Abhilfe: `9 / 2.0` oder ein Cast."
+    - q: "`int a = 3; int b = a++;` – welche Werte haben `a` und `b` danach?"
+      options:
+        - "a = 4, b = 4"
+        - "a = 3, b = 4"
+        - "a = 4, b = 3"
+      correct: 2
+      explain: "Postfix: Erst wird der alte Wert (3) an `b` übergeben, danach wird `a` auf 4 erhöht."
+    - q: "Was ergibt `2 + 3 * 4 > 10 && false`?"
+      options:
+        - "`true`"
+        - "`false`"
+        - "`14`"
+      correct: 1
+      explain: "Erst Punktrechnung (12), dann Strichrechnung (14), dann der Vergleich (true), zuletzt `true && false` = false."
+    - q: "Welche Aussagen zur Kurzschlussauswertung stimmen?"
+      options:
+        - "Bei `a && b` wird `b` nicht ausgewertet, wenn `a` false ist"
+        - "Bei `a || b` wird `b` nicht ausgewertet, wenn `a` true ist"
+        - "Bei `a && b` wird `b` nicht ausgewertet, wenn `a` true ist"
+        - "Kurzschluss gibt es nur bei Zahlen"
+      correct: [0, 1]
+      explain: "C# hört auf, sobald das Ergebnis feststeht: `false && …` ist immer false, `true || …` ist immer true."
+    - q: "Du bist unsicher, in welcher Reihenfolge ein langer Ausdruck ausgewertet wird. Was ist die beste Lösung?"
+      options:
+        - "Ausprobieren, bis das Ergebnis passt"
+        - "Die Prioritätentabelle auswendig lernen"
+        - "Klammern setzen, damit die Reihenfolge eindeutig sichtbar ist"
+      correct: 2
+      explain: "Klammern haben die höchste Priorität und machen deine Absicht für alle lesbar – auch für dich selbst in drei Monaten."
