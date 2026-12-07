@@ -1,51 +1,48 @@
-title: Temperaturumrechner mit sicherer Eingabe
+title: Die Spardose
 difficulty: 2
 question: |
-  Schreibe ein Programm, das eine Temperatur in **Grad Celsius** einliest und in **Fahrenheit** umrechnet.
+  Ein Programm soll die Einwürfe in eine Spardose mitzählen. Wie viele es werden, steht vorher nicht fest.
 
-  Formel: `Fahrenheit = Celsius * 9 / 5 + 32` – übernimm sie genau in dieser Reihenfolge.
+  1. Frage in einer Schleife immer wieder nach einem Betrag in **Cent** (ganze Zahl größer als 0). Die Eingabe `ende` beendet die Erfassung – auch als `Ende` oder `ENDE`.
+  2. Ungültige Eingaben (`abc`, `0`, leere Eingabe) führen zu einem Hinweis, zählen aber **nicht** als Einwurf. Danach wird einfach weitergefragt.
+  3. Gib am Schluss aus: **Anzahl** der Einwürfe, **Summe**, **größten** Einwurf und den **Durchschnitt**.
+  4. Wurde gar nichts eingeworfen, erscheint stattdessen die Meldung `Es wurde nichts eingeworfen.` – überlege, warum dieser Fall eine eigene Behandlung **braucht**.
 
-  Anforderungen:
-
-  - Die Eingabe darf Nachkommastellen haben (z. B. `21,5`).
-  - Bei einer ungültigen Eingabe (`warm`, leere Eingabe) stürzt das Programm **nicht** ab, sondern gibt eine verständliche Meldung aus.
-  - Das Programm erzeugt **keine Compiler-Warnungen**.
-
-  Teste mit: `0`, `100`, `21,5`, `-40`, `warm` und einer leeren Eingabe.
+  Welche der drei Muster aus Abschnitt 5.5 stecken in dieser Aufgabe? Lege drei Testfälle fest: kein Einwurf, ein Einwurf, mehrere Einwürfe mit Fehleingaben dazwischen.
 tip: |
-  `double.TryParse` funktioniert genauso wie `int.TryParse`. Das `if … else` darfst du aus Abschnitt 5.3 übernehmen – die Rechnung und die Ausgabe gehören in den „hat geklappt"-Block. Gegen die Warnung hilft `string?` wie im Beispiel dort.
+  `while True:` mit zwei Abzweigungen: `break` bei `ende`, `continue` bei ungültiger Eingabe. Zähler, Summe und Höchstwert legst du **vor** der Schleife mit 0 an. Mit `.strip().lower()` wird aus ` ENDE ` ein `ende`.
 solution: |
-  ```csharp
-  namespace Temperaturumrechner
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              Console.Write("Temperatur in Grad Celsius: ");
-              string? eingabe = Console.ReadLine();
+  ```python
+  summe = 0
+  anzahl = 0
+  groesster = 0               # jeder gültige Einwurf ist größer als 0
 
-              if (double.TryParse(eingabe, out double celsius))
-              {
-                  double fahrenheit = celsius * 9 / 5 + 32;
-                  Console.WriteLine(celsius + " °C sind " + fahrenheit + " °F.");
-              }
-              else
-              {
-                  Console.WriteLine("Das war keine gültige Zahl. Bitte z. B. 21,5 eingeben.");
-              }
-          }
-      }
-  }
+  while True:
+      eingabe = input("Betrag in Cent (ende zum Beenden): ").strip().lower()
+      if eingabe == "ende":
+          break
+      if not eingabe.isdigit() or int(eingabe) == 0:
+          print("Bitte eine ganze Zahl größer als 0 eingeben.")
+          continue            # zurück zum Schleifenkopf, nichts wird gezählt
+      betrag = int(eingabe)
+      summe += betrag         # Summieren
+      anzahl += 1             # Zählen
+      if betrag > groesster:  # Suchen: größter Wert
+          groesster = betrag
+
+  if anzahl == 0:
+      print("Es wurde nichts eingeworfen.")
+  else:
+      print(f"Einwürfe: {anzahl}")
+      print(f"Summe: {summe} Cent")
+      print(f"Größter Einwurf: {groesster} Cent")
+      print(f"Durchschnitt: {round(summe / anzahl, 1)} Cent")
   ```
 
-  | Eingabe | Erwartete Ausgabe |
-  |---|---|
-  | `0` | 0 °C sind 32 °F. |
-  | `100` | 100 °C sind 212 °F. |
-  | `21,5` | 21,5 °C sind 70,7 °F. |
-  | `-40` | -40 °C sind -40 °F. |
-  | `warm` | Fehlermeldung |
-  | (leer) | Fehlermeldung |
+  Ohne die Prüfung `anzahl == 0` würde der Durchschnitt durch 0 teilen – das Programm stürzt mit einem `ZeroDivisionError` ab. `round(wert, 1)` rundet auf eine Nachkommastelle.
 
-  Weil `eingabe` als `string?` deklariert ist und `TryParse` mit `null` umgehen kann, gibt es keine Warnung.
+  | Eingaben | Warum | Erwartet |
+  |---|---|---|
+  | `ende` | kein Durchlauf mit Einwurf | Es wurde nichts eingeworfen. |
+  | `20`, `ende` | genau ein Einwurf | Einwürfe 1 · Summe 20 · Größter 20 · Durchschnitt 20.0 |
+  | `50`, `200`, `abc`, `0`, `100`, `ENDE` | viele, mit Fehleingaben | zwei Hinweise · Einwürfe 3 · Summe 350 · Größter 200 · Durchschnitt 116.7 |

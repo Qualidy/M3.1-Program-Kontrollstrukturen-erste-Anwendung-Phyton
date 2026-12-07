@@ -1,37 +1,36 @@
-title: Begrüßungsprogramm in Visual Studio
+title: Visitenkarte als erstes Skript
 difficulty: 2
 question: |
-  Lege in Visual Studio ein neues Konsolenprojekt `Begruessung` an (Häkchen „Keine Anweisungen der obersten Ebene verwenden" setzen).
+  Lege in deinem Kursordner die Datei `visitenkarte.py` an. Das Programm soll eine kleine Visitenkarte ins Terminal schreiben:
 
-  Das Programm soll:
+  1. eine **Trennlinie** aus Sternchen,
+  2. deinen **Namen** und in der nächsten Zeile deinen **Wohnort**,
+  3. eine **Leerzeile**,
+  4. die Zeile `Kurstage diese Woche: 5` und die Zeile `Unterrichtsstunden: 40` – die `40` soll Python **ausrechnen** (5 Tage mit je 8 Stunden), sie darf nicht als fertige Zahl im Code stehen,
+  5. noch einmal die Trennlinie.
 
-  1. nach dem **Vornamen** fragen und ihn einlesen,
-  2. nach dem **Wohnort** fragen und ihn einlesen,
-  3. ausgeben: `Hallo <Vorname> aus <Wohnort>, willkommen im C#-Kurs!`
-
-  Die Fragen sollen so ausgegeben werden, dass der Benutzer **in derselben Zeile** antwortet. Verwende für die Ausgabe **String-Interpolation**.
-
-  Starte das Programm mit ++ctrl+f5++ und teste es mit zwei verschiedenen Eingaben.
+  Starte das Programm im Terminal. Baue danach **absichtlich** einen Fehler ein: Lösche in einer Zeile die schließende Klammer, starte erneut und lies die Fehlermeldung. Welche Zeilennummer nennt sie? Repariere den Fehler wieder.
 tip: |
-  `Console.Write` für die Fragen, `Console.ReadLine()` zum Einlesen (Abschnitt 2.5 zeigt beides am Beispiel `name`). Die Variablen sind vom Typ `string`. Vor dem Anführungszeichen der Ausgabe steht ein `$`.
+  Übergib `print` zwei Argumente, durch ein Komma getrennt: erst den Text, dann die Rechnung **ohne** Anführungszeichen. Die Leerzeile entsteht mit `print()`.
 solution: |
-  ```csharp
-  namespace Begruessung
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              Console.Write("Wie heißt du mit Vornamen? ");
-              string vorname = Console.ReadLine();
-
-              Console.Write("Wo wohnst du? ");
-              string wohnort = Console.ReadLine();
-
-              Console.WriteLine($"Hallo {vorname} aus {wohnort}, willkommen im C#-Kurs!");
-          }
-      }
-  }
+  ```python
+  print("*************************")
+  print("Mia Demir")
+  print("Leipzig")
+  print()
+  print("Kurstage diese Woche:", 5)
+  print("Unterrichtsstunden:", 5 * 8)
+  print("*************************")
   ```
 
-  Die grüne Wellenlinie unter `Console.ReadLine()` ist eine Warnung und darf vorerst ignoriert werden (siehe Kapitel 5).
+  ```text
+  *************************
+  Mia Demir
+  Leipzig
+
+  Kurstage diese Woche: 5
+  Unterrichtsstunden: 40
+  *************************
+  ```
+
+  Fehlt zum Beispiel in Zeile 2 die schließende Klammer, meldet Python `SyntaxError: '(' was never closed` und nennt `line 2`. Wichtig: Wegen des Syntaxfehlers startet das Programm gar nicht – auch die Trennlinie aus Zeile 1 erscheint nicht.

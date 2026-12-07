@@ -1,445 +1,703 @@
-titel: Der Notenrechner – eine Anwendung von der Idee bis zum Test
+titel: "Abschlussprojekt: Kassenbuch für die Vereinskasse"
 dauer: ca. 3 Stunden
 intro: |
-  Eine Dozentin möchte nach jeder Klausur schnell sehen, wie eine Lerngruppe abgeschnitten hat. Du entwickelst dafür eine kleine, vollständige Konsolenanwendung nach dem Muster **Eingabe → Verarbeitung → Ausgabe** – und zwar so, wie man es im Beruf tut: erst planen, dann Testfälle festlegen, dann Methode für Methode umsetzen, dokumentieren und testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **dokumentiertes Programm** und ein **ausgefülltes Testprotokoll** vor.
+  Der Sportverein „TV Eichenhain" führt seine Kasse bisher auf Papier. Kassenwartin Jelena möchte ein kleines Programm: Buchungen erfassen, den Kontostand sehen, alles in einer Datei speichern. Ihr Vorgänger hat schon einmal ein Skript begonnen – es läuft nur leider nicht.
 
-  | Anforderung | Inhalt |
+  In diesem Abschlussprojekt führst du **alles aus dieser Woche** zusammen: Ein- und Ausgabe, Verzweigungen, Schleifen, Funktionen, Listen und Dictionaries, CSV-Dateien – und als roten Faden die **Fehlerbehandlung** aus diesem Kapitel. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen ein **lauffähiges, absturzsicheres Programm**, eine **CSV-Datei** mit deinen Buchungen, ein **Protokoll** und ein **ausgefülltes Testprotokoll** vor.
+
+  Jelenas Anforderungen:
+
+  | Nr. | Anforderung |
   |---|---|
-  | Eingabe | Anzahl der Noten (1 bis 20), danach jede Note einzeln (ganze Zahl von 1 bis 6) |
-  | Verarbeitung | Durchschnitt, beste Note, schlechteste Note; **bestanden** ist, wer einen Durchschnitt bis einschließlich 4,0 hat |
-  | Ausgabe | Durchschnitt (auf höchstens zwei Nachkommastellen gerundet), beste und schlechteste Note, `bestanden` oder `nicht bestanden` |
-  | Robustheit | Keine Eingabe bringt das Programm zum Absturz; bei ungültiger Eingabe wird erneut gefragt |
-  | Wiederholung | Nach der Auswertung fragt das Programm `Noch einmal? (j/n)` |
+  | A1 | Ein **Menü** bietet: Buchung erfassen · Übersicht anzeigen · Speichern · Beenden. |
+  | A2 | Eine **Buchung** besteht aus Datum (automatisch: heute), Buchungstext und Betrag. Einnahmen werden positiv, Ausgaben negativ gespeichert. |
+  | A3 | Beträge dürfen mit **Komma oder Punkt** eingegeben werden und müssen größer als 0 sein. Der Buchungstext darf nicht leer sein. |
+  | A4 | Die **Übersicht** zeigt alle Buchungen nummeriert und darunter den **Saldo**. |
+  | A5 | Die Buchungen werden in `kassenbuch.csv` gespeichert (Trennzeichen `;`, UTF-8) und beim nächsten Start wieder geladen. |
+  | A6 | Das Programm darf **niemals mit einem Traceback abstürzen** – weder bei falschen Eingaben noch bei Problemen mit der Datei. |
+  | A7 | Start, Ende, jede Buchung und jeder Fehler werden mit Zeitstempel in `protokoll.txt` festgehalten. |
 etappen:
-  - title: Planen – EVA-Übersicht, Pseudocode und Testfälle
-    dauer: 40 min
+  - title: Auftrag verstehen und Fehlerfälle planen
+    dauer: 25 min
     question: |
-      Noch kein Visual Studio – erst der Plan.
+      Noch kein VS Code – erst denken, dann tippen.
 
-      1. Erstelle eine **EVA-Übersicht** als Tabelle: Was wird eingegeben, was verarbeitet, was ausgegeben? Notiere darunter, welche Eingaben **ungültig** sind.
-      2. Schreibe den Ablauf als **Pseudocode**. Überlege dabei: Wie findest du die beste und die schlechteste Note, ohne alle Noten zu speichern?
-      3. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Art · Eingabe · Erwartetes Ergebnis · Tatsächlich · OK?** an und trage mindestens **6 Testfälle** ein: Normalfall, Grenzwerte (eine einzige Note; Durchschnitt genau 4,0 und knapp darüber), Rundung und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.
+      1. Erstelle eine **EVA-Übersicht**: Was wird eingegeben, was verarbeitet, was ausgegeben – auf dem Bildschirm und in Dateien?
+      2. Lege das **Datenmodell** fest: Wie sieht **eine** Buchung als Dictionary aus? Wie speicherst du alle Buchungen? Schreibe zwei Beispielbuchungen in Python-Schreibweise auf.
+      3. Schreibe die **Hauptschleife** mit dem Menü als Pseudocode.
+      4. Das Wichtigste: Erstelle eine Tabelle **„Was kann schiefgehen?"** mit den Spalten *Situation · Fehlertyp in Python · So soll das Programm reagieren*. Finde mindestens **acht** Situationen – denke an Eingaben, an die Datei und an ihren Inhalt.
 
-      **Fertig, wenn:** dein Pseudocode alle fünf Anforderungen enthält und jeder Testfall ein von Hand berechnetes erwartetes Ergebnis hat.
+      **Fertig, wenn:** dein Pseudocode alle vier Menüpunkte enthält und die Tabelle mindestens acht Fehlerfälle mit geplanter Reaktion nennt.
     tip: |
-      Beste und schlechteste Note: Starte `beste` beim **schlechtesten** möglichen Wert (6) und `schlechteste` beim **besten** (1). Jede eingelesene Note wird damit verglichen und ersetzt den gemerkten Wert, wenn sie besser bzw. schlechter ist.
+      Geh die Anforderungen A1 bis A7 einzeln durch und frage dich bei jeder: „Was, wenn jemand etwas Unerwartetes tut?" Für die Datei helfen die drei Fehlertypen aus Abschnitt 9.6 – und vergiss den Fall nicht, dass es beim allerersten Start noch gar keine Datei gibt.
     solution: |
-      **EVA-Übersicht**
+      **EVA:** Eingabe: Menüauswahl, Art (Einnahme/Ausgabe), Betrag, Buchungstext; beim Start die Datei `kassenbuch.csv` · Verarbeitung: Eingaben prüfen, Vorzeichen setzen, Buchung an Liste anhängen, Saldo summieren · Ausgabe: Übersicht und Meldungen auf dem Bildschirm, `kassenbuch.csv`, `protokoll.txt`.
 
-      | Eingabe | Verarbeitung | Ausgabe |
-      |---|---|---|
-      | Anzahl der Noten (1–20) | Summe bilden | Durchschnitt |
-      | Je eine Note (1–6) | Beste und schlechteste Note ermitteln | Beste und schlechteste Note |
-      | Wiederholen? (j/n) | Durchschnitt berechnen, bestanden prüfen | `bestanden` / `nicht bestanden` |
+      **Datenmodell:** eine Liste von Dictionaries.
 
-      Ungültig: Text statt Zahl, Anzahl außerhalb 1–20, Note außerhalb 1–6.
+      ```python
+      buchungen = [
+          {"datum": "2026-12-07", "text": "Mitgliedsbeitrag", "betrag": 40.0},
+          {"datum": "2026-12-07", "text": "Getränke", "betrag": -12.5},
+      ]
+      ```
 
-      **Pseudocode**
+      **Pseudocode:**
 
       ```text
+      buchungen ← aus Datei laden (oder leere Liste)
       WIEDERHOLE
-          anzahl ← LiesGanzzahlImBereich("Wie viele Noten?", 1, 20)
-          summe ← 0, beste ← 6, schlechteste ← 1
-          FÜR i VON 1 BIS anzahl
-              note ← LiesGanzzahlImBereich("Note i", 1, 6)
-              summe ← summe + note
-              WENN note < beste DANN beste ← note
-              WENN note > schlechteste DANN schlechteste ← note
-          ENDE FÜR
-          durchschnitt ← summe / anzahl
-          AUSGABE durchschnitt, beste, schlechteste
-          WENN durchschnitt <= 4,0 DANN AUSGABE "bestanden" SONST AUSGABE "nicht bestanden"
-          antwort ← EINGABE "Noch einmal? (j/n)"
-      SOLANGE antwort = "j"
+          AUSGABE Menü
+          EINGABE auswahl (so lange, bis 1, 2, 3 oder 0)
+          WENN auswahl = 1 DANN Buchung erfassen
+          SONST WENN auswahl = 2 DANN Übersicht anzeigen
+          SONST WENN auswahl = 3 DANN in Datei speichern
+          SONST Schleife verlassen
+      ENDE WIEDERHOLE
+      AUSGABE "Auf Wiedersehen!"
       ```
 
-      **Testfälle**
+      **Was kann schiefgehen?**
 
-      | Nr. | Art | Eingabe | Erwartetes Ergebnis |
-      |---|---|---|---|
-      | 1 | Normalfall | 3 Noten: 2, 3, 1 – dann `n` | Durchschnitt 2, beste 1, schlechteste 3, bestanden |
-      | 2 | Grenzwert Anzahl | 1 Note: 4 | Durchschnitt 4, beste 4, schlechteste 4, bestanden |
-      | 3 | Grenzwert Bestehen | 2 Noten: 4, 5 | Durchschnitt 4,5, nicht bestanden |
-      | 4 | Rundung | 3 Noten: 1, 2, 2 | Durchschnitt 1,67 |
-      | 5 | Fehleingabe Anzahl | `0`, `21`, `abc`, dann `1` und Note 2 | Dreimal Hinweis, danach normale Auswertung |
-      | 6 | Fehleingabe Note | Anzahl 1; Noten `7`, `0`, `x`, dann `6` | Dreimal Hinweis, Durchschnitt 6, nicht bestanden |
-      | 7 | Wiederholung | nach der Auswertung `j` | Programm fragt erneut nach der Anzahl |
-  - title: Main als Inhaltsverzeichnis und leere Methoden
-    dauer: 30 min
-    question: |
-      Jetzt in Visual Studio: neues Konsolenprojekt `Notenrechner`. Du schreibst zuerst das **Gerüst** – so, wie du `Main` später gern lesen würdest.
-
-      1. Lege aus deinem Pseudocode die **Methoden** fest: Name, Parameter, Rückgabetyp. Du brauchst mindestens eine Eingabe-Methode, zwei Verarbeitungs-Methoden und eine Ausgabe-Methode.
-      2. Schreibe `Main` mit den **Aufrufen** dieser Methoden und den Kommentaren `// Eingabe`, `// Verarbeitung`, `// Ausgabe`. Das Einlesen der einzelnen Noten lässt du noch weg.
-      3. Lege jede Methode als **Platzhalter** an: Der Rumpf gibt nur einen festen Wert zurück bzw. einen Hinweistext aus.
-      4. Erstelle und starte das Programm.
-
-      **Fertig, wenn:** das Programm ohne Fehler startet und die Platzhalter-Texte ausgibt.
-    tip: |
-      Eine Methode mit Rückgabetyp **muss** etwas zurückgeben, sonst meldet der Compiler einen Fehler. Für den Platzhalter genügt `return 0;`, `return false;` oder `return min;`.
-    solution: |
-      | Methode | Aufgabe | Art |
+      | Situation | Fehlertyp | Reaktion |
       |---|---|---|
-      | `int LiesGanzzahlImBereich(string frage, int min, int max)` | fragt, bis eine gültige Zahl kommt | Eingabe |
-      | `double BerechneDurchschnitt(int summe, int anzahl)` | berechnet den Durchschnitt | Verarbeitung |
-      | `bool IstBestanden(double durchschnitt)` | prüft die Bestehensgrenze | Verarbeitung |
-      | `void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)` | gibt das Ergebnis aus | Ausgabe |
-
-      ```csharp
-      namespace Notenrechner
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  // Eingabe
-                  int anzahl = LiesGanzzahlImBereich("Wie viele Noten (1-20)? ", 1, 20);
-                  int summe = 0;
-                  int beste = 6;
-                  int schlechteste = 1;
-                  // Das Einlesen der einzelnen Noten folgt in Etappe 3
-
-                  // Verarbeitung
-                  double durchschnitt = BerechneDurchschnitt(summe, anzahl);
-
-                  // Ausgabe
-                  ZeigeAuswertung(durchschnitt, beste, schlechteste);
-              }
-
-              static int LiesGanzzahlImBereich(string frage, int min, int max)
-              {
-                  Console.WriteLine("(Eingabe fehlt noch: " + frage + ")");
-                  return min;
-              }
-
-              static double BerechneDurchschnitt(int summe, int anzahl)
-              {
-                  return 0;
-              }
-
-              static bool IstBestanden(double durchschnitt)
-              {
-                  return false;
-              }
-
-              static void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)
-              {
-                  Console.WriteLine("(Auswertung fehlt noch)");
-              }
-          }
-      }
-      ```
-
-      Ausgabe: `(Eingabe fehlt noch: Wie viele Noten (1-20)? )` und `(Auswertung fehlt noch)`.
-  - title: Die Eingabe – abgesichert einlesen
+      | Menüauswahl ist `7` oder `x` | keiner – aber kein gültiger Menüpunkt | Hinweis, erneut fragen |
+      | Betrag ist `abc` oder leer | `ValueError` bei `float()` | Hinweis mit Beispiel, erneut fragen |
+      | Betrag mit Komma `12,50` | `ValueError` bei `float()` | vorher Komma durch Punkt ersetzen |
+      | Betrag ist 0 oder negativ | keiner – Logikproblem | Hinweis, erneut fragen |
+      | Buchungstext leer | keiner | Hinweis, erneut fragen |
+      | `kassenbuch.csv` existiert noch nicht | `FileNotFoundError` | mit leerer Liste starten, Hinweis |
+      | Datei ist in Excel geöffnet / schreibgeschützt | `PermissionError` | Meldung mit Tipp, Programm läuft weiter |
+      | Datei hat falsche Kodierung | `UnicodeDecodeError` | Meldung, mit leerer Liste starten |
+      | Zeile in der Datei hat zu wenige Spalten | `IndexError` | Zeile überspringen und mitzählen |
+      | In der Betragsspalte steht Text | `ValueError` | Zeile überspringen und mitzählen |
+      | Übersicht bei leerem Kassenbuch | keiner | „Noch keine Buchungen" statt leerer Liste |
+  - title: Fehlersuche im Skript des Vorgängers
     dauer: 30 min
     question: |
-      Der erste Platzhalter wird echt.
+      Bevor du neu baust, schaust du dir an, was der Vorgänger hinterlassen hat. Das Skript soll eine Tagesabrechnung ausgeben – es enthält **sechs Fehler** aller drei Arten.
 
-      1. Implementiere `LiesGanzzahlImBereich` mit dem Muster aus Abschnitt 9.5: `do-while` mit `int.TryParse` – erweitert um die Prüfung auf `min` und `max`. Der Hinweistext nennt die erlaubten Grenzen.
-      2. Ergänze in `Main` die `for`-Schleife, die jede Note einliest, zur Summe addiert und beste sowie schlechteste Note fortschreibt.
-      3. Gib **vorübergehend** eine Kontrollzeile aus: Summe, beste und schlechteste Note.
-      4. Teste mit den Noten 2, 3, 1 und mit den Fehleingaben aus deinen Testfällen 5 und 6.
+      ```python
+      # kasse_alt.py – Tagesabrechnung der Vereinskasse (fehlerhaft!)
+      einnahmen = [12.5, 8, 20, 4.5]
+      ausgaben = [15, 6.5]
 
-      **Fertig, wenn:** für die Noten 2, 3, 1 die Kontrollzeile Summe 6, beste 1 und schlechteste 3 zeigt und Fehleingaben abgelehnt werden.
+
+      def summe(werte)
+          gesamt = 0
+          for wert in werte:
+          gesamt = gesamt + wert
+          return gesamt
+
+
+      summe_ein = summe(einnahmen)
+      summe_aus = summe(ausgabe)
+      saldo = summe_ein + summe_aus
+
+      print("Einnahmen: " + summe_ein + " Euro")
+      print(f"Ausgaben: {summe_aus} Euro")
+      print(f"Saldo: {saldo} Euro")
+
+      durchschnitt = summe_ein / 3
+      print(f"Durchschnittliche Einnahme: {durchschnitt} Euro")
+      ```
+
+      Die richtigen Ergebnisse hat Jelena von Hand ausgerechnet: Einnahmen **45.0**, Ausgaben **21.5**, Saldo **23.5**, durchschnittliche Einnahme **11.25**.
+
+      1. Speichere das Skript als `kasse_alt.py` und starte es. Lies die Meldung, behebe **genau einen** Fehler, starte erneut. Wiederhole das, bis das Programm ohne Meldung durchläuft.
+      2. Führe dabei ein **Fehlerprotokoll** mit den Spalten *Zeile · Fehlertyp bzw. Meldung · Fehlerart (Syntax/Laufzeit/Logik) · Ursache · Korrektur*.
+      3. Das Programm läuft jetzt – aber stimmen die Zahlen? Vergleiche mit Jelenas Ergebnissen und finde die verbleibenden Fehler.
+
+      **Fertig, wenn:** dein Fehlerprotokoll sechs Einträge hat und die Ausgabe exakt Jelenas vier Werten entspricht.
     tip: |
-      Dieselbe Methode liest **beides**: die Anzahl (Grenzen 1 und 20) und jede Note (Grenzen 1 und 6). Genau dafür sind Parameter da.
+      Die ersten vier Fehler meldet Python der Reihe nach selbst – immer nur einen pro Start. Die letzten beiden sind Logikfehler: Dafür gibt es keine Meldung, nur den Vergleich mit den erwarteten Werten. Eine Kontrollausgabe oder ein Haltepunkt vor der Berechnung von `saldo` hilft.
     solution: |
-      Neue Methode:
+      | Zeile | Meldung | Art | Ursache | Korrektur |
+      |---|---|---|---|---|
+      | 6 | `SyntaxError: expected ':'` | Syntax | Doppelpunkt nach dem Funktionskopf fehlt | `def summe(werte):` |
+      | 9 | `IndentationError: expected an indented block after 'for' statement on line 8` | Syntax | Schleifenrumpf nicht eingerückt | Zeile 9 um vier Leerzeichen einrücken |
+      | 14 | `NameError: name 'ausgabe' is not defined` | Laufzeit | Tippfehler – die Liste heißt `ausgaben` | `summe(ausgaben)` |
+      | 17 | `TypeError: can only concatenate str (not "float") to str` | Laufzeit | Text und Zahl mit `+` verbunden | f-String verwenden |
+      | 15 | *(keine)* – Saldo 66.5 statt 23.5 | Logik | Ausgaben werden addiert statt abgezogen | `summe_ein - summe_aus` |
+      | 21 | *(keine)* – Durchschnitt 15.0 statt 11.25 | Logik | fest durch 3 geteilt, es sind aber 4 Einnahmen | `summe_ein / len(einnahmen)` |
 
-      ```csharp
-      static int LiesGanzzahlImBereich(string frage, int min, int max)
-      {
-          int zahl;
-          bool gueltig;
-          do
-          {
-              Console.Write(frage);
-              gueltig = int.TryParse(Console.ReadLine(), out zahl) && zahl >= min && zahl <= max;
-              if (!gueltig)
-              {
-                  Console.WriteLine("Bitte eine ganze Zahl von " + min + " bis " + max + " eingeben.");
-              }
-          } while (!gueltig);
-          return zahl;
-      }
+      Korrigierte Fassung:
+
+      ```python
+      # kasse_alt.py – Tagesabrechnung der Vereinskasse (fehlerhaft!)
+      einnahmen = [12.5, 8, 20, 4.5]
+      ausgaben = [15, 6.5]
+
+
+      def summe(werte):
+          gesamt = 0
+          for wert in werte:
+              gesamt = gesamt + wert
+          return gesamt
+
+
+      summe_ein = summe(einnahmen)
+      summe_aus = summe(ausgaben)
+      saldo = summe_ein - summe_aus
+
+      print(f"Einnahmen: {summe_ein} Euro")
+      print(f"Ausgaben: {summe_aus} Euro")
+      print(f"Saldo: {saldo} Euro")
+
+      durchschnitt = summe_ein / len(einnahmen)
+      print(f"Durchschnittliche Einnahme: {durchschnitt} Euro")
       ```
 
-      Ergänzung in `Main` (anstelle des Kommentars aus Etappe 2):
-
-      ```csharp
-      for (int i = 1; i <= anzahl; i++)
-      {
-          int note = LiesGanzzahlImBereich("Note " + i + " (1-6): ", 1, 6);
-          summe += note;
-          if (note < beste)
-          {
-              beste = note;
-          }
-          if (note > schlechteste)
-          {
-              schlechteste = note;
-          }
-      }
-
-      // Kontrollzeile – wird in Etappe 4 wieder entfernt
-      Console.WriteLine("Summe: " + summe + ", beste: " + beste + ", schlechteste: " + schlechteste);
+      ```text
+      Einnahmen: 45.0 Euro
+      Ausgaben: 21.5 Euro
+      Saldo: 23.5 Euro
+      Durchschnittliche Einnahme: 11.25 Euro
       ```
 
-      Ausgabe für 2, 3, 1: `Summe: 6, beste: 1, schlechteste: 3`.
-  - title: Verarbeitung und Ausgabe
+      Beachte: Nach den ersten vier Korrekturen lief das Programm **ohne jede Meldung** – und war trotzdem falsch. Ohne Jelenas Vergleichswerte wären die beiden Logikfehler unentdeckt geblieben.
+  - title: Eingabefunktionen, die nichts aus der Ruhe bringt
+    dauer: 30 min
+    question: |
+      Jetzt beginnt der Neubau – mit dem Fundament. Lege `kassenbuch.py` an und schreibe drei Funktionen, die jeweils **so lange nachfragen**, bis die Eingabe brauchbar ist:
+
+      1. `lies_betrag(frage)` gibt einen `float` größer 0 zurück. Komma und Punkt sind erlaubt (A3). Die Meldungen unterscheiden „keine Zahl" und „nicht größer als 0".
+      2. `lies_auswahl(frage, erlaubt)` bekommt eine Liste erlaubter Antworten, z. B. `["e", "a"]`, und gibt eine davon zurück. Groß-/Kleinschreibung und Leerzeichen am Rand sollen egal sein.
+      3. `lies_text(frage)` gibt einen nicht leeren Text zurück.
+      4. Teste jede Funktion einzeln mit einem kurzen Aufruf am Dateiende – auch mit unsinnigen Eingaben. Notiere für `lies_betrag` fünf Testfälle mit erwarteter Reaktion.
+
+      **Fertig, wenn:** keine der drei Funktionen durch irgendeine Tastatureingabe zum Absturz zu bringen ist.
+    tip: |
+      Das Grundmuster ist immer dasselbe: `while True:` – einlesen – prüfen – bei Problem Meldung und `continue`, sonst `return`. Nur `lies_betrag` braucht ein `try`; die beiden anderen kommen mit `if` aus. Ob eine Antwort erlaubt ist, prüfst du mit `in`.
+    solution: |
+      ```python
+      def lies_betrag(frage):
+          """Fragt so lange nach, bis ein Betrag größer 0 eingegeben wurde."""
+          while True:
+              eingabe = input(frage).strip().replace(",", ".")
+              try:
+                  betrag = float(eingabe)
+              except ValueError:
+                  print("Bitte eine Zahl eingeben, zum Beispiel 12,50.")
+                  continue
+              if betrag <= 0:
+                  print("Der Betrag muss größer als 0 sein.")
+                  continue
+              return round(betrag, 2)
+
+
+      def lies_auswahl(frage, erlaubt):
+          """Fragt so lange nach, bis eine der erlaubten Antworten kommt."""
+          while True:
+              eingabe = input(frage).strip().lower()
+              if eingabe in erlaubt:
+                  return eingabe
+              print(f"Bitte eine dieser Möglichkeiten eingeben: {', '.join(erlaubt)}")
+
+
+      def lies_text(frage):
+          """Fragt so lange nach, bis ein nicht leerer Text eingegeben wurde."""
+          while True:
+              eingabe = input(frage).strip()
+              if eingabe != "":
+                  return eingabe
+              print("Der Text darf nicht leer sein.")
+      ```
+
+      Testfälle für `lies_betrag`:
+
+      | Eingabe | Erwartete Reaktion |
+      |---|---|
+      | `40` | Rückgabe `40.0` |
+      | `12,50` | Rückgabe `12.5` |
+      | `abc` | „Bitte eine Zahl eingeben …", erneute Frage |
+      | leere Eingabe | „Bitte eine Zahl eingeben …", erneute Frage |
+      | `0` und `-5` | „Der Betrag muss größer als 0 sein.", erneute Frage |
+
+      `round(betrag, 2)` begrenzt auf Cent-Beträge. Die Prüfung `betrag <= 0` steht außerhalb des `try`-Blocks – dort kann kein `ValueError` entstehen.
+  - title: Buchungen erfassen, Übersicht und Menü
+    dauer: 30 min
+    question: |
+      Mit den Eingabefunktionen baust du das eigentliche Kassenbuch – vorerst **ohne Datei**; die Buchungen leben nur im Arbeitsspeicher.
+
+      1. `erfasse_buchung(buchungen)` fragt Art (`e`/`a`), Betrag und Text ab, baut daraus ein Dictionary nach deinem Datenmodell (A2) und hängt es an die Liste an. Das heutige Datum liefert `datetime.now().strftime("%Y-%m-%d")`.
+      2. `berechne_saldo(buchungen)` gibt die Summe aller Beträge zurück. Prüfe sie mit zwei `assert`-Zeilen – eine davon mit leerer Liste.
+      3. `zeige_uebersicht(buchungen)` gibt alle Buchungen nummeriert aus, darunter den Saldo (A4). Bei leerer Liste erscheint ein passender Hinweis.
+      4. `main()` enthält die Menüschleife aus deinem Pseudocode (zunächst ohne „Speichern").
+      5. Erfasse eine Einnahme von 40 Euro und eine Ausgabe von 12,50 Euro. Stimmt der Saldo?
+
+      **Fertig, wenn:** die Übersicht beide Buchungen mit dem Saldo `27.50 Euro` zeigt und auch die leere Übersicht sowie eine falsche Menüauswahl ohne Absturz funktionieren.
+    tip: |
+      Die Liste wird an die Funktionen **übergeben** und dort mit `append` verändert – weil Listen per Referenz weitergegeben werden (Kapitel 7), sieht `main` die Änderung. Beträge formatierst du mit `:.2f` auf zwei Nachkommastellen. Innerhalb eines f-Strings mit doppelten Anführungszeichen schreibst du Schlüssel mit einfachen: `{buchung['text']}`.
+    solution: |
+      ```python
+      from datetime import datetime
+
+
+      def berechne_saldo(buchungen):
+          """Addiert alle Beträge; Ausgaben sind negativ gespeichert."""
+          saldo = 0
+          for buchung in buchungen:
+              saldo += buchung["betrag"]
+          return round(saldo, 2)
+
+
+      def erfasse_buchung(buchungen):
+          art = lies_auswahl("Einnahme oder Ausgabe (e/a)? ", ["e", "a"])
+          betrag = lies_betrag("Betrag in Euro: ")
+          text = lies_text("Buchungstext: ")
+          if art == "a":
+              betrag = -betrag
+          buchung = {
+              "datum": datetime.now().strftime("%Y-%m-%d"),
+              "text": text,
+              "betrag": betrag,
+          }
+          buchungen.append(buchung)
+          print(f"Gebucht: {text} ({betrag:.2f} Euro)")
+
+
+      def zeige_uebersicht(buchungen):
+          if len(buchungen) == 0:
+              print("Noch keine Buchungen vorhanden.")
+              return
+          nummer = 1
+          for buchung in buchungen:
+              print(f"{nummer}. {buchung['datum']}  {buchung['betrag']:.2f} Euro  {buchung['text']}")
+              nummer += 1
+          print(f"Saldo: {berechne_saldo(buchungen):.2f} Euro")
+
+
+      def main():
+          buchungen = []
+          while True:
+              print()
+              print("1 Buchung erfassen | 2 Übersicht | 0 Beenden")
+              auswahl = lies_auswahl("Auswahl: ", ["1", "2", "0"])
+              if auswahl == "1":
+                  erfasse_buchung(buchungen)
+              elif auswahl == "2":
+                  zeige_uebersicht(buchungen)
+              else:
+                  break
+          print("Auf Wiedersehen!")
+
+
+      main()
+      ```
+
+      Die Tests für den Saldo – vorübergehend direkt über `main()` einfügen:
+
+      ```python
+      assert berechne_saldo([]) == 0
+      assert berechne_saldo([{"betrag": 40.0}, {"betrag": -12.5}]) == 27.5
+      ```
+
+      Läuft das Programm ohne `AssertionError` an diesen Zeilen vorbei, stimmen beide Fälle. `main` braucht kein eigenes `try`: Alle Eingaben laufen über die abgesicherten Funktionen aus Etappe 3.
+  - title: Speichern und Laden – mit Fehlerbehandlung
     dauer: 35 min
     question: |
-      Die übrigen Platzhalter werden gefüllt.
+      Jetzt kommt die Datei dazu (A5) – und mit ihr die meisten Fehlerquellen (A6).
 
-      1. `BerechneDurchschnitt` gibt den Durchschnitt als **Kommazahl** zurück. Achtung: `summe / anzahl` wäre eine Ganzzahl-Division – die Abhilfe kennst du aus Abschnitt 6.1.
-      2. `IstBestanden` gibt `true` zurück, wenn der Durchschnitt höchstens 4,0 beträgt.
-      3. `ZeigeAuswertung` gibt Durchschnitt, beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür `IstBestanden` auf. Zum Runden nutzt du eine fertige Methode aus .NET: `Math.Round(durchschnitt, 2)` gibt den Wert auf zwei Nachkommastellen gerundet zurück (aus 1,6666… wird 1,67) – du kannst den Aufruf direkt in die Ausgabe einbauen.
-      4. Entferne die Kontrollzeile aus Etappe 3.
-      5. Lege um den Inhalt von `Main` eine `do-while`-Schleife: Nach der Auswertung fragt das Programm `Noch einmal? (j/n): `, liest die Antwort als Text ein und läuft bei `j` erneut.
+      1. `speichere_buchungen(dateiname, buchungen)` schreibt mit dem Modul `csv` eine Kopfzeile `datum;text;betrag` und danach eine Zeile pro Buchung. Die Funktion gibt `True` zurück, wenn es geklappt hat, sonst `False` – und meldet verständlich, **warum** es nicht geklappt hat.
+      2. `lade_buchungen(dateiname)` liest die Datei und gibt **immer** eine Liste zurück. Fehlt die Datei, ist sie gesperrt oder falsch kodiert, startet das Kassenbuch leer – mit jeweils eigener Meldung.
+      3. **Defekte Zeilen** (zu wenige Spalten, Text in der Betragsspalte) werden übersprungen und gezählt; am Ende meldet die Funktion, wie viele es waren.
+      4. Baue beides in `main` ein: Laden beim Start, „3 Speichern" im Menü.
+      5. Provoziere die Fehler absichtlich:
+         - Lösche `kassenbuch.csv` und starte das Programm.
+         - Hänge im Editor die Zeilen `kaputt` und `2026-12-07;Spende;abc` an die Datei an.
+         - Setze die Datei auf **schreibgeschützt** (Windows: Rechtsklick → Eigenschaften; macOS/Linux: `chmod 444 kassenbuch.csv`) und wähle „Speichern". Hebe den Schutz danach wieder auf.
 
-      **Fertig, wenn:** die Noten 4 und 5 den Durchschnitt `4,5` und `nicht bestanden` liefern und `j` einen neuen Durchgang startet.
+      **Fertig, wenn:** Buchungen einen Neustart überleben und keiner der drei provozierten Fehler einen Traceback auslöst.
     tip: |
-      Mit `(double)summe / anzahl` wird zuerst die Summe in eine Kommazahl umgewandelt – dann rechnet C# mit Nachkommastellen. Die Variable `antwort` muss **vor** dem `do` deklariert werden, damit die Schleifenbedingung sie kennt.
+      Zwei `try`-Ebenen: Das äußere `try` umschließt das `with open(...)` und fängt die Dateifehler ab. Das innere `try` steht **in der Schleife** und umschließt nur den Bau eines Dictionarys aus einer Zeile – so kostet eine defekte Zeile nicht den ganzen Import. Die Kopfzeile überspringst du mit `next(leser, None)`. Denke beim Öffnen an `encoding="utf-8"` und `newline=""`.
     solution: |
-      Vollständiges Programm:
+      ```python
+      import csv
 
-      ```csharp
-      namespace Notenrechner
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  string? antwort;
-                  do
-                  {
-                      // Eingabe
-                      int anzahl = LiesGanzzahlImBereich("Wie viele Noten (1-20)? ", 1, 20);
-                      int summe = 0;
-                      int beste = 6;              // startet beim schlechtesten möglichen Wert
-                      int schlechteste = 1;       // startet beim besten möglichen Wert
+      DATEI = "kassenbuch.csv"
 
-                      for (int i = 1; i <= anzahl; i++)
-                      {
-                          int note = LiesGanzzahlImBereich("Note " + i + " (1-6): ", 1, 6);
-                          summe += note;
-                          if (note < beste)
-                          {
-                              beste = note;
+
+      def lade_buchungen(dateiname):
+          """Liest die CSV-Datei. Gibt immer eine Liste zurück – notfalls eine leere."""
+          buchungen = []
+          defekt = 0
+          try:
+              with open(dateiname, encoding="utf-8", newline="") as datei:
+                  leser = csv.reader(datei, delimiter=";")
+                  next(leser, None)                      # Kopfzeile überspringen
+                  for zeile in leser:
+                      try:
+                          buchung = {
+                              "datum": zeile[0],
+                              "text": zeile[1],
+                              "betrag": float(zeile[2]),
                           }
-                          if (note > schlechteste)
-                          {
-                              schlechteste = note;
-                          }
-                      }
+                      except (IndexError, ValueError):
+                          defekt += 1
+                          continue
+                      buchungen.append(buchung)
+          except FileNotFoundError:
+              print(f"{dateiname} gibt es noch nicht – das Kassenbuch startet leer.")
+              return []
+          except PermissionError:
+              print(f"Keine Leseberechtigung für {dateiname} – das Kassenbuch startet leer.")
+              return []
+          except UnicodeDecodeError:
+              print(f"{dateiname} ist nicht in UTF-8 gespeichert – das Kassenbuch startet leer.")
+              return []
+          if defekt > 0:
+              print(f"Achtung: {defekt} defekte Zeile(n) übersprungen.")
+          return buchungen
 
-                      // Verarbeitung
-                      double durchschnitt = BerechneDurchschnitt(summe, anzahl);
 
-                      // Ausgabe
-                      ZeigeAuswertung(durchschnitt, beste, schlechteste);
-
-                      Console.Write("Noch einmal? (j/n): ");
-                      antwort = Console.ReadLine();
-                  } while (antwort == "j");
-              }
-
-              static int LiesGanzzahlImBereich(string frage, int min, int max)
-              {
-                  int zahl;
-                  bool gueltig;
-                  do
-                  {
-                      Console.Write(frage);
-                      gueltig = int.TryParse(Console.ReadLine(), out zahl) && zahl >= min && zahl <= max;
-                      if (!gueltig)
-                      {
-                          Console.WriteLine("Bitte eine ganze Zahl von " + min + " bis " + max + " eingeben.");
-                      }
-                  } while (!gueltig);
-                  return zahl;
-              }
-
-              static double BerechneDurchschnitt(int summe, int anzahl)
-              {
-                  return (double)summe / anzahl;      // Cast, sonst Ganzzahl-Division
-              }
-
-              static bool IstBestanden(double durchschnitt)
-              {
-                  return durchschnitt <= 4.0;
-              }
-
-              static void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)
-              {
-                  Console.WriteLine("Durchschnitt:       " + Math.Round(durchschnitt, 2));
-                  Console.WriteLine("Beste Note:         " + beste);
-                  Console.WriteLine("Schlechteste Note:  " + schlechteste);
-
-                  if (IstBestanden(durchschnitt))
-                  {
-                      Console.WriteLine("Ergebnis:           bestanden");
-                  }
-                  else
-                  {
-                      Console.WriteLine("Ergebnis:           nicht bestanden");
-                  }
-              }
-          }
-      }
+      def speichere_buchungen(dateiname, buchungen):
+          """Schreibt alle Buchungen in die CSV-Datei. Gibt True zurück, wenn es geklappt hat."""
+          try:
+              with open(dateiname, "w", encoding="utf-8", newline="") as datei:
+                  schreiber = csv.writer(datei, delimiter=";")
+                  schreiber.writerow(["datum", "text", "betrag"])
+                  for buchung in buchungen:
+                      schreiber.writerow([buchung["datum"], buchung["text"], f"{buchung['betrag']:.2f}"])
+          except PermissionError:
+              print(f"Speichern fehlgeschlagen: keine Schreibberechtigung für {dateiname}.")
+              print("Ist die Datei vielleicht noch in Excel geöffnet?")
+              return False
+          except OSError as fehler:
+              print(f"Speichern fehlgeschlagen: {fehler}")
+              return False
+          print(f"{len(buchungen)} Buchungen in {dateiname} gespeichert.")
+          return True
       ```
 
-      Auf einem deutschen Windows erscheint der Durchschnitt mit **Komma** (`4,5`).
-  - title: Dokumentieren, testen und selbst prüfen
+      Änderungen in `main`: `buchungen = lade_buchungen(DATEI)` statt der leeren Liste, im Menü `"3"` ergänzen und im Zweig `speichere_buchungen(DATEI, buchungen)` aufrufen.
+
+      Die Ergebnisse der drei Provokationen:
+
+      | Situation | Ausgabe |
+      |---|---|
+      | Datei gelöscht | `kassenbuch.csv gibt es noch nicht – das Kassenbuch startet leer.` |
+      | zwei defekte Zeilen | `Achtung: 2 defekte Zeile(n) übersprungen.` – die gültigen Buchungen sind da |
+      | Datei schreibgeschützt | `Speichern fehlgeschlagen: keine Schreibberechtigung für kassenbuch.csv.` – das Programm läuft weiter, die Buchungen bleiben im Speicher |
+
+      Zwei Dinge sind leicht zu übersehen:
+
+      - Die Zeile `kaputt` löst keinen `ValueError` aus, sondern einen **`IndexError`** bei `zeile[1]` – deshalb `except (IndexError, ValueError)`.
+      - `except OSError` steht **nach** `PermissionError`: erst der spezielle Fall mit eigenem Tipp, dann das Auffangnetz für alles andere, was das Betriebssystem melden kann (z. B. Datenträger voll).
+
+      **Achtung:** Wer nach dem Laden mit defekten Zeilen speichert, schreibt nur die gültigen Buchungen zurück – die defekten Zeilen sind dann endgültig weg. Auch deshalb ist die Warnung mit der Anzahl wichtig.
+  - title: Protokoll führen und Abschlusstest
     dauer: 30 min
     question: |
-      Ein Programm ist erst fertig, wenn andere es verstehen und du belegen kannst, dass es stimmt.
+      Zum Schluss wird das Programm nachvollziehbar (A7) – und du weist nach, dass es alle Anforderungen erfüllt.
 
-      1. **Dokumentieren:** Ergänze ganz oben einen **Kopfkommentar** (Programmname, Autor, Datum, Beschreibung in einem Satz) und über jeder Methode **einen Satz**, der sagt, was sie tut.
-      2. **Testen:** Führe alle Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein. Bei einer Abweichung: Fehler beheben und **alle** Testfälle wiederholen.
-      3. **Selbst-Review:** Lies nur `Main` – ohne in die Methoden zu schauen. Verstehst du den Ablauf allein aus den Methodennamen? Benenne um, was unklar ist, und notiere zwei Stellen, die du verbessert hast.
-      4. Halte in zwei Sätzen fest, **welche Schritte** du von der Anforderung bis zum getesteten Programm gegangen bist.
+      1. Schreibe `protokolliere(meldung)`: Die Funktion hängt eine Zeile mit **Zeitstempel** an `protokoll.txt` an (Modus `"a"`). Auch das Protokollieren darf das Programm nicht zum Absturz bringen.
+      2. Rufe die Funktion an allen wichtigen Stellen auf: Programmstart und -ende, jede erfasste Buchung, Laden und Speichern – und in **jedem** `except`-Block für Dateifehler, dort mit dem Zusatz `FEHLER`.
+      3. Erstelle das **Testprotokoll**: mindestens zwölf Testfälle mit den Spalten *Nr. · Anforderung · Eingabe/Situation · Erwartet · Tatsächlich · OK?*. Jede Anforderung A1 bis A7 muss mindestens einmal vorkommen, dazu alle Fehlerfälle aus deiner Tabelle aus Etappe 1.
+      4. Führe alle Testfälle durch. Behebe jeden Fehler nach dem Kreislauf aus Abschnitt 9.7 – und wiederhole danach **alle** Tests.
+      5. Öffne am Ende `protokoll.txt`: Kannst du allein daraus rekonstruieren, was in deiner Testsitzung passiert ist?
 
-      **Fertig, wenn:** jede Methode kommentiert ist und in der Spalte **OK?** überall „ja" steht.
+      **Fertig, wenn:** alle Testfälle „OK" sind und `protokoll.txt` Start, Buchungen, Fehler und Ende deiner Sitzung enthält.
     tip: |
-      Ein guter Methodenkommentar beschreibt das **Was**, nicht das Wie: „Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde" – nicht „do-while-Schleife mit TryParse".
+      Den Zeitstempel liefert `datetime.now().strftime("%Y-%m-%d %H:%M:%S")`. In `protokolliere` selbst fängst du `OSError` ab und gibst nur einen Hinweis auf dem Bildschirm aus – ein Aufruf von `protokolliere` an dieser Stelle würde sich im Kreis drehen.
     solution: |
-      **Kopfkommentar und Methodenkommentare:**
+      ```python
+      PROTOKOLL = "protokoll.txt"
 
-      ```csharp
-      // ------------------------------------------------------------
-      // Programm:     Notenrechner
-      // Autor:        Vorname Nachname
-      // Datum:        TT.MM.JJJJ
-      // Beschreibung: Liest Noten ein und gibt Durchschnitt, beste
-      //               und schlechteste Note sowie das Ergebnis aus.
-      // ------------------------------------------------------------
 
-      // Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde
-      static int LiesGanzzahlImBereich(string frage, int min, int max)
-
-      // Berechnet den Durchschnitt als Kommazahl
-      static double BerechneDurchschnitt(int summe, int anzahl)
-
-      // Prüft, ob der Durchschnitt zum Bestehen reicht
-      static bool IstBestanden(double durchschnitt)
-
-      // Gibt die Auswertung auf der Konsole aus
-      static void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)
+      def protokolliere(meldung):
+          """Hängt eine Zeile mit Zeitstempel an die Protokolldatei an."""
+          zeit = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+          try:
+              with open(PROTOKOLL, "a", encoding="utf-8") as datei:
+                  datei.write(f"{zeit} {meldung}\n")
+          except OSError as fehler:
+              print(f"Hinweis: Protokoll nicht schreibbar ({fehler}).")
       ```
 
-      **Testprotokoll:**
+      Auszug aus `protokoll.txt` nach einer Sitzung:
 
-      | Nr. | Art | Eingabe | Erwartetes Ergebnis | Tatsächlich | OK? |
-      |---|---|---|---|---|---|
-      | 1 | Normalfall | 3 Noten: 2, 3, 1 – dann `n` | Durchschnitt 2, beste 1, schlechteste 3, bestanden | wie erwartet | ja |
-      | 2 | Grenzwert Anzahl | 1 Note: 4 | Durchschnitt 4, beste 4, schlechteste 4, bestanden | wie erwartet | ja |
-      | 3 | Grenzwert Bestehen | 2 Noten: 4, 5 | Durchschnitt 4,5, nicht bestanden | wie erwartet | ja |
-      | 4 | Rundung | 3 Noten: 1, 2, 2 | Durchschnitt 1,67 | wie erwartet | ja |
-      | 5 | Fehleingabe Anzahl | `0`, `21`, `abc`, dann `1` und Note 2 | Dreimal Hinweis, danach normale Auswertung | wie erwartet | ja |
-      | 6 | Fehleingabe Note | Anzahl 1; Noten `7`, `0`, `x`, dann `6` | Dreimal Hinweis, Durchschnitt 6, nicht bestanden | wie erwartet | ja |
-      | 7 | Wiederholung | nach der Auswertung `j` | Programm fragt erneut nach der Anzahl | wie erwartet | ja |
-
-      **Die Schritte:** Anforderungen klären (EVA) → Pseudocode → Testfälle ableiten → Gerüst mit Platzhaltern → Methode für Methode umsetzen und jeweils starten → dokumentieren → testen und protokollieren.
-  - title: Abschluss-Check
-    dauer: 15 min
-    question: |
-      Prüfe dein Ergebnis selbst – Punkt für Punkt:
-
-      - `Main` ist kurz und liest sich wie ein Inhaltsverzeichnis: **Eingabe → Verarbeitung → Ausgabe**.
-      - Es gibt mindestens drei sinnvoll benannte Methoden, davon eine mit Rückgabewert.
-      - Das Programm läuft mit **gültigen Eingaben**, und keine **Fehleingabe** führt zum Absturz.
-      - Kopfkommentar und Methodenkommentare sind vorhanden; das **Testprotokoll** ist vollständig.
-
-      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
-
-      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
-
-      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
-    solution: |
-      Woran man ein gelungenes Ergebnis erkennt: `Main` ist kurz und liest sich wie ein Inhaltsverzeichnis; es gibt mindestens drei sinnvoll benannte Methoden, davon eine mit Rückgabewert; keine Eingabe führt zum Absturz; die Grenzwerte sind getestet; Pseudocode und Programm passen zusammen; das Testprotokoll ist vollständig.
-  - title: Eine Überladung ergänzen
-    dauer: 15 min
-    bonus: true
-    question: |
-      In beiden Aufrufen von `LiesGanzzahlImBereich` ist die untere Grenze 1. Das lässt sich abkürzen.
-
-      1. Schreibe eine **zweite Methode mit demselben Namen**, die nur `frage` und `max` entgegennimmt und als untere Grenze 1 verwendet. Sie soll die vorhandene Methode **aufrufen**, nicht kopieren.
-      2. Stelle beide Aufrufe in `Main` auf die neue Variante um.
-      3. Erkläre in einem Satz, woran der Compiler erkennt, welche der beiden Methoden gemeint ist.
-
-      **Fertig, wenn:** das Programm sich unverändert verhält und beide Aufrufe nur noch zwei Argumente haben.
-    solution: |
-      ```csharp
-      // Überladung: untere Grenze ist 1
-      static int LiesGanzzahlImBereich(string frage, int max)
-      {
-          return LiesGanzzahlImBereich(frage, 1, max);
-      }
+      ```text
+      2026-12-07 10:15:02 Programmstart
+      2026-12-07 10:15:02 Start ohne Datei kassenbuch.csv
+      2026-12-07 10:15:31 Buchung erfasst: Mitgliedsbeitrag;40.00
+      2026-12-07 10:15:58 Buchung erfasst: Getränke;-12.50
+      2026-12-07 10:16:04 2 Buchungen gespeichert
+      2026-12-07 10:16:07 Programmende
       ```
 
-      Aufrufe in `Main`:
+      Testprotokoll (Auszug – „Tatsächlich" und „OK?" füllst du aus):
 
-      ```csharp
-      int anzahl = LiesGanzzahlImBereich("Wie viele Noten (1-20)? ", 20);
-      int note = LiesGanzzahlImBereich("Note " + i + " (1-6): ", 6);
+      | Nr. | Anf. | Eingabe / Situation | Erwartet |
+      |---|---|---|---|
+      | 1 | A1 | Menü: `2` bei leerem Kassenbuch | `Noch keine Buchungen vorhanden.` |
+      | 2 | A1 | Menü: `9`, dann `x`, dann leer | jeweils Hinweis auf erlaubte Eingaben |
+      | 3 | A2 | `e`, `40`, `Mitgliedsbeitrag` | `Gebucht: Mitgliedsbeitrag (40.00 Euro)` |
+      | 4 | A2 | `a`, `12,50`, `Getränke` | `Gebucht: Getränke (-12.50 Euro)` |
+      | 5 | A3 | Betrag `abc` | Hinweis mit Beispiel, erneute Frage |
+      | 6 | A3 | Betrag `0`, dann `-5` | Hinweis „größer als 0", erneute Frage |
+      | 7 | A3 | Buchungstext leer | Hinweis, erneute Frage |
+      | 8 | A4 | Übersicht nach Test 3 und 4 | zwei Zeilen, `Saldo: 27.50 Euro` |
+      | 9 | A5 | Speichern, beenden, neu starten, Übersicht | beide Buchungen wieder da, Umlaut in „Getränke" korrekt |
+      | 10 | A6 | `kassenbuch.csv` löschen, starten | Hinweis, leerer Start, kein Traceback |
+      | 11 | A6 | defekte Zeilen anhängen, starten | Anzahl übersprungener Zeilen wird gemeldet |
+      | 12 | A6 | Datei schreibgeschützt, Speichern | Meldung mit Tipp, Programm läuft weiter |
+      | 13 | A7 | `protokoll.txt` nach der Sitzung | Start, Buchungen, `FEHLER`-Zeile aus Test 12, Ende |
+
+      **Das vollständige Programm:**
+
+      ```python
+      import csv
+      from datetime import datetime
+
+      DATEI = "kassenbuch.csv"
+      PROTOKOLL = "protokoll.txt"
+
+
+      def protokolliere(meldung):
+          """Hängt eine Zeile mit Zeitstempel an die Protokolldatei an."""
+          zeit = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+          try:
+              with open(PROTOKOLL, "a", encoding="utf-8") as datei:
+                  datei.write(f"{zeit} {meldung}\n")
+          except OSError as fehler:
+              print(f"Hinweis: Protokoll nicht schreibbar ({fehler}).")
+
+
+      def lies_betrag(frage):
+          """Fragt so lange nach, bis ein Betrag größer 0 eingegeben wurde."""
+          while True:
+              eingabe = input(frage).strip().replace(",", ".")
+              try:
+                  betrag = float(eingabe)
+              except ValueError:
+                  print("Bitte eine Zahl eingeben, zum Beispiel 12,50.")
+                  continue
+              if betrag <= 0:
+                  print("Der Betrag muss größer als 0 sein.")
+                  continue
+              return round(betrag, 2)
+
+
+      def lies_auswahl(frage, erlaubt):
+          """Fragt so lange nach, bis eine der erlaubten Antworten kommt."""
+          while True:
+              eingabe = input(frage).strip().lower()
+              if eingabe in erlaubt:
+                  return eingabe
+              print(f"Bitte eine dieser Möglichkeiten eingeben: {', '.join(erlaubt)}")
+
+
+      def lies_text(frage):
+          """Fragt so lange nach, bis ein nicht leerer Text eingegeben wurde."""
+          while True:
+              eingabe = input(frage).strip()
+              if eingabe != "":
+                  return eingabe
+              print("Der Text darf nicht leer sein.")
+
+
+      def berechne_saldo(buchungen):
+          """Addiert alle Beträge; Ausgaben sind negativ gespeichert."""
+          saldo = 0
+          for buchung in buchungen:
+              saldo += buchung["betrag"]
+          return round(saldo, 2)
+
+
+      def erfasse_buchung(buchungen):
+          art = lies_auswahl("Einnahme oder Ausgabe (e/a)? ", ["e", "a"])
+          betrag = lies_betrag("Betrag in Euro: ")
+          text = lies_text("Buchungstext: ")
+          if art == "a":
+              betrag = -betrag
+          buchung = {
+              "datum": datetime.now().strftime("%Y-%m-%d"),
+              "text": text,
+              "betrag": betrag,
+          }
+          buchungen.append(buchung)
+          print(f"Gebucht: {text} ({betrag:.2f} Euro)")
+          protokolliere(f"Buchung erfasst: {text};{betrag:.2f}")
+
+
+      def zeige_uebersicht(buchungen):
+          if len(buchungen) == 0:
+              print("Noch keine Buchungen vorhanden.")
+              return
+          nummer = 1
+          for buchung in buchungen:
+              print(f"{nummer}. {buchung['datum']}  {buchung['betrag']:.2f} Euro  {buchung['text']}")
+              nummer += 1
+          print(f"Saldo: {berechne_saldo(buchungen):.2f} Euro")
+
+
+      def lade_buchungen(dateiname):
+          """Liest die CSV-Datei. Gibt immer eine Liste zurück – notfalls eine leere."""
+          buchungen = []
+          defekt = 0
+          try:
+              with open(dateiname, encoding="utf-8", newline="") as datei:
+                  leser = csv.reader(datei, delimiter=";")
+                  next(leser, None)                      # Kopfzeile überspringen
+                  for zeile in leser:
+                      try:
+                          buchung = {
+                              "datum": zeile[0],
+                              "text": zeile[1],
+                              "betrag": float(zeile[2]),
+                          }
+                      except (IndexError, ValueError):
+                          defekt += 1
+                          continue
+                      buchungen.append(buchung)
+          except FileNotFoundError:
+              print(f"{dateiname} gibt es noch nicht – das Kassenbuch startet leer.")
+              protokolliere(f"Start ohne Datei {dateiname}")
+              return []
+          except PermissionError:
+              print(f"Keine Leseberechtigung für {dateiname} – das Kassenbuch startet leer.")
+              protokolliere(f"FEHLER Keine Leseberechtigung: {dateiname}")
+              return []
+          except UnicodeDecodeError:
+              print(f"{dateiname} ist nicht in UTF-8 gespeichert – das Kassenbuch startet leer.")
+              protokolliere(f"FEHLER Falsche Kodierung: {dateiname}")
+              return []
+          if defekt > 0:
+              print(f"Achtung: {defekt} defekte Zeile(n) übersprungen.")
+          protokolliere(f"{len(buchungen)} Buchungen geladen, {defekt} defekt")
+          return buchungen
+
+
+      def speichere_buchungen(dateiname, buchungen):
+          """Schreibt alle Buchungen in die CSV-Datei. Gibt True zurück, wenn es geklappt hat."""
+          try:
+              with open(dateiname, "w", encoding="utf-8", newline="") as datei:
+                  schreiber = csv.writer(datei, delimiter=";")
+                  schreiber.writerow(["datum", "text", "betrag"])
+                  for buchung in buchungen:
+                      schreiber.writerow([buchung["datum"], buchung["text"], f"{buchung['betrag']:.2f}"])
+          except PermissionError:
+              print(f"Speichern fehlgeschlagen: keine Schreibberechtigung für {dateiname}.")
+              print("Ist die Datei vielleicht noch in Excel geöffnet?")
+              protokolliere(f"FEHLER Speichern: keine Berechtigung für {dateiname}")
+              return False
+          except OSError as fehler:
+              print(f"Speichern fehlgeschlagen: {fehler}")
+              protokolliere(f"FEHLER Speichern: {fehler}")
+              return False
+          print(f"{len(buchungen)} Buchungen in {dateiname} gespeichert.")
+          protokolliere(f"{len(buchungen)} Buchungen gespeichert")
+          return True
+
+
+      def main():
+          protokolliere("Programmstart")
+          buchungen = lade_buchungen(DATEI)
+          while True:
+              print()
+              print("1 Buchung erfassen | 2 Übersicht | 3 Speichern | 0 Beenden")
+              auswahl = lies_auswahl("Auswahl: ", ["1", "2", "3", "0"])
+              if auswahl == "1":
+                  erfasse_buchung(buchungen)
+              elif auswahl == "2":
+                  zeige_uebersicht(buchungen)
+              elif auswahl == "3":
+                  speichere_buchungen(DATEI, buchungen)
+              else:
+                  break
+          protokolliere("Programmende")
+          print("Auf Wiedersehen!")
+
+
+      main()
       ```
-
-      Der Compiler unterscheidet die beiden Methoden an ihrer **Signatur**: gleicher Name, aber zwei statt drei Parameter.
-  - title: Den Durchschnitt in Worten ausgeben
+  - title: Buchungen stornieren
     dauer: 20 min
     bonus: true
     question: |
-      Ergänze die Auswertung um eine Zeile wie `In Worten:          gut`.
+      Jelena hat sich vertippt und möchte eine Buchung wieder loswerden.
 
-      1. Schreibe eine Methode `ErmittleNotentext`, die den Durchschnitt entgegennimmt und einen Text zurückgibt: bis 1,5 `sehr gut` · bis 2,5 `gut` · bis 3,5 `befriedigend` · bis 4,0 `ausreichend` · darüber `nicht ausreichend`.
-      2. Rufe sie in `ZeigeAuswertung` auf.
-      3. Ergänze dein Testprotokoll um drei Testfälle für die neuen Grenzen.
+      1. Ergänze den Menüpunkt **„4 Stornieren"**. Das Programm fragt nach der Nummer aus der Übersicht und entfernt diese Buchung aus der Liste.
+      2. Sichere die Eingabe ab: keine Zahl, Nummer zu groß, Nummer 0 oder negativ, leeres Kassenbuch.
+      3. Protokolliere jede Stornierung mit Text und Betrag.
+      4. Überlege: Warum ist die Nummer `0` oder `-1` gefährlicher als die Nummer `99`?
 
-      **Fertig, wenn:** die Noten 1 und 2 `sehr gut` ergeben und die Noten 4 und 5 `nicht ausreichend`.
+      **Fertig, wenn:** sich genau die gewählte Buchung stornieren lässt und keine der fehlerhaften Eingaben eine falsche Buchung löscht oder das Programm abbrechen lässt.
     tip: |
-      Eine `else if`-Kette von der besten zur schlechtesten Stufe genügt – wie bei den Gewichtsbereichen im Versandkostenrechner.
+      `buchungen.pop(nummer - 1)` entfernt die Buchung und gibt sie zurück – praktisch für die Bestätigungsmeldung. Ist die Nummer zu groß, löst `pop` einen `IndexError` aus. Aber Achtung: Negative Indizes sind in Python **gültig** und zählen von hinten.
     solution: |
-      ```csharp
-      // Übersetzt den Durchschnitt in eine Notenstufe
-      static string ErmittleNotentext(double durchschnitt)
-      {
-          string text;
-          if (durchschnitt <= 1.5)
-          {
-              text = "sehr gut";
-          }
-          else if (durchschnitt <= 2.5)
-          {
-              text = "gut";
-          }
-          else if (durchschnitt <= 3.5)
-          {
-              text = "befriedigend";
-          }
-          else if (durchschnitt <= 4.0)
-          {
-              text = "ausreichend";
-          }
-          else
-          {
-              text = "nicht ausreichend";
-          }
-          return text;
-      }
+      ```python
+      def storniere_buchung(buchungen):
+          if len(buchungen) == 0:
+              print("Es gibt nichts zu stornieren.")
+              return
+          eingabe = input(f"Welche Buchung stornieren (1-{len(buchungen)})? ")
+          try:
+              nummer = int(eingabe)
+              if nummer < 1:
+                  print("Die Nummer muss mindestens 1 sein.")
+                  return
+              buchung = buchungen.pop(nummer - 1)
+          except ValueError:
+              print(f"'{eingabe}' ist keine ganze Zahl.")
+              return
+          except IndexError:
+              print(f"Eine Buchung Nr. {nummer} gibt es nicht.")
+              return
+          print(f"Storniert: {buchung['text']} ({buchung['betrag']:.2f} Euro)")
       ```
 
-      Neue Zeile in `ZeigeAuswertung`:
+      In `main`: Menütext und erlaubte Auswahl um `"4"` erweitern, im neuen Zweig `storniere_buchung(buchungen)` aufrufen und dort am Ende `protokolliere(...)` ergänzen.
 
-      ```csharp
-      Console.WriteLine("In Worten:          " + ErmittleNotentext(durchschnitt));
+      **Zu Frage 4:** Nummer `99` führt zu einem `IndexError` – einem Fehler, den Python meldet und den du abfangen kannst. Nummer `0` wird zu `pop(-1)` und löscht **ohne jede Meldung die letzte Buchung**; `-1` wird zu `pop(-2)`. Das ist ein Logikfehler mit Datenverlust. Deshalb die ausdrückliche Prüfung `nummer < 1` – `try`/`except` allein genügt hier nicht.
+  - title: Mit dem Debugger einem Logikfehler auf die Spur kommen
+    dauer: 20 min
+    bonus: true
+    question: |
+      Jelena wünscht sich eine Auswertung: Welche war die **größte Ausgabe**? Ein Vereinsmitglied hat dafür diese Funktion beigesteuert:
+
+      ```python
+      def groesste_ausgabe(buchungen):
+          groesste = 0
+          for buchung in buchungen:
+              if buchung["betrag"] > groesste:
+                  groesste = buchung["betrag"]
+          return groesste
       ```
 
-      | Noten | Durchschnitt | Erwartet |
-      |---|---|---|
-      | 1, 2 | 1,5 | sehr gut |
-      | 2, 3 | 2,5 | gut |
-      | 1, 2, 2 | 1,67 | gut |
-      | 4 | 4 | ausreichend |
-      | 4, 5 | 4,5 | nicht ausreichend |
+      Mit den Buchungen +40.00 (Mitgliedsbeitrag), −12.50 (Getränke) und −30.00 (Pokale) liefert sie `40.0` – erwartet wird `-30.0`.
+
+      1. Baue die Funktion in dein Programm ein und rufe sie nach der Übersicht auf.
+      2. Setze einen **Haltepunkt** auf die `if`-Zeile und starte mit ++f5++. Gehe mit ++f10++ Schritt für Schritt durch die Schleife. Notiere nach jedem Durchlauf die Werte von `buchung["betrag"]` und `groesste`.
+      3. Formuliere deine Vermutung in einem Satz, **bevor** du etwas änderst. Korrigiere dann genau eine Stelle.
+      4. Teste zusätzlich: ein Kassenbuch nur mit Einnahmen. Was sollte die Funktion dann liefern – und was sollte das Programm ausgeben?
+
+      **Fertig, wenn:** die Funktion für das Beispiel `-30.0` liefert und du erklären kannst, warum der Fehler keinen Traceback ausgelöst hat.
+    tip: |
+      Ausgaben sind als **negative** Zahlen gespeichert. Welche Zahl ist kleiner: −12.50 oder −30.00? Und in welche Richtung muss der Vergleich deshalb zeigen?
+    solution: |
+      Beobachtung im Debugger:
+
+      | Durchlauf | `buchung["betrag"]` | Bedingung `> groesste` | `groesste` danach |
+      |---|---|---|---|
+      | 1 | 40.0 | `40.0 > 0` → True | 40.0 |
+      | 2 | -12.5 | `-12.5 > 40.0` → False | 40.0 |
+      | 3 | -30.0 | `-30.0 > 40.0` → False | 40.0 |
+
+      **Vermutung:** Die Funktion sucht den größten **Wert** – das ist die höchste Einnahme. Die größte Ausgabe ist aber der **kleinste** (am stärksten negative) Wert.
+
+      **Korrektur:** in der Bedingung `<` statt `>`:
+
+      ```python
+      def groesste_ausgabe(buchungen):
+          groesste = 0
+          for buchung in buchungen:
+              if buchung["betrag"] < groesste:
+                  groesste = buchung["betrag"]
+          return groesste
+      ```
+
+      Der Startwert `0` sorgt nebenbei dafür, dass Einnahmen nie gewählt werden. Gibt es **gar keine** Ausgabe, liefert die Funktion `0` – das Hauptprogramm sollte dann „Keine Ausgaben vorhanden" melden statt „Größte Ausgabe: 0.00 Euro".
+
+      Einen Traceback gab es nicht, weil jede Zeile für sich gültig und ausführbar ist: Ein Vergleich in die falsche Richtung ist für Python kein Fehler. Nur der Vergleich mit dem **erwarteten Ergebnis** hat ihn sichtbar gemacht.

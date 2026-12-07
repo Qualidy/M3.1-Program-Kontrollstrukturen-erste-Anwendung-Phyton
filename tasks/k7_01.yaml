@@ -1,46 +1,41 @@
-title: Positiv, negativ oder null?
+title: Einkaufszettel
 difficulty: 1
 question: |
-  Schreibe ein Programm, das eine ganze Zahl einliest und zwei Dinge ausgibt:
+  Schreibe ein Programm, das einen Einkaufszettel aufnimmt und wieder ausgibt.
 
-  1. ob die Zahl **positiv**, **negativ** oder **null** ist,
-  2. ob die Zahl **gerade** oder **ungerade** ist.
+  1. Lege eine **leere Liste** an.
+  2. Frage in einer Schleife so lange nach einem Artikel, bis die Eingabe **leer** ist. Hänge jeden Artikel an die Liste an.
+  3. Gib danach die Anzahl und alle Artikel **nummeriert** aus (`1. Brot`, `2. Milch` …) sowie den ersten und den letzten Artikel.
+  4. Wurde gar nichts eingegeben, soll stattdessen `Der Einkaufszettel ist leer.` erscheinen – das Programm darf **nicht abstürzen**.
+tip: |
+  Die Eingabeschleife kennst du aus Kapitel 5: `while True` und `break` bei leerer Eingabe. Für die Nummerierung läufst du mit `range(len(einkauf))` über die Indizes – die Nummer ist der Index plus 1. Prüfe mit `len`, **bevor** du auf `einkauf[0]` zugreifst.
+solution: |
+  ```python
+  einkauf = []
 
-  Beispiel:
+  while True:
+      artikel = input("Artikel (leer = fertig): ").strip()
+      if artikel == "":
+          break
+      einkauf.append(artikel)
+
+  if len(einkauf) == 0:
+      print("Der Einkaufszettel ist leer.")
+  else:
+      print(f"Dein Einkaufszettel ({len(einkauf)} Artikel):")
+      for i in range(len(einkauf)):
+          print(f"{i + 1}. {einkauf[i]}")
+      print(f"Zuerst: {einkauf[0]} – zuletzt: {einkauf[-1]}")
+  ```
+
+  Mit den Eingaben `Brot`, `Milch`, `Eier` und einer leeren Zeile:
 
   ```text
-  Zahl: -7
-  Die Zahl ist negativ.
-  Die Zahl ist ungerade.
-  ```
-tip: |
-  Das sind zwei voneinander unabhängige Fragen – also zwei getrennte Verzweigungen hintereinander. Für gerade/ungerade hilft `%` aus Kapitel 6.
-solution: |
-  ```csharp
-  Console.Write("Zahl: ");
-  int zahl = Convert.ToInt32(Console.ReadLine());
-
-  if (zahl > 0)
-  {
-      Console.WriteLine("Die Zahl ist positiv.");
-  }
-  else if (zahl < 0)
-  {
-      Console.WriteLine("Die Zahl ist negativ.");
-  }
-  else
-  {
-      Console.WriteLine("Die Zahl ist null.");
-  }
-
-  if (zahl % 2 == 0)
-  {
-      Console.WriteLine("Die Zahl ist gerade.");
-  }
-  else
-  {
-      Console.WriteLine("Die Zahl ist ungerade.");
-  }
+  Dein Einkaufszettel (3 Artikel):
+  1. Brot
+  2. Milch
+  3. Eier
+  Zuerst: Brot – zuletzt: Eier
   ```
 
-  Sinnvolle Tests: `5`, `-7`, `0`, `8`.
+  Ohne die Prüfung auf die leere Liste würde `einkauf[0]` mit `IndexError: list index out of range` abbrechen. Bei genau einem Artikel sind erster und letzter derselbe – auch das ist ein Testfall.

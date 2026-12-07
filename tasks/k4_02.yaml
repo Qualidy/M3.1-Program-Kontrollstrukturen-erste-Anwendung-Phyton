@@ -1,54 +1,49 @@
-title: Kassenbon mit Konstante
+title: Eintrittspreise im Schwimmbad
 difficulty: 2
 question: |
-  Schreibe ein Programm, das für einen Einkauf den Bruttobetrag berechnet:
+  Ein Schwimmbad hat folgende Preise:
 
-  - Artikelbezeichnung: `USB-Kabel`
-  - Nettopreis pro Stück: `4,99 €`
-  - Menge: `3`
-  - Mehrwertsteuersatz: `19 %` – als **Konstante**
+  | Alter | Preis |
+  |---|---|
+  | unter 6 Jahre | frei |
+  | 6 bis 17 Jahre | 3 Euro |
+  | 18 bis 64 Jahre | 6 Euro |
+  | ab 65 Jahre | 4 Euro |
 
-  Berechne Nettosumme, Mehrwertsteuerbetrag und Bruttosumme und gib alle drei aus.
-
-  **Zusatzfrage:** Warum wäre `double` für die Preise hier eine schlechte Wahl?
+  1. Schreibe ein Programm, das das Alter einliest und den Preis ausgibt.
+  2. Ungültige Eingaben (Text, leere Eingabe oder negatives Alter) sollen mit einer Fehlermeldung beantwortet werden – das Programm darf **nicht abstürzen**.
+  3. Erstelle eine **Testfalltabelle** mit allen Grenzwerten.
 tip: |
-  19 % sind als Zahl `0.19`. `decimal`-Literale brauchen das Suffix `m`: `4.99m` und `0.19m`. Ein `int` darfst du direkt mit einem `decimal` multiplizieren (Abschnitt 4.3).
+  Prüfe die Gültigkeit **zuerst** mit `isdigit()` und wandle erst danach mit `int()` um. Wenn du die Kette aufsteigend sortierst (`< 6`, `< 18`, `< 65`, sonst), brauchst du keine Bedingungen mit `and`.
 solution: |
-  ```csharp
-  namespace Kassenbon
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              const decimal MwStSatz = 0.19m;
+  ```python
+  eingabe = input("Alter: ").strip()
 
-              string artikel = "USB-Kabel";
-              decimal nettoPreis = 4.99m;
-              int menge = 3;
-
-              decimal nettoSumme = nettoPreis * menge;
-              decimal mwSt = nettoSumme * MwStSatz;
-              decimal bruttoSumme = nettoSumme + mwSt;
-
-              Console.WriteLine(menge + " x " + artikel);
-              Console.WriteLine("Netto:  " + nettoSumme + " EUR");
-              Console.WriteLine("MwSt:   " + mwSt + " EUR");
-              Console.WriteLine("Brutto: " + bruttoSumme + " EUR");
-          }
-      }
-  }
+  if not eingabe.isdigit():
+      print("Ungültige Eingabe.")
+  else:
+      alter = int(eingabe)
+      if alter < 6:
+          print("Eintritt frei.")
+      elif alter < 18:
+          print("Preis: 3 Euro")
+      elif alter < 65:
+          print("Preis: 6 Euro")
+      else:
+          print("Preis: 4 Euro")
   ```
 
-  Ausgabe (deutsches System):
+  Ein negatives Alter musst du nicht eigens abfragen: `"-1".isdigit()` ist `False`, weil das Minuszeichen keine Ziffer ist. Die Umwandlung mit `int()` steht bewusst erst im `else`-Zweig – dort ist sicher, dass sie gelingt.
 
-  ```
-  3 x USB-Kabel
-  Netto:  14,97 EUR
-  MwSt:   2,8443 EUR
-  Brutto: 17,8143 EUR
-  ```
-
-  Die vier Nachkommastellen sind hier in Ordnung: `decimal` rechnet exakt und zeigt das vollständige Ergebnis. Auf zwei Stellen runden musst du in dieser Aufgabe nicht.
-
-  **Zusatzfrage:** `double` speichert Dezimalbrüche wie 4,99 oder 0,19 nicht exakt. Bei vielen Rechenschritten entstehen Abweichungen im Cent-Bereich – bei Geld nicht akzeptabel. `decimal` rechnet dezimal exakt.
+  | Eingabe | Warum | Erwartet |
+  |---|---|---|
+  | `5` | unter der Grenze 6 | Eintritt frei. |
+  | `6` | Grenze | Preis: 3 Euro |
+  | `17` | unter der Grenze 18 | Preis: 3 Euro |
+  | `18` | Grenze | Preis: 6 Euro |
+  | `64` | unter der Grenze 65 | Preis: 6 Euro |
+  | `65` | Grenze | Preis: 4 Euro |
+  | `0` | kleinster gültiger Wert | Eintritt frei. |
+  | `-1` | ungültig | Ungültige Eingabe. |
+  | `abc` | ungültig | Ungültige Eingabe. |
+  | *(nur Enter)* | leere Eingabe | Ungültige Eingabe. |

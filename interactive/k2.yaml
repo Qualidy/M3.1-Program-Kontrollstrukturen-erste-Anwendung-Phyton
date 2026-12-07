@@ -8,90 +8,123 @@ eva:
       cat: Eingabe
     - text: "`gesamt ← stueckzahl * einzelpreis`"
       cat: Verarbeitung
-    - text: "In der Konsole erscheint „Zu zahlen: 45 €“."
+    - text: "Im Terminal erscheint „Zu zahlen: 45 Euro“."
       cat: Ausgabe
-    - text: Das Programm prüft, ob der Bestellwert mindestens 100 € beträgt.
+    - text: Das Programm prüft, ob der Bestellwert mindestens 100 Euro beträgt.
       cat: Verarbeitung
       explain: Prüfen und Entscheiden gehört zur Verarbeitung – es wird weder etwas eingelesen noch angezeigt.
     - text: Der Einzelpreis wird von der Tastatur gelesen.
       cat: Eingabe
-    - text: "`Console.WriteLine(gesamt);`"
+    - text: "`print(\"Zu zahlen:\", 45, \"Euro\")`"
       cat: Ausgabe
-    - text: "`Console.ReadLine()`"
+    - text: "`EINGABE stueckzahl`"
       cat: Eingabe
     - text: Vom Bestellwert werden 10 % Rabatt abgezogen.
       cat: Verarbeitung
 
-pseudo_zu_csharp:
-  type: parsons
-  title: Vom Pseudocode zum C#-Code
-  prompt: "Bringe die C#-Zeilen in die Reihenfolge des Pseudocodes: Erst wird die **Länge** erfragt und gelesen, dann die **Breite**, danach wird gerechnet und ausgegeben."
-  lines:
-    - "Console.Write(\"Länge in cm: \");"
-    - "int laenge = int.Parse(Console.ReadLine());"
-    - "Console.Write(\"Breite in cm: \");"
-    - "int breite = int.Parse(Console.ReadLine());"
-    - "int flaeche = laenge * breite;"
-    - "Console.WriteLine(\"Fläche: \" + flaeche + \" cm²\");"
-  explain: Erst fragen, dann lesen – und rechnen kann das Programm erst, wenn beide Werte da sind. Die Reihenfolge entspricht genau dem EVA-Prinzip.
-
-write_writeline:
-  type: predict
-  title: Write oder WriteLine?
-  code: |
-    Console.Write("A");
-    Console.Write("B");
-    Console.WriteLine("C");
-    Console.WriteLine("D" + "E");
-    Console.Write("F");
-  answer: |
-    ABC
-    DE
-    F
-  hint: Nur WriteLine springt nach der Ausgabe in die nächste Zeile.
-  explain: "`Write` bleibt in der Zeile, deshalb stehen A, B und C nebeneinander. Erst das `WriteLine` nach C beendet die Zeile. `\"D\" + \"E\"` wird zu einem Text verbunden."
-
-eingabe_trace:
+vorschau_trace:
   type: trace
-  title: Ein Programm mit Benutzereingabe
-  intro: "Der Benutzer tippt nacheinander `Mia`, `400` und `300`. Klicke auf **Weiter** und beobachte Variablen und Konsole."
+  title: "Vorschau: Das Flächenprogramm läuft"
+  intro: "Der Benutzer tippt nacheinander `400` und `300`. Klicke auf **Weiter** und beobachte, wie sich die Variablen füllen und was im Terminal erscheint."
   code: |
-    Console.Write("Wie heißt du? ");
-    string name = Console.ReadLine();
-    Console.Write("Länge in cm: ");
-    int laenge = int.Parse(Console.ReadLine());
-    Console.Write("Breite in cm: ");
-    int breite = int.Parse(Console.ReadLine());
-    int flaeche = laenge * breite;
-    Console.WriteLine($"Hallo {name}, die Fläche beträgt {flaeche} cm².");
+    laenge = int(input("Länge in cm: "))
+    breite = int(input("Breite in cm: "))
+    flaeche = laenge * breite
+    print("Fläche:", flaeche, "cm²")
   steps:
     - line: 1
-      out: "Wie heißt du? "
-      note: "`Write` gibt die Frage aus und bleibt in derselben Zeile – der Cursor wartet direkt dahinter."
-    - line: 2
-      set: { name: '"Mia"' }
-      out: "Mia\n"
-      note: "Das Programm **hält an**, bis der Benutzer `Mia` tippt und Enter drückt. `ReadLine` liefert den Text, er wird in `name` gespeichert."
-    - line: 3
-      out: "Länge in cm: "
-      note: Die nächste Frage erscheint.
-    - line: 4
       set: { laenge: "400" }
-      out: "400\n"
-      note: "Der Benutzer tippt `400`. `ReadLine` liefert den **Text** \"400\", `int.Parse` macht daraus die **Zahl** 400."
-    - line: 5
-      out: "Breite in cm: "
-      note: Und die dritte Frage.
-    - line: 6
+      out: "Länge in cm: 400\n"
+      note: "`input` gibt die Frage aus und **hält das Programm an**, bis der Benutzer `400` tippt und Enter drückt. `int(…)` macht aus dem getippten Text die Zahl 400, sie wird unter dem Namen `laenge` gespeichert."
+    - line: 2
       set: { breite: "300" }
-      out: "300\n"
-      note: "Wieder Text lesen und in eine Zahl umwandeln."
-    - line: 7
+      out: "Breite in cm: 300\n"
+      note: "Dasselbe für die Breite: fragen, warten, in eine Zahl umwandeln, speichern."
+    - line: 3
       set: { flaeche: "120000" }
-      note: "Verarbeitung: 400 · 300 = 120000. Das Ergebnis landet in `flaeche`."
-    - line: 8
-      out: "Hallo Mia, die Fläche beträgt 120000 cm².\n"
-      note: "Ausgabe mit String-Interpolation: `{name}` und `{flaeche}` werden durch die Werte der Variablen ersetzt."
+      note: "Verarbeitung: 400 · 300 = 120000. Das Ergebnis landet in `flaeche`. Im Terminal passiert dabei nichts."
+    - line: 4
+      out: "Fläche: 120000 cm²\n"
+      note: "Ausgabe: `print` gibt die drei Argumente nacheinander aus und setzt je ein Leerzeichen dazwischen. Genau das hat Testfall 1 erwartet."
+
+pseudo_zu_python:
+  type: parsons
+  title: Vom Pseudocode zum Python-Code
+  prompt: "Ein Programm fragt **Stückzahl** und **Einzelpreis** ab (in dieser Reihenfolge), berechnet den Gesamtpreis und gibt ihn zwischen zwei Trennlinien aus – vor der oberen Trennlinie steht eine Leerzeile. Bringe die Zeilen in die richtige Reihenfolge."
+  lines:
+    - "stueckzahl = int(input(\"Stückzahl: \"))"
+    - "einzelpreis = int(input(\"Einzelpreis in Euro: \"))"
+    - "gesamt = stueckzahl * einzelpreis"
+    - "print()"
+    - "print(\"----------\")"
+    - "print(\"Gesamt:\", gesamt, \"Euro\")"
+    - "print(\"----------\")"
+  explain: "Erst die Eingaben, dann die Verarbeitung, zum Schluss die Ausgabe – genau das EVA-Prinzip. Rechnen kann das Programm erst, wenn beide Werte da sind, und ausgeben erst, wenn gerechnet wurde."
+
+repl_oder_datei:
+  type: sort
+  title: REPL oder Datei?
+  prompt: Wofür eignet sich welcher Weg besser?
+  categories: [REPL, ".py-Datei"]
+  items:
+    - text: "Schnell nachrechnen, was `17 * 23` ergibt"
+      cat: REPL
+    - text: Ein Programm schreiben, das du morgen wieder starten willst
+      cat: ".py-Datei"
+      explain: Nur was in einer Datei gespeichert ist, bleibt erhalten.
+    - text: "Ausprobieren, was `print(\"A\", \"B\")` genau ausgibt"
+      cat: REPL
+    - text: Ein Programm an eine Kollegin weitergeben
+      cat: ".py-Datei"
+    - text: "Du siehst die drei Pfeile `>>>`"
+      cat: REPL
+      explain: "`>>>` ist die Eingabeaufforderung des interaktiven Modus."
+    - text: "Gestartet wird mit `python rechner.py`"
+      cat: ".py-Datei"
+    - text: Ein Ergebnis erscheint auch ohne print
+      cat: REPL
+      explain: "Die REPL zeigt das Ergebnis jeder Rechnung von selbst an. In einer Datei bleibt eine Zeile wie `2 + 3` unsichtbar – dort brauchst du `print(2 + 3)`."
+    - text: Ein Programm mit zwanzig Zeilen
+      cat: ".py-Datei"
+
+print_ausgabe:
+  type: predict
+  title: "Was gibt print aus?"
+  code: |
+    print("A", "B")
+    print("C")
+    print()
+    print("3 + 4")
+    print(3 + 4, "Euro")
+  answer: |
+    A B
+    C
+
+    3 + 4
+    7 Euro
+  hint: "Zwischen zwei Argumenten setzt `print` ein Leerzeichen. Und: Was in Anführungszeichen steht, wird nicht ausgerechnet."
+  explain: "Jedes `print` beginnt eine neue Zeile; `print()` ohne Inhalt ergibt eine Leerzeile. `\"3 + 4\"` ist Text und erscheint unverändert, `3 + 4` ohne Anführungszeichen wird zu 7 ausgerechnet."
+
+erste_fehler:
+  type: bughunt
+  title: "Vier Fehler im ersten Programm finden"
+  prompt: "Dieses Programm startet nicht. Klicke die vier fehlerhaften Zeilen an."
+  code: |
+    print("Kassenbon")
+    Print("Kaffee: 3 Euro")
+    print("Kuchen: 4 Euro)
+    print("Summe:", 3 + 4, "Euro"
+      print("Danke!")
+  bugs:
+    - line: 2
+      explain: "Python unterscheidet Groß- und Kleinschreibung. `Print` gibt es nicht – das führt zu `NameError: name 'Print' is not defined`."
+    - line: 3
+      explain: "Das schließende Anführungszeichen fehlt: `SyntaxError: unterminated string literal`."
+    - line: 4
+      explain: "Die schließende Klammer fehlt: `SyntaxError: '(' was never closed`."
+    - line: 5
+      explain: "Die Zeile ist eingerückt, obwohl es dafür keinen Grund gibt: `IndentationError: unexpected indent`. Einfache Anweisungen beginnen ganz links."
+  explain: "Python meldet immer nur **einen** Fehler auf einmal – und Syntaxfehler zuerst, noch bevor irgendeine Zeile läuft. Also: einen Fehler beheben, speichern, neu starten, die nächste Meldung lesen."
 
 abschlussquiz:
   type: quiz
@@ -101,26 +134,26 @@ abschlussquiz:
       options:
         - Entwurf – Validierung – Abnahme
         - Eingabe – Verarbeitung – Ausgabe
-        - Editor – Visual Studio – Assembly
+        - Editor – VS Code – Ausführung
       correct: 1
       explain: Fast jedes Programm nimmt Daten entgegen, verarbeitet sie und gibt ein Ergebnis aus.
-    - q: Was liefert `Console.ReadLine()`, wenn der Benutzer `42` eintippt?
+    - q: Welche Eigenschaften muss ein Algorithmus haben?
       options:
-        - Die ganze Zahl 42
-        - Den Text "42"
-        - Einen Fehler, weil Zahlen nicht erlaubt sind
-      correct: 1
-      explain: "`ReadLine` liefert immer Text (`string`). Zum Rechnen brauchst du `int.Parse(…)`."
+        - Jeder Schritt ist eindeutig
+        - Er ist in Python geschrieben
+        - Er endet nach endlich vielen Schritten
+        - Jeder Schritt ist ausführbar
+      correct: [0, 2, 3]
+      explain: Ein Algorithmus ist eindeutig, ausführbar und endlich. In welcher Sprache er später umgesetzt wird, spielt keine Rolle – auch ein Kochrezept kann ein Algorithmus sein.
     - q: Was gibt diese Zeile aus?
       code: |
-        string name = "Tom";
-        Console.WriteLine("Hallo {name}!");
+        print("Summe:", 2 + 3)
       options:
-        - "Hallo Tom!"
-        - "Hallo {name}!"
-        - Nichts – das ist ein Compilerfehler
-      correct: 1
-      explain: "Ohne das `$` vor dem Anführungszeichen ist es ein ganz normaler Text. Richtig wäre `$\"Hallo {name}!\"`."
+        - "Summe: 2 + 3"
+        - "Summe:5"
+        - "Summe: 5"
+      correct: 2
+      explain: "`2 + 3` steht nicht in Anführungszeichen und wird ausgerechnet. Zwischen den beiden Argumenten setzt `print` automatisch ein Leerzeichen."
     - q: Du hast aus dem Pseudocode einen Testfall „Eingabe abc statt einer Zahl“ abgeleitet, der Pseudocode regelt diesen Fall aber nicht. Was ist die beste Reaktion?
       options:
         - Den Testfall streichen – er stört nur
@@ -128,10 +161,17 @@ abschlussquiz:
         - Sofort losprogrammieren, das klärt sich später
       correct: 1
       explain: Genau dafür leitet man Testfälle früh ab – Lücken im Ablauf fallen auf dem Papier auf und sind dort am billigsten zu schließen.
-    - q: Welche Tastenkombination erstellt und startet das Programm ohne Debugger?
+    - q: "Du hast `rechner.py` geändert, startest neu – und siehst die alte Ausgabe. Was ist die wahrscheinlichste Ursache?"
       options:
-        - "Strg + F5"
-        - "Strg + Umschalt + B"
-        - "Alt + F4"
-      correct: 0
-      explain: "Strg + F5 erstellt und startet ohne Debugger. Strg + Umschalt + B erstellt nur, Alt + F4 schließt das Fenster."
+        - Python merkt sich die alte Fassung
+        - Die Datei wurde nicht gespeichert
+        - Das Terminal muss neu installiert werden
+      correct: 1
+      explain: "Der Interpreter liest die Datei von der Festplatte. Solange die Änderung nur im Editor steht, läuft die alte Fassung – also erst Strg + S, dann starten."
+    - q: "Python meldet `NameError: name 'Hallo' is not defined`. Welche Zeile hat das ausgelöst?"
+      options:
+        - "`print(\"Hallo\")`"
+        - "`print(Hallo)`"
+        - "`print(\"Hallo\"`"
+      correct: 1
+      explain: "Ohne Anführungszeichen hält Python `Hallo` für einen Namen und sucht danach – vergeblich. Die erste Zeile ist korrekt, die dritte führt zu einem `SyntaxError`, weil die Klammer fehlt."

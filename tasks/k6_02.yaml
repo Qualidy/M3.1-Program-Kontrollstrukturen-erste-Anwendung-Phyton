@@ -1,29 +1,46 @@
-title: Sekunden umrechnen
+title: Taxi-Fahrpreis mit Standardwert und Tests
 difficulty: 2
 question: |
-  Schreibe ein Programm, das eine Anzahl **Sekunden** einliest und sie in **Stunden, Minuten und Sekunden** zerlegt.
+  Ein Taxiunternehmen rechnet so ab: **4 Euro** Grundpreis plus **2 Euro** je Kilometer. Bei Nachtfahrten kommt ein **Zuschlag von 5 Euro** dazu.
 
-  Beispiel:
-
-  ```text
-  Sekunden: 3725
-  Das sind 1 h 2 min 5 s.
-  ```
-
-  Verwende nur `/` und `%` – keine Verzweigungen.
+  1. Schreibe eine Funktion `berechne_fahrpreis(kilometer, nachtfahrt=False)`, die den Preis **zurückgibt**. Sie enthält weder `input` noch `print`.
+  2. Lege eine Testtabelle mit mindestens **vier** Aufrufen und den von Hand berechneten Ergebnissen an – darunter 0 Kilometer und eine Nachtfahrt.
+  3. Setze die Tabelle in `assert`-Zeilen um. Am Ende soll `Alle Tests bestanden.` erscheinen.
+  4. Ergänze ein Hauptprogramm, das die Kilometer und `Nachtfahrt? (j/n)` einliest und den Preis ausgibt. Rufe die Funktion dabei mit einem **benannten Argument** auf.
 tip: |
-  Eine Stunde hat 3600 Sekunden. Der **Rest** nach dem Abziehen der vollen Stunden ist `sekunden % 3600` – damit rechnest du weiter.
+  Starte im Rumpf mit `preis = 4 + 2 * kilometer` und erhöhe `preis` nur, wenn `nachtfahrt` wahr ist. Im Hauptprogramm liefert der Vergleich `antwort == "j"` genau den Wahrheitswert, den der Parameter braucht.
 solution: |
-  ```csharp
-  Console.Write("Sekunden: ");
-  int gesamt = Convert.ToInt32(Console.ReadLine());
+  | Aufruf | Rechnung | Erwartet |
+  |---|---|---|
+  | `berechne_fahrpreis(0)` | 4 + 0 | `4` |
+  | `berechne_fahrpreis(1)` | 4 + 2 | `6` |
+  | `berechne_fahrpreis(10)` | 4 + 20 | `24` |
+  | `berechne_fahrpreis(10, True)` | 4 + 20 + 5 | `29` |
+  | `berechne_fahrpreis(0, nachtfahrt=True)` | 4 + 0 + 5 | `9` |
 
-  int stunden = gesamt / 3600;
-  int rest = gesamt % 3600;
-  int minuten = rest / 60;
-  int sekunden = rest % 60;
+  ```python
+  def berechne_fahrpreis(kilometer, nachtfahrt=False):
+      """Gibt den Fahrpreis in Euro zurück."""
+      preis = 4 + 2 * kilometer
+      if nachtfahrt:
+          preis = preis + 5
+      return preis
 
-  Console.WriteLine("Das sind " + stunden + " h " + minuten + " min " + sekunden + " s.");
+
+  assert berechne_fahrpreis(0) == 4
+  assert berechne_fahrpreis(1) == 6
+  assert berechne_fahrpreis(10) == 24
+  assert berechne_fahrpreis(10, True) == 29
+  assert berechne_fahrpreis(0, nachtfahrt=True) == 9
+  print("Alle Tests bestanden.")
+
+  eingabe = input("Kilometer: ").strip()
+  if eingabe.isdigit():
+      antwort = input("Nachtfahrt? (j/n): ").strip().lower()
+      preis = berechne_fahrpreis(int(eingabe), nachtfahrt=antwort == "j")
+      print(f"Fahrpreis: {preis} Euro")
+  else:
+      print("Bitte eine ganze Zahl eingeben.")
   ```
 
-  Kontrolle mit 3725: 3725 / 3600 = 1, Rest 125 → 125 / 60 = 2, Rest 5.
+  Weil die Funktion nur rechnet und mit `return` liefert, lässt sie sich ohne Tastatur testen. Das Hauptprogramm kümmert sich um Eingabe und Ausgabe – und bleibt dadurch kurz.

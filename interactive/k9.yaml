@@ -1,161 +1,275 @@
-methodenkopf_cloze:
-  type: cloze
-  title: Methodenköpfe vervollständigen
-  prompt: Ergänze Rückgabetypen, Parametertyp und das fehlende Schlüsselwort.
+fehlerarten:
+  type: sort
+  title: "Syntax-, Laufzeit- oder Logikfehler?"
+  prompt: "Ordne jede Situation der passenden Fehlerart zu."
+  categories:
+    - Syntaxfehler
+    - Laufzeitfehler
+    - Logikfehler
+  items:
+    - text: "Nach `while zaehler < 10` fehlt der Doppelpunkt."
+      cat: Syntaxfehler
+      explain: "Python versteht die Zeile nicht und startet das Programm gar nicht erst."
+    - text: "Das Programm läuft durch, berechnet den Rabatt aber mit `preis * 1.1` statt `preis * 0.9`."
+      cat: Logikfehler
+      explain: "Keine Fehlermeldung, aber ein falsches Ergebnis – das fällt nur beim Testen auf."
+    - text: "Jemand tippt `zwölf` ein, und `int(eingabe)` bricht mit `ValueError` ab."
+      cat: Laufzeitfehler
+      explain: "Die Syntax stimmt. Der Fehler tritt erst während der Ausführung auf – und nur bei dieser Eingabe."
+    - text: "Die Zeile nach `if alter >= 18:` ist nicht eingerückt."
+      cat: Syntaxfehler
+      explain: "`IndentationError` gehört zu den Syntaxfehlern: Die Einrückung ist in Python Teil der Sprache."
+    - text: "`open(\"daten.csv\")` findet die Datei nicht."
+      cat: Laufzeitfehler
+      explain: "`FileNotFoundError` – ob die Datei da ist, zeigt sich erst beim Ausführen."
+    - text: "Die Volljährigkeit wird mit `alter > 18` geprüft; 18-Jährige werden abgewiesen."
+      cat: Logikfehler
+      explain: "Ein klassischer Grenzwertfehler. Python kann nicht wissen, dass `>=` gemeint war."
+    - text: "Eine Zeile steht versehentlich **außerhalb** der Schleife und wird nur einmal statt zehnmal ausgeführt."
+      cat: Logikfehler
+      explain: "Die Einrückung ist gültig – nur drückt sie etwas anderes aus, als gemeint war. Python meldet nichts."
+    - text: "`print(\"Summe: \" + 42)`"
+      cat: Laufzeitfehler
+      explain: "`TypeError`: Text und Zahl lassen sich nicht mit `+` verbinden. Der Fehler tritt auf, sobald die Zeile ausgeführt wird."
+
+traceback_lesen:
+  type: quiz
+  title: "Einen Traceback von unten nach oben lesen"
+  questions:
+    - q: "Welcher **Fehlertyp** ist aufgetreten?"
+      lang: text
+      code: |
+        Traceback (most recent call last):
+          File "kiosk.py", line 14, in <module>
+            main()
+          File "kiosk.py", line 10, in main
+            zeige_preis("Birne")
+          File "kiosk.py", line 5, in zeige_preis
+            preis = preise[artikel]
+        KeyError: 'Birne'
+      options:
+        - "Traceback"
+        - "KeyError"
+        - "zeige_preis"
+        - "Birne"
+      correct: 1
+      explain: "Der Fehlertyp steht in der **letzten Zeile** vor dem Doppelpunkt. `'Birne'` dahinter ist die Meldung – hier der Schlüssel, den es im Dictionary nicht gibt."
+    - q: "In welcher Zeile von `kiosk.py` ist der Fehler **aufgetreten**?"
+      lang: text
+      code: |
+        Traceback (most recent call last):
+          File "kiosk.py", line 14, in <module>
+            main()
+          File "kiosk.py", line 10, in main
+            zeige_preis("Birne")
+          File "kiosk.py", line 5, in zeige_preis
+            preis = preise[artikel]
+        KeyError: 'Birne'
+      options:
+        - "Zeile 14"
+        - "Zeile 10"
+        - "Zeile 5"
+      correct: 2
+      explain: "Der **unterste** `File`-Block zeigt die Stelle des Abbruchs. Die Blöcke darüber zeigen nur den Weg dorthin: Zeile 14 rief `main()` auf, Zeile 10 rief `zeige_preis` auf."
+    - q: "Wo würdest du nach der **Ursache** suchen?"
+      options:
+        - "Nur in Zeile 5 – dort steht der Fehler"
+        - "Im Dictionary `preise` und beim Aufruf in Zeile 10: Gibt es den Schlüssel `\"Birne\"` – und in genau dieser Schreibweise?"
+        - "In Zeile 14, weil das Programm dort beginnt"
+      correct: 1
+      explain: "Zeile 5 ist für sich genommen korrekt. Der Fehler entsteht, weil ein Schlüssel übergeben wird, den es nicht gibt. Der Traceback zeigt dir den Weg, auf dem du rückwärts suchst."
+    - q: "Was bedeutet `ValueError: could not convert string to float: '3,5'`?"
+      options:
+        - "Die Variable `3,5` wurde nicht definiert"
+        - "`float()` erwartet einen Punkt als Dezimaltrennzeichen – der Text `3,5` lässt sich nicht umwandeln"
+        - "Kommazahlen sind in Python nicht erlaubt"
+      correct: 1
+      explain: "In Anführungszeichen steht genau der Wert, an dem die Umwandlung gescheitert ist. Abhilfe: vorher `eingabe.replace(\",\", \".\")`."
+
+syntaxfehler:
+  type: bughunt
+  title: "Vier Fehler, mit denen das Programm gar nicht erst startet"
+  prompt: "Python weigert sich, dieses Programm auszuführen. Klicke die vier Zeilen an, die einen Syntax- oder Einrückungsfehler enthalten."
   code: |
-    static [[int]] Verdopple([[int]] zahl)
-    {
-        [[return]] zahl * 2;
-    }
+    preis = float(input("Preis: "))
+    menge = int(input("Menge: ")
+    gesamt = preis * menge
+    if gesamt > 100
+        print("Ab 100 Euro gibt es Rabatt.")
+        gesamt = gesamt * 0.9
+    else:
+    print("Kein Rabatt.")
+    print(f"Zu zahlen: {gesamt} Euro)
+  bugs:
+    - line: 2
+      explain: "Es fehlt eine schließende Klammer: zwei öffnen (`int(` und `input(`), aber nur eine schließt. Meldung: `SyntaxError: '(' was never closed`."
+    - line: 4
+      explain: "Nach der Bedingung fehlt der Doppelpunkt. Meldung: `SyntaxError: expected ':'`."
+    - line: 8
+      explain: "Die Zeile gehört zum `else`-Block und muss eingerückt sein. Meldung: `IndentationError: expected an indented block after 'else' statement`."
+    - line: 9
+      explain: "Das schließende Anführungszeichen fehlt. Meldung: `SyntaxError: unterminated string literal`."
+  explain: "Python meldet immer nur den **ersten** Syntaxfehler. Nach jeder Korrektur startest du erneut – und bekommst den nächsten. Das ist normal und kein Rückschritt."
 
-    static [[void]] Begruesse(string name)
-    {
-        Console.WriteLine("Hallo " + name + "!");
-    }
-
-    static [[bool]] IstVolljaehrig(int alter)
-    {
-        return alter >= 18;
-    }
-  explain: "`Verdopple` liefert eine ganze Zahl zurück, `Begruesse` gibt nur etwas aus (`void`), und ein Vergleich wie `alter >= 18` ergibt immer einen `bool`."
-
-aufruf_trace:
+try_ablauf:
   type: trace
-  title: Ein Methodenaufruf Schritt für Schritt
-  intro: Beobachte, wie beim Aufruf neue Variablen entstehen – und wieder verschwinden, sobald die Methode endet.
+  title: "try und except in einer Schleife verfolgen"
+  intro: "Drei Texte sollen umgewandelt werden. Achte darauf, an welcher Stelle der `try`-Block **verlassen** wird – und dass die Schleife trotzdem weiterläuft."
   code: |
-    static void Main(string[] args)
-    {
-        int x = 4;
-        int ergebnis = Quadrat(x);
-        Console.WriteLine(ergebnis);
-    }
-
-    static int Quadrat(int zahl)
-    {
-        int produkt = zahl * zahl;
-        return produkt;
-    }
+    werte = ["5", "x", "0"]
+    summe = 0
+    for wert in werte:
+        try:
+            summe += 20 // int(wert)
+        except ValueError:
+            print(f"{wert}: keine Zahl")
+        except ZeroDivisionError:
+            print(f"{wert}: Division durch 0")
+    print(summe)
   steps:
     - line: 1
-      note: Jedes Programm beginnt in `Main` – egal, in welcher Reihenfolge die Methoden in der Datei stehen.
+      heap: { werte: '["5", "x", "0"]' }
+      note: "Die Liste enthält drei **Texte** – so, wie sie aus einer Eingabe oder Datei kämen."
+    - line: 2
+      set: { summe: "0" }
     - line: 3
-      set: { x: "4" }
+      set: { wert: '"5"' }
+      note: "Erster Durchlauf."
     - line: 4
-      note: "Um `ergebnis` einen Wert zu geben, muss erst die rechte Seite ausgewertet werden: Aufruf von `Quadrat` mit dem Argument `x`. `Main` pausiert an dieser Stelle."
-    - line: 8
-      set: { "Quadrat › zahl": "4" }
-      note: "Sprung in die Methode. Der Parameter `zahl` ist eine neue, lokale Variable und erhält eine **Kopie** des Arguments: 4."
-    - line: 10
-      set: { "Quadrat › produkt": "16" }
-      note: "`produkt` ist ebenfalls lokal – `Main` kennt diese Variable nicht."
-    - line: 11
-      note: "`return produkt;` beendet die Methode und gibt den Wert 16 an die Aufrufstelle zurück."
-    - line: 4
-      set: { ergebnis: "16" }
-      del: ["Quadrat › zahl", "Quadrat › produkt"]
-      note: Zurück in `Main`. Der Aufruf `Quadrat(x)` steht jetzt für den Wert 16. Die lokalen Variablen der Methode existieren nicht mehr.
+      note: "Der `try`-Block beginnt: Ab hier wird auf Fehler geachtet."
     - line: 5
-      out: "16\n"
-      note: "`Main` läuft dort weiter, wo es unterbrochen wurde."
-
-ueberladung_sort:
-  type: sort
-  title: Gültige Überladung oder Compilerfehler?
-  prompt: "In der Klasse steht bereits `static int Addiere(int a, int b)`. Darf die folgende Methode zusätzlich in dieselbe Klasse?"
-  categories: [Gültige Überladung, Compilerfehler]
-  items:
-    - text: "`static int Addiere(int a, int b, int c)`"
-      cat: Gültige Überladung
-      explain: Andere Anzahl von Parametern – andere Signatur.
-    - text: "`static double Addiere(double a, double b)`"
-      cat: Gültige Überladung
-      explain: Andere Parametertypen – andere Signatur. Dass sich auch der Rückgabetyp unterscheidet, ist erlaubt, aber nicht entscheidend.
-    - text: "`static double Addiere(int a, int b)`"
-      cat: Compilerfehler
-      explain: Nur der Rückgabetyp ist anders. Er gehört nicht zur Signatur – die Methode gilt als bereits vorhanden.
-    - text: "`static int Addiere(int x, int y)`"
-      cat: Compilerfehler
-      explain: Nur die Parameternamen sind anders. Namen gehören nicht zur Signatur.
-    - text: "`static string Addiere(string a, string b)`"
-      cat: Gültige Überladung
-      explain: "Zwei `string`-Parameter statt zwei `int` – eine andere Signatur."
-    - text: "`static double Addiere(int a, double b)`"
-      cat: Gültige Überladung
-      explain: Der zweite Parametertyp unterscheidet sich – das genügt.
-  explain: "Entscheidend sind allein Name, Anzahl, Typen und Reihenfolge der Parameter."
-
-methoden_bughunt:
-  type: bughunt
-  title: Drei Fehler rund um Methoden
-  prompt: Der Compiler meldet drei Fehler. In welchen Zeilen stecken sie?
-  code: |
-    static void Main(string[] args)
-    {
-        int flaeche = BerechneFlaeche(4);
-        string text = BerechneFlaeche(4, 5);
-        Console.WriteLine(flaeche);
-    }
-
-    static int BerechneFlaeche(int laenge, int breite)
-    {
-        int flaeche = laenge * breite;
-        return;
-    }
-  bugs:
+      set: { summe: "4" }
+      note: "`int(\"5\")` ergibt 5, `20 // 5` ergibt 4. Kein Fehler – beide `except`-Blöcke werden übersprungen."
     - line: 3
-      explain: "Falsche Anzahl von Argumenten: Die Methode erwartet zwei Werte (`laenge` und `breite`), übergeben wird nur einer."
+      set: { wert: '"x"' }
+      note: "Zweiter Durchlauf."
     - line: 4
-      explain: "Falscher Typ: Die Methode liefert einen `int`, der sich nicht ohne Weiteres in einer `string`-Variable speichern lässt."
-    - line: 11
-      explain: "Der Rückgabetyp ist `int`, also muss `return` einen Wert liefern – richtig wäre `return flaeche;`."
-  explain: Alle drei Fehler findet der Compiler schon beim Build – ein Vorteil der statischen Typisierung aus Kapitel 1.
+      note: "Wieder beginnt der `try`-Block."
+    - line: 5
+      note: "`int(\"x\")` löst einen **ValueError** aus. Die Zeile wird abgebrochen – `summe` bleibt unverändert bei 4."
+    - line: 6
+      note: "Python sucht den passenden `except`-Block: `ValueError` passt."
+    - line: 7
+      out: "x: keine Zahl\n"
+      note: "Der Block wird ausgeführt. Danach ist der Fehler erledigt – kein Absturz."
+    - line: 3
+      set: { wert: '"0"' }
+      note: "Dritter Durchlauf: Die Schleife läuft ganz normal weiter."
+    - line: 4
+      note: "Und noch einmal `try`."
+    - line: 5
+      note: "`int(\"0\")` klappt und ergibt 0 – aber `20 // 0` löst einen **ZeroDivisionError** aus. `summe` bleibt bei 4."
+    - line: 6
+      note: "`ValueError` passt diesmal **nicht** – Python prüft den nächsten `except`-Block."
+    - line: 8
+      note: "`ZeroDivisionError` passt."
+    - line: 9
+      out: "0: Division durch 0\n"
+      note: "Die passende Meldung wird ausgegeben."
+    - line: 3
+      note: "Die Liste ist durchlaufen, die Schleife endet."
+    - line: 10
+      out: "4\n"
+      note: "Nur der erste Wert hat zur Summe beigetragen. Das Programm ist trotz zweier Fehler sauber bis zum Ende gelaufen."
+
+robuste_eingabe:
+  type: parsons
+  title: "Eine robuste Eingabefunktion zusammensetzen"
+  prompt: "Die Funktion soll so lange fragen, bis eine ganze Zahl eingegeben wurde. Bringe die Zeilen in die richtige Reihenfolge – die Einrückung stimmt bereits."
+  lines:
+    - "def lies_ganzzahl(frage):"
+    - "    while True:"
+    - "        eingabe = input(frage)"
+    - "        try:"
+    - "            zahl = int(eingabe)"
+    - "        except ValueError:"
+    - "            print(\"Bitte eine ganze Zahl eingeben.\")"
+    - "            continue"
+    - "        return zahl"
+  explain: "Die Schleife läuft endlos. Scheitert die Umwandlung, springt `continue` zurück zum Schleifenanfang. Klappt sie, verlässt `return` die Funktion – und damit auch die Schleife."
+
+dateifehler:
+  type: cloze
+  title: "Dateifehler gezielt abfangen"
+  prompt: "Ergänze die Schlüsselwörter und die passenden Fehlertypen."
+  code: |
+    dateiname = "messwerte.csv"
+    [[try]]:
+        with open(dateiname, encoding="utf-8") as datei:
+            inhalt = datei.read()
+    [[except]] [[FileNotFoundError]]:
+        print(f"{dateiname} wurde nicht gefunden.")
+    except [[PermissionError]]:
+        print(f"Keine Berechtigung für {dateiname}.")
+    except [[UnicodeDecodeError]]:
+        print(f"{dateiname} ist nicht als UTF-8 gespeichert.")
+    [[else]]:
+        print(f"{len(inhalt)} Zeichen gelesen.")
+  explain: "Der `with`-Block steht im `try`-Block. Für jeden erwarteten Fehler gibt es einen eigenen `except`-Block mit eigener Meldung. `else` läuft nur, wenn alles geklappt hat."
 
 abschlussquiz:
   type: quiz
-  title: Wochenrückblick
+  title: Kapitel 9 im Überblick
   questions:
-    - q: "Kapitel 1: Was erzeugt der C#-Compiler beim Build?"
+    - q: "Ein Programm enthält in Zeile 20 einen Syntaxfehler. Was passiert beim Start?"
       options:
-        - Zwischencode (IL), den die CLR beim Start in Maschinencode übersetzt
-        - Eine Textdatei mit Pseudocode
-        - Direkt Maschinencode, der ohne .NET läuft
-      correct: 0
-      explain: Quellcode → IL → Maschinencode. Der letzte Schritt passiert erst beim Ausführen durch den JIT-Compiler der CLR.
-    - q: "Kapitel 2/3: Welche Zeile gibt einen Text aus und beginnt danach eine neue Zeile?"
-      options:
-        - "`Console.Write(\"Hallo\");`"
-        - "`console.writeline(\"Hallo\");`"
-        - "`Console.WriteLine(\"Hallo\");`"
-        - "`Console.ReadLine(\"Hallo\");`"
-      correct: 2
-      explain: "`Write` bleibt in der Zeile, `ReadLine` liest ein – und C# unterscheidet Groß- und Kleinschreibung, daher ist `console.writeline` ein Fehler."
-    - q: "Kapitel 5: Der Benutzer tippt `abc` ein. Was passiert bei `int.TryParse(eingabe, out int zahl)`?"
-      options:
-        - Das Programm stürzt mit einer `FormatException` ab
-        - Die Methode liefert `false`, `zahl` hat den Wert 0
-        - "`zahl` enthält den Text `abc`"
+        - "Die Zeilen 1 bis 19 laufen, dann bricht das Programm ab"
+        - "Keine einzige Zeile wird ausgeführt"
+        - "Python überspringt Zeile 20 und macht weiter"
       correct: 1
-      explain: "`TryParse` wirft keine Ausnahme, sondern meldet über den Rückgabewert, ob die Umwandlung geklappt hat. `int.Parse` würde abstürzen."
-    - q: "Kapitel 6: Welchen Wert hat `7 / 2 + 7 % 2`?"
+      explain: "Python prüft erst die ganze Datei. Bei einem Syntaxfehler startet das Programm gar nicht – anders als bei einem Laufzeitfehler."
+    - q: "Welcher Fehler entsteht?"
+      code: |
+        anzahl = input("Anzahl: ")     # Eingabe: 3
+        print(anzahl + 1)
       options:
-        - "4"
-        - "4.5"
-        - "3"
-        - "5"
-      correct: 0
-      explain: "Ganzzahl-Division: `7 / 2` ergibt 3. Der Rest `7 % 2` ist 1. Zusammen: 4."
-    - q: "Kapitel 8: Wie oft läuft der Rumpf von `for (int i = 1; i <= 5; i++)`?"
-      options:
-        - 4-mal
-        - 5-mal
-        - 6-mal
+        - "ValueError"
+        - "TypeError"
+        - "NameError"
+        - "Keiner – die Ausgabe ist 4"
       correct: 1
-      explain: "`i` nimmt die Werte 1, 2, 3, 4 und 5 an – fünf Durchläufe."
-    - q: "Kapitel 9: Was gehört zur Signatur einer Methode?"
+      explain: "`input()` liefert den Text `\"3\"`. Text und Zahl lassen sich nicht addieren: `TypeError`. Die Umwandlung mit `int()` fehlt."
+    - q: "Was wird ausgegeben?"
+      code: |
+        try:
+            print("A")
+            zahl = int("7")
+            print("B")
+            ergebnis = 10 / (zahl - 7)
+            print("C")
+        except ValueError:
+            print("D")
+        except ZeroDivisionError:
+            print("E")
+        finally:
+            print("F")
+        print("G")
       options:
-        - Name und Rückgabetyp
-        - Name sowie Anzahl, Typen und Reihenfolge der Parameter
-        - Name und die Namen der Parameter
+        - "A B C F G"
+        - "A B E F G"
+        - "A B E G"
+        - "A D F G"
       correct: 1
-      explain: Rückgabetyp und Parameternamen gehören nicht dazu – deshalb genügt ein anderer Rückgabetyp nicht für eine Überladung.
+      explain: "`int(\"7\")` klappt, also erscheinen A und B. `10 / 0` löst einen `ZeroDivisionError` aus: C wird übersprungen, E ausgegeben. `finally` läuft immer (F), danach geht es normal weiter (G)."
+    - q: "Warum ist ein `except:` ohne Fehlertyp eine schlechte Idee?"
+      options:
+        - "Es ist ein Syntaxfehler"
+        - "Es fängt auch unerwartete Fehler ab – etwa Tippfehler im Code – und versteckt sie hinter einer unpassenden Meldung"
+        - "Es macht das Programm langsamer"
+      correct: 1
+      explain: "Abfangen sollst du nur, was du erwartest und sinnvoll behandeln kannst. Alles andere soll sichtbar bleiben – der Traceback ist dann dein Freund."
+    - q: "Dein Programm findet `daten.csv` nicht, obwohl die Datei im Projektordner liegt. Was prüfst du zuerst?"
+      options:
+        - "Ob Python neu installiert werden muss"
+        - "Das Arbeitsverzeichnis des Terminals und die genaue Schreibweise des Dateinamens"
+        - "Ob die Datei mehr als 100 Zeilen hat"
+      correct: 1
+      explain: "Python sucht relative Pfade im **Arbeitsverzeichnis**. Die Meldung des `FileNotFoundError` nennt den Namen genau so, wie er gesucht wurde."
+    - q: "Welche Aussagen zur Fehlersuche stimmen?"
+      options:
+        - "Einen Traceback liest man am besten von unten nach oben"
+        - "Am schnellsten geht es, mehrere Vermutungen gleichzeitig zu korrigieren"
+        - "Logikfehler findet man nur durch Tests mit vorher festgelegten erwarteten Ergebnissen"
+        - "Nach einer Korrektur genügt es, den einen fehlerhaften Fall erneut zu testen"
+      correct: [0, 2]
+      explain: "Immer nur **eine** Sache ändern – sonst weißt du nicht, was geholfen hat. Und danach **alle** Testfälle wiederholen, weil eine Korrektur an anderer Stelle etwas kaputt machen kann."

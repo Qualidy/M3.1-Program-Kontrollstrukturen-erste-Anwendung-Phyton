@@ -1,174 +1,202 @@
-notenrechner:
-  type: trace
-  title: Notenrechner mit 73 Punkten
-  intro: "Achte darauf, welche Bedingungen geprüft werden – und welche Zeilen **gar nicht** ausgeführt werden."
+liste_aendern:
+  type: predict
+  title: "Was steht am Ende in der Liste?"
   code: |
-    int punkte = 73;
-    string note;
-    if (punkte >= 90)
-    {
-        note = "sehr gut";
-    }
-    else if (punkte >= 75)
-    {
-        note = "gut";
-    }
-    else if (punkte >= 60)
-    {
-        note = "befriedigend";
-    }
-    else
-    {
-        note = "nicht bestanden";
-    }
-    Console.WriteLine("Note: " + note);
+    farben = ["rot", "gruen", "blau"]
+    farben.append("gelb")
+    farben[1] = "lila"
+    entfernt = farben.pop(0)
+    print(len(farben))
+    print(farben[0])
+    print(farben[-1])
+    print(entfernt)
+  answer: |
+    3
+    lila
+    gelb
+    rot
+  hint: "Schreib dir die Liste nach jeder Zeile auf. `pop(0)` entfernt das **erste** Element – alle anderen rücken einen Platz nach vorn."
+  explain: "Nach `append` und der Zuweisung lautet die Liste `['rot', 'lila', 'blau', 'gelb']`. `pop(0)` nimmt `'rot'` heraus und gibt es zurück. Übrig bleiben drei Elemente: `'lila'` steht jetzt an Index 0, `'gelb'` ist das letzte."
+
+maximum_suchen:
+  type: parsons
+  title: "Den Höchstwert einer Liste von Hand suchen"
+  prompt: "Bringe die Zeilen in die richtige Reihenfolge. Achte auf die Einrückung – sie verrät dir, was zu wem gehört."
+  lines:
+    - "temperaturen = [18, 23, 21, 27, 19]"
+    - "hoechste = temperaturen[0]"
+    - "for wert in temperaturen:"
+    - "    if wert > hoechste:"
+    - "        hoechste = wert"
+    - "print(f\"Höchstwert: {hoechste}\")"
+  explain: "Das Suchmuster: Startwert ist das **erste Element**, in der Schleife wird jedes Element mit dem bisherigen Höchstwert verglichen, die Ausgabe folgt **nach** der Schleife – deshalb ist `print` nicht eingerückt."
+
+dict_luecken:
+  type: cloze
+  title: "Lückentext: Mit einer Preisliste arbeiten"
+  prompt: "Ergänze die Lücken so, dass das Programm ohne Fehler läuft."
+  code: |
+    preise = {"Kaffee": 2.5, "Tee": 2.0}
+    preise["Kakao"] [[=]] 3.0                    # neuen Eintrag anlegen
+    print(preise.[[get]]("Saft", 0))             # 0 statt KeyError
+    if "Tee" [[in]] preise:                      # gibt es den Schlüssel?
+        print("Tee gibt es.")
+    for getraenk, preis in preise.[[items]]():   # Schlüssel und Wert
+        print(f"{getraenk}: {preis} Euro")
+    print([[len]](preise))                       # Anzahl der Einträge: 3
+  explain: "Ein neuer Eintrag entsteht durch eine einfache Zuweisung. `get` liefert einen Ersatzwert, `in` prüft die Schlüssel, `items()` liefert Paare aus Schlüssel und Wert, und `len` zählt die Einträge."
+
+liste_oder_dict:
+  type: sort
+  title: "Liste oder Dictionary?"
+  prompt: "Welche Datenstruktur passt am besten?"
+  categories:
+    - Liste
+    - Dictionary
+  items:
+    - text: "Die Messwerte eines Temperaturfühlers in der Reihenfolge der Messung"
+      cat: Liste
+      explain: "Gleichartige Werte, bei denen die Reihenfolge zählt und die der Reihe nach ausgewertet werden."
+    - text: "Postleitzahl → Ortsname"
+      cat: Dictionary
+      explain: "Typisches Nachschlagen: Zu einem Schlüssel (PLZ) gehört ein Wert (Ort)."
+    - text: "Die Warteschlange an einer Hotline – wer zuerst anruft, kommt zuerst dran"
+      cat: Liste
+      explain: "Hier ist die Position entscheidend: hinten anhängen mit `append`, vorn entnehmen mit `pop(0)`."
+    - text: "Lagerbestand: Wie viele Stück gibt es von jedem Artikel?"
+      cat: Dictionary
+      explain: "Der Artikelname ist der Schlüssel, die Stückzahl der Wert. Jeder Artikel kommt genau einmal vor."
+    - text: "Die Namen aller Teilnehmenden für eine Anwesenheitsliste"
+      cat: Liste
+      explain: "Eine einfache Aufzählung – es gibt nichts, was unter dem Namen nachgeschlagen würde."
+    - text: "Wie oft kommt jedes Wort in einem Text vor?"
+      cat: Dictionary
+      explain: "Das Zählmuster mit Dictionary: Schlüssel ist das Wort, Wert die Anzahl."
+    - text: "Die Eigenschaften eines einzelnen Kunden: Name, Ort und Kundennummer"
+      cat: Dictionary
+      explain: "Ein Datensatz: Die Schlüssel `name`, `ort`, `kundennummer` benennen die Eigenschaften. Viele Kunden ergäben eine Liste solcher Dictionaries."
+
+referenz_kopie:
+  type: trace
+  title: "Zwei Namen, eine Liste – und eine echte Kopie"
+  intro: "Achte auf den Bereich **Heap (Objekte)**: Dort siehst du, wie viele Listen es wirklich gibt. Die Variablen zeigen nur darauf."
+  code: |
+    meine_liste = ["Brot", "Milch"]
+    deine_liste = meine_liste
+    deine_liste.append("Eier")
+    print(meine_liste)
+    kopie = meine_liste.copy()
+    kopie.append("Tee")
+    print(meine_liste)
+    print(kopie)
   steps:
     - line: 1
-      set: { punkte: "73" }
-      note: "Die Punktzahl wird festgelegt."
+      set: { meine_liste: "→ Liste A" }
+      heap: { "Liste A": "['Brot', 'Milch']" }
+      note: "Python legt **eine** Liste an. Der Name `meine_liste` zeigt darauf."
     - line: 2
-      set: { note: "(noch kein Wert)" }
-      note: "`note` wird deklariert, hat aber noch keinen Wert."
+      set: { deine_liste: "→ Liste A" }
+      note: "Es wird **nichts kopiert**. Jetzt zeigen zwei Namen auf dieselbe Liste – im Heap steht weiterhin nur eine."
     - line: 3
-      note: "Erste Prüfung: `73 >= 90` ist **false**. Der Block in Zeile 4–6 wird übersprungen."
+      heap: { "Liste A": "['Brot', 'Milch', 'Eier']" }
+      note: "`append` verändert die Liste an Ort und Stelle. Über welchen Namen der Aufruf kommt, spielt keine Rolle."
+    - line: 4
+      out: "['Brot', 'Milch', 'Eier']\n"
+      note: "Deshalb enthält auch `meine_liste` die Eier – es ist ja dieselbe Liste."
+    - line: 5
+      set: { kopie: "→ Liste B" }
+      heap: { "Liste B": "['Brot', 'Milch', 'Eier']" }
+      note: "`copy()` legt eine **zweite**, unabhängige Liste mit demselben Inhalt an."
+    - line: 6
+      heap: { "Liste B": "['Brot', 'Milch', 'Eier', 'Tee']" }
+      note: "Nur Liste B wächst. Liste A bleibt, wie sie ist."
     - line: 7
-      note: "Zweite Prüfung: `73 >= 75` ist **false**. Auch dieser Block wird übersprungen."
-    - line: 11
-      note: "Dritte Prüfung: `73 >= 60` ist **true**. Jetzt geht es in den Block."
-    - line: 13
-      set: { note: '"befriedigend"' }
-      note: "Die Zuweisung wird ausgeführt."
-    - line: 19
-      out: "Note: befriedigend\n"
-      note: "Nach dem ersten Treffer ist die ganze Kette erledigt: Der `else`-Block (Zeile 15–18) wird nicht mehr angeschaut. Weiter geht es hinter der Kette."
+      out: "['Brot', 'Milch', 'Eier']\n"
+      note: "Das Original ist unverändert."
+    - line: 8
+      out: "['Brot', 'Milch', 'Eier', 'Tee']\n"
+      note: "Nur die Kopie enthält den Tee. Merke: `=` vergibt einen weiteren Namen, `copy()` erzeugt eine neue Liste."
 
-typische_fehler:
+fehler_finden:
   type: bughunt
-  title: "Drei Logikfehler in if-Anweisungen finden"
-  prompt: "Dieses Programm lässt sich starten – macht aber an drei Stellen nicht, was gemeint ist. Finde die Zeilen."
+  title: "Drei Fehler rund um Liste und Dictionary finden"
+  prompt: "Dieses Programm soll den Preis eines Warenkorbs berechnen. Zwei Zeilen führen zum Absturz, eine dritte macht still etwas anderes als gedacht. Finde die drei Zeilen."
   code: |
-    int alter = 20;
-    bool hatTicket = true;
-    if (alter >= 18);
-    {
-        Console.WriteLine("Volljährig");
-    }
-    if (hatTicket = false)
-    {
-        Console.WriteLine("Bitte Ticket kaufen");
-    }
-    if (alter > 65)
-        Console.WriteLine("Seniorentarif");
-        Console.WriteLine("Rabatt: 20 %");
+    preise = {"Apfel": 0.5, "Brot": 2.8}
+    korb = ["Apfel", "Brot", "Kiwi"]
+    summe = 0
+    for artikel in korb:
+        summe = summe + preise[artikel]
+    letzter = korb[len(korb)]
+    sicherung = korb
+    korb.remove("Kiwi")
+    print(f"Vorher waren es {len(sicherung)} Artikel.")
   bugs:
-    - line: 3
-      explain: "Das Semikolon beendet die `if`-Anweisung sofort. Der Block darunter gehört nicht mehr dazu und wird **immer** ausgeführt."
+    - line: 5
+      explain: "Für `\"Kiwi\"` gibt es keinen Preis – der Zugriff endet mit `KeyError: 'Kiwi'`. Besser vorher mit `if artikel in preise:` prüfen oder `preise.get(artikel, 0)` verwenden."
+    - line: 6
+      explain: "Die Liste hat 3 Elemente mit den Indizes 0 bis 2. `korb[3]` löst einen `IndexError` aus. Das letzte Element ist `korb[-1]` oder `korb[len(korb) - 1]`."
     - line: 7
-      explain: "`=` weist zu: `hatTicket` wird auf `false` gesetzt, und dieser Wert ist dann die Bedingung. Gemeint war `hatTicket == false` oder kürzer `!hatTicket`."
-    - line: 13
-      explain: "Ohne geschweifte Klammern gehört nur **eine** Anweisung zum `if`. Diese Zeile wird trotz Einrückung immer ausgeführt – auch mit 20 Jahren."
-  explain: "Der Compiler gibt bei den ersten beiden Stellen nur eine Warnung aus. Lies deshalb auch Warnungen – und setze immer geschweifte Klammern."
-
-switch_ausgabe:
-  type: predict
-  title: "Was gibt dieser switch aus?"
-  code: |
-    int tag = 6;
-    switch (tag)
-    {
-        case 1:
-            Console.WriteLine("Wochenstart");
-            break;
-        case 6:
-        case 7:
-            Console.WriteLine("Wochenende");
-            break;
-        default:
-            Console.WriteLine("Arbeitstag");
-            break;
-    }
-    Console.WriteLine("Fertig");
-  answer: |
-    Wochenende
-    Fertig
-  hint: "`case 6:` hat keine eigenen Anweisungen – es teilt sich den Block mit `case 7:`."
-  explain: "Die Marken `case 6:` und `case 7:` führen zum selben Block. Das `break` springt hinter den `switch`, `default` wird nicht ausgeführt. Die letzte Zeile steht außerhalb und läuft immer."
-
-testfaelle:
-  type: quiz
-  title: "Testfälle und Grenzwerte ableiten"
-  questions:
-    - q: "Ein Kinoprogramm prüft `if (alter >= 12)`. Welche drei Eingaben sind als **Grenzwerttests** am wertvollsten?"
-      options:
-        - "5, 30 und 60"
-        - "11, 12 und 13"
-        - "0, 50 und 100"
-      correct: 1
-      explain: "Die Grenze selbst und die Werte direkt daneben decken auf, ob versehentlich `>` statt `>=` geschrieben wurde."
-    - q: "Eine `else if`-Kette hat einen `if`-Block, zwei `else if`-Blöcke und einen `else`-Block. Wie viele Testfälle brauchst du **mindestens**, damit jeder Block einmal durchlaufen wird?"
-      options:
-        - "1"
-        - "2"
-        - "4"
-        - "8"
-      correct: 2
-      explain: "Vier Blöcke – vier Pfade. Für jeden Pfad braucht es mindestens eine Eingabe, die genau dort landet. Grenzwerte kommen noch hinzu."
-    - q: "Wann trägst du die **erwartete Ausgabe** in die Testtabelle ein?"
-      options:
-        - "Nach dem Testlauf – dann weiß man, was herauskommt"
-        - "Vor dem Testlauf – abgeleitet aus Anforderung oder Pseudocode"
-        - "Gar nicht, die tatsächliche Ausgabe genügt"
-      correct: 1
-      explain: "Nur wenn die Erwartung vorher feststeht, kann der Test einen Fehler überhaupt aufdecken."
+      explain: "Das ist keine Sicherungskopie, sondern nur ein zweiter Name für dieselbe Liste. Nach `remove` fehlt die Kiwi auch in `sicherung` – ausgegeben würde 2 statt 3. Richtig: `sicherung = korb.copy()`."
+  explain: "Fehlender Schlüssel, Index am Rand und die vermeintliche Kopie: Genau diese drei Pfade gehören in jede Testtabelle für Programme mit Listen und Dictionaries."
 
 abschlussquiz:
   type: quiz
   title: Kapitel 7 im Überblick
   questions:
-    - q: "Welchen Datentyp muss die Bedingung in `if ( … )` haben?"
+    - q: "Welchen Index hat das **letzte** Element einer Liste mit 5 Elementen?"
       options:
-        - "`int` – 0 bedeutet falsch, alles andere wahr"
-        - "`bool`"
-        - "`string` mit dem Inhalt \"true\" oder \"false\""
+        - "5"
+        - "4 – oder -1"
+        - "0"
       correct: 1
-      explain: "C# akzeptiert ausschließlich Wahrheitswerte. Zahlen als Bedingung sind ein Compilerfehler."
+      explain: "Gezählt wird ab 0, also 0 bis 4. Der negative Index `-1` meint immer das letzte Element, egal wie lang die Liste ist."
     - q: "Was wird ausgegeben?"
       code: |
-        int punkte = 95;
-        if (punkte >= 60)
-        {
-            Console.WriteLine("befriedigend");
-        }
-        else if (punkte >= 90)
-        {
-            Console.WriteLine("sehr gut");
-        }
+        zahlen = [4, 8]
+        zahlen.append(15)
+        zahlen.insert(0, 1)
+        zahlen.pop()
+        print(zahlen)
       options:
-        - "sehr gut"
-        - "befriedigend und sehr gut"
-        - "befriedigend"
-        - "nichts"
+        - "[1, 4, 8]"
+        - "[4, 8, 15]"
+        - "[1, 4, 8, 15]"
+        - "[4, 8]"
+      correct: 0
+      explain: "`append` hängt 15 hinten an, `insert(0, 1)` setzt die 1 an den Anfang, `pop()` entfernt das letzte Element – die 15."
+    - q: "`preise` ist ein Dictionary ohne den Schlüssel `\"Limo\"`. Was liefert `preise.get(\"Limo\", 0)`?"
+      options:
+        - "Einen `KeyError`"
+        - "`None`"
+        - "`0`"
       correct: 2
-      explain: "Die erste zutreffende Bedingung gewinnt, der Rest der Kette wird übersprungen. Die Bedingungen stehen in der falschen Reihenfolge."
-    - q: "Was bewirkt `break;` in einem `switch`?"
+      explain: "`get` bricht nie ab. Ohne zweites Argument käme `None` zurück, mit zweitem Argument der angegebene Ersatzwert."
+    - q: "Was wird ausgegeben?"
+      code: |
+        a = [1, 2]
+        b = a
+        b.append(3)
+        print(len(a))
       options:
-        - "Es beendet das gesamte Programm"
-        - "Es beendet den aktuellen Fall und springt hinter den switch-Block"
-        - "Es springt zurück zum Anfang des switch"
+        - "2"
+        - "3"
+        - "Fehlermeldung"
       correct: 1
-      explain: "Nach `break` geht es mit der ersten Anweisung hinter der schließenden Klammer des `switch` weiter."
-    - q: "Wann wird der `default`-Zweig ausgeführt?"
-      options:
-        - "Immer, zusätzlich zum passenden case"
-        - "Immer als Erstes"
-        - "Nur wenn kein case zum Wert passt"
-      correct: 2
-      explain: "`default` ist das Auffangnetz – vergleichbar mit dem `else` am Ende einer `else if`-Kette."
+      explain: "`b = a` kopiert nicht – beide Namen zeigen auf dieselbe Liste. Eine unabhängige Kopie liefert `a.copy()`."
     - q: "Welche Aussagen stimmen?"
       options:
-        - "Jedes `switch` lässt sich auch als `else if`-Kette schreiben"
-        - "Ein Semikolon direkt nach `if (x > 0)` ist harmlos"
-        - "Ohne geschweifte Klammern gehört nur die nächste Anweisung zum `if`"
-        - "In C# läuft ein `case` ohne `break` still in den nächsten weiter"
-      correct: [0, 2]
-      explain: "Das Semikolon beendet das `if` sofort, und stilles Durchfallen verbietet der C#-Compiler."
+        - "`in` prüft bei einem Dictionary, ob ein **Schlüssel** vorhanden ist"
+        - "`max([])` liefert 0"
+        - "`\"a;b;c\".split(\";\")` ergibt eine Liste mit drei Texten"
+        - "`sorted(liste)` verändert die ursprüngliche Liste"
+        - "`d[\"x\"] = 1` legt den Schlüssel an, falls es ihn noch nicht gibt"
+      correct: [0, 2, 4]
+      explain: "`max` einer leeren Liste endet mit einem `ValueError`, und `sorted` liefert eine **neue** Liste – das Original bleibt unverändert."
+    - q: "Eine Funktion soll den Durchschnitt einer Liste berechnen. Welcher Testfall deckt am ehesten einen Absturz auf?"
+      options:
+        - "Eine Liste mit zehn Werten"
+        - "Eine Liste mit lauter gleichen Werten"
+        - "Eine leere Liste"
+      correct: 2
+      explain: "Bei einer leeren Liste ist `len` gleich 0 – die Division scheitert mit `ZeroDivisionError`, wenn die Funktion diesen Fall nicht vorher abfängt."

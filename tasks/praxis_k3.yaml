@@ -1,299 +1,319 @@
-titel: Die geerbte Getränkekasse
+titel: Reisekostenrechner
 dauer: ca. 3 Stunden
 intro: |
-  Ein Kollege ist kurzfristig ausgefallen und hat dir sein Programm für die Getränkekasse des Sportvereins hinterlassen: Es soll abfragen, wie viele Flaschen Wasser (2 Euro) und Saft (3 Euro) gekauft werden, und den Betrag ausgeben. Leider lässt es sich nicht einmal erstellen – und schön zu lesen ist es auch nicht.
+  Die Buchhaltung eines kleinen IT-Dienstleisters rechnet Dienstreisen bisher mit dem Taschenrechner ab. Du entwickelst dafür ein Konsolenprogramm: Es fragt die Eckdaten einer Reise mit dem eigenen Auto ab und gibt eine fertige **Reisekostenabrechnung** aus.
 
-  Du bringst das Programm in diesem Praxis-Teil Schritt für Schritt in Ordnung: erst das Grundgerüst verstehen, dann die Compilerfehler systematisch beheben, dann testen und aufräumen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen ein Fehlerprotokoll, ein Testprotokoll und ein sauberes, laufendes Programm vor.
+  Du gehst den Weg, den du aus Kapitel 2 kennst: **erst Pseudocode, dann Testfälle, dann Python**. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, ein ausgefülltes Testprotokoll und ein lauffähiges, gut lesbares Programm vor.
+
+  Die Buchhaltung liefert diese Regeln:
+
+  | Posten | Regel |
+  |---|---|
+  | Fahrtkosten | 0,30 Euro pro gefahrenem Kilometer – abgerechnet werden **Hin- und Rückfahrt** |
+  | Verpflegung | pauschal 28 Euro pro Reisetag |
+  | Übernachtung | Hotelpreis pro Nacht mal Anzahl der Nächte; eine Reise hat immer **eine Nacht weniger als Tage** |
+  | Fahrzeit | zur Information: Dauer **einer** Strecke bei durchschnittlich 80 km/h, in Stunden und Minuten |
+
+  Entfernung und Reisetage sind **ganze Zahlen**, der Hotelpreis darf **Nachkommastellen** haben.
 etappen:
-  - title: Das Grundgerüst aus dem Kopf
+  - title: Planen mit EVA und Pseudocode
     dauer: 30 min
     question: |
-      Bevor du fremden Code reparierst, musst du das Gerüst sicher beherrschen.
+      Noch **kein** VS Code – nur Papier oder ein Textdokument.
 
-      1. Lege ein neues Projekt **Konsolen-App (C#)** mit dem Namen `Getraenkekasse` an (mit Häkchen bei „Keine Anweisungen der obersten Ebene verwenden").
-      2. Lösche den **gesamten** Inhalt von `Program.cs` und tippe das Grundgerüst **ohne nachzuschauen** neu: `using`-Direktive, Namensraum, Klasse, `Main` und eine Ausgabe `=== Getränkekasse ===`.
-      3. Erstelle das Projekt. Behebe Fehler erst mit der Fehlerliste, dann – falls nötig – mit einem Blick in Abschnitt 3.1.
-      4. Experiment: Entferne die Zeile `using System;` und schreibe stattdessen `System.Console.WriteLine(…)`. Läuft das Programm? Stelle danach den alten Zustand wieder her.
-      5. Öffne den Projektordner im Explorer: Rechtsklick auf das Projekt `Getraenkekasse` im Projektmappen-Explorer (die Baumansicht am rechten Rand von Visual Studio) → **„Ordner in Datei-Explorer öffnen"**. Wo liegen `.csproj` und `Program.cs`? Wo liegt nach dem Build die Assembly? Die Projektmappe (`.sln` bzw. `.slnx`) findest du im selben Ordner oder eine Ebene darüber.
+      1. Beantworte die drei EVA-Fragen in je einem Satz: Was wird eingegeben? Was wird berechnet? Was wird ausgegeben?
+      2. Das Programm soll abfragen: **Name** der reisenden Person, **Reiseziel**, **einfache Entfernung** in km, **Anzahl der Reisetage** und **Hotelpreis pro Nacht**.
+      3. Rechne dieses Beispiel **von Hand** durch: Reise nach Hamburg, 470 km einfache Entfernung, 3 Reisetage, Hotel 89,50 Euro pro Nacht. Notiere jeden Zwischenwert – auch die Fahrzeit.
+      4. Schreibe den vollständigen Ablauf als **Pseudocode**. Jeder Zwischenwert aus deiner Handrechnung bekommt eine eigene Zeile und einen sprechenden Namen.
 
-      **Fertig, wenn:** dein selbst getipptes Gerüst die Überschrift ausgibt und du die vier Dateien im Explorer gefunden hast.
+      **Fertig, wenn:** dein Pseudocode jede Eingabe, jede Berechnung und jede Ausgabe als eigene Zeile enthält und deine Handrechnung auf 545,00 Euro Gesamtkosten kommt.
     tip: |
-      Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Jede `{` braucht ihre `}`. Die Assembly liegt im Ordner `bin` – klicke dich dort durch die Unterordner, bis du `Getraenkekasse.dll` siehst.
+      Für die Fahrzeit rechnest du am besten erst in **Minuten**: Entfernung mal 60, ganzzahlig geteilt durch 80. Daraus werden mit „ganzzahlig geteilt durch 60" die Stunden und mit „Rest" die Minuten – genau wie im Beispiel aus Abschnitt 3.5.
     solution: |
-      ```csharp
-      using System;
+      **EVA:** Eingegeben werden Name, Reiseziel, einfache Entfernung, Reisetage und Hotelpreis. Berechnet werden Fahrtkosten, Verpflegung, Hotelkosten, Gesamtkosten und die Fahrzeit. Ausgegeben wird eine Abrechnung mit allen Posten.
 
-      namespace Getraenkekasse
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  Console.WriteLine("=== Getränkekasse ===");
-              }
-          }
-      }
+      **Handrechnung:** gefahrene Kilometer 2 · 470 = 940 · Fahrtkosten 940 · 0,30 = **282,00 Euro** · Verpflegung 3 · 28 = **84 Euro** · Nächte 3 − 1 = 2 · Hotelkosten 2 · 89,50 = **179,00 Euro** · Gesamt 282 + 84 + 179 = **545,00 Euro** · Fahrzeit 470 · 60 : 80 = 352 Minuten (Rest verfällt) = **5 h 52 min**.
+
+      ```text
+      EINGABE name, ziel
+      EINGABE entfernung_km, reisetage, hotelpreis
+
+      gefahrene_km ← entfernung_km * 2
+      fahrtkosten ← gefahrene_km * 0,30
+      verpflegung ← reisetage * 28
+      naechte ← reisetage - 1
+      hotelkosten ← naechte * hotelpreis
+      gesamt ← fahrtkosten + verpflegung + hotelkosten
+
+      fahrzeit_min ← entfernung_km * 60 GANZZAHLIG GETEILT DURCH 80
+      stunden ← fahrzeit_min GANZZAHLIG GETEILT DURCH 60
+      minuten ← REST VON fahrzeit_min GETEILT DURCH 60
+
+      AUSGABE name, ziel, reisetage, naechte
+      AUSGABE stunden, minuten
+      AUSGABE fahrtkosten, verpflegung, hotelkosten, gesamt
       ```
-
-      Zum Experiment: Das Programm läuft in beiden Fällen. Mit dem voll qualifizierten Namen `System.Console` braucht der Compiler die `using`-Direktive nicht – und in neuen Projekten wäre `System` über die impliziten usings ohnehin eingebunden.
-
-      Dateien: `.sln` (bzw. `.slnx`) und der Projektordner liegen im Ordner der Projektmappe, `.csproj` und `Program.cs` im Projektordner, die Assembly (`Getraenkekasse.dll` und `Getraenkekasse.exe`) unter `bin\Debug\net8.0` (oder der Ordner deiner .NET-Version).
-  - title: Compilerfehler mit Fehlerprotokoll beheben
-    dauer: 40 min
+  - title: Testfälle ableiten
+    dauer: 20 min
     question: |
-      Ersetze den Inhalt von `Program.cs` durch den Code deines Kollegen. Tippe ihn **genau so** ab – nicht kopieren und nichts vorab korrigieren (schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):
+      Leite aus deinem Pseudocode Testfälle ab – **bevor** du programmierst.
 
-      ```csharp
-      using System
+      1. Lege eine Tabelle an: Nr., Entfernung, Tage, Hotelpreis, **erwartete Fahrtkosten**, **erwartete Gesamtkosten**, **erwartete Fahrzeit**, Warum dieser Test?, tatsächliches Ergebnis (bleibt noch leer).
+      2. Trage mindestens **fünf Testfälle** ein: den Normalfall aus Etappe 1, eine Tagesreise ohne Übernachtung, einen Fall mit glatten Zahlen, einen Grenzfall (z. B. 0 km) und eine Fehleingabe (Text statt Zahl).
+      3. Rechne alle erwarteten Werte **von Hand** aus.
 
-      namespace Getraenkekasse
-      {
-          internal class Program
-          {
-              static void main(string[] args)
-              {
-                  Console.WriteLine("=== Getränkekasse ===");
-                  Console.Write("Wie viele Flaschen Wasser? ")
-                  int a = int.Parse(Console.ReadLine());
-                  console.Write("Wie viele Flaschen Saft? ");
-                  int b = int.Parse(Console.Readline());
-                  int x = a * 2 + b + 3;
-                  string summe = x;
-                  Console.WriteLine('Zu zahlen: ' + Summe + " Euro");
-              }
-          }
-      ```
-
-      1. Erstelle das Projekt mit ++ctrl+shift+b++ und öffne die Fehlerliste.
-      2. Gehe nach dem **Vorgehen aus Abschnitt 3.4** vor: obersten Fehler lesen, beheben, **neu erstellen**. Immer nur ein Fehler pro Durchgang.
-      3. Führe ein Protokoll: Nr., Fehlercode, Meldung (gekürzt), Zeile, Ursache, Behebung.
-      4. Ändere nur, was nötig ist, damit sich das Programm erstellen lässt – aufgeräumt wird später.
-
-      **Fertig, wenn:** die Fehlerliste keine Fehler mehr zeigt (Warnungen dürfen bleiben) und dein Protokoll mindestens neun Einträge hat.
+      **Fertig, wenn:** fünf Testfälle mit handgerechneten Erwartungswerten in der Tabelle stehen.
     tip: |
-      Es sind neun Fehler. Die Zahl der Meldungen schwankt zwischendurch – ein einziger Fehler kann viele Folgemeldungen erzeugen. Steht in der gemeldeten Zeile nichts Auffälliges, schau eine Zeile höher. Alle Meldungen, die dir hier begegnen, stehen in der Tabelle von Abschnitt 3.4 – eine davon hat keine Zeilenangabe.
+      Bei einer Tagesreise ist die Zahl der Nächte 0 – der Hotelpreis spielt dann keine Rolle, du kannst `0` eingeben. Bei der Fehleingabe darfst du als Erwartung schreiben: „im Pseudocode nicht geregelt".
     solution: |
-      | Nr. | Zeile | Ursache | Behebung | Typische Meldung |
-      |---|---|---|---|---|
-      | 1 | 1 | Semikolon fehlt | `using System;` | CS1002: ; erwartet |
-      | 2 | 7 | `main` kleingeschrieben | `Main` | CS5001: kein geeigneter Einstiegspunkt (Meldung ohne Zeilenangabe) |
-      | 3 | 10 | Semikolon fehlt | `…Wasser? ");` | CS1002: ; erwartet |
-      | 4 | 12 | `console` kleingeschrieben | `Console` | CS0103: Name nicht vorhanden |
-      | 5 | 13 | `Readline` statt `ReadLine` | `ReadLine` | CS0117: „Console" enthält keine Definition für „Readline" |
-      | 6 | 15 | Zahl in `string`-Variable | `int summe = x;` | CS0029: Typ kann nicht implizit konvertiert werden |
-      | 7 | 16 | Text in einfachen Anführungszeichen | `"Zu zahlen: "` | CS1012: zu viele Zeichen im Zeichenliteral |
-      | 8 | 16 | `Summe` großgeschrieben | `summe` | CS0103: Name nicht vorhanden |
-      | 9 | Dateiende | schließende Klammer des Namensraums fehlt | `}` ergänzen | CS1513: } erwartet |
+      | Nr. | Entfernung | Tage | Hotel | Fahrtkosten | Gesamt | Fahrzeit | Warum? |
+      |---|---|---|---|---|---|---|---|
+      | 1 | 470 | 3 | 89.5 | 282,00 | 545,00 | 5 h 52 min | Normalfall |
+      | 2 | 40 | 1 | 0 | 24,00 | 52,00 | 0 h 30 min | Tagesreise, 0 Nächte |
+      | 3 | 80 | 2 | 100 | 48,00 | 204,00 | 1 h 0 min | glatte Zahlen, genau 1 Stunde |
+      | 4 | 0 | 1 | 0 | 0,00 | 28,00 | 0 h 0 min | Grenzfall: 0 km |
+      | 5 | weit | – | – | *nicht geregelt* | *nicht geregelt* | – | Fehleingabe |
 
-      Reihenfolge und Zeilenangaben der Meldungen können bei dir abweichen – entscheidend ist das Vorgehen: ein Fehler, neu erstellen, nächster Fehler.
-
-      Stand nach dieser Etappe (Inhalt von `Main`):
-
-      ```csharp
-      Console.WriteLine("=== Getränkekasse ===");
-      Console.Write("Wie viele Flaschen Wasser? ");
-      int a = int.Parse(Console.ReadLine());
-      Console.Write("Wie viele Flaschen Saft? ");
-      int b = int.Parse(Console.ReadLine());
-      int x = a * 2 + b + 3;
-      int summe = x;
-      Console.WriteLine("Zu zahlen: " + summe + " Euro");
-      ```
-  - title: Läuft – aber stimmt es auch?
-    dauer: 25 min
-    question: |
-      Das Programm lässt sich erstellen. Ob es richtig rechnet, weiß der Compiler nicht.
-
-      1. Lege eine Testtabelle an: Nr., Wasser, Saft, **erwarteter Betrag**, tatsächlicher Betrag. Zur Erinnerung: Wasser kostet 2 Euro, Saft 3 Euro.
-      2. Rechne für mindestens **vier Testfälle** den erwarteten Betrag von Hand aus – darunter „nichts gekauft" und „nur Saft".
-      3. Führe die Tests durch. Wo weicht das Ergebnis ab?
-      4. Finde die fehlerhafte Zeile, behebe sie und teste **alle** Fälle erneut.
-      5. Gib zum Schluss einmal `zwei` statt einer Zahl ein. Was passiert?
-      6. Ordne zu: Welchen der Fehler aus Etappe 2 und 3 nennt man **Compilerfehler**, welchen **Logikfehler**, welchen **Laufzeitfehler**?
-
-      **Fertig, wenn:** alle vier Testfälle den erwarteten Betrag liefern und du die drei Fehlerarten je einem Beispiel zugeordnet hast.
-    tip: |
-      Der Test „nichts gekauft" ist besonders verräterisch: Wer nichts kauft, sollte auch nichts bezahlen.
-    solution: |
-      | Nr. | Wasser | Saft | Erwartet | Vor der Korrektur |
-      |---|---|---|---|---|
-      | 1 | 2 | 1 | 7 Euro | 8 Euro |
-      | 2 | 0 | 0 | 0 Euro | 3 Euro |
-      | 3 | 0 | 4 | 12 Euro | 7 Euro |
-      | 4 | 5 | 0 | 10 Euro | 13 Euro |
-
-      Der Fehler steckt in der Berechnung: `a * 2 + b + 3` zählt die Saftflaschen nur einfach und addiert pauschal 3 Euro. Richtig ist:
-
-      ```csharp
-      int x = a * 2 + b * 3;
-      ```
-
-      Zuordnung: Die neun Fehler aus Etappe 2 sind **Compilerfehler** (Build schlägt fehl). Die falsche Formel ist ein **Logikfehler** (Programm läuft, rechnet aber falsch). Die Eingabe `zwei` führt zu einem **Laufzeitfehler**: Das Programm bricht mit einer `FormatException` ab.
-  - title: Aufräumen – Namen, Kommentare, Form
+      Rechnung zu Test 3: 160 km · 0,30 = 48 · Verpflegung 2 · 28 = 56 · eine Nacht zu 100 · Gesamt 48 + 56 + 100 = 204 · Fahrzeit 80 · 60 : 80 = 60 Minuten.
+  - title: Eingaben einlesen und kontrollieren
     dauer: 30 min
     question: |
-      Das Programm funktioniert, aber niemand möchte es pflegen.
+      Jetzt in VS Code.
 
-      1. Gib den Variablen `a`, `b` und `x` **sprechende Namen** in camelCase. Tipp: Cursor auf den Namen, dann ++ctrl+r++ und noch einmal ++ctrl+r++ – Visual Studio benennt alle Stellen gleichzeitig um.
-      2. Die Variable `summe` ist überflüssig geworden. Vereinfache.
-      3. Die Preise `2` und `3` stehen als nackte Zahlen in der Formel. Lege dafür zwei eigene Variablen mit sprechenden Namen an.
-      4. Ergänze **zwei bis drei sinnvolle Kommentare**, die das *Warum* erklären – und keinen, der nur den Code nacherzählt.
-      5. Lass Visual Studio die Einrückung korrigieren (++ctrl+k++, dann ++ctrl+d++) und gliedere `Main` mit Leerzeilen in Eingabe, Verarbeitung und Ausgabe.
-      6. Führe deine vier Testfälle aus Etappe 3 **erneut** durch – Aufräumen darf das Verhalten nicht ändern.
+      1. Lege eine neue Datei `reisekosten.py` an. Beginne mit einem Kommentar, der in einem Satz sagt, was das Programm tut, und gib eine Überschrift aus, z. B. `=== Reisekostenrechner ===`.
+      2. Übersetze den **Eingabeteil** deines Pseudocodes in Python. Überlege für jede der fünf Eingaben: Bleibt sie Text, wird sie `int` oder `float`?
+      3. Schreibe in die Frage nach dem Hotelpreis, in welcher Form die Zahl erwartet wird.
+      4. Gib zur Kontrolle vorläufig alle fünf Werte **und ihre Typen** aus (`type()`).
 
-      **Fertig, wenn:** kein Variablenname mehr aus nur einem Buchstaben besteht, die Formel ohne nackte Zahlen auskommt und alle Tests weiterhin stimmen.
+      **Fertig, wenn:** das Programm alle fünf Fragen stellt und die Kontrollausgabe zweimal `str`, zweimal `int` und einmal `float` zeigt.
     tip: |
-      Ein guter Name beantwortet die Frage „Was steckt drin?" – `anzahlWasser` statt `a`. Ein überflüssiger Kommentar wäre `// addiert die Beträge`.
+      Starte das Programm nach **jeder** neuen Eingabezeile – so findest du Tippfehler sofort. Die Umwandlung legst du direkt um das `input` herum: `int(input("..."))`.
+    solution: |
+      ```python
+      # Reisekostenrechner: Abrechnung einer Dienstreise mit dem eigenen Auto
+
+      # Eingabe
+      print("=== Reisekostenrechner ===")
+      name = input("Name: ")
+      ziel = input("Reiseziel: ")
+      entfernung_km = int(input("Einfache Entfernung in km: "))
+      reisetage = int(input("Anzahl Reisetage: "))
+      hotelpreis = float(input("Hotelpreis pro Nacht in Euro (mit Punkt, z. B. 89.5): "))
+
+      # Kontrollausgabe – wird in Etappe 5 ersetzt
+      print(name, type(name))
+      print(ziel, type(ziel))
+      print(entfernung_km, type(entfernung_km))
+      print(reisetage, type(reisetage))
+      print(hotelpreis, type(hotelpreis))
+      ```
+
+      Name und Reiseziel bleiben Text. Mit Entfernung und Tagen wird gerechnet, und sie sind laut Vorgabe ganze Zahlen: `int`. Der Hotelpreis hat Nachkommastellen: `float`.
+  - title: Verarbeitung – die Regeln in Python
+    dauer: 35 min
+    question: |
+      1. Lege die drei festen Werte aus den Regeln (Kilometerpauschale, Verpflegung pro Tag, Durchschnittstempo) als **Konstanten in Großbuchstaben** ganz oben im Programm an – jeweils mit einem Kommentar zur Einheit.
+      2. Übersetze die **Berechnungszeilen** deines Pseudocodes in Python. Verwende im Rechenteil **keine nackten Zahlen** wie `0.30` oder `28`, sondern die Konstanten.
+      3. Berechne die Fahrzeit mit `//` und `%`.
+      4. Ergänze die Kontrollausgabe vorläufig um alle berechneten Werte – ohne Formatierung, einfach mit `print(fahrtkosten, verpflegung, …)`.
+      5. Starte mit dem Normalfall (470, 3, 89.5). Welche Typen haben `fahrtkosten`, `verpflegung` und `stunden` – und warum?
+
+      **Fertig, wenn:** die Kontrollausgabe für den Normalfall die Werte 282.0, 84, 179.0, 545.0 sowie 5 und 52 enthält.
+    tip: |
+      Die Zahl `2` für Hin- und Rückfahrt und die `60` Minuten einer Stunde dürfen als Zahl im Code stehen – sie ändern sich nie und erklären sich selbst. Pauschalen dagegen ändern sich jedes Jahr: Als Konstante musst du sie später nur an **einer** Stelle anpassen.
+    solution: |
+      Neu sind der Konstantenblock oben und der Verarbeitungsteil:
+
+      ```python
+      KM_PAUSCHALE = 0.30             # Euro pro gefahrenem Kilometer
+      VERPFLEGUNG_PRO_TAG = 28        # Euro pro Reisetag
+      TEMPO = 80                      # km/h, angenommener Durchschnitt
+      ```
+
+      ```python
+      # Verarbeitung
+      gefahrene_km = entfernung_km * 2
+      fahrtkosten = gefahrene_km * KM_PAUSCHALE
+      verpflegung = reisetage * VERPFLEGUNG_PRO_TAG
+      naechte = reisetage - 1
+      hotelkosten = naechte * hotelpreis
+      gesamt = fahrtkosten + verpflegung + hotelkosten
+
+      fahrzeit_min = entfernung_km * 60 // TEMPO
+      stunden = fahrzeit_min // 60
+      minuten = fahrzeit_min % 60
+
+      # Kontrollausgabe – wird in Etappe 5 ersetzt
+      print(fahrtkosten, verpflegung, hotelkosten, gesamt)
+      print(stunden, minuten)
+      ```
+
+      ```text
+      282.0 84 179.0 545.0
+      5 52
+      ```
+
+      **Typen:** `fahrtkosten` ist ein `float`, weil mit `0.30` ein `float` an der Rechnung beteiligt ist. `verpflegung` ist `int` mal `int` und bleibt `int`. `stunden` ist ein `int`, weil `//` bei zwei ganzen Zahlen eine ganze Zahl liefert – mit `/` stünde dort `5.866…`.
+  - title: Ausgabe als Abrechnung formatieren
+    dauer: 30 min
+    question: |
+      1. Entferne **alle** Kontrollausgaben.
+      2. Gib nach einer Leerzeile die Abrechnung aus. Sie soll enthalten: eine Kopfzeile mit dem Namen, Reiseziel mit Tagen und Nächten, die Fahrzeit, danach die drei Kostenposten und die Gesamtsumme.
+      3. Alle Eurobeträge erscheinen mit **genau zwei Nachkommastellen**.
+      4. Trenne Kopf, Posten und Summe durch Linien, die du mit `"=" * 40` bzw. `"-" * 40` erzeugst.
+      5. Vergleiche dein fertiges Programm Zeile für Zeile mit dem Pseudocode: Stimmen Reihenfolge und Namen überein?
+
+      **Fertig, wenn:** die Abrechnung für den Normalfall alle Posten zeigt und mit `Gesamt: 545.00 Euro` (oder ähnlich) endet.
+    tip: |
+      Verwende durchgehend f-Strings; das Format für Geldbeträge ist `{betrag:.2f}`. Sollen die Beträge sauber untereinanderstehen, hilft der Exkurs „Spalten ausrichten" in Abschnitt 3.3 – nötig ist das nicht.
     solution: |
       Vollständiges Programm:
 
-      ```csharp
-      using System;
+      ```python
+      # Reisekostenrechner: Abrechnung einer Dienstreise mit dem eigenen Auto
 
-      namespace Getraenkekasse
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  // Preise in ganzen Euro pro Flasche – bei Preisänderungen nur hier anpassen
-                  int preisWasser = 2;
-                  int preisSaft = 3;
+      KM_PAUSCHALE = 0.30             # Euro pro gefahrenem Kilometer
+      VERPFLEGUNG_PRO_TAG = 28        # Euro pro Reisetag
+      TEMPO = 80                      # km/h, angenommener Durchschnitt
 
-                  Console.WriteLine("=== Getränkekasse ===");
-                  Console.Write("Wie viele Flaschen Wasser? ");
-                  int anzahlWasser = int.Parse(Console.ReadLine());
-                  Console.Write("Wie viele Flaschen Saft? ");
-                  int anzahlSaft = int.Parse(Console.ReadLine());
+      # Eingabe
+      print("=== Reisekostenrechner ===")
+      name = input("Name: ")
+      ziel = input("Reiseziel: ")
+      entfernung_km = int(input("Einfache Entfernung in km: "))
+      reisetage = int(input("Anzahl Reisetage: "))
+      hotelpreis = float(input("Hotelpreis pro Nacht in Euro (mit Punkt, z. B. 89.5): "))
 
-                  int summe = anzahlWasser * preisWasser + anzahlSaft * preisSaft;
+      # Verarbeitung
+      gefahrene_km = entfernung_km * 2
+      fahrtkosten = gefahrene_km * KM_PAUSCHALE
+      verpflegung = reisetage * VERPFLEGUNG_PRO_TAG
+      naechte = reisetage - 1
+      hotelkosten = naechte * hotelpreis
+      gesamt = fahrtkosten + verpflegung + hotelkosten
 
-                  Console.WriteLine("Zu zahlen: " + summe + " Euro");
-              }
-          }
-      }
+      fahrzeit_min = entfernung_km * 60 // TEMPO
+      stunden = fahrzeit_min // 60
+      minuten = fahrzeit_min % 60
+
+      # Ausgabe
+      print()
+      print("=" * 40)
+      print(f"Reisekostenabrechnung für {name}")
+      print(f"Reiseziel: {ziel} ({reisetage} Tage, {naechte} Nächte)")
+      print(f"Fahrzeit je Strecke: ca. {stunden} h {minuten} min")
+      print("-" * 40)
+      print(f"Fahrtkosten ({gefahrene_km} km): {fahrtkosten:.2f} Euro")
+      print(f"Verpflegung: {verpflegung:.2f} Euro")
+      print(f"Übernachtung: {hotelkosten:.2f} Euro")
+      print("-" * 40)
+      print(f"Gesamt: {gesamt:.2f} Euro")
+      print("=" * 40)
       ```
-  - title: Zweiter Fall – die Pfandkasse
-    dauer: 30 min
+
+      Ausgabe für den Normalfall:
+
+      ```text
+      ========================================
+      Reisekostenabrechnung für Aylin Demir
+      Reiseziel: Hamburg (3 Tage, 2 Nächte)
+      Fahrzeit je Strecke: ca. 5 h 52 min
+      ----------------------------------------
+      Fahrtkosten (940 km): 282.00 Euro
+      Verpflegung: 84.00 Euro
+      Übernachtung: 179.00 Euro
+      ----------------------------------------
+      Gesamt: 545.00 Euro
+      ========================================
+      ```
+
+      `:.2f` funktioniert auch für den `int` in `verpflegung` – aus `84` wird `84.00`.
+  - title: Testen und Grenzen dokumentieren
+    dauer: 25 min
     question: |
-      Vom selben Vorgänger stammt ein zweites Programm. Diesmal bekommst du keine Hinweise – wende an, was du in den Etappen 2 bis 4 geübt hast.
+      1. Führe **alle** Testfälle aus Etappe 2 aus und trage die tatsächlichen Ergebnisse in die Tabelle ein. Stimmt etwas nicht, suche den Fehler und teste danach **alle** Fälle erneut.
+      2. Probiere gezielt diese Fehleingaben aus und notiere jeweils den **Namen des Fehlers**, die **Meldung** und die **Ursache** in eigenen Worten:
+         - Entfernung: `weit`
+         - Entfernung: einfach nur ++enter++ drücken
+         - Hotelpreis: `89,50`
+      3. Gib bei den Reisetagen `0` ein. Das Programm stürzt **nicht** ab – aber was stimmt an der Abrechnung nicht?
+      4. Schreibe drei Sätze für die Buchhaltung: Was kann das Programm, was muss man bei der Eingabe beachten, was fehlt noch?
 
-      1. Lege ein neues Konsolenprojekt `Pfandkasse` an und ersetze den Inhalt von `Program.cs` durch diesen Code:
-
-          ```csharp
-          namespace Pfandkasse
-          {
-              internal class Program
-              {
-                  static void Main(string[] args)
-                  {
-                      // Pfand in Euro pro Stück
-                      int pfandFlasche = 25;
-                      int pfandDose = 25;
-
-                      Console.Write("Wie viele Flaschen? ");
-                      int anzahlFlaschen = int.Parse(Console.ReadLine());
-                      Console.Write("Wie viele Dosen? ")
-                      int anzahlDosen = int.parse(Console.ReadLine());
-
-                      // Flaschen und Dosen werden addiert
-                      int pfand = anzahlFlaschen * pfandFlasche - anzahlDosen * pfandDose;
-
-                      Console.WriteLine("Pfand: " + Pfand + " Cent");
-                  }
-              }
-          }
-          ```
-
-      2. Im Programm stecken **fünf Fehler**: drei Compilerfehler, ein Logikfehler und ein irreführender Kommentar. Behebe zuerst die Compilerfehler nach dem Vorgehen aus Abschnitt 3.4.
-      3. Lege eine Testtabelle mit **vier Testfällen** und von Hand berechneten Erwartungswerten an (25 Cent Pfand pro Stück) und finde damit den Logikfehler.
-      4. Lies den Code Zeile für Zeile und finde den Kommentar, der nicht stimmt.
-      5. Notiere zu jedem der fünf Fehler, **wodurch** du ihn gefunden hast: Fehlerliste, Test oder Lesen.
-
-      **Fertig, wenn:** das Programm läuft, alle vier Testfälle stimmen und zu jedem der fünf Fehler notiert ist, wie du ihn gefunden hast.
+      **Fertig, wenn:** dein Testprotokoll vollständig ausgefüllt ist und du die drei Fehlermeldungen sowie den Logikfehler erklären kannst.
     tip: |
-      Nicht jeder Fehler steht in der Fehlerliste. Ein Testfall mit **mehr Dosen als Flaschen** ist besonders verräterisch.
+      Lies bei einer Fehlermeldung zuerst die **letzte** Zeile: Dort stehen der Name des Fehlers und der Text, an dem Python gescheitert ist. Die Zeile darüber zeigt, wo im Programm es passiert ist.
     solution: |
-      | Nr. | Zeile | Fehler | Behebung | Gefunden durch |
-      |---|---|---|---|---|
-      | 1 | 13 | Semikolon fehlt (CS1002) | `Console.Write("Wie viele Dosen? ");` | Fehlerliste |
-      | 2 | 14 | `int.parse` – die Methode heißt `Parse` mit großem P (CS0117) | `int.Parse(…)` | Fehlerliste |
-      | 3 | 19 | Der Name `Pfand` ist nicht vorhanden (CS0103) – die Variable heißt `pfand` | `pfand` | Fehlerliste |
-      | 4 | 17 | Logikfehler: Dosen werden **abgezogen** statt addiert | `+` statt `-` | Test |
-      | 5 | 7 | Kommentar sagt „Euro", gerechnet und ausgegeben wird in **Cent** | `// Pfand in Cent pro Stück` | Lesen |
+      Die Testfälle 1 bis 4 liefern genau die erwarteten Werte.
 
-      Testtabelle:
+      | Eingabe | Fehler | Ursache |
+      |---|---|---|
+      | Entfernung `weit` | `ValueError: invalid literal for int() with base 10: 'weit'` | `int()` kann aus Buchstaben keine Zahl machen. |
+      | Entfernung leer | `ValueError: invalid literal for int() with base 10: ''` | Auch ein leerer Text ist keine Zahl – in der Meldung stehen zwei Anführungszeichen ohne Inhalt. |
+      | Hotelpreis `89,50` | `ValueError: could not convert string to float: '89,50'` | `float()` versteht nur den Punkt als Dezimaltrennzeichen. |
 
-      | Nr. | Flaschen | Dosen | Erwartet | Vor der Korrektur |
-      |---|---|---|---|---|
-      | 1 | 2 | 3 | 125 Cent | -25 Cent |
-      | 2 | 0 | 0 | 0 Cent | 0 Cent |
-      | 3 | 4 | 0 | 100 Cent | 100 Cent |
-      | 4 | 0 | 2 | 50 Cent | -50 Cent |
+      **0 Reisetage:** Das Programm rechnet `naechte = 0 - 1 = -1`. Die Hotelkosten werden **negativ** und verringern die Gesamtsumme. Python meldet nichts, denn rechnerisch ist alles in Ordnung – inhaltlich ist es Unsinn. Das ist ein **Logikfehler**: Er fällt nur auf, wenn jemand die Ausgabe prüft.
 
-      Die Testfälle 2 und 3 hätten den Logikfehler **nicht** aufgedeckt – deshalb braucht es mehrere, unterschiedliche Testfälle.
+      **Für die Buchhaltung, zum Beispiel:** Das Programm berechnet Fahrt-, Verpflegungs- und Hotelkosten einer Autoreise und gibt eine Abrechnung aus. Zahlen müssen ohne Einheit eingegeben werden, der Hotelpreis mit Punkt statt Komma, und die Reise muss mindestens einen Tag dauern. Fehleingaben werden noch nicht abgefangen – das Programm bricht dann mit einer Fehlermeldung ab oder rechnet mit unsinnigen Werten.
 
-      Die Erkenntnis: **Compilerfehler** zeigt die Fehlerliste. **Logikfehler** findet nur, wer mit bekannten Erwartungswerten **testet**. **Falsche Kommentare** findet nur, wer den Code wirklich liest – der Compiler ignoriert sie.
-  - title: Abschluss-Check
-    dauer: 15 min
-    question: |
-      Prüfe dein Ergebnis anhand dieser Checkliste:
-
-      - Das Fehlerprotokoll der Getränkekasse ist vollständig – zu jedem Fehler stehen Meldung, Ursache und Behebung.
-      - Beide Programme lassen sich ohne Fehler erstellen, und alle Testfälle liefern die erwarteten Werte.
-      - Die Getränkekasse hat sprechende Namen und nur noch Kommentare, die stimmen und weiterhelfen.
-      - Du kannst für Compilerfehler, Logikfehler und Laufzeitfehler je ein Beispiel von heute nennen.
-
-      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Welcher Fehler war am schwersten zu finden – und warum? Was machst du beim nächsten Mal anders?
-
-      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion unter dem Fehlerprotokoll steht.
-
-      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
-    solution: |
-      Ein gutes Beispiel für die Reflexion ist das fehlende Semikolon: Der Compiler bemerkt es oft erst am Beginn der Folgezeile, die gemeldete Zeile ist also nicht immer die Zeile der Ursache. Und fast immer gilt: Der schwerste Fehler war einer, den die Fehlerliste nicht kennt.
-  - title: Dasselbe Programm in Kurzform
-    dauer: 15 min
+      Wie ein Programm solche Eingaben **prüft**, lernst du in Kapitel 4; wie es Fehler **abfängt**, in Kapitel 9.
+  - title: Komma oder Punkt – beides erlauben
+    dauer: 20 min
     bonus: true
     question: |
-      1. Lege ein zweites Projekt an – diesmal **ohne** das Häkchen bei „Keine Anweisungen der obersten Ebene verwenden".
-      2. Übertrage dein aufgeräumtes Programm in die Kurzform mit Top-Level-Statements.
-      3. Vergleiche beide Fassungen: Welche Zeilen sind weggefallen? Was ergänzt der Compiler unsichtbar?
+      In Deutschland tippt fast jeder `89,50`. Bringe dem Programm bei, damit umzugehen – ganz ohne Verzweigung.
 
-      **Fertig, wenn:** beide Programme dieselbe Ausgabe liefern und du die weggefallenen Zeilen benennen kannst.
+      1. Texte haben eingebaute Helfer, sogenannte **Methoden**. Probiere in der REPL aus: `"89,50".replace(",", ".")`. Was liefert der Aufruf, und welchen Typ hat das Ergebnis?
+      2. Baue `replace` so in die Hotelpreis-Eingabe ein, dass sowohl `89,50` als auch `89.50` funktionieren. Passe den Hinweis in der Frage an.
+      3. Teste beide Schreibweisen. Was passiert bei `1.089,50`? Erkläre die Fehlermeldung.
+
+      **Fertig, wenn:** `89,50` und `89.50` dieselbe Abrechnung liefern und du erklären kannst, warum `1.089,50` scheitert.
+    tip: |
+      Die Reihenfolge von innen nach außen: erst `input`, dann auf dem Text `replace`, dann `float`. Du darfst das in zwei Zeilen aufteilen – das ist oft besser lesbar als eine lange Zeile.
     solution: |
-      ```csharp
-      // Preise in ganzen Euro pro Flasche – bei Preisänderungen nur hier anpassen
-      int preisWasser = 2;
-      int preisSaft = 3;
+      `"89,50".replace(",", ".")` liefert den Text `"89.50"` – immer noch ein `str`, aber jetzt in einer Form, die `float()` versteht.
 
-      Console.WriteLine("=== Getränkekasse ===");
-      Console.Write("Wie viele Flaschen Wasser? ");
-      int anzahlWasser = int.Parse(Console.ReadLine());
-      Console.Write("Wie viele Flaschen Saft? ");
-      int anzahlSaft = int.Parse(Console.ReadLine());
-
-      int summe = anzahlWasser * preisWasser + anzahlSaft * preisSaft;
-
-      Console.WriteLine("Zu zahlen: " + summe + " Euro");
+      ```python
+      hotelpreis_text = input("Hotelpreis pro Nacht in Euro (z. B. 89,50): ")
+      hotelpreis = float(hotelpreis_text.replace(",", "."))
       ```
 
-      Weggefallen sind die `using`-Direktive (implizite usings), `namespace`, `class Program` und der Kopf von `Main` samt aller zugehörigen Klammern. Der Compiler ergänzt Klasse und `Main` unsichtbar – das Programm beginnt trotzdem in `Main`.
-  - title: Eigener Fehler-Spickzettel
-    dauer: 15 min
+      Enthält die Eingabe gar kein Komma, ändert `replace` nichts – deshalb funktioniert `89.50` weiterhin.
+
+      **`1.089,50`:** Aus dem Komma wird ein Punkt, es entsteht `"1.089.50"`. Zwei Punkte in einer Zahl versteht `float()` nicht: `ValueError: could not convert string to float: '1.089.50'`. Für Hotelpreise ist das verschmerzbar – es zeigt aber, dass Eingaben von Menschen vielfältiger sind, als man zuerst denkt.
+  - title: Lohnt sich die Bahn?
+    dauer: 20 min
     bonus: true
     question: |
-      Erstelle aus deinem Fehlerprotokoll einen persönlichen Spickzettel:
+      Die Buchhaltung möchte wissen, ob eine Bahnfahrt günstiger gewesen wäre.
 
-      1. Eine Tabelle mit den Spalten **Meldung**, **bedeutet meistens**, **zuerst nachschauen**.
-      2. Nimm mindestens fünf Meldungen auf, die dir heute begegnet sind.
-      3. Lege den Spickzettel dort ab, wo du ihn beim Programmieren schnell findest.
+      1. Frage zusätzlich den **Preis des Bahntickets** für Hin- und Rückfahrt ab.
+      2. Berechne die **Differenz** zwischen Fahrtkosten mit dem Auto und dem Bahnpreis.
+      3. Speichere in einer Variable `auto_ist_guenstiger`, ob das Auto günstiger ist – als Ergebnis eines **Vergleichs**, nicht von Hand. Welchen Typ hat diese Variable?
+      4. Gib beides unter der Abrechnung aus.
+      5. Teste den Normalfall mit einem Bahnpreis von `199.80` und einmal mit `320`.
 
-      **Fertig, wenn:** dein Spickzettel fünf Einträge hat.
+      **Fertig, wenn:** für `199.80` die Differenz 82.20 Euro und `False` erscheint, für `320` eine negative Differenz und `True`.
+    tip: |
+      Ein Vergleich wie `a < b` liefert direkt `True` oder `False` (Abschnitt 3.2) – du kannst das Ergebnis wie jeden anderen Wert einer Variable zuweisen und im f-String ausgeben.
     solution: |
-      | Meldung | Bedeutet meistens | Zuerst nachschauen |
-      |---|---|---|
-      | ; erwartet | Semikolon vergessen | Ende der Zeile **darüber** |
-      | } erwartet | Klammer nicht geschlossen | Klammerpaare von außen nach innen zählen |
-      | Der Name „x" ist … nicht vorhanden | Tippfehler oder falsche Groß-/Kleinschreibung | Schreibweise mit der Deklaration vergleichen |
-      | Typ … kann nicht implizit konvertiert werden | Wert passt nicht zum Datentyp | Typ links und Wert rechts vom `=` |
-      | … enthält keine Definition für … | Tippfehler hinter dem Punkt | Vorschlagsliste von Visual Studio nutzen |
+      ```python
+      # bei den Eingaben ergänzen
+      bahnpreis = float(input("Bahnticket hin und zurück in Euro: "))
+
+      # bei der Verarbeitung ergänzen
+      differenz = fahrtkosten - bahnpreis
+      auto_ist_guenstiger = fahrtkosten < bahnpreis
+
+      # bei der Ausgabe ergänzen
+      print(f"Auto minus Bahn: {differenz:.2f} Euro")
+      print(f"Auto günstiger als Bahn: {auto_ist_guenstiger}")
+      ```
+
+      ```text
+      Auto minus Bahn: 82.20 Euro
+      Auto günstiger als Bahn: False
+      ```
+
+      Mit `320` lautet die Ausgabe `-38.00 Euro` und `True`. Die Variable `auto_ist_guenstiger` ist ein `bool`.
+
+      Schöner wäre ein Satz wie „Die Bahn wäre 82,20 Euro günstiger gewesen" – dafür muss das Programm je nach Ergebnis **unterschiedliche** Texte ausgeben. Genau das ist das Thema von Kapitel 4.

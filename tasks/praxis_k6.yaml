@@ -1,309 +1,439 @@
-titel: Wechselgeld-Rechner für einen Getränkeautomaten
+titel: Der Notenrechner – ein Programm aus Funktionen, von der Idee bis zum Test
 dauer: ca. 3 Stunden
 intro: |
-  Ein Getränkeautomat soll Wechselgeld mit möglichst wenigen Münzen herausgeben. Du entwickelst die Rechenlogik als Konsolenprogramm – und brauchst dafür fast jeden Operator aus diesem Kapitel: `/` und `%` für die Münzen, `+=` und `%=` zum Mitzählen, Vergleiche und logische Operatoren für die Statusanzeigen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, eine ausgefüllte Testtabelle und ein lauffähiges Programm `Wechselgeld` vor. Verzweigungen brauchst du noch nicht – Wahrheitswerte gibst du einfach aus.
+  Eine Dozentin möchte nach jeder Klausur schnell sehen, wie eine Lerngruppe abgeschnitten hat. Du entwickelst dafür ein kleines, vollständiges Programm nach dem Muster **Eingabe → Verarbeitung → Ausgabe** – und zwar so, wie man es im Beruf tut: erst planen, dann Testfälle festlegen, dann Funktion für Funktion umsetzen, dokumentieren und testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **dokumentiertes Programm** und ein **ausgefülltes Testprotokoll** vor.
+
+  | Anforderung | Inhalt |
+  |---|---|
+  | Eingabe | Anzahl der Noten (1 bis 20), danach jede Note einzeln (ganze Zahl von 1 bis 6) |
+  | Verarbeitung | Durchschnitt, beste Note, schlechteste Note; **bestanden** ist, wer einen Durchschnitt bis einschließlich 4,0 hat |
+  | Ausgabe | Durchschnitt (auf höchstens zwei Nachkommastellen gerundet), beste und schlechteste Note, `bestanden` oder `nicht bestanden` |
+  | Robustheit | Keine Eingabe bringt das Programm zum Absturz; bei ungültiger Eingabe wird erneut gefragt |
+  | Wiederholung | Nach der Auswertung fragt das Programm `Noch einmal? (j/n)` |
 etappen:
-  - title: Von Hand rechnen und Ablauf planen
-    dauer: 25 min
-    question: |
-      Der Automat kennt die Münzen **2 €, 1 €, 50 ct, 20 ct, 10 ct, 5 ct, 2 ct und 1 ct**. Gerechnet wird ausschließlich in **Cent** (ganze Zahlen), damit keine Rundungsprobleme entstehen.
-
-      1. Ein Getränk kostet 115 Cent, eingeworfen werden 500 Cent. Zerlege das Wechselgeld **auf Papier** in Münzen – beginne mit der größten. Schreibe nach jeder Münzsorte auf, wie viel Rest übrig bleibt.
-      2. Beschreibe in einem Satz die Regel, die du dabei immer wieder angewendet hast.
-      3. Schreibe den Ablauf des Programms als **Pseudocode** (Eingabe → Verarbeitung → Ausgabe). Für die Münzen genügen die ersten beiden Sorten und „… usw."
-      4. Welche beiden Operatoren aus Abschnitt 6.1 setzen deine Regel um?
-
-      **Fertig, wenn:** deine Zerlegung von 385 Cent aufgeht (Rest 0) und der Pseudocode steht.
-    tip: |
-      Frag dich bei jeder Münze: „Wie oft passt sie **ganz** hinein?" und „Was bleibt **übrig**?" – genau das sind Ganzzahldivision und Modulo.
-    solution: |
-      Wechselgeld: 500 − 115 = **385 Cent**.
-
-      | Münze | passt wie oft? | Rest danach |
-      |---|---|---|
-      | 2 € (200) | 1 | 185 |
-      | 1 € (100) | 1 | 85 |
-      | 50 ct | 1 | 35 |
-      | 20 ct | 1 | 15 |
-      | 10 ct | 1 | 5 |
-      | 5 ct | 1 | 0 |
-      | 2 ct | 0 | 0 |
-      | 1 ct | 0 | 0 |
-
-      Regel: Anzahl = Rest **geteilt durch** Münzwert (ohne Nachkommastellen), neuer Rest = **Rest der Division**. In C#: `/` und `%`.
-
-      ```text
-      EINGABE preis
-      EINGABE eingeworfen
-      wechselgeld ← eingeworfen - preis
-      rest ← wechselgeld
-      zweiEuro ← rest GETEILT DURCH 200 (ganzzahlig)
-      rest ← REST VON rest GETEILT DURCH 200
-      einEuro ← rest GETEILT DURCH 100 (ganzzahlig)
-      rest ← REST VON rest GETEILT DURCH 100
-      … usw. bis 1 Cent
-      AUSGABE wechselgeld, Anzahl je Münzsorte
-      ```
-
-  - title: Testfälle mit erwarteten Ergebnissen
-    dauer: 20 min
-    question: |
-      1. Lege eine Testtabelle an: *Nr. – Preis – Eingeworfen – erwartetes Wechselgeld – erwartete Münzen – tatsächliches Ergebnis*.
-      2. Trage mindestens **fünf** Testfälle ein und rechne sie von Hand aus. Pflicht sind:
-         - der Fall aus Etappe 1,
-         - passend gezahlt (kein Wechselgeld),
-         - ein Wechselgeld, das nur aus Euro-Münzen besteht,
-         - ein Fall mit möglichst vielen Cent-Münzen (z. B. 99 Cent Wechselgeld),
-         - ein Fall, bei dem eine Münzsorte **zweimal** vorkommt.
-      3. Notiere zusätzlich einen sechsten Fall „zu wenig eingeworfen" (Preis 200, eingeworfen 150) – **ohne** erwartetes Ergebnis. Den untersuchst du in Etappe 6.
-
-      **Fertig, wenn:** fünf Testfälle vollständig ausgerechnet in der Tabelle stehen.
-    solution: |
-      | Nr. | Preis | Eingeworfen | Wechselgeld | Münzen |
-      |---|---|---|---|---|
-      | 1 | 115 | 500 | 3 Euro 85 Cent | 2 €, 1 €, 50, 20, 10, 5 – je einmal |
-      | 2 | 200 | 200 | 0 Euro 0 Cent | keine |
-      | 3 | 100 | 500 | 4 Euro 0 Cent | 2 × 2 € |
-      | 4 | 1 | 100 | 0 Euro 99 Cent | 50, 2 × 20, 5, 2 × 2 |
-      | 5 | 120 | 200 | 0 Euro 80 Cent | 50, 20, 10 |
-      | 6 | 200 | 150 | *offen – Etappe 6* | |
-
-      In Fall 3 kommt die 2-€-Münze zweimal vor, in Fall 4 die 20-ct- und die 2-ct-Münze.
-
-  - title: Einlesen und Wechselgeld berechnen
-    dauer: 30 min
-    question: |
-      1. Lege ein Konsolenprojekt `Wechselgeld` an.
-      2. Lies **Preis** und **eingeworfenen Betrag** in Cent ein und wandle beide in `int` um.
-      3. Berechne das Wechselgeld in Cent.
-      4. Gib es in Euro und Cent aus, z. B. `Wechselgeld: 3 Euro 85 Cent`. Verwende dafür `/` und `%`.
-      5. Schreibe die Ausgabe als **eine** `WriteLine`-Zeile mit `+`. Notiere in ein bis zwei Sätzen, warum hier keine Klammern nötig sind – nutze die Prioritätentabelle aus Abschnitt 6.4.
-      6. Prüfe mit den Testfällen 1 bis 5 die Zeile „Wechselgeld".
-
-      **Fertig, wenn:** die Wechselgeld-Zeile für alle fünf Testfälle stimmt.
-    tip: |
-      Euro = `wechselgeld / 100`, Cent = `wechselgeld % 100`. Zum Einlesen genügt `Convert.ToInt32(Console.ReadLine())`; wer mag, nimmt das `TryParse`-Muster aus Kapitel 5.
-    solution: |
-      ```csharp
-      namespace Wechselgeld
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  Console.Write("Preis in Cent: ");
-                  int preis = Convert.ToInt32(Console.ReadLine());
-                  Console.Write("Eingeworfen in Cent: ");
-                  int eingeworfen = Convert.ToInt32(Console.ReadLine());
-
-                  int wechselgeld = eingeworfen - preis;
-                  Console.WriteLine("Wechselgeld: " + wechselgeld / 100 + " Euro " + wechselgeld % 100 + " Cent");
-              }
-          }
-      }
-      ```
-
-      Zu 5: `/` und `%` (Rang 3) binden stärker als `+` (Rang 4). Zuerst werden also `wechselgeld / 100` und `wechselgeld % 100` ausgerechnet, erst danach wird von links nach rechts verkettet. Klammern wie in `(wechselgeld / 100)` sind erlaubt und machen die Absicht sichtbar.
-
-  - title: Münzen zerlegen und mitzählen
+  - title: Planen – EVA-Übersicht, Pseudocode und Testfälle
     dauer: 40 min
     question: |
-      1. Lege eine Variable `rest` an, die mit dem Wechselgeld startet.
-      2. Berechne für jede der acht Münzsorten die Anzahl mit `/` und aktualisiere danach `rest` mit dem Verbundoperator `%=`.
-      3. Gib die Anzahl jeder Münzsorte in einer eigenen Zeile aus (`2 Euro: 1` usw.).
-      4. Zähle in einer Variable `anzahlMuenzen` mit, wie viele Münzen insgesamt herausgegeben werden – verwende dafür `+=`. Gib die Summe aus.
-      5. Gib am Ende zur Kontrolle `rest` aus. Welcher Wert **muss** dort immer stehen, und warum?
-      6. Prüfe mit den Testfällen 1 bis 5 jetzt auch die Münzen.
+      Noch kein VS Code – erst der Plan.
 
-      **Fertig, wenn:** alle fünf Testfälle die erwarteten Münzen liefern.
+      1. Erstelle eine **EVA-Übersicht** als Tabelle: Was wird eingegeben, was verarbeitet, was ausgegeben? Notiere darunter, welche Eingaben **ungültig** sind.
+      2. Schreibe den Ablauf als **Pseudocode**. Überlege dabei: Wie findest du die beste und die schlechteste Note, ohne alle Noten zu speichern? Das Suchmuster dafür kennst du aus Kapitel 5.
+      3. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Art · Eingabe · Erwartetes Ergebnis · Tatsächlich · OK?** an und trage mindestens **6 Testfälle** ein: Normalfall, Grenzwerte (eine einzige Note; Durchschnitt genau 4,0 und knapp darüber), Rundung und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.
+
+      **Fertig, wenn:** dein Pseudocode alle fünf Anforderungen enthält und jeder Testfall ein von Hand berechnetes erwartetes Ergebnis hat.
     tip: |
-      Arbeite Sorte für Sorte: erst nur 2 € programmieren, starten, prüfen – dann die nächste. Die acht Blöcke sehen fast gleich aus; achte beim Kopieren darauf, wirklich **beide** Zahlen anzupassen.
+      Beste und schlechteste Note: Starte `beste` beim **schlechtesten** möglichen Wert (6) und `schlechteste` beim **besten** (1). Jede eingelesene Note wird damit verglichen und ersetzt den gemerkten Wert, wenn sie besser bzw. schlechter ist.
     solution: |
-      Neu nach der Wechselgeld-Zeile:
+      **EVA-Übersicht**
 
-      ```csharp
-      int rest = wechselgeld;
-      int anzahlMuenzen = 0;
+      | Eingabe | Verarbeitung | Ausgabe |
+      |---|---|---|
+      | Anzahl der Noten (1–20) | Summe bilden | Durchschnitt |
+      | Je eine Note (1–6) | Beste und schlechteste Note ermitteln | Beste und schlechteste Note |
+      | Wiederholen? (j/n) | Durchschnitt berechnen, bestanden prüfen | `bestanden` / `nicht bestanden` |
 
-      int zweiEuro = rest / 200;
-      rest %= 200;
-      anzahlMuenzen += zweiEuro;
+      Ungültig: Text statt Zahl, leere Eingabe, Anzahl außerhalb 1–20, Note außerhalb 1–6.
 
-      int einEuro = rest / 100;
-      rest %= 100;
-      anzahlMuenzen += einEuro;
-
-      int fuenfzig = rest / 50;
-      rest %= 50;
-      anzahlMuenzen += fuenfzig;
-
-      int zwanzig = rest / 20;
-      rest %= 20;
-      anzahlMuenzen += zwanzig;
-
-      int zehn = rest / 10;
-      rest %= 10;
-      anzahlMuenzen += zehn;
-
-      int fuenf = rest / 5;
-      rest %= 5;
-      anzahlMuenzen += fuenf;
-
-      int zwei = rest / 2;
-      rest %= 2;
-      anzahlMuenzen += zwei;
-
-      int eins = rest;
-      rest %= 1;
-      anzahlMuenzen += eins;
-
-      Console.WriteLine("2 Euro: " + zweiEuro);
-      Console.WriteLine("1 Euro: " + einEuro);
-      Console.WriteLine("50 Cent: " + fuenfzig);
-      Console.WriteLine("20 Cent: " + zwanzig);
-      Console.WriteLine("10 Cent: " + zehn);
-      Console.WriteLine("5 Cent: " + fuenf);
-      Console.WriteLine("2 Cent: " + zwei);
-      Console.WriteLine("1 Cent: " + eins);
-      Console.WriteLine("Münzen gesamt: " + anzahlMuenzen);
-      Console.WriteLine("Rest: " + rest);
-      ```
-
-      Zu 5: `rest` muss am Ende `0` sein – jede ganze Zahl von Cent lässt sich mit 1-Cent-Münzen vollständig auszahlen.
-
-      Münzen gesamt in den Testfällen: Fall 1 → 6, Fall 2 → 0, Fall 3 → 2, Fall 4 → 6, Fall 5 → 3.
-
-  - title: Statusanzeigen mit Wahrheitswerten
-    dauer: 30 min
-    question: |
-      Der Automat hat Kontrolllämpchen. Berechne jedes als `bool`-Variable und gib es aus:
-
-      1. `genug` – wurde mindestens der Preis eingeworfen?
-      2. `passend` – wurde genau der Preis eingeworfen?
-      3. `nurEuro` – gibt es Wechselgeld **und** besteht es nur aus ganzen Euro?
-      4. `wenigeMuenzen` – wurde genug eingeworfen **und** werden höchstens drei Münzen herausgegeben?
-      5. `hinweisAnzeigen` – leuchtet, wenn **nicht** passend gezahlt wurde **oder** mehr als fünf Münzen herauskommen.
-      6. Fülle für die Testfälle 1 bis 5 **vor dem Start** eine Tabelle mit den erwarteten fünf Werten aus und vergleiche dann.
-      7. Schreibe `nurEuro` ohne Klammern und notiere, in welcher Reihenfolge C# die Operatoren auswertet.
-
-      **Fertig, wenn:** deine vorhergesagten Wahrheitswerte in allen fünf Testfällen mit der Ausgabe übereinstimmen.
-    tip: |
-      „Nur ganze Euro" heißt: Der Rest beim Teilen durch 100 ist 0. Denke an den Unterschied zwischen `=` (zuweisen) und `==` (vergleichen).
-    solution: |
-      ```csharp
-      bool genug = eingeworfen >= preis;
-      bool passend = eingeworfen == preis;
-      bool nurEuro = wechselgeld > 0 && wechselgeld % 100 == 0;
-      bool wenigeMuenzen = genug && anzahlMuenzen <= 3;
-      bool hinweisAnzeigen = !passend || anzahlMuenzen > 5;
-
-      Console.WriteLine("Genug eingeworfen: " + genug);
-      Console.WriteLine("Passend gezahlt: " + passend);
-      Console.WriteLine("Nur Euro-Münzen: " + nurEuro);
-      Console.WriteLine("Wenige Münzen: " + wenigeMuenzen);
-      Console.WriteLine("Hinweis anzeigen: " + hinweisAnzeigen);
-      ```
-
-      | Nr. | Wechselgeld | Münzen | genug | passend | nurEuro | wenigeMuenzen | hinweisAnzeigen |
-      |---|---|---|---|---|---|---|---|
-      | 1 | 385 | 6 | True | False | False | False | True |
-      | 2 | 0 | 0 | True | True | False | True | False |
-      | 3 | 400 | 2 | True | False | True | True | True |
-      | 4 | 99 | 6 | True | False | False | False | True |
-      | 5 | 80 | 3 | True | False | False | True | True |
-
-      Zu 7: In `wechselgeld > 0 && wechselgeld % 100 == 0` wird zuerst `%` ausgewertet (Rang 3), dann `>` (Rang 5), dann `==` (Rang 6) und zuletzt `&&` (Rang 7) – „Rechnen vor Vergleichen vor Logik".
-
-  - title: Grenzfall, Selbst-Review und Abschluss-Check
-    dauer: 35 min
-    question: |
-      1. **Grenzfall (10 min):** Führe Testfall 6 durch (Preis 200, eingeworfen 150). Notiere die komplette Ausgabe. Welche Zeilen sind fachlich unsinnig – und welches Lämpchen zeigt trotzdem zuverlässig an, dass etwas nicht stimmt?
-      2. Erkläre mit den Regeln für `/` und `%` bei negativen Zahlen (Abschnitt 6.1), wie die negative Münzanzahl zustande kommt.
-      3. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, prüfe ihn anhand der Checkliste und behebe, was dir auffällt:
-         - Wird ausschließlich mit ganzen Zahlen gerechnet?
-         - Stimmen in jedem Münzblock **beide** Zahlen überein (z. B. `/ 50` und `%= 50`)?
-         - Sind die `bool`-Variablen so benannt, dass man die Bedeutung ohne Kommentar versteht?
-         - Ist die Testtabelle vollständig ausgefüllt?
-      4. **Abschluss-Check (10 min):** Denke dir einen siebten Testfall aus, rechne ihn zuerst von Hand und prüfe dann das Programm. Hake danach ab: Pseudocode liegt vor, die Testtabelle ist vollständig, das Programm `Wechselgeld` läuft und baut ohne Warnungen.
-
-      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
-
-      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
-
-      **Fertig, wenn:** deine Testtabelle sieben ausgefüllte Zeilen hat, du Testfall 6 erklären kannst und deine Reflexion notiert ist.
-    solution: |
-      Ausgabe für Preis 200, eingeworfen 150:
+      **Pseudocode**
 
       ```text
-      Wechselgeld: 0 Euro -50 Cent
-      2 Euro: 0
-      1 Euro: 0
-      50 Cent: -1
-      20 Cent: 0
-      10 Cent: 0
-      5 Cent: 0
-      2 Cent: 0
-      1 Cent: 0
-      Münzen gesamt: -1
-      Rest: 0
-      Genug eingeworfen: False
-      Passend gezahlt: False
-      Nur Euro-Münzen: False
-      Wenige Münzen: False
-      Hinweis anzeigen: True
+      antwort ← "j"
+      SOLANGE antwort = "j"
+          anzahl ← LIES_GANZZAHL_IM_BEREICH("Wie viele Noten?", 1, 20)
+          summe ← 0, beste ← 6, schlechteste ← 1
+          FÜR i VON 1 BIS anzahl
+              note ← LIES_GANZZAHL_IM_BEREICH("Note i", 1, 6)
+              summe ← summe + note
+              WENN note < beste DANN beste ← note
+              WENN note > schlechteste DANN schlechteste ← note
+          ENDE FÜR
+          durchschnitt ← summe / anzahl
+          AUSGABE durchschnitt, beste, schlechteste
+          WENN durchschnitt <= 4,0 DANN AUSGABE "bestanden" SONST AUSGABE "nicht bestanden"
+          antwort ← EINGABE "Noch einmal? (j/n)"
+      ENDE SOLANGE
       ```
 
-      Das Wechselgeld ist `-50`. Die Ganzzahldivision schneidet zur Null hin ab (`-50 / 200` ist `0`, `-50 / 50` ist `-1`), und bei `%` behält der Rest das Vorzeichen der linken Zahl (`-50 % 200` ist `-50`, `-50 % 50` ist `0`). So entsteht „minus eine 50-Cent-Münze".
+      **Testfälle**
 
-      Zuverlässig ist `genug`: Es ist `False`. Ein echter Automat dürfte in diesem Fall gar nicht erst rechnen – dafür brauchst du die **Verzweigungen aus Kapitel 7**.
-
-  - title: Beträge in Euro eingeben
-    dauer: 20 min
-    bonus: true
+      | Nr. | Art | Eingabe | Erwartetes Ergebnis |
+      |---|---|---|---|
+      | 1 | Normalfall | 3 Noten: 2, 3, 1 – dann `n` | Durchschnitt 2,0 · beste 1 · schlechteste 3 · bestanden |
+      | 2 | Grenzwert Anzahl | 1 Note: 4 | Durchschnitt 4,0 · beste 4 · schlechteste 4 · bestanden |
+      | 3 | Grenzwert Bestehen | 2 Noten: 4, 5 | Durchschnitt 4,5 · nicht bestanden |
+      | 4 | Rundung | 3 Noten: 1, 2, 2 | Durchschnitt 1,67 |
+      | 5 | Fehleingabe Anzahl | `0`, `21`, `abc`, dann `1` und Note 2 | Dreimal Hinweis, danach normale Auswertung |
+      | 6 | Fehleingabe Note | Anzahl 1; Noten `7`, `0`, `x`, leere Eingabe, dann `6` | Viermal Hinweis, Durchschnitt 6,0 · nicht bestanden |
+      | 7 | Wiederholung | nach der Auswertung `j` | Programm fragt erneut nach der Anzahl |
+  - title: main() als Inhaltsverzeichnis und Platzhalter-Funktionen
+    dauer: 30 min
     question: |
-      Kundinnen denken in Euro, nicht in Cent.
+      Jetzt in VS Code: neue Datei `notenrechner.py`. Du schreibst zuerst das **Gerüst** – so, wie du `main()` später gern lesen würdest.
 
-      1. Ändere die Eingabe so, dass Preis und eingeworfener Betrag als Kommazahl in Euro eingegeben werden (z. B. `1,15`). Lies sie als `decimal` ein (`decimal.Parse`, siehe Kapitel 5) und rechne sie in Cent um: mit 100 multiplizieren und das Ergebnis mit einem Cast in `int` umwandeln. Der Rest des Programms bleibt unverändert.
-      2. Teste mit `1,15` und `5`.
-      3. Experiment: Lies den Preis testweise als `double` ein und gib `(int)(preisEuro * 100)` aus. Was kommt bei `1,15` heraus?
-      4. Erkläre das Ergebnis mit Abschnitt 4.3.
+      1. Lege aus deinem Pseudocode die **Funktionen** fest: Name, Parameter, Rückgabe. Du brauchst mindestens eine Eingabe-Funktion, zwei Verarbeitungs-Funktionen und eine Ausgabe-Funktion.
+      2. Schreibe `main()` mit den **Aufrufen** dieser Funktionen und den Kommentaren `# Eingabe`, `# Verarbeitung`, `# Ausgabe`. Das Einlesen der einzelnen Noten und die Wiederholung lässt du noch weg.
+      3. Lege jede Funktion als **Platzhalter** an: Der Rumpf gibt nur einen festen Wert zurück bzw. einen Hinweistext aus.
+      4. Starte das Programm.
 
-      **Fertig, wenn:** `1,15` und `5` dasselbe Ergebnis liefern wie Testfall 1.
+      **Fertig, wenn:** das Programm ohne Fehler startet und die Platzhalter-Texte ausgibt.
+    tip: |
+      Die Funktionen stehen **über** `main()`, der Aufruf `main()` ist die letzte Zeile der Datei. Ein Rumpf darf nicht leer sein – für den Platzhalter genügt `return 0`, `return False` oder `return minimum`. Die Namen `min` und `max` sind schon an eingebaute Funktionen vergeben; nimm für die Parameter besser `minimum` und `maximum`.
     solution: |
-      ```csharp
-      Console.Write("Preis in Euro (z. B. 1,15): ");
-      decimal preisEuro = decimal.Parse(Console.ReadLine());
-      int preis = (int)(preisEuro * 100);
+      | Funktion | Aufgabe | Art |
+      |---|---|---|
+      | `lies_ganzzahl_im_bereich(frage, minimum, maximum)` | fragt, bis eine gültige Zahl kommt; gibt sie zurück | Eingabe |
+      | `berechne_durchschnitt(summe, anzahl)` | gibt den Durchschnitt zurück | Verarbeitung |
+      | `ist_bestanden(durchschnitt)` | gibt `True` oder `False` zurück | Verarbeitung |
+      | `zeige_auswertung(durchschnitt, beste, schlechteste)` | gibt das Ergebnis aus, liefert nichts | Ausgabe |
 
-      Console.Write("Eingeworfen in Euro: ");
-      decimal eingeworfenEuro = decimal.Parse(Console.ReadLine());
-      int eingeworfen = (int)(eingeworfenEuro * 100);
+      ```python
+      def lies_ganzzahl_im_bereich(frage, minimum, maximum):
+          print(f"(Eingabe fehlt noch: {frage})")
+          return minimum
+
+
+      def berechne_durchschnitt(summe, anzahl):
+          return 0
+
+
+      def ist_bestanden(durchschnitt):
+          return False
+
+
+      def zeige_auswertung(durchschnitt, beste, schlechteste):
+          print("(Auswertung fehlt noch)")
+
+
+      def main():
+          # Eingabe
+          anzahl = lies_ganzzahl_im_bereich("Wie viele Noten (1-20)? ", 1, 20)
+          summe = 0
+          beste = 6
+          schlechteste = 1
+          # Das Einlesen der einzelnen Noten folgt in Etappe 3
+
+          # Verarbeitung
+          durchschnitt = berechne_durchschnitt(summe, anzahl)
+
+          # Ausgabe
+          zeige_auswertung(durchschnitt, beste, schlechteste)
+
+
+      main()
       ```
 
-      Die grüne Wellenlinie bei `Parse(Console.ReadLine())` ist die Warnung aus Abschnitt 5.5; mit `Console.ReadLine() ?? ""` verschwindet sie.
+      Ausgabe:
 
-      Zu 3 und 4: Mit `double` ergibt `1,15 * 100` intern `114,99999999999999` – der Cast schneidet ab, heraus kommt **114** statt 115. `double` kann viele Dezimalbrüche nicht exakt darstellen; `decimal` rechnet dezimal und liefert genau `115,00`. Deshalb gehört Geld in `decimal` – oder gleich in ganze Cent.
+      ```text
+      (Eingabe fehlt noch: Wie viele Noten (1-20)? )
+      (Auswertung fehlt noch)
+      ```
+  - title: Die Eingabe – abgesichert einlesen
+    dauer: 30 min
+    question: |
+      Der erste Platzhalter wird echt.
 
-  - title: Kurzschluss als Schutz
+      1. Implementiere `lies_ganzzahl_im_bereich` mit dem Muster aus Abschnitt 6.5: `while True` mit `isdigit()` – erweitert um die Prüfung auf `minimum` und `maximum`. Der Hinweistext nennt die erlaubten Grenzen.
+      2. Ergänze in `main()` die `for`-Schleife, die jede Note einliest, zur Summe addiert und beste sowie schlechteste Note fortschreibt. Die Frage soll die laufende Nummer enthalten: `Note 1 (1-6): `.
+      3. Gib **vorübergehend** eine Kontrollzeile aus: Summe, beste und schlechteste Note.
+      4. Teste mit den Noten 2, 3, 1 und mit den Fehleingaben aus deinen Testfällen 5 und 6.
+
+      **Fertig, wenn:** für die Noten 2, 3, 1 die Kontrollzeile Summe 6, beste 1 und schlechteste 3 zeigt und Fehleingaben abgelehnt werden.
+    tip: |
+      Dieselbe Funktion liest **beides**: die Anzahl (Grenzen 1 und 20) und jede Note (Grenzen 1 und 6). Genau dafür sind Parameter da. Wandle erst mit `int()` um, **nachdem** `isdigit()` zugestimmt hat – und gib die Zahl nur zurück, wenn sie auch im Bereich liegt.
+    solution: |
+      Die Funktion:
+
+      ```python
+      def lies_ganzzahl_im_bereich(frage, minimum, maximum):
+          while True:
+              eingabe = input(frage).strip()
+              if eingabe.isdigit():
+                  zahl = int(eingabe)
+                  if zahl >= minimum and zahl <= maximum:
+                      return zahl
+              print(f"Bitte eine ganze Zahl von {minimum} bis {maximum} eingeben.")
+      ```
+
+      Der Hinweis steht **hinter** dem `if`, auf der Ebene der Schleife: Er wird in beiden Fehlerfällen erreicht – keine Zahl oder Zahl außerhalb des Bereichs. Bei einer gültigen Zahl hat das `return` die Funktion vorher schon verlassen.
+
+      Ergänzung in `main()` (anstelle des Kommentars aus Etappe 2):
+
+      ```python
+          for i in range(1, anzahl + 1):
+              note = lies_ganzzahl_im_bereich(f"Note {i} (1-6): ", 1, 6)
+              summe += note
+              if note < beste:
+                  beste = note
+              if note > schlechteste:
+                  schlechteste = note
+
+          # Kontrollzeile – wird in Etappe 4 wieder entfernt
+          print(f"Summe: {summe}, beste: {beste}, schlechteste: {schlechteste}")
+      ```
+
+      Ausgabe für 2, 3, 1: `Summe: 6, beste: 1, schlechteste: 3`.
+  - title: Verarbeitung und Ausgabe
+    dauer: 35 min
+    question: |
+      Die übrigen Platzhalter werden gefüllt.
+
+      1. `berechne_durchschnitt` gibt den Durchschnitt als Kommazahl zurück. Die Funktion enthält **kein** `print`.
+      2. `ist_bestanden` gibt `True` zurück, wenn der Durchschnitt höchstens 4,0 beträgt.
+      3. `zeige_auswertung` gibt Durchschnitt, beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür `ist_bestanden` auf. Zum Runden nutzt du die eingebaute Funktion `round`: `round(durchschnitt, 2)` gibt den Wert auf zwei Nachkommastellen gerundet zurück (aus 1.6666… wird 1.67) – du kannst den Aufruf direkt in den f-String einbauen.
+      4. Entferne die Kontrollzeile aus Etappe 3.
+      5. Lege um den Inhalt von `main()` eine `while`-Schleife: Nach der Auswertung fragt das Programm `Noch einmal? (j/n): ` und läuft bei `j` erneut.
+
+      **Fertig, wenn:** die Noten 4 und 5 den Durchschnitt `4.5` und `nicht bestanden` liefern und `j` einen neuen Durchgang startet.
+    tip: |
+      Der Operator `/` liefert in Python immer eine Kommazahl – auch `6 / 3` ergibt `2.0`. Für die Wiederholung: Setze `antwort = "j"` **vor** die Schleife, dann ist die Bedingung `antwort == "j"` beim ersten Mal wahr. Mit `.strip().lower()` zählt auch ein großes `J`.
+    solution: |
+      Vollständiges Programm:
+
+      ```python
+      def lies_ganzzahl_im_bereich(frage, minimum, maximum):
+          while True:
+              eingabe = input(frage).strip()
+              if eingabe.isdigit():
+                  zahl = int(eingabe)
+                  if zahl >= minimum and zahl <= maximum:
+                      return zahl
+              print(f"Bitte eine ganze Zahl von {minimum} bis {maximum} eingeben.")
+
+
+      def berechne_durchschnitt(summe, anzahl):
+          return summe / anzahl
+
+
+      def ist_bestanden(durchschnitt):
+          return durchschnitt <= 4.0
+
+
+      def zeige_auswertung(durchschnitt, beste, schlechteste):
+          print(f"Durchschnitt:       {round(durchschnitt, 2)}")
+          print(f"Beste Note:         {beste}")
+          print(f"Schlechteste Note:  {schlechteste}")
+          if ist_bestanden(durchschnitt):
+              print("Ergebnis:           bestanden")
+          else:
+              print("Ergebnis:           nicht bestanden")
+
+
+      def main():
+          antwort = "j"
+          while antwort == "j":
+              # Eingabe
+              anzahl = lies_ganzzahl_im_bereich("Wie viele Noten (1-20)? ", 1, 20)
+              summe = 0
+              beste = 6               # startet beim schlechtesten möglichen Wert
+              schlechteste = 1        # startet beim besten möglichen Wert
+
+              for i in range(1, anzahl + 1):
+                  note = lies_ganzzahl_im_bereich(f"Note {i} (1-6): ", 1, 6)
+                  summe += note
+                  if note < beste:
+                      beste = note
+                  if note > schlechteste:
+                      schlechteste = note
+
+              # Verarbeitung
+              durchschnitt = berechne_durchschnitt(summe, anzahl)
+
+              # Ausgabe
+              zeige_auswertung(durchschnitt, beste, schlechteste)
+
+              antwort = input("Noch einmal? (j/n): ").strip().lower()
+
+
+      main()
+      ```
+
+      Ausgabe für die Noten 4 und 5:
+
+      ```text
+      Durchschnitt:       4.5
+      Beste Note:         4
+      Schlechteste Note:  5
+      Ergebnis:           nicht bestanden
+      ```
+
+      Python schreibt Kommazahlen mit **Punkt** (`4.5`); ein glatter Durchschnitt erscheint als `2.0`.
+  - title: Dokumentieren, testen und selbst prüfen
+    dauer: 30 min
+    question: |
+      Ein Programm ist erst fertig, wenn andere es verstehen und du belegen kannst, dass es stimmt.
+
+      1. **Dokumentieren:** Ergänze ganz oben einen **Kopfkommentar** (Programmname, Autor, Datum, Beschreibung in einem Satz) und in jeder Funktion einen **Docstring**, der in einem Satz sagt, was sie tut.
+      2. **Automatisch testen:** Schreibe für die beiden Verarbeitungs-Funktionen mindestens **sechs** `assert`-Zeilen – mit den Grenzwerten aus deiner Testfalltabelle. Setze sie direkt **über** den Aufruf `main()` und beende sie mit `print("Alle Tests bestanden.")`.
+      3. **Von Hand testen:** Führe alle Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein. Bei einer Abweichung: Fehler beheben und **alle** Testfälle wiederholen.
+      4. **Selbst-Review:** Lies nur `main()` – ohne in die Funktionen zu schauen. Verstehst du den Ablauf allein aus den Funktionsnamen? Benenne um, was unklar ist.
+      5. Halte in zwei Sätzen fest, **welche Schritte** du von der Anforderung bis zum getesteten Programm gegangen bist.
+
+      **Fertig, wenn:** jede Funktion einen Docstring hat, `Alle Tests bestanden.` erscheint und in der Spalte **OK?** überall „ja" steht.
+    tip: |
+      Ein guter Docstring beschreibt das **Was**, nicht das Wie: „Fragt so lange, bis eine ganze Zahl von minimum bis maximum eingegeben wurde" – nicht „while-Schleife mit isdigit". Für den Rundungs-Testfall vergleichst du den gerundeten Wert: `round(berechne_durchschnitt(5, 3), 2) == 1.67`.
+    solution: |
+      **Kopfkommentar und Docstrings:**
+
+      ```python
+      # ------------------------------------------------------------
+      # Programm:     Notenrechner
+      # Autor:        Vorname Nachname
+      # Datum:        TT.MM.JJJJ
+      # Beschreibung: Liest Noten ein und gibt Durchschnitt, beste
+      #               und schlechteste Note sowie das Ergebnis aus.
+      # ------------------------------------------------------------
+
+
+      def lies_ganzzahl_im_bereich(frage, minimum, maximum):
+          """Fragt so lange, bis eine ganze Zahl von minimum bis maximum eingegeben wurde."""
+
+
+      def berechne_durchschnitt(summe, anzahl):
+          """Gibt den Durchschnitt als Kommazahl zurück."""
+
+
+      def ist_bestanden(durchschnitt):
+          """Gibt True zurück, wenn der Durchschnitt zum Bestehen reicht."""
+
+
+      def zeige_auswertung(durchschnitt, beste, schlechteste):
+          """Gibt die Auswertung auf dem Bildschirm aus."""
+      ```
+
+      (Der Docstring steht jeweils als erste Zeile im Rumpf, darunter folgt der Code aus Etappe 4.)
+
+      **Automatische Tests** – direkt über `main()`:
+
+      ```python
+      assert berechne_durchschnitt(6, 3) == 2.0
+      assert berechne_durchschnitt(4, 1) == 4.0
+      assert round(berechne_durchschnitt(5, 3), 2) == 1.67
+      assert ist_bestanden(1.0) == True
+      assert ist_bestanden(4.0) == True
+      assert ist_bestanden(4.5) == False
+      print("Alle Tests bestanden.")
+      ```
+
+      **Testprotokoll:**
+
+      | Nr. | Art | Eingabe | Erwartetes Ergebnis | Tatsächlich | OK? |
+      |---|---|---|---|---|---|
+      | 1 | Normalfall | 3 Noten: 2, 3, 1 – dann `n` | Durchschnitt 2,0 · beste 1 · schlechteste 3 · bestanden | wie erwartet (`2.0`) | ja |
+      | 2 | Grenzwert Anzahl | 1 Note: 4 | Durchschnitt 4,0 · beste 4 · schlechteste 4 · bestanden | wie erwartet | ja |
+      | 3 | Grenzwert Bestehen | 2 Noten: 4, 5 | Durchschnitt 4,5 · nicht bestanden | wie erwartet | ja |
+      | 4 | Rundung | 3 Noten: 1, 2, 2 | Durchschnitt 1,67 | wie erwartet | ja |
+      | 5 | Fehleingabe Anzahl | `0`, `21`, `abc`, dann `1` und Note 2 | Dreimal Hinweis, danach normale Auswertung | wie erwartet | ja |
+      | 6 | Fehleingabe Note | Anzahl 1; Noten `7`, `0`, `x`, leere Eingabe, dann `6` | Viermal Hinweis, Durchschnitt 6,0 · nicht bestanden | wie erwartet | ja |
+      | 7 | Wiederholung | nach der Auswertung `j` | Programm fragt erneut nach der Anzahl | wie erwartet | ja |
+
+      **Die Schritte:** Anforderungen klären (EVA) → Pseudocode → Testfälle ableiten → Gerüst mit Platzhaltern → Funktion für Funktion umsetzen und jeweils starten → dokumentieren → automatisch und von Hand testen, Ergebnisse protokollieren.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+
+      - `main()` ist kurz und liest sich wie ein Inhaltsverzeichnis: **Eingabe → Verarbeitung → Ausgabe**.
+      - Es gibt mindestens vier sinnvoll benannte Funktionen; die Verarbeitungs-Funktionen enthalten weder `input` noch `print`.
+      - Keine Funktion greift auf Variablen einer anderen zu – alles läuft über **Parameter** und **`return`**.
+      - Das Programm läuft mit **gültigen Eingaben**, und keine **Fehleingabe** führt zum Absturz.
+      - Kopfkommentar und Docstrings sind vorhanden; die `assert`-Tests laufen durch; das **Testprotokoll** ist vollständig.
+
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    solution: |
+      Woran man ein gelungenes Ergebnis erkennt: `main()` ist kurz und liest sich wie ein Inhaltsverzeichnis; die Funktionen tragen Verben im Namen und haben je **eine** Aufgabe; gerechnet und entschieden wird nur in Funktionen mit `return`; keine Eingabe führt zum Absturz; die Grenzwerte sind getestet; Pseudocode und Programm passen zusammen; das Testprotokoll ist vollständig.
+  - title: Ein Standardwert für die untere Grenze
     dauer: 15 min
     bonus: true
     question: |
-      Ein weiteres Lämpchen soll leuchten, wenn der **Durchschnittswert pro Münze** mindestens 50 Cent beträgt.
+      In beiden Aufrufen von `lies_ganzzahl_im_bereich` ist die untere Grenze 1. Das lässt sich abkürzen.
 
-      1. Berechne `grosseMuenzen` als `bool`: Wechselgeld geteilt durch Anzahl der Münzen ist mindestens 50.
-      2. Teste mit Testfall 2 (passend gezahlt). Was passiert, und warum?
-      3. Ergänze eine **Schutzbedingung** mit `&&`, sodass das Programm nicht mehr abstürzt (Abschnitt 6.3).
-      4. Vertausche die beiden Seiten von `&&` und teste Testfall 2 noch einmal. Erkläre den Unterschied.
+      1. Gib dem Parameter `minimum` den **Standardwert 1**. Achtung: Dafür muss sich die Reihenfolge der Parameter ändern – warum?
+      2. Stelle beide Aufrufe in `main()` um, sodass sie nur noch zwei Argumente haben.
+      3. Probiere zusätzlich einen Aufruf mit **benanntem Argument** aus, der eine Zahl von 0 bis 10 einliest.
 
-      **Fertig, wenn:** Testfall 2 `False` ausgibt, ohne abzustürzen.
+      **Fertig, wenn:** das Programm sich unverändert verhält und beide Aufrufe in `main()` nur noch zwei Argumente haben.
+    tip: |
+      Parameter mit Standardwert stehen **hinter** denen ohne (Abschnitt 6.3). Wer die Reihenfolge der Parameter ändert, muss **jeden** vorhandenen Aufruf anpassen – sonst landen die Werte beim falschen Parameter.
     solution: |
-      ```csharp
-      bool grosseMuenzen = anzahlMuenzen != 0 && wechselgeld / anzahlMuenzen >= 50;
-      Console.WriteLine("Große Münzen: " + grosseMuenzen);
+      ```python
+      def lies_ganzzahl_im_bereich(frage, maximum, minimum=1):
+          """Fragt so lange, bis eine ganze Zahl von minimum bis maximum eingegeben wurde."""
+          while True:
+              eingabe = input(frage).strip()
+              if eingabe.isdigit():
+                  zahl = int(eingabe)
+                  if zahl >= minimum and zahl <= maximum:
+                      return zahl
+              print(f"Bitte eine ganze Zahl von {minimum} bis {maximum} eingeben.")
       ```
 
-      Zu 2: Ohne Schutzbedingung wird in Testfall 2 durch `0` geteilt – das Programm bricht mit einer `DivideByZeroException` ab.
+      Aufrufe in `main()`:
 
-      Zu 3 und 4: Steht `anzahlMuenzen != 0` **links**, ist das Ergebnis bei 0 Münzen schon `false`, und die Division rechts wird wegen der Kurzschlussauswertung gar nicht mehr ausgeführt. Vertauscht man die Seiten, wird zuerst dividiert – der Absturz ist wieder da.
+      ```python
+      anzahl = lies_ganzzahl_im_bereich("Wie viele Noten (1-20)? ", 20)
+      note = lies_ganzzahl_im_bereich(f"Note {i} (1-6): ", 6)
+      ```
 
-      Ergebnisse: Fall 1 → `True` (385 / 6 = 64), Fall 2 → `False`, Fall 3 → `True` (200), Fall 4 → `False` (16), Fall 5 → `False` (80 / 3 = 26).
+      Mit benanntem Argument:
+
+      ```python
+      punkte = lies_ganzzahl_im_bereich("Punkte (0-10): ", 10, minimum=0)
+      ```
+
+      `minimum` muss ans Ende rücken, weil `maximum` keinen Standardwert hat – `def …(frage, minimum=1, maximum):` wäre ein `SyntaxError`. Gefährlich an der Umstellung: Ein vergessener alter Aufruf `…("…", 1, 6)` läuft ohne Fehlermeldung weiter, hat jetzt aber `maximum = 1` und `minimum = 6` – keine Eingabe wäre mehr gültig. Deshalb nach jedem Umbau die Testfälle wiederholen.
+  - title: Den Durchschnitt in Worten ausgeben
+    dauer: 20 min
+    bonus: true
+    question: |
+      Ergänze die Auswertung um eine Zeile wie `In Worten:          gut`.
+
+      1. Schreibe eine Funktion `ermittle_notentext`, die den Durchschnitt entgegennimmt und einen Text **zurückgibt**: bis 1,5 `sehr gut` · bis 2,5 `gut` · bis 3,5 `befriedigend` · bis 4,0 `ausreichend` · darüber `nicht ausreichend`.
+      2. Rufe sie in `zeige_auswertung` auf.
+      3. Ergänze fünf `assert`-Zeilen für die neuen Grenzen – **bevor** du das Programm von Hand ausprobierst.
+
+      **Fertig, wenn:** `Alle Tests bestanden.` erscheint, die Noten 1 und 2 `sehr gut` ergeben und die Noten 4 und 5 `nicht ausreichend`.
+    tip: |
+      Eine `elif`-Kette von der besten zur schlechtesten Stufe genügt – wie bei den Bereichen in Kapitel 4. Weil jedes `return` die Funktion sofort beendet, braucht der letzte Fall kein `else`.
+    solution: |
+      ```python
+      def ermittle_notentext(durchschnitt):
+          """Übersetzt den Durchschnitt in eine Notenstufe."""
+          if durchschnitt <= 1.5:
+              return "sehr gut"
+          elif durchschnitt <= 2.5:
+              return "gut"
+          elif durchschnitt <= 3.5:
+              return "befriedigend"
+          elif durchschnitt <= 4.0:
+              return "ausreichend"
+          return "nicht ausreichend"
+      ```
+
+      Neue Zeile in `zeige_auswertung`:
+
+      ```python
+          print(f"In Worten:          {ermittle_notentext(durchschnitt)}")
+      ```
+
+      Tests:
+
+      ```python
+      assert ermittle_notentext(1.5) == "sehr gut"
+      assert ermittle_notentext(2.5) == "gut"
+      assert ermittle_notentext(1.67) == "gut"
+      assert ermittle_notentext(4.0) == "ausreichend"
+      assert ermittle_notentext(4.5) == "nicht ausreichend"
+      ```
+
+      | Noten | Durchschnitt | Erwartet |
+      |---|---|---|
+      | 1, 2 | 1,5 | sehr gut |
+      | 2, 3 | 2,5 | gut |
+      | 1, 2, 2 | 1,67 | gut |
+      | 4 | 4,0 | ausreichend |
+      | 4, 5 | 4,5 | nicht ausreichend |

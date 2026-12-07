@@ -1,29 +1,82 @@
-title: Schaltjahr als logischer Ausdruck
+title: Stromtarife – ein Programm in Funktionen zerlegen
 difficulty: 3
 question: |
-  Ein Jahr ist ein **Schaltjahr**, wenn es durch 4 teilbar ist – außer es ist durch 100 teilbar. Ist es allerdings durch 400 teilbar, ist es doch ein Schaltjahr.
+  Das folgende Programm vergleicht zwei Stromtarife. Es funktioniert – aber die Eingabeprüfung fehlt, und die Kostenformel steht zweimal da:
 
-  1. Formuliere die Regel als **einen einzigen** `bool`-Ausdruck mit `%`, `==`, `!=`, `&&` und `||`.
-  2. Schreibe ein Programm, das eine Jahreszahl einliest und `True` oder `False` ausgibt – **ohne** `if`.
-  3. Teste mit 2024, 2023, 1900 und 2000. Welche Ergebnisse erwartest du?
-  4. Welche Klammern in deinem Ausdruck sind technisch nötig, welche dienen nur der Lesbarkeit?
-tip: |
-  „Teilbar durch 4" heißt: `jahr % 4 == 0`. Zerlege die Regel in zwei Fälle, die mit ODER verbunden sind.
-solution: |
-  ```csharp
-  Console.Write("Jahr: ");
-  int jahr = Convert.ToInt32(Console.ReadLine());
+  ```python
+  verbrauch = int(input("Jahresverbrauch in kWh: "))
 
-  bool istSchaltjahr = (jahr % 4 == 0 && jahr % 100 != 0) || jahr % 400 == 0;
+  kosten_a = 120 + verbrauch * 30 / 100
+  print(f"Tarif A: {kosten_a} Euro")
 
-  Console.WriteLine(istSchaltjahr);
+  kosten_b = 60 + verbrauch * 34 / 100
+  print(f"Tarif B: {kosten_b} Euro")
+
+  if kosten_a < kosten_b:
+      print("Tarif A ist günstiger.")
+  elif kosten_b < kosten_a:
+      print("Tarif B ist günstiger.")
+  else:
+      print("Beide Tarife kosten gleich viel.")
   ```
 
-  | Jahr | durch 4 | durch 100 | durch 400 | Ergebnis |
-  |---|---|---|---|---|
-  | 2024 | ja | nein | nein | `True` |
-  | 2023 | nein | nein | nein | `False` |
-  | 1900 | ja | ja | nein | `False` |
-  | 2000 | ja | ja | ja | `True` |
+  Tarif A kostet 120 Euro Grundpreis im Jahr und 30 Cent je kWh, Tarif B 60 Euro und 34 Cent je kWh.
 
-  **Zu 4:** Die Klammern um den UND-Teil sind technisch **nicht nötig**, weil `&&` ohnehin stärker bindet als `||`. Sie machen aber sofort sichtbar, was zusammengehört – deshalb bleiben sie stehen.
+  1. Zerlege das Programm nach dem **EVA-Prinzip** in Funktionen: eine Eingabe-Funktion, die so lange fragt, bis eine ganze Zahl eingegeben wurde, zwei Verarbeitungs-Funktionen (Jahreskosten berechnen · günstigeren Tarif bestimmen) und `main()`.
+  2. Jede Funktion bekommt einen **Docstring**.
+  3. Teste die beiden Verarbeitungs-Funktionen mit `assert`. Finde dafür von Hand den Verbrauch, bei dem beide Tarife **gleich teuer** sind – und teste genau diesen Wert sowie je einen darunter und darüber.
+tip: |
+  Die Kostenformel ist beide Male dieselbe – was sich unterscheidet (Grundpreis, Cent je kWh), wird zum Parameter. Die Vergleichs-Funktion bekommt zwei Kostenbeträge und gibt einen **Text** zurück; ausgegeben wird er erst in `main()`. Gleichstand: 120 + 0,30 · x = 60 + 0,34 · x.
+solution: |
+  Gleichstand: 60 = 0,04 · x, also bei **1500 kWh** (beide Tarife kosten dann 570 Euro).
+
+  ```python
+  def lies_ganzzahl(frage):
+      """Fragt so lange, bis eine ganze Zahl ab 0 eingegeben wurde."""
+      while True:
+          eingabe = input(frage).strip()
+          if eingabe.isdigit():
+              return int(eingabe)
+          print("Bitte eine ganze Zahl eingeben.")
+
+
+  def berechne_jahreskosten(verbrauch, grundpreis, cent_je_kwh):
+      """Gibt die Jahreskosten eines Stromtarifs in Euro zurück."""
+      return grundpreis + verbrauch * cent_je_kwh / 100
+
+
+  def bestimme_guenstigeren(kosten_a, kosten_b):
+      """Gibt als Text zurück, welcher der beiden Tarife günstiger ist."""
+      if kosten_a < kosten_b:
+          return "Tarif A ist günstiger."
+      elif kosten_b < kosten_a:
+          return "Tarif B ist günstiger."
+      return "Beide Tarife kosten gleich viel."
+
+
+  def main():
+      verbrauch = lies_ganzzahl("Jahresverbrauch in kWh: ")              # Eingabe
+      kosten_a = berechne_jahreskosten(verbrauch, 120, 30)               # Verarbeitung
+      kosten_b = berechne_jahreskosten(verbrauch, 60, 34)
+      print(f"Tarif A: {kosten_a} Euro")                                 # Ausgabe
+      print(f"Tarif B: {kosten_b} Euro")
+      print(bestimme_guenstigeren(kosten_a, kosten_b))
+
+
+  assert berechne_jahreskosten(0, 120, 30) == 120
+  assert berechne_jahreskosten(1000, 120, 30) == 420
+  assert berechne_jahreskosten(1500, 120, 30) == 570
+  assert berechne_jahreskosten(1500, 60, 34) == 570
+  assert bestimme_guenstigeren(400, 420) == "Tarif A ist günstiger."
+  assert bestimme_guenstigeren(420, 400) == "Tarif B ist günstiger."
+  assert bestimme_guenstigeren(570, 570) == "Beide Tarife kosten gleich viel."
+  print("Alle Tests bestanden.")
+
+  main()
+  ```
+
+  Was sich verbessert hat:
+
+  - Die Kostenformel steht **einmal** da; ein dritter Tarif ist eine einzige zusätzliche Zeile in `main()`.
+  - `abc` als Eingabe führt nicht mehr zum Absturz.
+  - Die Rechnung und der Vergleich sind getestet, ohne dass jemand etwas eintippen musste. Unter 1500 kWh ist Tarif B günstiger (z. B. 1000 kWh: 420 zu 400 Euro), darüber Tarif A.

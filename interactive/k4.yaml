@@ -1,134 +1,197 @@
-variable_leben:
-  type: trace
-  title: "Tracer: Das Leben einer Variable"
-  intro: "Beobachte, wie `punkte` erst angelegt, dann befüllt und schließlich überschrieben wird."
+wahrheitswerte:
+  type: predict
+  title: "True oder False? Fünf Vergleiche vorhersagen"
+  prompt: "Jede Zeile gibt einen Wahrheitswert aus. Schreibe die fünf Ausgaben untereinander."
   code: |
-    int punkte;
-    punkte = 10;
-    int bonus = 5;
-    punkte = punkte + bonus;
-    Console.WriteLine(punkte);
+    punkte = 60
+    eingabe = "60"
+    print(punkte >= 60)
+    print(punkte != 60)
+    print(eingabe == punkte)
+    print(int(eingabe) == punkte)
+    print("Ja" == "ja")
+  answer: |
+    True
+    False
+    False
+    True
+    False
+  hint: "`eingabe` ist ein Text, `punkte` eine Zahl. Und Python schreibt Wahrheitswerte mit großem Anfangsbuchstaben."
+  explain: "`60 >= 60` stimmt, `60 != 60` nicht. Der Text `\"60\"` ist nie gleich der Zahl `60` – erst nach `int(...)` wird Zahl mit Zahl verglichen. Bei Texten zählt die Groß-/Kleinschreibung."
+
+notenrechner:
+  type: trace
+  title: Notenrechner mit 73 Punkten
+  intro: "Achte darauf, welche Bedingungen geprüft werden – und welche Zeilen **gar nicht** ausgeführt werden."
+  code: |
+    punkte = 73
+    if punkte >= 90:
+        note = "sehr gut"
+    elif punkte >= 75:
+        note = "gut"
+    elif punkte >= 60:
+        note = "befriedigend"
+    else:
+        note = "nicht bestanden"
+    print(f"Note: {note}")
   steps:
     - line: 1
-      set: { punkte: "(noch kein Wert)" }
-      note: "**Deklaration:** Die Variable existiert jetzt, hat aber noch keinen Wert. Lesen dürftest du sie an dieser Stelle noch nicht."
+      set: { punkte: "73" }
+      note: "Die Punktzahl wird festgelegt."
     - line: 2
-      set: { punkte: "10" }
-      note: "**Zuweisung:** `punkte` bekommt zum ersten Mal einen Wert – das nennt man Initialisierung."
-    - line: 3
-      set: { bonus: "5" }
-      note: Deklaration und Initialisierung in einer Zeile – so schreibt man es normalerweise.
+      note: "Erste Prüfung: `73 >= 90` ist **False**. Der eingerückte Block in Zeile 3 wird übersprungen."
     - line: 4
-      set: { punkte: "15" }
-      note: "Erst wird die rechte Seite berechnet: 10 + 5 = 15. Dann wird das Ergebnis in `punkte` gespeichert. Der alte Wert 10 ist weg."
-    - line: 5
-      out: "15\n"
-      note: Ausgegeben wird der aktuelle Wert der Variable.
+      note: "Zweite Prüfung: `73 >= 75` ist **False**. Auch Zeile 5 wird übersprungen."
+    - line: 6
+      note: "Dritte Prüfung: `73 >= 60` ist **True**. Jetzt geht es in den Block."
+    - line: 7
+      set: { note: '"befriedigend"' }
+      note: "Die Zuweisung wird ausgeführt – erst jetzt gibt es die Variable `note`."
+    - line: 10
+      out: "Note: befriedigend\n"
+      note: "Nach dem ersten Treffer ist die ganze Kette erledigt: Das `else` (Zeile 8–9) wird nicht mehr angeschaut. Weiter geht es mit der nächsten nicht eingerückten Zeile."
 
-typwahl:
-  type: sort
-  title: Welcher Datentyp passt?
-  prompt: "Wähle für jede Information den am besten geeigneten Typ."
-  categories: [int, double, decimal, string, bool, char]
-  items:
-    - text: Alter einer Person in Jahren
-      cat: int
-    - text: Preis eines Artikels in Euro
-      cat: decimal
-      explain: "Geldbeträge immer in `decimal` – `double` rechnet bei Dezimalbrüchen nicht exakt."
-    - text: Nachname einer Kundin
-      cat: string
-    - text: Postleitzahl (z. B. 01067)
-      cat: string
-      explain: "Mit Postleitzahlen rechnet man nicht, und die führende Null muss erhalten bleiben."
-    - text: Ist der Newsletter abonniert?
-      cat: bool
-    - text: Energieeffizienzklasse als einzelner Buchstabe (A–G)
-      cat: char
-    - text: Außentemperatur in Grad Celsius (z. B. −3,5)
-      cat: double
-      explain: "Ein Messwert mit Nachkommastellen – winzige Rundungsabweichungen sind hier unkritisch."
-    - text: Anzahl der Artikel im Warenkorb
-      cat: int
-    - text: Telefonnummer
-      cat: string
-      explain: "Enthält oft `+`, Leerzeichen oder führende Nullen – und gerechnet wird damit nie."
+einlass:
+  type: parsons
+  title: "Einlasskontrolle: Zeilen und Einrückung ordnen"
+  prompt: "Bringe die Zeilen in die richtige Reihenfolge. Die Einrückung ist schon vorgegeben – sie verrät dir, welche Zeile in welchen Block gehört. Wer volljährig ist, aber kein Ticket hat, soll zum Ticketkauf geschickt werden."
+  lines:
+    - "alter = int(input(\"Alter: \"))"
+    - "antwort = input(\"Ticket vorhanden (j/n)? \")"
+    - "if alter >= 18:"
+    - "    if antwort == \"j\":"
+    - "        print(\"Einlass\")"
+    - "    else:"
+    - "        print(\"Bitte erst ein Ticket kaufen.\")"
+    - "else:"
+    - "    print(\"Einlass erst ab 18.\")"
+  explain: "Das eingerückte `else` gehört zum inneren `if` (Ticket), das nicht eingerückte zum äußeren (Alter). Ein `else` gehört immer zu dem `if`, das genau gleich weit eingerückt ist."
 
-referenzkopie:
-  type: trace
-  title: "Tracer: Array kopieren – ein Objekt, zwei Namen"
-  intro: "Achte rechts auf den Bereich **Heap**: Dort liegt das Array. Die Variablen enthalten nur einen Verweis (→) darauf."
+eingabe_pruefen:
+  type: cloze
+  title: "Erst prüfen, dann umwandeln: Lücken füllen"
+  prompt: "Das Programm soll bei `abc` oder einer leeren Eingabe nicht abstürzen. Ergänze die Lücken."
   code: |
-    int[] a = { 1, 2, 3 };
-    int[] b = a;
-    b[0] = 99;
-    Console.WriteLine(a[0]);
-    Console.WriteLine(b[0]);
-  steps:
-    - line: 1
-      set: { a: "→ #1" }
-      heap: { "#1": "{ 1, 2, 3 }" }
-      note: "Das Array wird auf dem Heap angelegt. In `a` steht nicht das Array selbst, sondern ein **Verweis** darauf."
+    eingabe = input("Stückzahl: ").[[strip]]()
+
+    if eingabe.[[isdigit]]():
+        anzahl = [[int]](eingabe)
+        if anzahl [[>=]] 10:
+            print("Mengenrabatt ab 10 Stück!")
+        print(f"Bestellt: {anzahl} Stück")
+    [[else]]:
+        print("Bitte eine ganze Zahl eingeben.")
+  explain: "`strip()` entfernt Leerzeichen am Rand, `isdigit()` prüft, ob nur Ziffern übrig sind. Erst dann ist `int(...)` gefahrlos. Das `else` gehört zum äußeren `if` – es steht genau so weit links."
+
+typische_fehler:
+  type: bughunt
+  title: "Drei Logikfehler in if-Anweisungen finden"
+  prompt: "Dieses Programm lässt sich starten – macht aber an drei Stellen nicht, was gemeint ist. Finde die Zeilen."
+  code: |
+    alter = input("Alter: ")
+    if alter == 18:
+        print("Glückwunsch zur Volljährigkeit!")
+
+    antwort = input("Newsletter (j/n)? ")
+    if antwort == "j" or "J":
+        print("Newsletter abonniert.")
+
+    punkte = int(input("Punkte: "))
+    if punkte < 50:
+        print("Leider nicht bestanden.")
+    print("Bitte melde dich zur Nachprüfung an.")
+  bugs:
     - line: 2
-      set: { b: "→ #1" }
-      note: "Kopiert wird nur der **Verweis**. Es gibt weiterhin genau ein Array – `a` und `b` zeigen beide darauf."
-    - line: 3
-      heap: { "#1": "{ 99, 2, 3 }" }
-      note: "Über `b` wird das erste Element geändert. Es ist dasselbe Array, auf das auch `a` zeigt."
-    - line: 4
-      out: "99\n"
-      note: "Überraschung: Auch über `a` sieht man die 99 – obwohl `a` nie angefasst wurde."
-    - line: 5
-      out: "99\n"
+      explain: "`alter` ist ein Text – `input()` liefert immer `str`. `\"18\" == 18` ist `False`, der Block läuft **nie**. Richtig: die Eingabe mit `int(...)` umwandeln."
+    - line: 6
+      explain: "Rechts von `or` steht kein Vergleich, sondern nur der Text `\"J\"` – und ein nicht leerer Text gilt als wahr. Der Block läuft **immer**. Gemeint war `antwort == \"j\" or antwort == \"J\"`."
+    - line: 12
+      explain: "Die Zeile ist nicht eingerückt und gehört deshalb nicht mehr zum `if`. Auch wer bestanden hat, wird zur Nachprüfung geschickt."
+  explain: "Python meldet bei keiner dieser Stellen einen Fehler. Solche Logikfehler findest du nur, wenn du jeden Pfad gezielt testest."
+
+testfaelle:
+  type: quiz
+  title: "Testfälle und Grenzwerte ableiten"
+  questions:
+    - q: "Ein Kinoprogramm prüft `if alter >= 12:`. Welche drei Eingaben sind als **Grenzwerttests** am wertvollsten?"
+      options:
+        - "5, 30 und 60"
+        - "11, 12 und 13"
+        - "0, 50 und 100"
+      correct: 1
+      explain: "Die Grenze selbst und die Werte direkt daneben decken auf, ob versehentlich `>` statt `>=` geschrieben wurde."
+    - q: "Eine Kette besteht aus einem `if`-Block, zwei `elif`-Blöcken und einem `else`-Block. Wie viele Testfälle brauchst du **mindestens**, damit jeder Block einmal durchlaufen wird?"
+      options:
+        - "1"
+        - "2"
+        - "4"
+        - "8"
+      correct: 2
+      explain: "Vier Blöcke – vier Pfade. Für jeden Pfad braucht es mindestens eine Eingabe, die genau dort landet. Grenzwerte kommen noch hinzu."
+    - q: "Wann trägst du die **erwartete Ausgabe** in die Testtabelle ein?"
+      options:
+        - "Nach dem Testlauf – dann weiß man, was herauskommt"
+        - "Vor dem Testlauf – abgeleitet aus Anforderung oder Pseudocode"
+        - "Gar nicht, die tatsächliche Ausgabe genügt"
+      correct: 1
+      explain: "Nur wenn die Erwartung vorher feststeht, kann der Test einen Fehler überhaupt aufdecken."
+    - q: "Ein Programm liest eine Stückzahl mit `isdigit()`-Prüfung ein. Welche Eingaben gehören als **ungültige Fälle** ins Testprotokoll?"
+      options:
+        - "`abc`"
+        - "nur Enter (leere Eingabe)"
+        - "`-3`"
+        - "`7`"
+      correct: [0, 1, 2]
+      explain: "Text, leere Eingabe und negative Zahl müssen alle mit einer Meldung enden statt mit einem Absturz. `7` ist ein ganz normaler gültiger Fall."
 
 abschlussquiz:
   type: quiz
-  title: "Abschlussquiz: Variablen und Datentypen"
+  title: Kapitel 4 im Überblick
   questions:
-    - q: Warum meldet der Compiler hier einen Fehler?
-      code: |
-        int summe;
-        Console.WriteLine(summe);
+    - q: "Woran erkennt Python, welche Zeilen zu einem `if`-Block gehören?"
       options:
-        - "`summe` hat noch keinen Wert bekommen"
-        - "`int` kann man nicht ausgeben"
-        - "Der Name `summe` ist ein Schlüsselwort"
-      correct: 0
-      explain: "Fehler CS0165: Lokale Variablen müssen einen Wert haben, bevor man sie liest."
-    - q: Welcher Typ ist für den Rechnungsbetrag 149,95 € am besten geeignet?
-      options:
-        - "`int`"
-        - "`decimal`"
-        - "`double`"
-        - "`string`"
+        - "An geschweiften Klammern"
+        - "An der Einrückung nach dem Doppelpunkt"
+        - "Am Wort `end` hinter dem Block"
       correct: 1
-      explain: "Geldbeträge gehören in `decimal`, weil dort Dezimalbrüche exakt gespeichert werden: `149.95m`."
-    - q: Was gibt dieses Programm aus?
+      explain: "Der Doppelpunkt kündigt den Block an; alle gleich weit eingerückten Zeilen darunter gehören dazu. Der Block endet, wo die Einrückung aufhört."
+    - q: "Was wird ausgegeben?"
       code: |
-        int[] x = { 10, 20 };
-        int[] y = x;
-        y[1] = 0;
-        Console.WriteLine(x[1]);
+        punkte = 95
+        if punkte >= 60:
+            print("befriedigend")
+        elif punkte >= 90:
+            print("sehr gut")
       options:
-        - "20"
-        - "10"
-        - "0"
-        - "Es gibt einen Compilerfehler"
+        - "sehr gut"
+        - "befriedigend und sehr gut"
+        - "befriedigend"
+        - "nichts"
       correct: 2
-      explain: "Arrays sind Referenztypen: `x` und `y` zeigen auf dasselbe Array. Die Änderung über `y` ist auch über `x` sichtbar."
-    - q: Welche Aussagen über `var` stimmen?
+      explain: "Die erste zutreffende Bedingung gewinnt, der Rest der Kette wird übersprungen. Die Bedingungen stehen in der falschen Reihenfolge."
+    - q: "Was passiert bei der Eingabe `20`?"
+      code: |
+        alter = input("Alter: ")
+        if alter >= 18:
+            print("volljährig")
       options:
-        - "Der Compiler leitet den Typ aus dem zugewiesenen Wert ab"
-        - "Eine `var`-Variable kann später einen Wert eines anderen Typs aufnehmen"
-        - "`var x;` ohne Wert ist nicht erlaubt"
-        - "`var` macht das Programm langsamer"
-      correct: [0, 2]
-      explain: "`var` ist nur eine Schreibabkürzung. Der Typ steht beim Build fest – ohne Startwert kann der Compiler ihn nicht ableiten."
-    - q: "Welches Literal passt zum Typ `char`?"
+        - "Es wird `volljährig` ausgegeben"
+        - "Es wird nichts ausgegeben"
+        - "Das Programm bricht mit einem `TypeError` ab"
+      correct: 2
+      explain: "`input()` liefert den Text `\"20\"`. Text und Zahl lassen sich nicht mit `>=` vergleichen – erst `int(alter)` macht daraus eine Zahl."
+    - q: "`regen = True`, `schirm = False`. Welcher Ausdruck ergibt `True`?"
       options:
-        - "`\"A\"`"
-        - "`'A'`"
-        - "`A`"
-        - "`'AB'`"
+        - "`regen and schirm`"
+        - "`regen and not schirm`"
+        - "`not regen or schirm`"
       correct: 1
-      explain: "Ein `char` ist genau ein Zeichen in einfachen Anführungszeichen. `\"A\"` wäre ein `string`."
+      explain: "`not schirm` ist `True`, und `True and True` ergibt `True`. Die beiden anderen Ausdrücke ergeben `False`."
+    - q: "Welche Aussagen stimmen?"
+      options:
+        - "In einer `if`/`elif`/`else`-Kette läuft immer genau ein Block"
+        - "`if antwort == \"j\" or \"J\":` prüft, ob die Antwort j oder J ist"
+        - "`\"abc\".isdigit()` ergibt `False`"
+        - "Ein fehlender Doppelpunkt hinter der Bedingung fällt erst beim Testen auf"
+      correct: [0, 2]
+      explain: "Das unvollständige `or` ist immer wahr, weil der Text `\"J\"` als wahr gilt. Einen fehlenden Doppelpunkt meldet Python sofort als `SyntaxError` – das Programm startet gar nicht."

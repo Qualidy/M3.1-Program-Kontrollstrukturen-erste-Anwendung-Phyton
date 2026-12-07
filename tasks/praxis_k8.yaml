@@ -1,398 +1,633 @@
-titel: Der Zahlen-Werkzeugkasten
+titel: Haushaltsbuch mit CSV-Datei und Protokoll
 dauer: ca. 3 Stunden
 intro: |
-  Eine Grundschullehrerin wünscht sich ein kleines Konsolenprogramm für den Matheunterricht: Es zeigt ein Menü, führt die gewählte Aktion aus und läuft so lange, bis sie es ausdrücklich beendet. Du baust das Programm Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+  Eine Wohngemeinschaft möchte ihre Einnahmen und Ausgaben nicht länger auf Zetteln sammeln. Du baust ein **Haushaltsbuch**, das Buchungen dauerhaft in einer CSV-Datei speichert, auswertet und alles Wichtige protokolliert. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen ein **Plan mit Testfällen**, ein **lauffähiges Programm** mit drei Dateien (Daten, Bericht, Protokoll) und ein **ausgefülltes Testprotokoll** vor.
 
-  So soll das Menü aussehen:
+  Die WG hat sich auf dieses Format geeinigt:
 
-  ```text
-  === Zahlen-Werkzeugkasten ===
-  1 - Einmaleins-Reihe anzeigen
-  2 - Summe von 1 bis n berechnen
-  3 - Countdown
-  0 - Beenden
-  Deine Wahl:
-  ```
-
-  | Menüpunkt | Anforderung |
+  | Festlegung | Inhalt |
   |---|---|
-  | **1 Einmaleins-Reihe** | fragt nach einer Zahl von 1 bis 10 und gibt die Reihe aus (`1 x 7 = 7` bis `10 x 7 = 70`) |
-  | **2 Summe** | fragt nach `n` (mindestens 1) und gibt die Summe `1 + 2 + … + n` aus |
-  | **3 Countdown** | fragt nach einem Startwert (1 bis 20), zählt bis 1 herunter und gibt am Ende `Los!` aus |
-  | **0 Beenden** | verabschiedet sich und beendet das Programm |
-  | **Immer** | Das Menü erscheint nach jeder Aktion erneut. Jede Zahleneingabe wird abgesichert: Bei ungültiger Eingabe wird erneut gefragt. Eine unbekannte Menüauswahl führt zu einem Hinweis. |
+  | Datendatei | `buchungen.csv`, UTF-8, Trennzeichen Semikolon, erste Zeile ist die Kopfzeile `datum;kategorie;text;betrag` |
+  | Datum | Schreibweise `JJJJ-MM-TT`, z. B. `2026-03-04` |
+  | Betrag | in Euro mit **Punkt** als Dezimalzeichen und zwei Nachkommastellen; **Ausgaben negativ**, Einnahmen positiv |
+  | Bericht | `bericht.txt` – wird bei jeder Auswertung **neu** erzeugt |
+  | Protokoll | `haushalt.log` – **wächst** mit jedem Programmlauf, jede Zeile mit Zeitstempel |
+
+  Lege für das Projekt einen eigenen Ordner an und öffne **diesen Ordner** in VS Code.
 etappen:
-  - title: Ablauf planen und Testfälle ableiten
-    dauer: 40 min
+  - title: Dateiformat verstehen und Ablauf planen
+    dauer: 30 min
     question: |
-      Noch kein Visual Studio – erst der Plan.
+      Noch kein Python – erst denken, dann tippen.
 
-      1. Schreibe **Pseudocode** für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis `0`. Schleifen notierst du im Pseudocode als `SOLANGE bedingung … ENDE SOLANGE` (Prüfung am Anfang) oder `WIEDERHOLE … SOLANGE bedingung` (Prüfung am Ende), eine Auswahl aus festen Werten als `FALLS wahl` mit einer Zeile je Wert.
-      2. Lege für jede der folgenden Stellen die **Schleifenart** fest und begründe sie in einem Satz: (a) Menü wiederholen, (b) Eingabe so lange erfragen, bis sie gültig ist, (c) Einmaleins-Reihe, (d) Summe, (e) Countdown.
-      3. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Eingaben · Erwartetes Ergebnis · Art · Tatsächlich · OK?** an und trage mindestens **8 Testfälle** ein: Normalfälle, Grenzwerte (1, 10, 20) und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.
+      1. Lege `buchungen.csv` in VS Code **von Hand** an: Kopfzeile plus diese sechs Buchungen. Achte unten rechts in der Statusleiste auf **UTF-8**.
 
-      **Fertig, wenn:** dein Pseudocode das Beenden mit `0` enthält und die Tabelle für jeden Menüpunkt mindestens einen Normalfall und eine Fehleingabe hat.
+         ```text
+         datum;kategorie;text;betrag
+         2026-03-01;Gehalt;Märzgehalt;2150.00
+         2026-03-02;Miete;Warmmiete März;-780.00
+         2026-03-04;Lebensmittel;Wocheneinkauf;-64.35
+         2026-03-07;Freizeit;Kino;-12.50
+         2026-03-11;Lebensmittel;Bäcker;-4.80
+         2026-03-15;Mobilität;Monatsticket;-49.00
+         ```
+
+      2. Rechne **von Hand** aus: Summe der Einnahmen, Summe der Ausgaben, Saldo – und die Summe je Kategorie. Diese Zahlen sind später deine erwarteten Ergebnisse.
+      3. Erstelle eine **EVA-Übersicht** für das ganze Programm. Trage bei Eingabe und Ausgabe ein, was über die **Tastatur bzw. den Bildschirm** läuft und was über **Dateien**.
+      4. Notiere für jede der drei Dateien den **Modus** (`"r"`, `"w"`, `"a"`), in dem das Programm sie öffnet – mit Begründung.
+      5. Schreibe den Ablauf „Datei einlesen und Saldo berechnen" als **Pseudocode**.
+
+      **Fertig, wenn:** die Datei existiert, deine Handrechnung steht und du für jede Datei den Modus begründen kannst.
     tip: |
-      Frage dich bei jeder Schleife: Steht die Anzahl der Durchläufe vorher fest (→ `for`)? Muss der Rumpf mindestens einmal laufen (→ `do-while`)? Oder wird erst geprüft und dann vielleicht gar nichts getan (→ `while`)?
+      `buchungen.csv` kommt zweimal vor: Sie wird beim Start gelesen und beim Erfassen ergänzt – das sind zwei verschiedene Modi. Überlege bei „ergänzen", was mit den vorhandenen Buchungen passieren soll.
     solution: |
-      **Pseudocode der Menüschleife:**
+      **Handrechnung:** Einnahmen **2150,00** · Ausgaben **−910,65** · Saldo **1239,35**. Je Kategorie: Gehalt 2150,00 · Miete −780,00 · Lebensmittel −69,15 · Freizeit −12,50 · Mobilität −49,00.
+
+      **EVA:**
+
+      | | Tastatur / Bildschirm | Dateien |
+      |---|---|---|
+      | Eingabe | Menüauswahl, neue Buchung (Kategorie, Text, Betrag) | `buchungen.csv` lesen |
+      | Verarbeitung | Zeilen zerlegen, Beträge in Zahlen umwandeln, Summen und Kategoriesummen bilden | |
+      | Ausgabe | Buchungsliste, Summen, Meldungen | neue Zeile in `buchungen.csv`, `bericht.txt`, `haushalt.log` |
+
+      **Modi:** `buchungen.csv` beim Start `"r"` (nur lesen), beim Erfassen `"a"` (vorhandene Buchungen müssen bleiben) · `bericht.txt` `"w"` (soll jedes Mal neu entstehen) · `haushalt.log` `"a"` (das Protokoll soll wachsen).
+
+      **Pseudocode:**
 
       ```text
-      WIEDERHOLE
-          Menü ausgeben
-          wahl einlesen
-          FALLS wahl
-              1: Einmaleins-Reihe
-              2: Summe
-              3: Countdown
-              0: Verabschiedung
-              sonst: Hinweis "Ungültige Auswahl"
-      SOLANGE wahl ungleich 0
+      einnahmen ← 0, ausgaben ← 0
+      ÖFFNE "buchungen.csv" zum Lesen
+      LIES die Kopfzeile und verwirf sie
+      FÜR JEDE weitere Zeile
+          ZERLEGE die Zeile am Semikolon
+          betrag ← vierter Teil ALS Kommazahl
+          WENN betrag >= 0 DANN einnahmen ← einnahmen + betrag
+          SONST ausgaben ← ausgaben + betrag
+      ENDE FÜR
+      SCHLIESSE die Datei
+      AUSGABE einnahmen, ausgaben, einnahmen + ausgaben
+      ```
+  - title: Buchungen einlesen und anzeigen
+    dauer: 25 min
+    question: |
+      Jetzt wird gelesen. Lege `haushalt.py` im selben Ordner an.
+
+      1. Öffne `buchungen.csv` mit `with` und `encoding="utf-8"`, überspringe die Kopfzeile und gib alle Buchungen **nummeriert** aus.
+      2. Zerlege jede Zeile mit `strip()` und `split(";")`. Gib die vier Teile in **Spalten** aus, sodass die Beträge rechtsbündig untereinanderstehen.
+      3. Gib am Ende aus, wie viele Buchungen gelesen wurden.
+      4. Experiment: Ändere das `encoding` kurz auf `"cp1252"` und starte erneut. Was passiert mit `Märzgehalt` und `Bäcker`? Stelle danach wieder `"utf-8"` ein.
+
+      **Fertig, wenn:** sechs Buchungen sauber in Spalten erscheinen und du erklären kannst, was beim Experiment passiert ist.
+    tip: |
+      In einem f-String kannst du hinter einem Doppelpunkt eine **Breite** angeben: `{text:<20}` füllt linksbündig auf 20 Zeichen auf, `{text:>10}` rechtsbündig auf 10. Lege den Dateinamen als Konstante `DATEI = "buchungen.csv"` an den Anfang.
+    solution: |
+      ```python
+      DATEI = "buchungen.csv"
+
+      with open(DATEI, encoding="utf-8") as datei:
+          datei.readline()                      # Kopfzeile überspringen
+          nummer = 1
+          for zeile in datei:
+              teile = zeile.strip().split(";")
+              print(f"{nummer:>2}  {teile[0]}  {teile[1]:<14}{teile[2]:<20}{teile[3]:>10}")
+              nummer += 1
+
+      print(f"{nummer - 1} Buchungen gelesen.")
       ```
 
-      **Schleifenarten:** (a) `do-while` – das Menü muss mindestens einmal erscheinen · (b) `do-while` – erst fragen, dann prüfen · (c) `for` – genau 10 Durchläufe · (d) `for` – genau n Durchläufe · (e) `while` oder `for` rückwärts – beides ist vertretbar.
+      ```text
+       1  2026-03-01  Gehalt        Märzgehalt             2150.00
+       2  2026-03-02  Miete         Warmmiete März         -780.00
+       3  2026-03-04  Lebensmittel  Wocheneinkauf           -64.35
+       4  2026-03-07  Freizeit      Kino                    -12.50
+       5  2026-03-11  Lebensmittel  Bäcker                   -4.80
+       6  2026-03-15  Mobilität     Monatsticket            -49.00
+      6 Buchungen gelesen.
+      ```
 
-      **Testfälle:**
-
-      | Nr. | Eingaben | Erwartetes Ergebnis | Art |
-      |---|---|---|---|
-      | 1 | `1`, `7` | Reihe von `1 x 7 = 7` bis `10 x 7 = 70`, Menü erscheint erneut | Normalfall |
-      | 2 | `1`, `10` | Letzte Zeile `10 x 10 = 100` | Grenzwert |
-      | 3 | `1`, `11`, `abc`, `3` | Zweimal Hinweis, dann 3er-Reihe | Fehleingabe |
-      | 4 | `2`, `1` | Summe 1 | Grenzwert |
-      | 5 | `2`, `100` | Summe 5050 | Normalfall |
-      | 6 | `3`, `3` | `3`, `2`, `1`, `Los!` | Normalfall |
-      | 7 | `9` | Hinweis „Ungültige Auswahl", Menü erscheint erneut | Fehleingabe |
-      | 8 | `x` | Hinweis „Ungültige Auswahl", Menü erscheint erneut | Fehleingabe |
-      | 9 | `0` | Verabschiedung, Programm endet | Normalfall |
-  - title: Das Menügerüst
+      **Experiment:** Mit `"cp1252"` erscheinen `MÃ¤rzgehalt`, `Warmmiete MÃ¤rz`, `BÃ¤cker` und `MobilitÃ¤t`. Die Datei ist in UTF-8 gespeichert; dort besteht `ä` aus zwei Bytes, die cp1252 als zwei einzelne Zeichen deutet. Die Datei selbst ist unverändert – nur die Lesart war falsch.
+  - title: Daten in eine Liste laden und Summen berechnen
     dauer: 30 min
     question: |
-      Jetzt in Visual Studio: neues Konsolenprojekt `Werkzeugkasten`.
+      Zum Rechnen müssen die Buchungen aus der Datei in den Arbeitsspeicher – als **Liste von Dictionaries**, wie in Kapitel 7.
 
-      1. Gib das Menü in einer `do-while`-Schleife aus und lies die Wahl mit `int.TryParse` ein. Ist die Eingabe keine Zahl, setze `wahl` auf `-1` – `TryParse` hinterlässt bei Misserfolg eine `0`, und die würde das Programm beenden. Deklariere `wahl` **vor** dem `do`, damit die Bedingung am Ende die Variable kennt (Abschnitt 8.1).
-      2. Verzweige mit `switch`: Die Fälle 1, 2 und 3 geben vorerst nur einen Platzhalter aus (z. B. `Einmaleins – kommt noch.`), Fall 0 verabschiedet sich, `default` meldet eine ungültige Auswahl.
-      3. Die Schleife läuft, **solange** `wahl` nicht 0 ist.
-      4. Teste: `1`, `9`, `x`, `0`.
+      1. Schreibe die Funktion `lade_buchungen(dateiname)`. Sie gibt eine Liste zurück; jede Buchung ist ein Dictionary mit den Schlüsseln `"datum"`, `"kategorie"`, `"text"` und `"betrag"`. Der Betrag wird dabei in eine **Kommazahl** umgewandelt.
+      2. Existiert die Datei nicht, gibt die Funktion einen Hinweis aus und liefert eine **leere Liste** – kein Absturz.
+      3. Zeilen, die nicht genau vier Teile haben (z. B. eine Leerzeile am Dateiende), werden **übersprungen**.
+      4. Schreibe `berechne_summen(buchungen)`. Die Funktion gibt ein Dictionary mit `"einnahmen"`, `"ausgaben"` und `"saldo"` zurück.
+      5. Schreibe `zeige_buchungen(buchungen)` für die Spaltenausgabe aus Etappe 2 und rufe alle drei Funktionen auf. Vergleiche die Summen mit deiner **Handrechnung**.
 
-      **Fertig, wenn:** das Menü nach jeder Eingabe wieder erscheint und nur `0` das Programm beendet.
+      **Fertig, wenn:** die Summen mit deiner Handrechnung übereinstimmen und das Programm auch ohne `buchungen.csv` nicht abstürzt (Datei testweise umbenennen).
     tip: |
-      Das Gerüst: `int wahl;` – dann `do { Menü ausgeben, einlesen, switch } while (wahl != 0);`. Achtung beim Abschluss: Nach `while (wahl != 0)` steht bei `do-while` ein Semikolon.
+      Prüfe mit `os.path.exists(dateiname)`, bevor du öffnest. Eine Leerzeile ergibt nach `strip().split(";")` die Liste `[""]` mit **einem** Element – `len(teile) != 4` erkennt sie. Zwei Nachkommastellen bekommst du im f-String mit `{betrag:.2f}`, kombiniert mit einer Breite als `{betrag:>10.2f}`.
     solution: |
-      ```csharp
-      namespace Werkzeugkasten
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  int wahl;
-                  do
-                  {
-                      Console.WriteLine();
-                      Console.WriteLine("=== Zahlen-Werkzeugkasten ===");
-                      Console.WriteLine("1 - Einmaleins-Reihe anzeigen");
-                      Console.WriteLine("2 - Summe von 1 bis n berechnen");
-                      Console.WriteLine("3 - Countdown");
-                      Console.WriteLine("0 - Beenden");
-                      Console.Write("Deine Wahl: ");
+      ```python
+      import os
 
-                      if (!int.TryParse(Console.ReadLine(), out wahl))
-                      {
-                          wahl = -1;      // ungültig, landet im default-Zweig
-                      }
+      DATEI = "buchungen.csv"
 
-                      switch (wahl)
-                      {
-                          case 1:
-                              Console.WriteLine("Einmaleins – kommt noch.");
-                              break;
-                          case 2:
-                              Console.WriteLine("Summe – kommt noch.");
-                              break;
-                          case 3:
-                              Console.WriteLine("Countdown – kommt noch.");
-                              break;
-                          case 0:
-                              Console.WriteLine("Bis zum nächsten Mal!");
-                              break;
-                          default:
-                              Console.WriteLine("Ungültige Auswahl – bitte 0, 1, 2 oder 3 eingeben.");
-                              break;
-                      }
-                  } while (wahl != 0);
-              }
-          }
-      }
+
+      def lade_buchungen(dateiname):
+          """Liest die CSV-Datei und gibt eine Liste von Dictionaries zurück."""
+          buchungen = []
+          if not os.path.exists(dateiname):
+              print(f"Hinweis: {dateiname} nicht gefunden - starte mit leerer Liste.")
+              return buchungen
+
+          with open(dateiname, encoding="utf-8") as datei:
+              datei.readline()                      # Kopfzeile überspringen
+              for zeile in datei:
+                  teile = zeile.strip().split(";")
+                  if len(teile) != 4:
+                      continue
+                  buchung = {
+                      "datum": teile[0],
+                      "kategorie": teile[1],
+                      "text": teile[2],
+                      "betrag": float(teile[3]),
+                  }
+                  buchungen.append(buchung)
+          return buchungen
+
+
+      def berechne_summen(buchungen):
+          """Gibt Einnahmen, Ausgaben und Saldo als Dictionary zurück."""
+          einnahmen = 0.0
+          ausgaben = 0.0
+          for buchung in buchungen:
+              if buchung["betrag"] >= 0:
+                  einnahmen += buchung["betrag"]
+              else:
+                  ausgaben += buchung["betrag"]
+          return {"einnahmen": einnahmen, "ausgaben": ausgaben, "saldo": einnahmen + ausgaben}
+
+
+      def zeige_buchungen(buchungen):
+          if len(buchungen) == 0:
+              print("Noch keine Buchungen vorhanden.")
+              return
+          for buchung in buchungen:
+              print(f"{buchung['datum']}  {buchung['kategorie']:<14}{buchung['text']:<20}{buchung['betrag']:>10.2f}")
+
+
+      buchungen = lade_buchungen(DATEI)
+      zeige_buchungen(buchungen)
+      summen = berechne_summen(buchungen)
+      print(f"Einnahmen {summen['einnahmen']:.2f} · Ausgaben {summen['ausgaben']:.2f} · Saldo {summen['saldo']:.2f}")
       ```
-  - title: Menüpunkt 1 – die Einmaleins-Reihe
-    dauer: 30 min
-    question: |
-      Der erste Platzhalter wird durch echten Code ersetzt.
 
-      1. Frage in `case 1` nach der Reihe (1 bis 10). Sichere die Eingabe mit dem Muster aus Abschnitt 8.1 ab: `do-while` mit `TryParse` – und erweitere die Prüfung mit `&&` um den **erlaubten Bereich**, wie dort unter dem Beispiel gezeigt.
-      2. Gib bei ungültiger Eingabe einen Hinweis aus und frage erneut.
-      3. Gib die Reihe mit einer `for`-Schleife aus: `1 x 7 = 7` bis `10 x 7 = 70`.
-      4. Führe die Testfälle 1 bis 3 aus deiner Tabelle durch.
+      Letzte Zeile der Ausgabe: `Einnahmen 2150.00 · Ausgaben -910.65 · Saldo 1239.35`.
 
-      **Fertig, wenn:** die Eingaben `11` und `abc` abgelehnt werden und die 7er-Reihe mit `10 x 7 = 70` endet.
-    tip: |
-      `int.TryParse(…, out reihe) && reihe >= 1 && reihe <= 10` liefert genau dann `true`, wenn die Eingabe eine Zahl ist **und** im Bereich liegt. Bei `i + " x " + reihe + " = " + (i * reihe)` brauchst du die Klammern um die Multiplikation nicht zwingend – sie machen die Absicht aber sichtbar.
-    solution: |
-      Neuer Inhalt von `case 1`:
-
-      ```csharp
-      case 1:
-          int reihe;
-          bool reiheOk;
-          do
-          {
-              Console.Write("Welche Reihe (1-10)? ");
-              reiheOk = int.TryParse(Console.ReadLine(), out reihe) && reihe >= 1 && reihe <= 10;
-              if (!reiheOk)
-              {
-                  Console.WriteLine("Bitte eine ganze Zahl von 1 bis 10 eingeben.");
-              }
-          } while (!reiheOk);
-
-          for (int i = 1; i <= 10; i++)
-          {
-              Console.WriteLine(i + " x " + reihe + " = " + (i * reihe));
-          }
-          break;
-      ```
-  - title: Menüpunkte 2 und 3 – Summe und Countdown
+      Innerhalb eines f-Strings mit doppelten Anführungszeichen stehen die Schlüssel in **einfachen** (`buchung['datum']`) – so funktioniert es in jeder Python-Version. Die Datei wird nur in `lade_buchungen` angefasst; alle anderen Funktionen arbeiten mit der Liste und lassen sich deshalb auch ohne Datei testen.
+  - title: Neue Buchung erfassen und anhängen
     dauer: 35 min
     question: |
-      Die beiden übrigen Platzhalter folgen demselben Bauplan: erst abgesichert fragen, dann rechnen.
+      Das Haushaltsbuch soll wachsen.
 
-      1. **Summe:** Frage nach `n` (mindestens 1) und berechne `1 + 2 + … + n` mit einer Schleife. Ausgabe: `Die Summe von 1 bis 100 ist 5050.`
-      2. **Countdown:** Frage nach dem Startwert (1 bis 20), zähle bis 1 herunter und gib danach `Los!` aus.
-      3. Sichere **beide** Eingaben genauso ab wie in Etappe 3. Wichtig: Alle `case`-Blöcke eines `switch` teilen sich einen Gültigkeitsbereich – Variablen, die du in verschiedenen `case`-Blöcken anlegst, brauchen deshalb unterschiedliche Namen (z. B. `reihe`, `n`, `start`).
-      4. Probiere alle Menüpunkte nacheinander in **einem** Programmlauf aus.
+      1. Schreibe `ist_betrag(text)`: Die Funktion liefert `True`, wenn der Text eine Zahl wie `12`, `-12.5` oder `12,50` ist – und `False` bei `abc`, einem leeren Text oder `1.2.3`.
+      2. Schreibe `erfasse_buchung()`: Kategorie, Text und Betrag abfragen und so lange nachfragen, bis die Eingaben gültig sind. Die Kategorie darf nicht leer sein; **Semikolons** sind in Kategorie und Text nicht erlaubt. Das Datum kommt automatisch von `datetime`. Die Funktion gibt die Buchung als Dictionary zurück.
+      3. Schreibe `speichere_buchung(dateiname, buchung)`: Die Buchung wird als neue Zeile an die Datei **angehängt**. Existiert die Datei noch nicht, wird zuerst die **Kopfzeile** geschrieben.
+      4. Erfasse zwei Buchungen, beende das Programm, starte es neu: Sind sie noch da? Kontrolliere `buchungen.csv` auch in VS Code.
 
-      **Fertig, wenn:** die Summe bis 100 den Wert 5050 ergibt und der Countdown ab 3 die Zeilen `3`, `2`, `1`, `Los!` ausgibt.
+      Überlege vorher: Warum sind Semikolons in den Eingaben ein Problem?
+
+      **Fertig, wenn:** neue Buchungen einen Neustart überleben, die Datei weiterhin vier Spalten pro Zeile hat und `abc` als Betrag abgelehnt wird.
     tip: |
-      Die Summenvariable muss **vor** der Schleife mit 0 starten. Meldet der Compiler, eine Variable sei „bereits definiert", hast du denselben Namen in zwei `case`-Blöcken verwendet.
+      Für `ist_betrag`: Komma durch Punkt ersetzen, ein führendes Minus abschneiden (`text[1:]`), dann **einen** Punkt entfernen (`replace(".", "", 1)`) – was übrig bleibt, muss `isdigit()` bestehen. Ob die Datei neu ist, musst du **vor** dem Öffnen feststellen – danach existiert sie in jedem Fall. Schreibe den Betrag mit `{betrag:.2f}`, damit das Format der Datei einheitlich bleibt.
     solution: |
-      Vollständiges Programm:
+      ```python
+      from datetime import datetime
 
-      ```csharp
-      namespace Werkzeugkasten
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  int wahl;
-                  do
-                  {
-                      Console.WriteLine();
-                      Console.WriteLine("=== Zahlen-Werkzeugkasten ===");
-                      Console.WriteLine("1 - Einmaleins-Reihe anzeigen");
-                      Console.WriteLine("2 - Summe von 1 bis n berechnen");
-                      Console.WriteLine("3 - Countdown");
-                      Console.WriteLine("0 - Beenden");
-                      Console.Write("Deine Wahl: ");
+      KOPFZEILE = "datum;kategorie;text;betrag\n"
 
-                      if (!int.TryParse(Console.ReadLine(), out wahl))
-                      {
-                          wahl = -1;      // ungültig, landet im default-Zweig
-                      }
 
-                      switch (wahl)
-                      {
-                          case 1:
-                              int reihe;
-                              bool reiheOk;
-                              do
-                              {
-                                  Console.Write("Welche Reihe (1-10)? ");
-                                  reiheOk = int.TryParse(Console.ReadLine(), out reihe) && reihe >= 1 && reihe <= 10;
-                                  if (!reiheOk)
-                                  {
-                                      Console.WriteLine("Bitte eine ganze Zahl von 1 bis 10 eingeben.");
-                                  }
-                              } while (!reiheOk);
+      def ist_betrag(text):
+          """Prüft, ob der Text eine Zahl wie 12, -12.5 oder 12,50 ist."""
+          text = text.strip().replace(",", ".")
+          if text.startswith("-"):
+              text = text[1:]
+          return text.replace(".", "", 1).isdigit()
 
-                              for (int i = 1; i <= 10; i++)
-                              {
-                                  Console.WriteLine(i + " x " + reihe + " = " + (i * reihe));
-                              }
-                              break;
 
-                          case 2:
-                              int n;
-                              bool nOk;
-                              do
-                              {
-                                  Console.Write("Summe von 1 bis n – n (mindestens 1)? ");
-                                  nOk = int.TryParse(Console.ReadLine(), out n) && n >= 1;
-                                  if (!nOk)
-                                  {
-                                      Console.WriteLine("Bitte eine ganze Zahl ab 1 eingeben.");
-                                  }
-                              } while (!nOk);
+      def erfasse_buchung():
+          """Fragt eine Buchung ab und gibt sie als Dictionary zurück."""
+          kategorie = input("Kategorie: ").strip()
+          text = input("Text: ").strip()
+          while kategorie == "" or ";" in kategorie or ";" in text:
+              print("Die Kategorie darf nicht leer sein, und Semikolons sind nicht erlaubt.")
+              kategorie = input("Kategorie: ").strip()
+              text = input("Text: ").strip()
 
-                              int summe = 0;
-                              for (int i = 1; i <= n; i++)
-                              {
-                                  summe += i;
-                              }
-                              Console.WriteLine("Die Summe von 1 bis " + n + " ist " + summe + ".");
-                              break;
+          eingabe = input("Betrag (Ausgaben mit Minus): ")
+          while not ist_betrag(eingabe):
+              print("Bitte eine Zahl eingeben, z. B. -12.50")
+              eingabe = input("Betrag (Ausgaben mit Minus): ")
 
-                          case 3:
-                              int start;
-                              bool startOk;
-                              do
-                              {
-                                  Console.Write("Startwert (1-20)? ");
-                                  startOk = int.TryParse(Console.ReadLine(), out start) && start >= 1 && start <= 20;
-                                  if (!startOk)
-                                  {
-                                      Console.WriteLine("Bitte eine ganze Zahl von 1 bis 20 eingeben.");
-                                  }
-                              } while (!startOk);
-
-                              while (start > 0)
-                              {
-                                  Console.WriteLine(start);
-                                  start--;
-                              }
-                              Console.WriteLine("Los!");
-                              break;
-
-                          case 0:
-                              Console.WriteLine("Bis zum nächsten Mal!");
-                              break;
-
-                          default:
-                              Console.WriteLine("Ungültige Auswahl – bitte 0, 1, 2 oder 3 eingeben.");
-                              break;
-                      }
-                  } while (wahl != 0);
-              }
+          return {
+              "datum": datetime.now().strftime("%Y-%m-%d"),
+              "kategorie": kategorie,
+              "text": text,
+              "betrag": float(eingabe.strip().replace(",", ".")),
           }
-      }
+
+
+      def speichere_buchung(dateiname, buchung):
+          """Hängt eine Buchung an die CSV-Datei an (legt die Datei bei Bedarf an)."""
+          neu = not os.path.exists(dateiname)
+          with open(dateiname, "a", encoding="utf-8") as datei:
+              if neu:
+                  datei.write(KOPFZEILE)
+              datei.write(f"{buchung['datum']};{buchung['kategorie']};{buchung['text']};{buchung['betrag']:.2f}\n")
       ```
-  - title: Testprotokoll ausfüllen und Code selbst prüfen
+
+      Die Importzeile gehört an den Dateianfang zu `import os`, die Konstante unter `DATEI`.
+
+      **Semikolons:** Das Semikolon ist das Trennzeichen. Ein Text wie `Bücher; Hefte` würde eine fünfte Spalte erzeugen – `lade_buchungen` würde die Zeile beim nächsten Start überspringen, und die Buchung wäre scheinbar verschwunden. Solange wir die Datei von Hand zerlegen, müssen wir das Zeichen verbieten. Die bessere Lösung folgt im ersten Bonus.
+
+      Der Modus `"a"` ist hier entscheidend: Mit `"w"` bliebe nach dem Speichern nur die neueste Buchung übrig.
+  - title: Auswertung nach Kategorie als Bericht schreiben
     dauer: 30 min
     question: |
-      1. Führe **alle** Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein.
-      2. Weicht etwas ab: Behebe den Fehler und führe danach **alle** Testfälle erneut durch.
-      3. Teste gezielt die **Grenzen**: Reihe 1 und 10, `n` = 1, Startwert 1 und 20, außerdem 0, 11 und 21.
-      4. **Härtetest:** Probiere an jeder Zahlenabfrage diese Eingaben aus und notiere, was passiert: leere Eingabe (nur ++enter++), `1.5`, `-3` und ` 2 ` mit Leerzeichen davor und dahinter.
-      5. **Selbst-Review:** Geh jede Schleife durch und beantworte schriftlich: Warum genau diese Schleifenart? Wodurch wird die Bedingung irgendwann falsch – droht irgendwo eine Endlosschleife?
-      6. Markiere in deinem Code alle Stellen, die sich **fast wörtlich wiederholen**, und zähle sie.
+      Am Monatsende will die WG wissen, wohin das Geld geflossen ist.
 
-      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du die wiederholten Blöcke gezählt hast.
+      1. Schreibe `summen_je_kategorie(buchungen)`. Die Funktion gibt ein Dictionary zurück: Kategorie → Summe der Beträge.
+      2. Schreibe `schreibe_bericht(dateiname, buchungen)`. Der Bericht enthält eine Überschrift, die Anzahl der Buchungen, eine Zeile je Kategorie und am Ende Einnahmen, Ausgaben und Saldo – Beträge **rechtsbündig** mit zwei Nachkommastellen.
+      3. Rufe die Funktion auf und öffne `bericht.txt` in VS Code. Vergleiche mit deiner Handrechnung aus Etappe 1.
+      4. Rufe die Funktion ein zweites Mal auf. Steht der Bericht jetzt doppelt in der Datei? Begründe.
+
+      **Fertig, wenn:** `bericht.txt` lesbar formatiert ist, die Zahlen stimmen und Umlaute korrekt erscheinen.
     tip: |
-      Typische Funde: Off-by-one (`i < 10` statt `i <= 10`), die Summe wird nicht bei jedem Aufruf auf 0 gesetzt, oder der Countdown gibt auch die 0 aus.
+      Das Zählmuster mit Dictionary aus Kapitel 7: Ist die Kategorie noch kein Schlüssel, lege sie mit `0.0` an – danach addierst du. Verwende im Bericht `berechne_summen` wieder, statt neu zu rechnen. Auch feste Texte lassen sich auffüllen: `{'Saldo':<16}`.
     solution: |
-      Mit dem Programm aus Etappe 4 liefern alle neun Testfälle das erwartete Ergebnis.
+      ```python
+      def summen_je_kategorie(buchungen):
+          """Gibt ein Dictionary Kategorie -> Summe zurück."""
+          summen = {}
+          for buchung in buchungen:
+              kategorie = buchung["kategorie"]
+              if kategorie not in summen:
+                  summen[kategorie] = 0.0
+              summen[kategorie] += buchung["betrag"]
+          return summen
 
-      Ergänzende Grenzwert-Tests:
 
-      | Eingaben | Erwartetes Ergebnis |
-      |---|---|
-      | `1`, `1` | Reihe von `1 x 1 = 1` bis `10 x 1 = 10` |
-      | `1`, `0`, `5` | einmal Hinweis, dann 5er-Reihe |
-      | `3`, `1` | `1`, `Los!` |
-      | `3`, `20` | zählt von 20 bis 1, dann `Los!` |
-      | `3`, `21`, `2` | einmal Hinweis, dann `2`, `1`, `Los!` |
-      | `2`, `0`, `4` | einmal Hinweis, dann `Die Summe von 1 bis 4 ist 10.` |
+      def schreibe_bericht(dateiname, buchungen):
+          """Schreibt die Auswertung als Textdatei (wird jedes Mal neu erzeugt)."""
+          gesamt = berechne_summen(buchungen)
+          with open(dateiname, "w", encoding="utf-8") as datei:
+              datei.write("Haushaltsbuch – Auswertung\n")
+              datei.write("==========================\n")
+              datei.write(f"Buchungen: {len(buchungen)}\n\n")
+              for kategorie, summe in summen_je_kategorie(buchungen).items():
+                  datei.write(f"{kategorie:<16}{summe:>10.2f}\n")
+              datei.write("\n")
+              datei.write(f"{'Einnahmen':<16}{gesamt['einnahmen']:>10.2f}\n")
+              datei.write(f"{'Ausgaben':<16}{gesamt['ausgaben']:>10.2f}\n")
+              datei.write(f"{'Saldo':<16}{gesamt['saldo']:>10.2f}\n")
+      ```
 
-      **Härtetest:** leere Eingabe → Hinweis; `1.5` → Hinweis; `-3` → Hinweis; ` 2 ` mit Leerzeichen → wird akzeptiert, weil `TryParse` Leerzeichen am Rand ignoriert.
+      `bericht.txt` mit den sechs Ausgangsbuchungen:
 
-      **Beobachtung zu Schritt 6:** Der Block „fragen, prüfen, wiederholen" steht **dreimal** fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du drei Stellen ändern. Genau dieses Problem lösen in Kapitel 9 die **Methoden**.
-  - title: Abschluss-Check
-    dauer: 15 min
+      ```text
+      Haushaltsbuch – Auswertung
+      ==========================
+      Buchungen: 6
+
+      Gehalt             2150.00
+      Miete              -780.00
+      Lebensmittel        -69.15
+      Freizeit            -12.50
+      Mobilität           -49.00
+
+      Einnahmen          2150.00
+      Ausgaben           -910.65
+      Saldo              1239.35
+      ```
+
+      **Zu 4:** Nein. Der Modus `"w"` leert die Datei bei jedem Öffnen – der Bericht wird ersetzt, nicht verlängert. Genau das ist hier gewollt.
+  - title: Menü, Protokoll und systematischer Test
+    dauer: 30 min
     question: |
-      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+      Jetzt wird aus den Einzelteilen ein Programm – und es bekommt ein Fahrtenbuch.
 
-      - Ein kompletter Durchlauf klappt: ein Menüpunkt mit gültiger Eingabe, einer mit Fehleingabe, dann beenden mit `0`.
-      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
-      - Zu jeder Schleife kannst du in einem Satz sagen, warum du diese Schleifenart gewählt hast.
-      - Du hast notiert, wie oft der Block „fragen, prüfen, wiederholen" in deinem Programm steht.
+      1. Schreibe `protokolliere(text)`: Die Funktion hängt eine Zeile mit Zeitstempel an `haushalt.log` an.
+      2. Protokolliere: Programmstart und -ende, die **Anzahl** geladener und übersprungener Zeilen, jede gespeicherte Buchung, jeden geschriebenen Bericht und eine **Warnung**, wenn die Datendatei fehlt. Ersetze dafür den `print`-Hinweis in `lade_buchungen`.
+      3. Baue in `main()` ein Menü in einer Schleife: `1` anzeigen (mit Summen) · `2` neue Buchung · `3` Bericht schreiben · `0` Ende. Ungültige Auswahl führt zu einem Hinweis, nicht zum Abbruch.
+      4. Lege eine **Testtabelle** an (Spalten: Nr. · Was wird getestet? · Vorgehen · Erwartet · Tatsächlich · OK?) mit mindestens **acht** Fällen. Pflicht: Normalfall, fehlende Datendatei, Datei nur mit Kopfzeile, Leerzeile am Dateiende, Umlaute, ungültiger Betrag, Semikolon im Text, zweimaliger Bericht.
+      5. Führe alle Tests durch. Sieh nach **jedem** Test auch in `haushalt.log` nach.
 
-      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du als Nächstes verbessern?
-
-      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
-
-      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+      **Fertig, wenn:** alle Testfälle bestanden sind und sich aus `haushalt.log` nachvollziehen lässt, was in jedem Programmlauf passiert ist.
+    tip: |
+      Sichere `buchungen.csv` vor den Tests als Kopie – dann kannst du für jeden Testfall mit einem bekannten Stand beginnen. Zähle die übersprungenen Zeilen in `lade_buchungen` in einer eigenen Variablen mit. Im Protokoll helfen Wörter wie `WARNUNG` am Zeilenanfang, Auffälliges später schnell zu finden.
     solution: |
-      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Wo** würdest du es als Nächstes verbessern?
+      Das vollständige Programm:
 
-      Die Zahl aus dem letzten Punkt brauchst du morgen: Kapitel 9 beginnt genau mit diesem dreifach vorhandenen Block.
-  - title: Menüpunkt 4 – Teiler einer Zahl
+      ```python
+      import os
+      from datetime import datetime
+
+      DATEI = "buchungen.csv"
+      BERICHT = "bericht.txt"
+      PROTOKOLL = "haushalt.log"
+      KOPFZEILE = "datum;kategorie;text;betrag\n"
+
+
+      def protokolliere(text):
+          """Hängt eine Zeile mit Zeitstempel an das Protokoll an."""
+          zeit = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+          with open(PROTOKOLL, "a", encoding="utf-8") as datei:
+              datei.write(f"{zeit} | {text}\n")
+
+
+      def lade_buchungen(dateiname):
+          """Liest die CSV-Datei und gibt eine Liste von Dictionaries zurück."""
+          buchungen = []
+          if not os.path.exists(dateiname):
+              protokolliere(f"WARNUNG: {dateiname} nicht gefunden - starte mit leerer Liste")
+              return buchungen
+
+          uebersprungen = 0
+          with open(dateiname, encoding="utf-8") as datei:
+              datei.readline()                      # Kopfzeile überspringen
+              for zeile in datei:
+                  teile = zeile.strip().split(";")
+                  if len(teile) != 4:
+                      uebersprungen += 1
+                      continue
+                  buchung = {
+                      "datum": teile[0],
+                      "kategorie": teile[1],
+                      "text": teile[2],
+                      "betrag": float(teile[3]),
+                  }
+                  buchungen.append(buchung)
+
+          protokolliere(f"{len(buchungen)} Buchungen geladen, {uebersprungen} Zeilen übersprungen")
+          return buchungen
+
+
+      def berechne_summen(buchungen):
+          """Gibt Einnahmen, Ausgaben und Saldo als Dictionary zurück."""
+          einnahmen = 0.0
+          ausgaben = 0.0
+          for buchung in buchungen:
+              if buchung["betrag"] >= 0:
+                  einnahmen += buchung["betrag"]
+              else:
+                  ausgaben += buchung["betrag"]
+          return {"einnahmen": einnahmen, "ausgaben": ausgaben, "saldo": einnahmen + ausgaben}
+
+
+      def zeige_buchungen(buchungen):
+          if len(buchungen) == 0:
+              print("Noch keine Buchungen vorhanden.")
+              return
+          for buchung in buchungen:
+              print(f"{buchung['datum']}  {buchung['kategorie']:<14}{buchung['text']:<20}{buchung['betrag']:>10.2f}")
+
+
+      def ist_betrag(text):
+          """Prüft, ob der Text eine Zahl wie 12, -12.5 oder 12,50 ist."""
+          text = text.strip().replace(",", ".")
+          if text.startswith("-"):
+              text = text[1:]
+          return text.replace(".", "", 1).isdigit()
+
+
+      def erfasse_buchung():
+          """Fragt eine Buchung ab und gibt sie als Dictionary zurück."""
+          kategorie = input("Kategorie: ").strip()
+          text = input("Text: ").strip()
+          while kategorie == "" or ";" in kategorie or ";" in text:
+              print("Die Kategorie darf nicht leer sein, und Semikolons sind nicht erlaubt.")
+              kategorie = input("Kategorie: ").strip()
+              text = input("Text: ").strip()
+
+          eingabe = input("Betrag (Ausgaben mit Minus): ")
+          while not ist_betrag(eingabe):
+              print("Bitte eine Zahl eingeben, z. B. -12.50")
+              eingabe = input("Betrag (Ausgaben mit Minus): ")
+
+          return {
+              "datum": datetime.now().strftime("%Y-%m-%d"),
+              "kategorie": kategorie,
+              "text": text,
+              "betrag": float(eingabe.strip().replace(",", ".")),
+          }
+
+
+      def speichere_buchung(dateiname, buchung):
+          """Hängt eine Buchung an die CSV-Datei an (legt die Datei bei Bedarf an)."""
+          neu = not os.path.exists(dateiname)
+          with open(dateiname, "a", encoding="utf-8") as datei:
+              if neu:
+                  datei.write(KOPFZEILE)
+              datei.write(f"{buchung['datum']};{buchung['kategorie']};{buchung['text']};{buchung['betrag']:.2f}\n")
+          protokolliere(f"Buchung gespeichert: {buchung['kategorie']} {buchung['betrag']:.2f}")
+
+
+      def summen_je_kategorie(buchungen):
+          """Gibt ein Dictionary Kategorie -> Summe zurück."""
+          summen = {}
+          for buchung in buchungen:
+              kategorie = buchung["kategorie"]
+              if kategorie not in summen:
+                  summen[kategorie] = 0.0
+              summen[kategorie] += buchung["betrag"]
+          return summen
+
+
+      def schreibe_bericht(dateiname, buchungen):
+          """Schreibt die Auswertung als Textdatei (wird jedes Mal neu erzeugt)."""
+          gesamt = berechne_summen(buchungen)
+          with open(dateiname, "w", encoding="utf-8") as datei:
+              datei.write("Haushaltsbuch – Auswertung\n")
+              datei.write("==========================\n")
+              datei.write(f"Buchungen: {len(buchungen)}\n\n")
+              for kategorie, summe in summen_je_kategorie(buchungen).items():
+                  datei.write(f"{kategorie:<16}{summe:>10.2f}\n")
+              datei.write("\n")
+              datei.write(f"{'Einnahmen':<16}{gesamt['einnahmen']:>10.2f}\n")
+              datei.write(f"{'Ausgaben':<16}{gesamt['ausgaben']:>10.2f}\n")
+              datei.write(f"{'Saldo':<16}{gesamt['saldo']:>10.2f}\n")
+          protokolliere(f"Bericht geschrieben: {dateiname}")
+
+
+      def main():
+          protokolliere("Programm gestartet")
+          buchungen = lade_buchungen(DATEI)
+
+          while True:
+              print()
+              print("1 = anzeigen · 2 = neue Buchung · 3 = Bericht schreiben · 0 = Ende")
+              auswahl = input("Auswahl: ").strip()
+
+              if auswahl == "1":
+                  zeige_buchungen(buchungen)
+                  summen = berechne_summen(buchungen)
+                  print(f"Einnahmen {summen['einnahmen']:.2f} · Ausgaben {summen['ausgaben']:.2f} · Saldo {summen['saldo']:.2f}")
+              elif auswahl == "2":
+                  buchung = erfasse_buchung()
+                  buchungen.append(buchung)
+                  speichere_buchung(DATEI, buchung)
+                  print("Gespeichert.")
+              elif auswahl == "3":
+                  schreibe_bericht(BERICHT, buchungen)
+                  print(f"{BERICHT} wurde geschrieben.")
+              elif auswahl == "0":
+                  break
+              else:
+                  print("Bitte 0, 1, 2 oder 3 eingeben.")
+
+          protokolliere("Programm beendet")
+
+
+      main()
+      ```
+
+      So sieht `haushalt.log` nach einem Lauf aus (anzeigen, eine Buchung, Bericht, Ende):
+
+      ```text
+      2026-03-17 10:02:11 | Programm gestartet
+      2026-03-17 10:02:11 | 6 Buchungen geladen, 0 Zeilen übersprungen
+      2026-03-17 10:02:48 | Buchung gespeichert: Freizeit -19.90
+      2026-03-17 10:02:55 | Bericht geschrieben: bericht.txt
+      2026-03-17 10:02:58 | Programm beendet
+      ```
+
+      | Nr. | Was wird getestet? | Vorgehen | Erwartet |
+      |---|---|---|---|
+      | 1 | Normalfall | Start mit sechs Buchungen, `1` | sechs Zeilen, Saldo 1239.35 |
+      | 2 | Datendatei fehlt | `buchungen.csv` umbenennen, Start, `1` | „Noch keine Buchungen vorhanden.", Summen 0.00, `WARNUNG` im Protokoll |
+      | 3 | Neue Datei anlegen | wie Nr. 2, dann `2` | neue Datei mit Kopfzeile **und** Buchung |
+      | 4 | Nur Kopfzeile | Datei auf die erste Zeile kürzen | 0 Buchungen geladen, kein Absturz |
+      | 5 | Leerzeile am Ende | zwei Leerzeilen an die Datei anhängen | sechs Buchungen, „2 Zeilen übersprungen" im Protokoll |
+      | 6 | Umlaute | Buchung mit Text `Bücher für Übung` | korrekt in CSV, Anzeige und Bericht |
+      | 7 | Ungültiger Betrag | `abc`, leer, `1.2.3`, dann `-19,9` | dreimal Nachfrage, gespeichert wird `-19.90` |
+      | 8 | Semikolon im Text | Text `Bücher; Hefte` | Nachfrage, nichts wird gespeichert |
+      | 9 | Bericht zweimal | `3`, `3` | `bericht.txt` enthält den Bericht **einmal** |
+      | 10 | Neustart | nach Nr. 6 beenden und neu starten, `1` | die neue Buchung ist noch da |
+      | 11 | Ungültige Menüauswahl | `9`, leere Eingabe | Hinweis, Menü erscheint erneut |
+
+      Eine Grenze bleibt: Steht in der Datei ein Betrag, der keine Zahl ist (etwa `12,50` mit Komma oder `abc`), bricht `float()` mit einem `ValueError` ab. Solche Fehler fängst du ab Kapitel 9 mit `try` und `except` ab.
+  - title: Umstieg auf das Modul csv
     dauer: 20 min
     bonus: true
     question: |
-      Erweitere den Werkzeugkasten um einen vierten Menüpunkt.
+      Das Semikolon-Verbot aus Etappe 4 ist eine Krücke. Mit dem Modul `csv` fällt es weg.
 
-      1. Ergänze im Menü die Zeile `4 - Teiler einer Zahl anzeigen` und passe den Hinweis im `default`-Zweig an.
-      2. Frage abgesichert nach einer Zahl von 1 bis 100.
-      3. Gib alle Teiler in **einer Zeile** aus und darunter ihre Anzahl. Verwende in der Schleife `continue`, um Nicht-Teiler zu überspringen. Die Zeile mit den Teilern schließt du mit `Console.WriteLine();` ab – ohne Text gibt das nur den Zeilenumbruch aus.
+      1. Stelle `lade_buchungen` auf `csv.reader` um und `speichere_buchung` auf `csv.writer` (jeweils `delimiter=";"` und `newline=""`).
+      2. Entferne die Semikolon-Prüfung aus `erfasse_buchung` – eine leere Kategorie bleibt verboten.
+      3. Erfasse eine Buchung mit dem Text `Bücher; Hefte`. Wie steht sie in der Datei? Übersteht sie einen Neustart?
+      4. Was hat sich an den **anderen** Funktionen geändert – und warum ist das so?
 
-      **Fertig, wenn:** für die Zahl 12 die Zeile `1 2 3 4 6 12` und danach `Anzahl der Teiler: 6` erscheint.
+      **Fertig, wenn:** ein Text mit Semikolon gespeichert, wieder eingelesen und im Bericht berücksichtigt wird.
     tip: |
-      `zahl % i == 0` bedeutet: `i` teilt `zahl` ohne Rest. `Console.Write` bleibt in derselben Zeile.
+      Der `csv.reader` liefert jede Zeile schon als Liste – `strip()` und `split()` entfallen. Die Kopfzeile überspringst du mit `next(leser)`. `writerow` erwartet eine **Liste**; den Betrag formatierst du weiterhin selbst mit `f"{betrag:.2f}"`, damit immer zwei Nachkommastellen in der Datei stehen.
     solution: |
-      ```csharp
-      case 4:
-          int zahl;
-          bool zahlOk;
-          do
-          {
-              Console.Write("Welche Zahl (1-100)? ");
-              zahlOk = int.TryParse(Console.ReadLine(), out zahl) && zahl >= 1 && zahl <= 100;
-              if (!zahlOk)
-              {
-                  Console.WriteLine("Bitte eine ganze Zahl von 1 bis 100 eingeben.");
-              }
-          } while (!zahlOk);
+      ```python
+      import csv
 
-          int anzahlTeiler = 0;
-          for (int i = 1; i <= zahl; i++)
-          {
-              if (zahl % i != 0)
-              {
-                  continue;       // kein Teiler: weiter mit dem nächsten i
-              }
-              Console.Write(i + " ");
-              anzahlTeiler++;
-          }
-          Console.WriteLine();
-          Console.WriteLine("Anzahl der Teiler: " + anzahlTeiler);
-          break;
+
+      def lade_buchungen(dateiname):
+          """Liest die CSV-Datei mit dem Modul csv."""
+          buchungen = []
+          if not os.path.exists(dateiname):
+              protokolliere(f"WARNUNG: {dateiname} nicht gefunden - starte mit leerer Liste")
+              return buchungen
+
+          uebersprungen = 0
+          with open(dateiname, encoding="utf-8", newline="") as datei:
+              leser = csv.reader(datei, delimiter=";")
+              next(leser)                           # Kopfzeile überspringen
+              for teile in leser:
+                  if len(teile) != 4:
+                      uebersprungen += 1
+                      continue
+                  buchungen.append({
+                      "datum": teile[0],
+                      "kategorie": teile[1],
+                      "text": teile[2],
+                      "betrag": float(teile[3]),
+                  })
+
+          protokolliere(f"{len(buchungen)} Buchungen geladen, {uebersprungen} Zeilen übersprungen")
+          return buchungen
+
+
+      def speichere_buchung(dateiname, buchung):
+          """Hängt eine Buchung mit csv.writer an die Datei an."""
+          neu = not os.path.exists(dateiname)
+          with open(dateiname, "a", encoding="utf-8", newline="") as datei:
+              schreiber = csv.writer(datei, delimiter=";")
+              if neu:
+                  schreiber.writerow(["datum", "kategorie", "text", "betrag"])
+              schreiber.writerow([buchung["datum"], buchung["kategorie"], buchung["text"], f"{buchung['betrag']:.2f}"])
+          protokolliere(f"Buchung gespeichert: {buchung['kategorie']} {buchung['betrag']:.2f}")
       ```
 
-      Weitere Proben: 1 → `1`, Anzahl 1 · 7 → `1 7`, Anzahl 2 · 100 → `1 2 4 5 10 20 25 50 100`, Anzahl 9.
-  - title: Menüpunkt 5 – die ganze Einmaleins-Tabelle
+      In `erfasse_buchung` lautet die Bedingung nur noch `while kategorie == "":`.
+
+      **Zu 3:** In der Datei steht `2026-03-17;Freizeit;"Bücher; Hefte";-19.90`. Der `csv.writer` setzt den Wert in Anführungszeichen, der `csv.reader` entfernt sie beim Lesen wieder – im Programm kommt `Bücher; Hefte` an.
+
+      **Zu 4:** Nichts. Alle anderen Funktionen arbeiten mit der Liste von Dictionaries und wissen gar nicht, wie die Daten in der Datei stehen. Genau dafür lohnt es sich, Dateizugriffe in wenigen Funktionen zu bündeln.
+
+      Eine ganz leere Datei (ohne Kopfzeile) bringt `next(leser)` allerdings zum Abbruch (`StopIteration`) – ein weiterer Fall für Kapitel 9.
+  - title: Monatsauswertung als CSV für Excel
     dauer: 20 min
     bonus: true
     question: |
-      Eine Schleife **in** einer Schleife (verschachtelte Schleifen, Abschnitt 8.2): Gib das komplette kleine Einmaleins als Tabelle mit 10 Zeilen und 10 Spalten aus.
+      Die WG möchte die Auswertung in Excel weiterverarbeiten – und nur für einen bestimmten Monat.
 
-      1. Ergänze den Menüpunkt `5 - Einmaleins-Tabelle`.
-      2. Die äußere Schleife läuft über die Zeilen, die innere über die Spalten; in jeder Zelle steht das Produkt aus Zeilen- und Spaltennummer.
-      3. Trenne die Werte mit einem Tabulator: Der Text `"\t"` steht für das Tabulator-Zeichen, das die nächste Ausgabe an die nächste Spaltenposition rückt. Du hängst ihn wie jeden anderen Text an, z. B. `Console.Write(wert + "\t");`.
-      4. Nach jeder Tabellenzeile folgt ein Zeilenumbruch (`Console.WriteLine();`).
+      1. Schreibe `filtere_monat(buchungen, monat)`. `monat` hat die Form `"2026-03"`; zurück kommt eine neue Liste mit allen Buchungen dieses Monats.
+      2. Schreibe `exportiere_kategorien(dateiname, buchungen)`: eine CSV-Datei mit den Spalten `Kategorie;Summe`, eine Zeile je Kategorie.
+      3. Damit ein **deutsches Excel** die Datei richtig öffnet: Kodierung `"utf-8-sig"`, Trennzeichen Semikolon und **Komma** als Dezimalzeichen.
+      4. Ergänze einen Menüpunkt `4`, der den Monat abfragt und `export_2026-03.csv` (bzw. den passenden Namen) schreibt. Protokolliere den Export mit der Anzahl der berücksichtigten Buchungen.
 
-      **Fertig, wenn:** die erste Zeile mit `1` beginnt und mit `10` endet und die letzte Zeile mit `100` endet.
+      **Fertig, wenn:** die Exportdatei in Excel (oder LibreOffice) zwei saubere Spalten zeigt und Umlaute stimmen.
     tip: |
-      Die innere Schleife läuft für **jeden** Durchlauf der äußeren komplett durch: 10 · 10 = 100 Ausgaben. Gib den beiden Zählvariablen sprechende Namen wie `zeile` und `spalte`.
+      Weil das Datum als `JJJJ-MM-TT` gespeichert ist, genügt `buchung["datum"].startswith(monat)`. Das Dezimalkomma erzeugst du auf dem fertigen Text: `f"{summe:.2f}".replace(".", ",")`. Den Dateinamen baust du mit einem f-String aus dem Monat.
     solution: |
-      ```csharp
-      case 5:
-          for (int zeile = 1; zeile <= 10; zeile++)
-          {
-              for (int spalte = 1; spalte <= 10; spalte++)
-              {
-                  Console.Write(zeile * spalte + "\t");
-              }
-              Console.WriteLine();
-          }
-          break;
+      ```python
+      def filtere_monat(buchungen, monat):
+          """Gibt alle Buchungen zurück, deren Datum mit monat (z. B. "2026-03") beginnt."""
+          treffer = []
+          for buchung in buchungen:
+              if buchung["datum"].startswith(monat):
+                  treffer.append(buchung)
+          return treffer
+
+
+      def exportiere_kategorien(dateiname, buchungen):
+          """Schreibt die Kategoriesummen als CSV-Datei für ein deutsches Excel."""
+          with open(dateiname, "w", encoding="utf-8-sig", newline="") as datei:
+              schreiber = csv.writer(datei, delimiter=";")
+              schreiber.writerow(["Kategorie", "Summe"])
+              for kategorie, summe in summen_je_kategorie(buchungen).items():
+                  schreiber.writerow([kategorie, f"{summe:.2f}".replace(".", ",")])
+          protokolliere(f"Export geschrieben: {dateiname} ({len(buchungen)} Buchungen)")
       ```
+
+      Im Menü:
+
+      ```python
+              elif auswahl == "4":
+                  monat = input("Monat (JJJJ-MM): ").strip()
+                  auswahl_monat = filtere_monat(buchungen, monat)
+                  exportiere_kategorien(f"export_{monat}.csv", auswahl_monat)
+                  print(f"{len(auswahl_monat)} Buchungen exportiert.")
+      ```
+
+      Inhalt von `export_2026-03.csv`:
+
+      ```text
+      Kategorie;Summe
+      Gehalt;2150,00
+      Miete;-780,00
+      Lebensmittel;-69,15
+      Freizeit;-12,50
+      Mobilität;-49,00
+      ```
+
+      `"utf-8-sig"` setzt an den Dateianfang eine unsichtbare Markierung, an der Excel UTF-8 erkennt – ohne sie erscheint `MobilitÃ¤t`. Das Dezimalkomma gehört nur in die **Exportdatei** für Menschen und Excel; in `buchungen.csv` bleibt der Punkt, damit `float()` die Werte wieder lesen kann.

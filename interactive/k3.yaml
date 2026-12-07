@@ -1,130 +1,225 @@
-grundgeruest_cloze:
-  type: cloze
-  title: Das Grundgerüst ergänzen
-  prompt: Fülle die Lücken, sodass ein vollständiges C#-Programm entsteht.
+variable_leben:
+  type: trace
+  title: "Tracer: Das Leben einer Variable"
+  intro: "Beobachte, wie `punkte` entsteht, überschrieben wird und wie die rechte Seite einer Zuweisung **zuerst** ausgerechnet wird."
   code: |
-    [[using]] System;
-
-    [[namespace]] MeinProjekt
-    {
-        internal [[class]] Program
-        {
-            [[static]] void [[Main]](string[] args)
-            {
-                Console.WriteLine("Hallo Welt!")[[;]]
-            }
-        }
-    }
-  explain: "`using` bindet den Namensraum ein, `namespace` und `class` bilden die äußeren Hüllen, `static void Main` ist der Einstiegspunkt – mit großem M. Jede Anweisung endet mit einem Semikolon."
-
-syntax_bughunt:
-  type: bughunt
-  title: Fünf Verstöße gegen die Syntaxregeln
-  prompt: In dieser Methode stecken fünf Syntaxfehler. Finde die betroffenen Zeilen.
-  code: |
-    static void Main(string[] args);
-    {
-        string name = "Ada"
-        console.WriteLine("Hallo " + name);
-        Console.Writeline("Wie geht es dir?");
-        Console.WriteLine('Bis bald!');
-    }
-  bugs:
+    punkte = 10
+    bonus = 5
+    punkte = punkte + bonus
+    bonus = 0
+    print(punkte)
+    print(bonus)
+  steps:
     - line: 1
-      explain: "Nach einem Blockkopf steht **kein** Semikolon – hier folgt direkt die `{`."
+      set: { punkte: "10" }
+      note: "**Zuweisung:** Die Variable `punkte` entsteht in diesem Moment und bekommt den Wert 10."
+    - line: 2
+      set: { bonus: "5" }
+      note: "Eine zweite Variable. Beide existieren unabhängig voneinander."
     - line: 3
-      explain: "Das Semikolon am Ende der Anweisung fehlt (CS1002)."
+      set: { punkte: "15" }
+      note: "Erst wird die rechte Seite berechnet: 10 + 5 = 15. Dann wird das Ergebnis unter `punkte` abgelegt. Der alte Wert 10 ist weg."
     - line: 4
-      explain: "`console` muss großgeschrieben werden: `Console`. C# unterscheidet Groß- und Kleinschreibung (CS0103)."
+      set: { bonus: "0" }
+      note: "`bonus` wird überschrieben. `punkte` bleibt 15 – dort steht das **Ergebnis** der Rechnung von eben, keine Verbindung zu `bonus`."
     - line: 5
-      explain: "Die Methode heißt `WriteLine` mit großem L – `Writeline` kennt die Klasse `Console` nicht."
+      out: "15\n"
+      note: "Ausgegeben wird der aktuelle Wert von `punkte`."
     - line: 6
-      explain: "Text steht in **doppelten** Anführungszeichen. Einfache sind nur für genau ein Zeichen erlaubt, z. B. `'A'`."
-  explain: Vier dieser fünf Fehler sind reine Tipp- und Schreibweisenfehler – genau solche findet der Compiler zuverlässig für dich.
+      out: "0\n"
+      note: "Und der aktuelle Wert von `bonus`."
 
-programm_bughunt:
-  type: bughunt
-  title: Ein Programm, das sich nicht erstellen lässt
-  prompt: "Die Fehlerliste zeigt vier Fehler. Finde die Zeilen – und überlege jeweils, welche Meldung der Compiler ausgibt."
-  code: |
-    using System
+typwahl:
+  type: sort
+  title: Welcher Datentyp passt?
+  prompt: "Wähle für jede Information den am besten geeigneten Typ."
+  categories: [int, float, str, bool]
+  items:
+    - text: Alter einer Person in Jahren
+      cat: int
+    - text: Preis eines Artikels in Euro (z. B. 7,50)
+      cat: float
+    - text: Nachname einer Kundin
+      cat: str
+    - text: Postleitzahl (z. B. 01067)
+      cat: str
+      explain: "Mit Postleitzahlen rechnet man nicht, und die führende Null muss erhalten bleiben."
+    - text: Ist der Newsletter abonniert?
+      cat: bool
+    - text: Außentemperatur in Grad Celsius (z. B. −3,5)
+      cat: float
+    - text: Anzahl der Artikel im Warenkorb
+      cat: int
+    - text: Telefonnummer
+      cat: str
+      explain: "Enthält oft `+`, Leerzeichen oder führende Nullen – und gerechnet wird damit nie."
+    - text: Das, was `input()` zurückliefert
+      cat: str
+      explain: "`input` liefert **immer** Text – auch wenn Ziffern eingetippt werden (Abschnitt 3.4)."
 
-    namespace Rechner
-    {
-        internal class Program
-        {
-            static void main(string[] args)
-            {
-                int zahl = "7";
-                int doppelt = Zahl * 2;
-                Console.WriteLine("Das Doppelte: " + doppelt);
-            }
-        }
-    }
-  bugs:
-    - line: 1
-      explain: "CS1002 – `; erwartet`. Auch eine using-Direktive endet mit einem Semikolon."
-    - line: 7
-      explain: "Der Einstiegspunkt heißt `Main` mit großem M. Mit `main` findet der Compiler keinen Einstiegspunkt (CS5001)."
-    - line: 9
-      explain: "CS0029 – `\"7\"` ist ein Text-Literal und passt nicht in eine `int`-Variable. Richtig: `int zahl = 7;`"
-    - line: 10
-      explain: "CS0103 – der Name `Zahl` existiert nicht. Die Variable heißt `zahl` (klein)."
-  explain: "Nach dem Beheben gibt das Programm `Das Doppelte: 14` aus."
-
-kommentar_predict:
+print_ausgabe:
   type: predict
-  title: Was bleibt übrig, wenn der Compiler die Kommentare ignoriert?
+  title: "Was gibt dieses Programm aus?"
   code: |
-    // Console.WriteLine("A");
-    Console.WriteLine("B"); // Console.WriteLine("C");
-    /* Console.WriteLine("D");
-    Console.WriteLine("E"); */
-    Console.WriteLine("// F");
+    stunde = 9
+    minute = 30
+    print(stunde, minute, sep=":")
+    print("Start", end=" -> ")
+    print("Ziel")
+    print(f"{stunde + 1} Uhr")
+    print("{minute} Minuten")
   answer: |
-    B
-    // F
-  hint: Zwei der Zeilen werden wirklich ausgeführt. Innerhalb von Anführungszeichen beginnt kein Kommentar.
-  explain: "Zeile 1 ist vollständig auskommentiert. In Zeile 2 wird nur der Teil vor `//` ausgeführt. Zeilen 3 und 4 liegen im Blockkommentar. In Zeile 5 stehen die Schrägstriche **innerhalb** eines Text-Literals – sie sind ganz normaler Text."
+    9:30
+    Start -> Ziel
+    10 Uhr
+    {minute} Minuten
+  hint: "Achte in den letzten beiden Zeilen genau darauf, was **vor** dem Anführungszeichen steht."
+  explain: "`sep` ersetzt das Leerzeichen zwischen den Werten, `end` den Zeilenumbruch – deshalb landet `Ziel` in derselben Zeile. In der letzten Zeile fehlt das `f`: Ohne f-String bleiben die geschweiften Klammern wörtlich stehen."
+
+eingabe_trace:
+  type: trace
+  title: "Tracer: Von der Tastatur zur Zahl"
+  intro: "Eingetippt werden `Mia` und `34`. Achte auf die **Anführungszeichen** bei den Werten: Sie zeigen, ob es Text oder eine Zahl ist."
+  code: |
+    name = input("Wie heißt du? ")
+    alter_text = input("Wie alt bist du? ")
+    alter = int(alter_text)
+    naechstes_jahr = alter + 1
+    print(f"{name} wird {naechstes_jahr}.")
+  steps:
+    - line: 1
+      set: { name: '"Mia"' }
+      out: "Wie heißt du? Mia\n"
+      note: "`input` zeigt die Frage an, wartet auf die Eingabe und liefert sie als Text zurück."
+    - line: 2
+      set: { alter_text: '"34"' }
+      out: "Wie alt bist du? 34\n"
+      note: "Auch hier kommt **Text** zurück: `\"34\"` mit Anführungszeichen. Rechnen könntest du damit noch nicht."
+    - line: 3
+      set: { alter: "34" }
+      note: "`int()` macht aus dem Text die Zahl 34 – ohne Anführungszeichen. `alter_text` bleibt unverändert Text."
+    - line: 4
+      set: { naechstes_jahr: "35" }
+      note: "Mit der Zahl lässt sich rechnen: 34 + 1 = 35."
+    - line: 5
+      out: "Mia wird 35.\n"
+      note: "Der f-String setzt die Werte in den Text ein. Die Zahl wird dabei automatisch zu Text."
+
+eingabe_fehler:
+  type: bughunt
+  title: "Drei Fehler rund um Eingabe und Ausgabe finden"
+  prompt: "Dieses Programm soll den Gesamtpreis einer Bestellung ausgeben. Drei Zeilen sind fehlerhaft – klicke sie an."
+  code: |
+    artikel = input("Artikel: ")
+    menge = input("Menge: ")
+    preis = int(input("Einzelpreis in Euro, z. B. 2.5: "))
+    gesamt = menge * preis
+    print()
+    print("Summe für {artikel}: {gesamt} Euro")
+  bugs:
+    - line: 2
+      explain: "Die Umwandlung fehlt: `menge` ist Text. `\"3\" * 2` ergibt dann `\"33\"` – der Text wird wiederholt, statt dass gerechnet wird. Richtig: `int(input(\"Menge: \"))`."
+    - line: 3
+      explain: "Die Frage lädt zu Kommazahlen ein, aber `int(\"2.5\")` scheitert mit einem `ValueError`. Für Preise gehört hier `float(...)` hin."
+    - line: 6
+      explain: "Das `f` vor dem Anführungszeichen fehlt. Ausgegeben würde wörtlich `{artikel}` und `{gesamt}`."
+  explain: "Nur der Fehler in Zeile 3 führt zu einer Fehlermeldung. Die beiden anderen lässt Python kommentarlos durchgehen – du findest sie nur, indem du die Ausgabe prüfst."
+
+namen_check:
+  type: sort
+  title: "Bezeichner bewerten: gut, schlecht oder verboten?"
+  prompt: "Ordne jeden Variablennamen ein."
+  categories: ["guter Name", "erlaubt, aber schlecht", "Fehler"]
+  items:
+    - text: "preis_netto"
+      cat: 0
+    - text: "x2"
+      cat: 1
+      explain: "Technisch in Ordnung – aber niemand weiß, was drinsteckt."
+    - text: "2_preis"
+      cat: 2
+      explain: "Ein Name darf nicht mit einer Ziffer beginnen."
+    - text: "preis-netto"
+      cat: 2
+      explain: "Der Bindestrich ist das Minuszeichen: Python liest `preis` minus `netto`."
+    - text: "anzahl_teilnehmer"
+      cat: 0
+    - text: "PreisNetto"
+      cat: 1
+      explain: "Funktioniert, widerspricht aber der Python-Konvention snake_case: `preis_netto`."
+    - text: "class"
+      cat: 2
+      explain: "`class` ist ein Schlüsselwort und als Name gesperrt."
+    - text: "print"
+      cat: 1
+      explain: "Python erlaubt es – danach ist die Funktion `print` in deinem Programm aber überschrieben."
+    - text: "MWST_SATZ"
+      cat: 0
+      explain: "Großbuchstaben signalisieren: ein fester Wert, der sich im Programm nicht ändert."
+    - text: "größe"
+      cat: 1
+      explain: "Python 3 akzeptiert Umlaute. Üblich ist trotzdem `groesse` – das lässt sich auf jeder Tastatur tippen."
 
 abschlussquiz:
   type: quiz
   title: Kapitel 3 im Überblick
   questions:
-    - q: Wo beginnt die Ausführung eines C#-Programms?
+    - q: "Was gibt dieses Programm aus, wenn `3` und `4` eingetippt werden?"
+      code: |
+        a = input("Erste Zahl: ")
+        b = input("Zweite Zahl: ")
+        print(a + b)
       options:
-        - In der ersten Zeile der Datei
-        - In der Methode `Main`
-        - Bei der ersten `using`-Direktive
-        - Im Namensraum
+        - "7"
+        - "34"
+        - "Es erscheint ein TypeError"
+        - "3 4"
       correct: 1
-      explain: "`Main` ist der Einstiegspunkt – egal, wo die Methode in der Datei steht."
-    - q: Was bewirkt `using System;`?
+      explain: "`input` liefert Text. Bei zwei Texten hängt `+` aneinander: aus `\"3\"` und `\"4\"` wird `\"34\"`."
+    - q: "Welchen Typ hat das Ergebnis von `6 / 2`?"
       options:
-        - Es installiert das .NET-Framework
-        - Es kopiert die Klasse `Console` in dein Projekt
-        - Es erlaubt, `Console` statt `System.Console` zu schreiben
-      correct: 2
-      explain: Eine using-Direktive ist eine Abkürzung für Namen aus einem Namensraum – mehr nicht.
-    - q: Die Fehlerliste zeigt 12 Fehler. Wie gehst du vor?
-      options:
-        - Alle zwölf Stellen nacheinander von unten nach oben korrigieren
-        - Den ersten Fehler beheben, neu erstellen und schauen, was übrig bleibt
-        - Das Projekt löschen und neu anfangen
+        - "`int` – die Division geht ja auf"
+        - "`float`"
+        - "`str`"
       correct: 1
-      explain: Ein einziger Fehler – etwa eine fehlende Klammer – zieht oft viele Folgefehler nach sich.
-    - q: Welche Aussagen stimmen? Wähle alle zutreffenden.
+      explain: "Die Division `/` liefert immer einen `float`, hier `3.0`. Eine ganze Zahl liefert `//`."
+    - q: "Was ergibt `17 // 5` und `17 % 5`?"
       options:
-        - "`alter` und `Alter` sind zwei verschiedene Bezeichner"
-        - Die Einrückung entscheidet, welche Anweisungen zu einem Block gehören
-        - "`\"42\"` und `42` sind dasselbe Literal"
-        - Ein Bezeichner darf nicht mit einer Ziffer beginnen
-      correct: [0, 3]
-      explain: "Blöcke werden in C# durch geschweifte Klammern gebildet, nicht durch Einrückung. `\"42\"` ist Text, `42` eine Zahl."
-    - q: Ein Programm lässt sich fehlerfrei erstellen, berechnet aber einen falschen Endpreis. Welche Fehlerart ist das?
+        - "3.4 und 2"
+        - "3 und 2"
+        - "2 und 3"
+        - "3 und 0.4"
+      correct: 1
+      explain: "5 passt dreimal ganz in 17 (das ist 15), es bleibt der Rest 2."
+    - q: "Welche Aufrufe führen zu einem `ValueError`?"
       options:
-        - Compilerfehler
-        - Laufzeitfehler
-        - Logikfehler
+        - "`int(\"12\")`"
+        - "`int(\"12.5\")`"
+        - "`float(\"12,5\")`"
+        - "`float(\"12\")`"
+      correct: [1, 2]
+      explain: "`int()` akzeptiert als Text nur ganze Zahlen, und `float()` versteht nur den Punkt als Dezimaltrennzeichen."
+    - q: "Was gibt `print(2 + 3 * 2 ** 2)` aus?"
+      options:
+        - "100"
+        - "20"
+        - "14"
+        - "38"
       correct: 2
-      explain: Der Compiler prüft nur die Form, nicht den Sinn. Logikfehler findet man durch Testen mit bekannten Ergebnissen.
+      explain: "Erst die Potenz (2 ** 2 = 4), dann Punktrechnung (3 * 4 = 12), dann Strichrechnung (2 + 12 = 14)."
+    - q: "Welche Ausgabe erzeugt `print(f\"{9.5:.2f} Euro\")`?"
+      options:
+        - "9.5 Euro"
+        - "9.50 Euro"
+        - "{9.5:.2f} Euro"
+        - "10 Euro"
+      correct: 1
+      explain: "`:.2f` zeigt die Zahl mit genau zwei Nachkommastellen an."
+    - q: "Welche Aussagen zu lesbarem Code stimmen?"
+      options:
+        - "Variablennamen schreibt man in Python üblicherweise in snake_case"
+        - "Ein guter Kommentar wiederholt in Worten, was die Zeile tut"
+        - "`Summe` und `summe` sind zwei verschiedene Variablen"
+        - "Python ignoriert alles hinter einem `#` bis zum Zeilenende"
+      correct: [0, 2, 3]
+      explain: "Kommentare sollen das **Warum** erklären oder Zusatzinformationen liefern – was die Zeile tut, steht schon im Code."

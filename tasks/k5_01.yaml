@@ -1,30 +1,29 @@
-title: Kompiliert das – und was kommt heraus?
+title: Zählen mit for und range
 difficulty: 1
 question: |
-  Entscheide für jede Zeile **ohne Visual Studio**: Kompiliert sie? Wenn ja – welchen Wert hat die Variable danach?
+  Schreibe ein Programm mit drei `for`-Schleifen:
 
-  ```csharp
-  int a = 7;
-  double b = a;
-  int c = 9.5;
-  int d = (int)9.5;
-  long e = a;
-  int f = (int)-0.9;
-  string g = a;
-  string h = a.ToString();
+  1. Gib die Zahlen von **1 bis 10** aus – jede in einer eigenen Zeile.
+  2. Gib die Zahlen von **10 bis 1** rückwärts in **einer** Zeile aus, getrennt durch Leerzeichen. Schließe die Zeile danach mit `print()` ab – ohne Argumente gibt das nur den Zeilenumbruch aus.
+  3. Gib alle **geraden** Zahlen von 2 bis 20 aus.
+
+  Notiere vor dem Start für jede Schleife: Was ist der erste, was der letzte ausgegebene Wert – und wie viele Durchläufe sind es?
+tip: |
+  Der Stopp-Wert von `range()` gehört nicht mehr dazu: „bis einschließlich 10" heißt `range(1, 11)`. Rückwärts zählst du mit negativer Schrittweite, z. B. `range(10, 0, -1)`. Mit `print(i, end=" ")` bleibt die Ausgabe in derselben Zeile.
+solution: |
+  ```python
+  # 1. Vorwärts
+  for i in range(1, 11):
+      print(i)
+
+  # 2. Rückwärts in einer Zeile
+  for i in range(10, 0, -1):
+      print(i, end=" ")
+  print()
+
+  # 3. Gerade Zahlen
+  for i in range(2, 21, 2):
+      print(i)
   ```
 
-  Prüfe deine Antworten anschließend in Visual Studio.
-tip: |
-  Frage dich bei jeder Zeile: Kann bei dieser Umwandlung etwas verloren gehen? Wenn ja, verlangt der Compiler einen Cast.
-solution: |
-  | Zeile | Kompiliert? | Wert / Grund |
-  |---|---|---|
-  | `int a = 7;` | ja | `7` |
-  | `double b = a;` | ja | `7.0` – implizit, verlustfrei |
-  | `int c = 9.5;` | **nein** | `double` → `int` geht nicht implizit (CS0266) |
-  | `int d = (int)9.5;` | ja | `9` – abgeschnitten, nicht gerundet |
-  | `long e = a;` | ja | `7` – implizit |
-  | `int f = (int)-0.9;` | ja | `0` – abgeschnitten in Richtung 0 |
-  | `string g = a;` | **nein** | `int` → `string` geht nicht implizit (CS0029) |
-  | `string h = a.ToString();` | ja | `"7"` |
+  Alle drei Schleifen laufen genau **10-mal**. Für die geraden Zahlen wäre auch `range(1, 21)` mit der Prüfung `if i % 2 == 0:` möglich – die Schrittweite 2 ist kürzer und spart die Hälfte der Durchläufe.

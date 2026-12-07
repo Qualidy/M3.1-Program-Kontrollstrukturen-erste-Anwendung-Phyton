@@ -1,406 +1,538 @@
-# Kapitel 9 – Methoden
+# Kapitel 9 – Fehler finden und beheben
 
 {{ fortschritt(9) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Programme in überschaubare **Anweisungsfolgen** gliedern und Logik in **Methoden** kapseln
-- Methoden mit **Parametern** und **Rückgabewerten** schreiben und aufrufen
-- Erklären, was bei der **Übergabe** von Werten passiert und wo Variablen einer Methode gültig sind
-- Erklären, was eine **Signatur** ist, und **Überladung** im Überblick einordnen
-- Eine kleine Anwendung nach dem Muster **Eingabe → Verarbeitung → Ausgabe** aufbauen, **dokumentieren** und **testen**
+- **Syntax-, Laufzeit- und Logikfehler** unterscheiden und benennen
+- Einen **Traceback** lesen: Fehlertyp, Meldung, Datei und Zeile
+- Die häufigsten Fehlermeldungen einordnen – von `IndentationError` über `ValueError` bis `FileNotFoundError`
+- Mit **`try`** und **`except`** gezielt auf Fehler reagieren, statt das Programm abstürzen zu lassen
+- Eingaben und Dateizugriffe **robust** machen und **klare Fehlermeldungen** formulieren
+- Fehler **schrittweise** eingrenzen: kleine Schritte, Kontrollausgaben, Debugger, Testprotokoll
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Abschnitte 9.1 bis 9.6 und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen **Exkurs**-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.
-2. Bearbeite die **Kurzübungen**.
-3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe.
-4. Schließe die Woche mit dem **Wochenrückblick-Quiz** ab.
+1. Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen **Exkurs**-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.
+2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
+3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
-    Im Praxis-Teil gestern stand der Block „fragen, prüfen, wiederholen" dreimal fast identisch im Programm.
-    Schreib in den Chat: **Was passiert, wenn darin ein Fehler steckt – oder die Fehlermeldung anders lauten soll?**
+    Du hast diese Woche schon viele rote Fehlermeldungen gesehen. Welche hat dich am längsten aufgehalten – und woran lag es am Ende?
+    Schreibt je **eine Fehlermeldung** (oder was ihr davon noch wisst) und die **Ursache** in den Chat. Wir sortieren sie gleich gemeinsam.
 
 ---
 
-## 9.1 Warum Methoden – und wie sie aufgebaut sind
+## 9.1 Drei Arten von Fehlern
 
-Bisher stand dein gesamter Code in `Main`. Bei zwanzig Zeilen ist das in Ordnung, bei zweihundert findet niemand mehr etwas wieder. Dazu kommt das Problem aus dem Einstieg: Kopierter Code enthält kopierte Fehler – und jede Änderung muss an jeder Kopie einzeln erfolgen.
+Fehler gehören zum Programmieren wie Tippfehler zum Schreiben. Auch Profis machen sie täglich – sie sind nur schneller darin, sie zu **finden**. Der erste Schritt dazu: erkennen, mit welcher Art von Fehler du es zu tun hast. Es gibt drei, und sie zeigen sich zu ganz unterschiedlichen Zeitpunkten.
 
-Eine **Methode** ist ein benannter Block von Anweisungen. Du schreibst ihn **einmal** und rufst ihn über seinen Namen **beliebig oft** auf.
-
-=== "Vorher: alles in Main"
-
-    ```csharp
-    int flaecheBad = 2 * 3;
-    Console.WriteLine("Bad: " + flaecheBad + " m²");
-    int flaecheKueche = 3 * 4;
-    Console.WriteLine("Küche: " + flaecheKueche + " m²");
-    int flaecheFlur = 1 * 5;
-    Console.WriteLine("Flur: " + flaecheFlur + " m²");
-    ```
-
-=== "Nachher: mit Methode"
-
-    ```csharp
-    static void Main(string[] args)
-    {
-        ZeigeFlaeche("Bad", 2, 3);          // Bad: 6 m²
-        ZeigeFlaeche("Küche", 3, 4);        // Küche: 12 m²
-        ZeigeFlaeche("Flur", 1, 5);         // Flur: 5 m²
-    }
-
-    static void ZeigeFlaeche(string raum, int laenge, int breite)
-    {
-        int flaeche = laenge * breite;
-        Console.WriteLine(raum + ": " + flaeche + " m²");
-    }
-    ```
-
-Soll die Ausgabe künftig „qm" statt „m²" lauten, änderst du in der zweiten Fassung **eine** Zeile. Methoden bringen damit drei Vorteile: **keine Wiederholungen**, ein `Main`, das sich liest wie ein **Inhaltsverzeichnis**, und Bausteine, die sich **einzeln testen** lassen.
-
-Du benutzt Methoden schon seit Montag: `Console.WriteLine(...)`, `int.Parse(...)` und `Main` selbst. Neu ist nur, dass du jetzt eigene schreibst.
-
-### Der Aufbau einer Methode
-
-```csharp
-internal class Program
-{
-    static void Main(string[] args)
-    {
-        int ergebnis = Addiere(3, 4);       // Aufruf
-        Console.WriteLine(ergebnis);        // 7
-    }
-
-    // Methodenkopf: Modifizierer, Rückgabetyp, Name, Parameterliste
-    static int Addiere(int a, int b)
-    {
-        int summe = a + b;                  // Rumpf
-        return summe;                       // Ergebnis zurückgeben
-    }
-}
-```
-
-Die erste Zeile einer Methode heißt **Methodenkopf**. Er besteht aus vier Teilen:
-
-| Teil | Im Beispiel | Bedeutung |
-|---|---|---|
-| **Modifizierer** | `static` | Die Methode lässt sich direkt aus `Main` aufrufen. Die Details folgen im OOP-Modul – bis dahin schreiben wir es immer dazu. |
-| **Rückgabetyp** | `int` | Datentyp des Ergebnisses. Liefert die Methode nichts zurück, steht dort `void`. |
-| **Name** | `Addiere` | PascalCase, beginnt mit einem Verb – `BerechneSumme`, `ZeigeMenue`, `IstGueltig`. |
-| **Parameterliste** | `(int a, int b)` | Welche Werte die Methode erwartet. Leere Klammern `()`, wenn sie nichts braucht. |
-
-Methoden stehen **in der Klasse neben `Main`** – nie in `Main` hinein. Ihre Reihenfolge ist egal, und jede Methode darf selbst weitere Methoden aufrufen.
-
-!!! info "DRY – Don't Repeat Yourself"
-    Wenn du Code **kopierst und leicht anpasst**, fehlt fast immer eine Methode. Was sich zwischen den Kopien unterscheidet, wird zum **Parameter**.
-
-{{ widget("k9", "methodenkopf_cloze") }}
-
----
-
-## 9.2 Aufruf, Parameter und Rückgabewert
-
-Eine Methode zu schreiben bewirkt noch nichts – sie läuft erst, wenn sie **aufgerufen** wird. Was passiert bei `int ergebnis = Addiere(3, 4);` genau?
-
-1. Das Programm **springt** aus `Main` in die Methode `Addiere`.
-2. Die Parameter erhalten die übergebenen Werte: `a` wird 3, `b` wird 4.
-3. Der Rumpf läuft von oben nach unten.
-4. `return summe;` beendet die Methode und schickt den Wert 7 **zurück an die Aufrufstelle**.
-5. Dort steht jetzt sinngemäß `int ergebnis = 7;` – `Main` läuft weiter.
-
-### Parameter und Argumente
-
-Die **Parameter** `a` und `b` sind die Platzhalter in der Definition. Die **Argumente** `3` und `4` sind die konkreten Werte beim Aufruf. Anzahl, Reihenfolge und Typen müssen zusammenpassen – sonst meldet der Compiler einen Fehler:
-
-```csharp
-Addiere(3, 4);          // passt: zwei int-Werte
-Addiere(3);             // Fehler: ein Argument fehlt
-Addiere("3", 4);        // Fehler: string passt nicht zum Parameter int
-```
-
-Als Argument darf alles stehen, was den passenden Typ liefert: ein Literal, eine Variable, eine Rechnung oder sogar ein weiterer Methodenaufruf – `Addiere(preis, 2 * menge)`.
-
-### `return` und `void`
-
-=== "Mit Rückgabewert"
-
-    ```csharp
-    static int Verdopple(int zahl)
-    {
-        return zahl * 2;
-    }
-
-    // Aufruf: Das Ergebnis wird weiterverwendet
-    int doppelt = Verdopple(21);            // 42
-    Console.WriteLine(Verdopple(5));        // 10 – direkt ausgeben geht auch
-    ```
-
-=== "Ohne Rückgabewert (void)"
-
-    ```csharp
-    static void ZeigeTrennlinie()
-    {
-        Console.WriteLine("--------------------");
-    }
-
-    // Aufruf: steht als eigene Anweisung
-    ZeigeTrennlinie();
-    ```
-
-- `return` **beendet** die Methode sofort. Eine Methode mit Rückgabetyp muss auf jedem Weg mit `return wert;` enden.
-- Eine Methode mit Rückgabewert **liefert** nur – sie gibt nichts aus. Wer das Ergebnis nicht speichert oder weiterverwendet, verliert es.
-- Eine `void`-Methode **tut** etwas (zum Beispiel ausgeben), liefert aber nichts. `int x = ZeigeTrennlinie();` ist deshalb ein Fehler.
-
-Enthält die Methode eine Verzweigung, braucht **jeder** Weg ein `return`:
-
-```csharp
-static string Bewerte(int punkte)
-{
-    if (punkte >= 50)
-    {
-        return "bestanden";     // Methode endet hier
-    }
-    return "nicht bestanden";   // wird nur erreicht, wenn die Bedingung falsch war
-}
-```
-
-{{ widget("k9", "aufruf_trace") }}
-
----
-
-## 9.3 Wertübergabe und lokale Variablen
-
-Eine Methode soll den Punktestand verdoppeln. Sie rechnet richtig – und trotzdem steht danach der alte Wert da. Dieser Effekt überrascht fast jeden, der mit Methoden anfängt.
-
-### Argumente werden kopiert
-
-```csharp
-static void Main(string[] args)
-{
-    int punkte = 10;
-    VerdoppleFalsch(punkte);
-    Console.WriteLine(punkte);          // 10 – unverändert!
-}
-
-static void VerdoppleFalsch(int zahl)
-{
-    zahl = zahl * 2;                    // ändert nur die Kopie
-}
-```
-
-Argumente werden **kopiert**: Der Parameter `zahl` ist eine eigene Variable, die beim Aufruf den Wert 10 bekommt. Ändert die Methode ihren Parameter, bleibt die Variable des Aufrufers unverändert. Ein Ergebnis kommt nur über `return` zurück – richtig wäre also `punkte = Verdopple(punkte);` mit der Methode aus 9.2.
-
-### Arrays als Parameter
-
-Bei Referenztypen aus Kapitel 4 wird ebenfalls kopiert – aber nur der **Verweis**. Kopie und Original zeigen auf dasselbe Array, und Änderungen an den Elementen sind auch außerhalb sichtbar:
-
-```csharp
-static void Main(string[] args)
-{
-    int[] werte = { 1, 2, 3 };
-    SetzeErstenAufNull(werte);
-    Console.WriteLine(werte[0]);        // 0 – das Array wurde verändert
-}
-
-static void SetzeErstenAufNull(int[] zahlen)
-{
-    zahlen[0] = 0;                      // der kopierte Verweis zeigt auf dasselbe Array
-}
-```
-
-### Lokale Variablen
-
-Parameter und Variablen einer Methode sind **lokal**: Sie existieren nur, solange die Methode läuft, und sind außerhalb unbekannt. Das ist die Block-Regel aus Kapitel 7 – der Rumpf einer Methode ist ein Block.
-
-| Frage | Antwort |
-|---|---|
-| Kennt `Main` die Variable `summe` aus `Addiere`? | Nein – der Compiler meldet, dass der Name nicht vorhanden ist. |
-| Dürfen zwei Methoden je eine Variable `summe` haben? | Ja – es sind zwei völlig verschiedene Variablen. |
-| Wie kommt ein Wert **hinein** in eine Methode? | Als Argument über einen Parameter. |
-| Wie kommt ein Wert **heraus**? | Über `return`. |
-
-Diese Abschottung ist gewollt: Eine Methode kann nicht versehentlich Variablen einer anderen verändern. Du musst beim Schreiben nur die Methode selbst im Kopf haben, nicht das ganze Programm.
-
-??? info "Exkurs: `ref` und `out` – wenn die Methode doch das Original ändern soll"
-    `out` kennst du von `int.TryParse(text, out zahl)`: Die Methode liefert ihr Ergebnis nicht nur per `return`, sondern schreibt zusätzlich in eine Variable des Aufrufers. Mit `ref` übergibst du eine Variable so, dass die Methode sie lesen **und** ändern kann:
-
-    ```csharp
-    static void Verdopple(ref int zahl)
-    {
-        zahl = zahl * 2;
-    }
-
-    // Aufruf: auch hier muss ref stehen
-    int punkte = 10;
-    Verdopple(ref punkte);          // punkte ist jetzt 20
-    ```
-
-    Für eigene Methoden ist `return` fast immer die klarere Lösung. `ref` und `out` begegnen dir vor allem in fertigen Bibliotheksmethoden.
-
----
-
-## 9.4 Signatur und Überladung
-
-Du hast `Addiere` für zwei ganze Zahlen geschrieben. Jetzt brauchst du dasselbe für drei Zahlen und für Kommazahlen. Müssen die Methoden `AddiereDrei` und `AddiereKommazahlen` heißen? Nein – sie dürfen alle `Addiere` heißen.
-
-Die **Signatur** einer Methode besteht aus ihrem **Namen** und den **Typen ihrer Parameter in ihrer Reihenfolge**. Rückgabetyp und Parameternamen gehören **nicht** dazu.
-
-Mehrere Methoden dürfen **denselben Namen** tragen, solange sich ihre Signaturen unterscheiden. Das heißt **Überladung** (*Overloading*); der Compiler wählt anhand der Argumente die passende Variante.
-
-```csharp
-static int Addiere(int a, int b)                { return a + b; }
-static int Addiere(int a, int b, int c)         { return a + b + c; }   // andere Anzahl
-static double Addiere(double a, double b)       { return a + b; }       // andere Typen
-
-// Aufrufe:
-Addiere(1, 2);         // erste Variante
-Addiere(1, 2, 3);      // zweite Variante
-Addiere(1.5, 2.5);     // dritte Variante
-```
-
-Du nutzt Überladung längst: `Console.WriteLine` gibt es für `string`, `int`, `double`, `bool` und viele weitere Typen. Deshalb musstest du nie eine Zahl von Hand in Text umwandeln, bevor du sie ausgegeben hast.
-
-Was neben `static int Addiere(int a, int b)` erlaubt ist:
-
-| Zweite Methode | Erlaubt? | Begründung |
-|---|---|---|
-| `static int Addiere(int a, int b, int c)` | ja | andere **Anzahl** von Parametern |
-| `static double Addiere(double a, double b)` | ja | andere **Typen** |
-| `static double Addiere(int a, int b)` | **nein** | nur der Rückgabetyp unterscheidet sich |
-| `static int Addiere(int x, int y)` | **nein** | nur die Parameternamen unterscheiden sich |
-
-!!! warning "Nur der Rückgabetyp reicht nicht"
-    Zwei Methoden, die sich **nur im Rückgabetyp** oder **nur in den Parameternamen** unterscheiden, haben dieselbe Signatur – der Compiler meldet einen Fehler. Er könnte beim Aufruf `Addiere(1, 2)` nicht entscheiden, welche gemeint ist.
-
-Überlade nur Methoden, die **dasselbe tun** – nur mit anderen Eingaben. Tun zwei Methoden Verschiedenes, verdienen sie verschiedene Namen.
-
-??? info "Exkurs: Optionale Parameter"
-    Manchmal unterscheiden sich zwei Überladungen nur darin, dass eine einen Wert vorgibt. Dafür gibt es eine Abkürzung – ein Parameter mit **Standardwert**:
-
-    ```csharp
-    static void Begruesse(string name, string gruss = "Hallo")
-    {
-        Console.WriteLine(gruss + ", " + name + "!");
-    }
-
-    Begruesse("Mia");                   // Hallo, Mia!
-    Begruesse("Mia", "Guten Morgen");   // Guten Morgen, Mia!
-    ```
-
-    Optionale Parameter stehen immer **am Ende** der Parameterliste.
-
-{{ widget("k9", "ueberladung_sort") }}
-
----
-
-## 9.5 Ein Programm mit Methoden strukturieren
-
-Wie zerlegt man ein Programm sinnvoll in Methoden? Die beste Vorlage kennst du seit Kapitel 2: das **EVA-Prinzip**. Ein gut gegliedertes Programm zeigt es direkt im Code: `Main` enthält nur die Abfolge der Schritte, die Details stecken in **Eingabe-**, **Verarbeitungs-** und **Ausgabe-Methoden**.
-
-| Art | Aufgabe | Typische Namen | Nutzt `Console`? |
+| Fehlerart | Wann fällt er auf? | Woran erkennst du ihn? | Beispiel |
 |---|---|---|---|
-| **Eingabe** | fragt, prüft, liefert einen gültigen Wert | `LiesGanzzahl`, `LiesPreis` | ja |
-| **Verarbeitung** | rechnet oder entscheidet, liefert ein Ergebnis | `BerechneFlaeche`, `IstVolljaehrig` | **nein** |
-| **Ausgabe** | zeigt Ergebnisse an | `ZeigeErgebnis`, `ZeigeMenue` | ja |
+| **Syntaxfehler** | **vor** dem Start – Python versteht den Text nicht | `SyntaxError` oder `IndentationError`, **keine einzige Zeile** läuft | fehlender Doppelpunkt nach `if` |
+| **Laufzeitfehler** | **während** das Programm läuft | Traceback mit einem Fehlertyp wie `ValueError`; alles davor wurde ausgeführt | `int("abc")`, Datei nicht gefunden |
+| **Logikfehler** | oft erst beim **Testen** – oder gar nicht | **keine** Fehlermeldung, aber ein falsches Ergebnis | `+` statt `-`, `>` statt `>=` |
 
-Verarbeitungs-Methoden kommen ohne `Console` aus – so kannst du sie mit festen Werten testen (Abschnitt 9.6) und später in einem Programm mit Fenstern statt Konsole wiederverwenden.
-
-```csharp
-static void Main(string[] args)
-{
-    int laenge = LiesGanzzahl("Länge in m: ");          // Eingabe
-    int breite = LiesGanzzahl("Breite in m: ");
-    int flaeche = BerechneFlaeche(laenge, breite);      // Verarbeitung
-    Console.WriteLine("Fläche: " + flaeche + " m²");    // Ausgabe
-}
-
-static int BerechneFlaeche(int laenge, int breite)
-{
-    return laenge * breite;
-}
-
-// Fragt so lange, bis eine gültige ganze Zahl eingegeben wurde
-static int LiesGanzzahl(string frage)
-{
-    int zahl;
-    bool gueltig;
-    do
-    {
-        Console.Write(frage);
-        gueltig = int.TryParse(Console.ReadLine(), out zahl);
-        if (!gueltig)
-        {
-            Console.WriteLine("Bitte eine ganze Zahl eingeben.");
-        }
-    } while (!gueltig);
-    return zahl;
-}
+```mermaid
+flowchart TD
+    A([Programm starten]) --> B{"Versteht Python<br>den Quelltext?"}
+    B -- nein --> C[Syntaxfehler:<br>nichts wird ausgeführt]
+    B -- ja --> D{"Läuft es ohne<br>Abbruch durch?"}
+    D -- nein --> E[Laufzeitfehler:<br>Abbruch mit Traceback]
+    D -- ja --> F{"Stimmt das<br>Ergebnis?"}
+    F -- nein --> G[Logikfehler:<br>keine Meldung!]
+    F -- ja --> H([Alles gut])
 ```
 
-`LiesGanzzahl` ist das Muster aus Kapitel 8 – ab jetzt schreibst du es **einmal** und verwendest es in jedem Programm. Der Parameter `frage` macht die Methode flexibel: Derselbe Code fragt einmal nach der Länge und einmal nach der Breite.
+Syntaxfehler sind die harmlosesten: Python zeigt dir die Stelle, und solange der Fehler da ist, passiert nichts. Laufzeitfehler hängen oft von den **Daten** ab – das Programm läuft hundertmal durch und stürzt erst ab, wenn jemand `zwölf` statt `12` eintippt. Logikfehler sind die tückischsten: Python ist zufrieden, nur das Ergebnis ist falsch. Sie findest du ausschließlich durch **Testen** mit Werten, deren richtiges Ergebnis du vorher kennst.
 
-Beim Entwickeln gehst du am besten **von oben nach unten** vor: Schreibe zuerst `Main` so, als gäbe es die Methoden schon. Lege dann jede Methode mit einem vorläufigen Rumpf an (zum Beispiel `return 0;`), damit das Programm baut, und fülle die Rümpfe einen nach dem anderen.
+!!! warning "Keine Fehlermeldung heißt nicht: kein Fehler"
+    Ein Programm, das ohne Meldung durchläuft, ist nur **syntaktisch** in Ordnung. Ob es richtig rechnet, zeigt erst der Vergleich mit deiner **erwarteten Ausgabe** – genau dafür führst du seit Kapitel 4 Testtabellen.
+
+{{ widget("k9", "fehlerarten") }}
+
+---
+
+## 9.2 Den Traceback lesen
+
+Bricht ein Programm mit einem Laufzeitfehler ab, druckt Python einen **Traceback** – wörtlich eine „Rückverfolgung". Er sieht auf den ersten Blick einschüchternd aus, beantwortet aber genau drei Fragen: **Was** ist passiert? **Wo** ist es passiert? Und **auf welchem Weg** ist das Programm dorthin gekommen?
+
+Dieses Programm teilt eine Rechnung durch die Anzahl der Personen:
+
+```python
+def berechne_anteil(betrag, personen):
+    return betrag / personen
+
+
+def main():
+    betrag = 90
+    personen = 0
+    anteil = berechne_anteil(betrag, personen)
+    print(f"Jeder zahlt {anteil} Euro.")
+
+
+main()
+```
+
+Beim Start erscheint:
+
+```text
+Traceback (most recent call last):
+  File "rechnung.py", line 12, in <module>
+    main()
+  File "rechnung.py", line 8, in main
+    anteil = berechne_anteil(betrag, personen)
+  File "rechnung.py", line 2, in berechne_anteil
+    return betrag / personen
+           ~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+**Lies von unten nach oben:**
+
+1. **Die letzte Zeile** nennt den **Fehlertyp** (`ZeroDivisionError`) und dahinter die **Meldung** (`division by zero`). Das ist die wichtigste Zeile – oft reicht sie schon.
+2. **Der Block direkt darüber** zeigt, **wo** es geknallt hat: Datei, Zeilennummer, Funktion und die Zeile selbst. Die kleinen Markierungen (`~~~^~~~`) unterstreichen den Teil der Zeile, der das Problem ausgelöst hat.
+3. **Die Blöcke weiter oben** zeigen den **Weg** dorthin: Zeile 12 hat `main()` aufgerufen, `main` hat in Zeile 8 `berechne_anteil` aufgerufen. `<module>` steht für den Code außerhalb aller Funktionen.
+
+Die Zeile, in der es **knallt**, ist nicht immer die Zeile mit der **Ursache**. Hier ist an Zeile 2 nichts falsch – die Division ist korrekt. Der Fehler liegt in Zeile 7: `personen` hätte nie 0 sein dürfen. Der Traceback gibt dir den Weg vor, auf dem du rückwärts suchen kannst.
+
+!!! info "Fehlermeldungen sind auf Englisch"
+    Die Meldungen lassen sich nicht auf Deutsch umstellen. Das hat einen Vorteil: Kopierst du die **letzte Zeile** in eine Suchmaschine, findest du fast immer jemanden, der dasselbe Problem schon gelöst hat. Die Vokabeln wiederholen sich – nach diesem Kapitel kennst du die wichtigsten.
+
+{{ widget("k9", "traceback_lesen") }}
+
+---
+
+## 9.3 Syntax- und Einrückungsfehler
+
+Bevor Python die erste Zeile ausführt, liest es die **ganze Datei** und prüft, ob sie den Regeln der Sprache entspricht. Findet es einen Verstoß, startet das Programm gar nicht – auch nicht die Zeilen, die vor dem Fehler stehen.
+
+```python
+alter = 20
+if alter >= 18
+    print("volljaehrig")
+```
+
+```text
+  File "einlass.py", line 2
+    if alter >= 18
+                  ^
+SyntaxError: expected ':'
+```
+
+Die Meldung ist kürzer als ein Traceback: Datei, Zeile, ein Pfeil (`^`) auf die Stelle und die Erklärung. Die häufigsten Meldungen:
+
+| Meldung | Bedeutung | Typische Ursache |
+|---|---|---|
+| `SyntaxError: expected ':'` | Doppelpunkt erwartet | `:` nach `if`, `elif`, `else`, `while`, `for`, `def` vergessen |
+| `SyntaxError: '(' was never closed` | Klammer nie geschlossen | `print("Hallo"` – schließende Klammer fehlt |
+| `SyntaxError: unterminated string literal` | Text nicht beendet | schließendes Anführungszeichen fehlt |
+| `SyntaxError: invalid syntax` | „Das verstehe ich nicht." | z. B. `if alter = 18:` – `=` statt `==` |
+| `IndentationError: expected an indented block` | eingerückter Block erwartet | Zeile nach dem Doppelpunkt nicht eingerückt |
+| `IndentationError: unexpected indent` | unerwartete Einrückung | Zeile eingerückt, obwohl kein Block beginnt |
+| `IndentationError: unindent does not match any outer indentation level` | Ausrückung passt zu keiner Ebene | Zeile z. B. mit 2 statt 4 oder 0 Leerzeichen eingerückt |
+
+### Der Fehler steckt manchmal eine Zeile weiter oben
+
+Python meldet die Stelle, an der es **nicht mehr weiterweiß** – und das ist nicht immer die Stelle, an der du dich vertippt hast. Vor allem eine vergessene Klammer fällt oft erst in der **nächsten** Zeile auf:
+
+```python
+preis = float(input("Preis: ")
+menge = int(input("Menge: "))
+```
+
+Je nach Python-Version zeigt die Meldung auf Zeile 1 („`'(' was never closed`") oder auf Zeile 2 („`invalid syntax`"). Faustregel: Findest du in der gemeldeten Zeile nichts, **schau eine Zeile höher** – und zähle dort die Klammern.
+
+### Einrückung ist Syntax
+
+In Python legt die Einrückung fest, welche Zeilen zu einem Block gehören. Deshalb ist eine falsche Einrückung kein Schönheitsfehler, sondern ein echter Syntaxfehler mit eigenem Namen: `IndentationError`.
+
+```python
+alter = 20
+if alter >= 18:
+print("volljaehrig")
+```
+
+```text
+  File "einlass.py", line 3
+    print("volljaehrig")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 2
+```
+
+Noch gemeiner ist die Einrückung, die Python **akzeptiert**, obwohl sie nicht das ausdrückt, was du meinst. Rutscht eine Zeile versehentlich aus dem Block heraus, gibt es keine Meldung – aus dem Syntaxfehler wird ein **Logikfehler**:
+
+```python
+if alter < 18:
+    print("Zu jung.")
+print("Bitte geh nach Hause.")      # läuft immer – gehört nicht mehr zum if
+```
+
+!!! warning "Tabs und Leerzeichen nicht mischen"
+    Ein Tabulator und vier Leerzeichen sehen gleich aus, sind für Python aber verschieden – das Ergebnis ist ein `TabError` oder ein rätselhafter `IndentationError`. VS Code wandelt die Tab-Taste standardmäßig in vier Leerzeichen um. Kopierst du Code aus dem Internet, hilft **„Einzug in Leerzeichen konvertieren"** aus der Befehlspalette (++f1++).
+
+??? info "Exkurs: Warum VS Code manche Fehler schon vor dem Start anzeigt"
+    Die Python-Erweiterung liest deinen Code während des Tippens mit. Syntaxfehler unterstreicht sie **rot**, verdächtige Stellen – etwa einen Namen, der nirgends definiert wird – **gelb**. Alle Funde stehen gesammelt im Bereich **Probleme** (++ctrl+shift+m++).
+
+    Das ist kein Ersatz für das Ausführen: Laufzeitfehler, die von einer Eingabe abhängen, und Logikfehler kann der Editor nicht sehen. Aber eine rote Wellenlinie vor dem Start zu beheben, ist die billigste Art der Fehlersuche.
+
+{{ widget("k9", "syntaxfehler") }}
+
+---
+
+## 9.4 Laufzeitfehler: Namen, Typen, Werte
+
+Ist die Syntax in Ordnung, startet das Programm – und kann trotzdem mittendrin abbrechen. Python nennt solche Laufzeitfehler **Ausnahmen** (englisch *exceptions*). Jede Ausnahme hat einen Typ, und der Typ verrät dir die Richtung, in der du suchen musst.
+
+| Fehlertyp | Bedeutung | Beispiel | Typische Ursache |
+|---|---|---|---|
+| `NameError` | Name unbekannt | `print(anzal)` | Tippfehler im Namen, Variable noch nicht angelegt |
+| `TypeError` | Operation passt nicht zum **Datentyp** | `"Alter: " + 18` | Text und Zahl gemischt, `input()` nicht umgewandelt |
+| `ValueError` | Typ stimmt, aber der **Wert** passt nicht | `int("zwölf")` | Eingabe ist keine Zahl, Komma statt Punkt |
+| `ZeroDivisionError` | Division durch 0 | `90 / 0` | Zähler oder leere Liste nicht geprüft |
+| `IndexError` | Position gibt es nicht | `noten[3]` bei drei Elementen | Zählung beginnt bei 0, Liste ist leer |
+| `KeyError` | Schlüssel gibt es nicht | `preise["Birne"]` | Schreibweise, Schlüssel nie angelegt |
+
+### `TypeError` und `ValueError` – die Klassiker der Typumwandlung
+
+Seit Kapitel 3 weißt du: `input()` liefert **immer** einen Text. Daraus entstehen die beiden häufigsten Anfängerfehler. Sie klingen ähnlich, bedeuten aber Verschiedenes.
+
+**`TypeError`: falsche Sorte.** Du hast die Umwandlung vergessen und rechnest mit einem Text:
+
+```python
+alter = input("Alter: ")        # Eingabe: 18  →  alter ist "18"
+print(alter + 1)
+```
+
+```text
+TypeError: can only concatenate str (not "int") to str
+```
+
+Übersetzt: „An einen Text (`str`) kann ich nur Text anhängen, keine ganze Zahl (`int`)." Die Lösung ist `int(input("Alter: "))`.
+
+**`ValueError`: richtige Sorte, unbrauchbarer Inhalt.** Du wandelst um – aber der Text ist keine Zahl:
+
+```python
+alter = int(input("Alter: "))   # Eingabe: zwölf
+```
+
+```text
+ValueError: invalid literal for int() with base 10: 'zwölf'
+```
+
+Übersetzt: „Der Text `'zwölf'` ist keine gültige Schreibweise für eine ganze Zahl." Am Ende der Meldung steht in Anführungszeichen **genau der Wert**, der das Problem verursacht hat. Lies ihn aufmerksam – er verrät oft mehr als der Rest:
+
+| Aufruf | Meldung endet mit | Ursache |
+|---|---|---|
+| `int("zwölf")` | `'zwölf'` | Wort statt Ziffern |
+| `int("")` | `''` | leere Eingabe – nur ++enter++ gedrückt |
+| `int("3.5")` | `'3.5'` | Kommazahl – `int()` wandelt nur ganze Zahlen um |
+| `float("3,5")` | `'3,5'` | deutsches Komma – Python erwartet einen Punkt |
+
+Leerzeichen am Rand sind dagegen kein Problem: `int(" 42 ")` ergibt `42`.
+
+### `NameError` – meist ein Tippfehler
+
+```python
+anzahl = 3
+print(anzal)
+```
+
+```text
+NameError: name 'anzal' is not defined. Did you mean: 'anzahl'?
+```
+
+Neuere Python-Versionen schlagen sogar den Namen vor, den du vermutlich gemeint hast. Ein `NameError` entsteht auch, wenn du eine Variable **benutzt, bevor** sie einen Wert bekommen hat – etwa weil die Zuweisung in einem `if`-Block steht, der nicht durchlaufen wurde.
+
+??? info "Exkurs: `AttributeError` und der Wert `None`"
+    Ein weiterer häufiger Fehler lautet `AttributeError: 'NoneType' object has no attribute …`. Er bedeutet: Du willst mit einem Wert arbeiten, der `None` ist – also „nichts".
+
+    Die Ursache ist fast immer eine Funktion ohne `return` (Kapitel 6) oder eine Methode, die ihr Objekt **verändert**, statt ein neues zurückzugeben: `namen = namen.sort()` sortiert die Liste und speichert dann `None` in `namen`. Richtig ist `namen.sort()` allein – oder `namen = sorted(namen)`.
+
+---
+
+## 9.5 Fehler abfangen mit `try` und `except`
+
+Manche Fehler kannst du nicht verhindern, weil sie nicht in deiner Hand liegen: Du weißt nicht, was jemand eintippt. Bisher hast du Eingaben mit `.isdigit()` **vorab geprüft**. Das stößt schnell an Grenzen – `"-5".isdigit()` und `"3.5".isdigit()` sind beide `False`, obwohl es brauchbare Zahlen sind.
+
+Python bietet deshalb einen zweiten Weg: **Probier es einfach – und reagiere, falls es schiefgeht.**
+
+=== "Pseudocode"
+
+    ```text
+    VERSUCHE
+        zahl ← eingabe als ganze Zahl
+    BEI FEHLER "kein gültiger Wert"
+        AUSGABE "Keine Zahl!"
+        zahl ← 0
+    ENDE VERSUCHE
+    AUSGABE "Weiter mit", zahl
+    ```
+
+=== "Python"
+
+    ```python
+    eingabe = "abc"
+    try:
+        zahl = int(eingabe)
+        print("Umwandlung geklappt")
+    except ValueError:
+        print("Keine Zahl!")
+        zahl = 0
+    print(f"Weiter mit {zahl}")
+    ```
+
+Die Ausgabe lautet `Keine Zahl!` und `Weiter mit 0`. So läuft es ab:
+
+- Python führt den **`try`-Block** Zeile für Zeile aus.
+- Tritt dabei ein `ValueError` auf, wird der **Rest des `try`-Blocks übersprungen** – `Umwandlung geklappt` erscheint nicht – und es geht im **`except`-Block** weiter.
+- Tritt **kein** Fehler auf, wird der `except`-Block übersprungen.
+- In beiden Fällen läuft das Programm danach **normal weiter**. Kein Absturz, kein Traceback.
+
+{{ widget("k9", "try_ablauf") }}
+
+### Robuste Eingabe: so lange fragen, bis es passt
+
+Zusammen mit dem Muster `while True` + `break` aus Kapitel 5 entsteht daraus eine Eingabe, die sich nicht aus dem Tritt bringen lässt. Verpackt in eine Funktion (Kapitel 6) kannst du sie in jedem Programm wiederverwenden:
+
+```python
+def lies_ganzzahl(frage):
+    while True:
+        eingabe = input(frage)
+        try:
+            zahl = int(eingabe)
+        except ValueError:
+            print(f"'{eingabe}' ist keine ganze Zahl. Bitte noch einmal.")
+            continue
+        return zahl
+
+
+alter = lies_ganzzahl("Alter: ")
+print(f"In zehn Jahren bist du {alter + 10}.")
+```
+
+```text
+Alter: zwölf
+'zwölf' ist keine ganze Zahl. Bitte noch einmal.
+Alter: 3.5
+'3.5' ist keine ganze Zahl. Bitte noch einmal.
+Alter: 31
+In zehn Jahren bist du 41.
+```
+
+Scheitert die Umwandlung, springt `continue` zurück zum Schleifenanfang. Klappt sie, beendet `return` die Funktion – und damit auch die Schleife.
+
+{{ widget("k9", "robuste_eingabe") }}
+
+### Gezielt abfangen – nicht pauschal
+
+Hinter `except` nennst du den Fehlertyp, mit dem du **rechnest**. Mehrere `except`-Blöcke nacheinander sind erlaubt – wie bei `elif` gewinnt der erste passende:
+
+```python
+try:
+    anzahl = int(input("Anzahl Personen: "))
+    anteil = 100 / anzahl
+except ValueError:
+    print("Bitte eine ganze Zahl eingeben.")
+except ZeroDivisionError:
+    print("Durch 0 Personen kann man nicht teilen.")
+else:
+    print(f"Jeder zahlt {anteil} Euro.")
+finally:
+    print("Abrechnung beendet.")
+```
+
+Die beiden letzten Blöcke sind freiwillig: **`else`** läuft nur, wenn im `try`-Block **kein** Fehler aufgetreten ist. **`finally`** läuft **immer** – mit oder ohne Fehler – und eignet sich für Aufräumarbeiten und Abschlussmeldungen.
+
+!!! warning "Kein nacktes `except:`"
+    Ein `except:` **ohne Fehlertyp** fängt alles ab – auch den Tippfehler im Variablennamen (`NameError`) und sogar ++ctrl+c++. Dein Programm meldet dann „Bitte eine Zahl eingeben", obwohl in Wahrheit etwas ganz anderes kaputt ist, und du suchst stundenlang an der falschen Stelle.
+
+    Fange nur ab, **was du erwartest und sinnvoll behandeln kannst**. Alles andere soll ruhig mit einem Traceback abstürzen – der zeigt dir wenigstens, wo der Fehler sitzt. Und halte den `try`-Block klein: nur die Zeilen, die wirklich scheitern können.
+
+### Klare Fehlermeldungen schreiben
+
+Ein abgefangener Fehler ist nur dann ein Gewinn, wenn deine Meldung **besser** ist als der Traceback. Eine gute Meldung beantwortet drei Fragen:
+
+| Frage | Schlecht | Gut |
+|---|---|---|
+| **Was** ist passiert? | `Fehler!` | `'zwölf' ist keine ganze Zahl.` |
+| **Womit** – welcher Wert, welche Datei? | `Ungültige Eingabe.` | `Die Datei noten.csv wurde nicht gefunden.` |
+| **Was nun?** | *(nichts)* | `Bitte Ziffern eingeben, zum Beispiel 12.` |
+
+??? info "Exkurs: Die Originalmeldung weiterverwenden mit `as`"
+    Mit `except ValueError as fehler:` bekommst du die Ausnahme als Variable. In einem f-String liefert sie den Text der Originalmeldung:
+
+    ```python
+    try:
+        zahl = int("zwölf")
+    except ValueError as fehler:
+        print(f"Umwandlung fehlgeschlagen: {fehler}")
+    ```
+
+    Für eine Protokolldatei ist das ideal – dort darf ruhig die technische Meldung stehen. Auf dem Bildschirm ist eine eigene, verständliche Formulierung meist besser.
+
+---
+
+## 9.6 Ein-/Ausgabefehler bei Dateien
+
+Bei Dateien liegt besonders viel außerhalb deiner Kontrolle: Die Datei wurde verschoben, ist in einem anderen Programm geöffnet oder wurde mit einer anderen Kodierung gespeichert. In Kapitel 8 hast du mit `os.path.exists` vorab geprüft, ob eine Datei da ist. Das deckt aber nur **einen** der möglichen Fehler ab. Mit `try`/`except` behandelst du alle:
+
+| Fehlertyp | Bedeutung | Typische Ursache |
+|---|---|---|
+| `FileNotFoundError` | Datei oder Ordner nicht gefunden | Tippfehler im Namen, falsches **Arbeitsverzeichnis**, Dateiendung vergessen |
+| `PermissionError` | keine Berechtigung | Datei ist in Excel geöffnet (Windows), schreibgeschützt, oder der Pfad ist ein Ordner |
+| `UnicodeDecodeError` | Bytes passen nicht zur Kodierung | Datei wurde nicht als UTF-8 gespeichert, z. B. von einem älteren Excel-Export |
+
+So sieht der bekannteste von ihnen aus:
+
+```text
+FileNotFoundError: [Errno 2] No such file or directory: 'noten.txt'
+```
+
+Auch hier steht am Ende der **konkrete Wert** – der Dateiname, so wie Python ihn gesucht hat. Fehlt die Datei scheinbar grundlos, prüfe als Erstes das Arbeitsverzeichnis (Kapitel 8): Python sucht dort, wo das Terminal gerade steht, nicht dort, wo die `.py`-Datei liegt.
+
+```python
+dateiname = "noten.txt"
+try:
+    with open(dateiname, encoding="utf-8") as datei:
+        inhalt = datei.read()
+except FileNotFoundError:
+    print(f"Die Datei {dateiname} wurde nicht gefunden.")
+    print("Liegt sie im selben Ordner wie das Programm?")
+except PermissionError:
+    print(f"Keine Berechtigung für {dateiname}. Ist die Datei woanders geöffnet?")
+except UnicodeDecodeError:
+    print(f"{dateiname} ist nicht als UTF-8 gespeichert.")
+else:
+    print(f"{len(inhalt)} Zeichen gelesen.")
+```
+
+Der `with`-Block steht **im** `try`-Block. Um das Schließen der Datei musst du dich weiterhin nicht kümmern: `with` schließt sie auch dann, wenn mittendrin ein Fehler auftritt.
+
+!!! warning "Der tückischste Dateifehler meldet sich gar nicht"
+    Öffnest du eine Datei mit `"w"`, wird sie **sofort geleert** – ohne Rückfrage und ohne Fehlermeldung. Ein Tippfehler im Modus (`"w"` statt `"a"` oder `"r"`) ist deshalb ein Logikfehler mit Datenverlust. Teste Schreibzugriffe immer zuerst mit einer **Kopie** deiner Daten.
+
+### Auch der Inhalt kann kaputt sein
+
+Dass sich eine Datei öffnen lässt, heißt nicht, dass ihr Inhalt stimmt. Beim Einlesen einer CSV-Datei treffen die Fehler aus Abschnitt 9.4 wieder auf: Eine Zeile hat zu wenige Spalten (`IndexError`), in der Zahlenspalte steht Text (`ValueError`). Soll eine einzelne defekte Zeile nicht den ganzen Import abbrechen, gehört das `try` **in** die Schleife:
+
+```python
+for zeile in datei:
+    teile = zeile.strip().split(";")
+    try:
+        name = teile[0]
+        punkte = int(teile[1])
+    except (IndexError, ValueError):
+        print(f"Zeile übersprungen: {zeile.strip()}")
+        continue
+    print(f"{name}: {punkte} Punkte")
+```
+
+Mehrere Fehlertypen in **runden Klammern** teilen sich einen `except`-Block. Gib die übersprungene Zeile aus oder zähle sie mit – stillschweigend Daten zu verlieren, wäre der nächste Logikfehler.
+
+??? info "Exkurs: `OSError` – der Oberbegriff"
+    `FileNotFoundError` und `PermissionError` sind Sonderfälle von **`OSError`** – so heißen alle Fehler, die das Betriebssystem beim Zugriff auf Dateien, Ordner oder Laufwerke meldet (volle Festplatte, abgezogener USB-Stick …). Mit `except OSError as fehler:` fängst du sie alle auf einmal ab:
+
+    ```python
+    try:
+        with open("gibtsnicht.txt", encoding="utf-8") as datei:
+            print(datei.read())
+    except OSError as fehler:
+        print(f"Dateifehler: {fehler}")
+    ```
+
+    Das ist bequem, aber ungenauer: Du kannst keine passende Hilfestellung mehr geben. Bewährt hat sich die Reihenfolge **speziell vor allgemein** – erst `FileNotFoundError` mit eigenem Hinweis, danach `OSError` als Auffangnetz. `UnicodeDecodeError` gehört nicht zu `OSError`, sondern ist ein Sonderfall von `ValueError`.
+
+{{ widget("k9", "dateifehler") }}
+
+---
+
+## 9.7 Schrittweise testen und debuggen
+
+Fehlermeldungen lesen hilft bei Syntax- und Laufzeitfehlern. Für Logikfehler – und für alle Fälle, in denen die Meldung allein nicht reicht – brauchst du eine **Methode**. Planloses Herumprobieren („vielleicht hilft ein `int()` hier …") kostet am meisten Zeit.
+
+### In kleinen Schritten arbeiten
+
+Die wirksamste Fehlersuche ist die, die du gar nicht brauchst. Schreibe **wenige Zeilen**, starte das Programm, prüfe das Ergebnis – und erst dann die nächsten Zeilen. Geht etwas schief, kann der Fehler nur in dem liegen, was seit dem letzten erfolgreichen Lauf dazugekommen ist. Wer dagegen 80 Zeilen am Stück tippt und dann zum ersten Mal startet, sucht in 80 Zeilen.
+
+### Die Fehlersuche als Kreislauf
+
+```mermaid
+flowchart LR
+    A([Fehler<br>reproduzieren]) --> B[Meldung lesen,<br>Stelle eingrenzen]
+    B --> C[Vermutung<br>aufstellen]
+    C --> D[Vermutung<br>überprüfen]
+    D -- widerlegt --> C
+    D -- bestätigt --> E[EINE Sache<br>ändern]
+    E --> F([Alle Testfälle<br>erneut laufen lassen])
+```
+
+1. **Reproduzieren:** Mit welcher Eingabe tritt der Fehler auf? Erst wenn du ihn zuverlässig auslösen kannst, kannst du später auch prüfen, ob er weg ist.
+2. **Eingrenzen:** Bei einem Traceback liefert er die Zeile. Bei einem Logikfehler: Bis wohin stimmen die Werte noch?
+3. **Vermuten und prüfen:** Formuliere eine konkrete Vermutung („`summe` wird überschrieben statt erhöht") und überprüfe sie – mit einer Kontrollausgabe oder dem Debugger.
+4. **Eine Sache ändern:** Nie mehrere Korrekturen gleichzeitig. Sonst weißt du nicht, welche geholfen hat – oder welche den nächsten Fehler eingebaut hat.
+5. **Erneut testen:** Nicht nur den einen Fall, sondern **alle** Testfälle aus deiner Tabelle. Eine Korrektur an der einen Stelle macht gern an anderer Stelle etwas kaputt.
+
+### Kontrollausgaben mit `print`
+
+Das einfachste Werkzeug kennst du längst: Lass dir Zwischenwerte anzeigen. Diese Funktion soll den Durchschnitt berechnen, liefert für `[2, 3, 4]` aber `1.3333333333333333` statt `3.0`:
+
+```python
+def durchschnitt(noten):
+    summe = 0
+    for note in noten:
+        summe = note
+        print(f"DEBUG note={note} summe={summe}")     # Kontrollausgabe
+    return summe / len(noten)
+```
+
+```text
+DEBUG note=2 summe=2
+DEBUG note=3 summe=3
+DEBUG note=4 summe=4
+```
+
+Die Ausgabe zeigt sofort: `summe` wächst nicht, sondern wird jedes Mal ersetzt – es muss `summe += note` heißen. Kennzeichne Kontrollausgaben einheitlich (z. B. mit `DEBUG`), damit du sie nach der Fehlersuche wiederfindest und **entfernst**.
+
+### Der Debugger in VS Code
+
+Für längere Programme ist der **Debugger** bequemer: Er hält das Programm an einer Stelle deiner Wahl an und zeigt dir **alle** Variablen – ohne eine einzige zusätzliche Zeile Code.
+
+| Aktion | Taste | Bedeutung |
+|---|---|---|
+| Haltepunkt setzen | Klick links neben die Zeilennummer oder ++f9++ | roter Punkt: Hier soll das Programm anhalten |
+| Debuggen starten | ++f5++ | läuft bis zum ersten Haltepunkt |
+| Prozedurschritt | ++f10++ | führt die aktuelle Zeile aus, Funktionsaufrufe in einem Rutsch |
+| Einzelschritt | ++f11++ | springt **in** die aufgerufene Funktion hinein |
+| Weiter | ++f5++ | läuft bis zum nächsten Haltepunkt |
+| Beenden | ++shift+f5++ | bricht das Debuggen ab |
+
+Links im Bereich **Variablen** siehst du nach jedem Schritt die aktuellen Werte – genau wie in den Schritt-für-Schritt-Bausteinen dieses Wikis, nur mit deinem eigenen Programm.
 
 !!! live "Live-Coding"
-    1. Ausgangspunkt: Brutto-Berechnung für drei Artikel – dreimal kopierter Code in `Main`.
-    2. Methode `BerechneBrutto(double netto)` herausziehen und dreimal aufrufen.
-    3. Zweiten Parameter `steuersatz` ergänzen – was meldet der Compiler an den Aufrufstellen?
-    4. Mit ++f11++ im Debugger in die Methode hineinspringen und die lokalen Variablen beobachten.
+    Bei geteiltem Bildschirm jagen wir Fehler in einem **Notenrechner**, der eine CSV-Datei einliest:
 
----
+    1. Das Programm startet nicht: Syntax- und Einrückungsfehler anhand der Meldungen beheben.
+    2. Es stürzt beim Einlesen ab: Traceback von unten nach oben lesen, `try`/`except` für die defekte Zeile ergänzen.
+    3. Es läuft – aber der Durchschnitt stimmt nicht: Haltepunkt in die Schleife setzen und mit ++f10++ durchgehen. Eure Vermutungen sammeln wir im Chat, **bevor** wir nachsehen.
 
-## 9.6 Dokumentieren und testen
+### Das Testprotokoll
 
-Ein Programm ist nicht fertig, wenn es läuft – sondern wenn jemand anderes es **verstehen** kann und du **belegen** kannst, dass es richtig rechnet. Genau das wird auch in der Abschlussprüfung von dir erwartet.
+Am Ende steht – wie in jedem Kapitel seit Kapitel 4 – die Tabelle mit erwarteter und tatsächlicher Ausgabe. Neu ist, dass du jetzt gezielt **Fehlerfälle** hineinschreibst, also Eingaben und Situationen, die dein Programm früher zum Absturz gebracht hätten:
 
-### Dokumentieren
+| Nr. | Eingabe / Situation | Erwartet | Tatsächlich | OK? |
+|---|---|---|---|---|
+| 1 | `31` | `In zehn Jahren bist du 41.` | | |
+| 2 | `zwölf` | Hinweis, erneute Frage | | |
+| 3 | leere Eingabe | Hinweis, erneute Frage | | |
+| 4 | `3.5` | Hinweis, erneute Frage | | |
+| 5 | Datei `noten.txt` fehlt | verständliche Meldung, kein Traceback | | |
 
-Gute Namen sind die halbe Dokumentation: `BerechneFlaeche(laenge, breite)` braucht kaum eine Erklärung. Dazu kommen zwei Arten von Kommentaren:
-
-```csharp
-// Programm:  Flächenrechner
-// Zweck:     Berechnet die Fläche eines rechteckigen Raums in m²
-// Autor:     Mia Beispiel, 04.12.2026
-
-// Liefert die Fläche eines Rechtecks. Erwartet Länge und Breite in ganzen Metern.
-static int BerechneFlaeche(int laenge, int breite)
-{
-    return laenge * breite;
-}
-```
-
-- Ein **Kopfkommentar** am Anfang der Datei: Was tut das Programm, von wem und von wann ist es?
-- **Ein Satz über jeder Methode**: Was liefert oder tut sie, was erwartet sie? Nicht *wie* – das steht im Code.
-
-### Testen
-
-Weil Verarbeitungs-Methoden nur Werte entgegennehmen und zurückgeben, kannst du sie ohne Tipparbeit prüfen: Du rufst sie mit **festen Werten** auf, deren Ergebnis du von Hand ausgerechnet hast.
-
-```csharp
-Console.WriteLine(BerechneFlaeche(3, 4));   // erwartet: 12 – Normalfall
-Console.WriteLine(BerechneFlaeche(1, 1));   // erwartet: 1  – kleinster sinnvoller Wert
-Console.WriteLine(BerechneFlaeche(0, 5));   // erwartet: 0  – Grenzfall
-```
-
-Die Testfälle leitest du wie in Kapitel 7 ab: **Normalfall**, **Grenzwerte**, **Fehleingaben**. Eingabe-Methoden wie `LiesGanzzahl` testest du von Hand – mit `abc`, einer leeren Eingabe und einer gültigen Zahl. Alles zusammen trägst du in ein **Testprotokoll** ein: Eingabe, erwartetes Ergebnis, tatsächliches Ergebnis, in Ordnung ja/nein.
-
-Die häufigsten Compilerfehler rund um Methoden sind schnell behoben, wenn man sie einmal gesehen hat: ein fehlendes oder leeres `return` in einer Methode mit Rückgabetyp, ein Ergebnis im falschen Typ gespeichert, zu viele oder zu wenige Argumente.
-
-??? info "Exkurs: Kurzschreibweise mit `=>`"
-    Besteht eine Methode aus einer einzigen Rückgabe, lässt sie sich in einer Zeile schreiben:
-
-    ```csharp
-    static int BerechneFlaeche(int laenge, int breite) => laenge * breite;
-    ```
-
-    Das ist dieselbe Methode wie oben – ohne geschweifte Klammern und ohne `return`. Du wirst diese Form in fremdem Code oft sehen; für den Anfang ist die ausführliche Schreibweise besser lesbar.
-
-{{ widget("k9", "methoden_bughunt") }}
+Ein Programm gilt erst als fertig, wenn es sich in **jedem** dieser Fälle so verhält, wie du es vorher festgelegt hast.
 
 ---
 
@@ -421,7 +553,5 @@ Die häufigsten Compilerfehler rund um Methoden sind schnell behoben, wenn man s
 ---
 
 ## Kapitel-Quiz
-
-Der Wochenrückblick: Fragen aus der ganzen Woche.
 
 {{ widget("k9", "abschlussquiz") }}

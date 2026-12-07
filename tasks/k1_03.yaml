@@ -1,7 +1,7 @@
 title: Statisch oder dynamisch?
 difficulty: 3
 question: |
-  Betrachte diese beiden Programme:
+  Betrachte diese beiden Programme. Das zweite ist C# – die Sprache des nächsten Moduls; du musst sie nur lesen, nicht schreiben können.
 
   ```python
   # Python
@@ -17,15 +17,22 @@ question: |
   Console.WriteLine(alter + 1);
   ```
 
-  Gut zu wissen: Python kann einen Text und eine Zahl **nicht** mit `+` verbinden – das führt dort zu einem Fehler (`TypeError`).
+  Gut zu wissen: Python kann einen Text und eine Zahl **nicht** mit `+` verbinden – das führt zu einem Fehler (`TypeError`).
 
   1. Was passiert jeweils – und **wann** fällt das Problem auf?
-  2. Welchen Vorteil und welchen Nachteil hat das Verhalten von C#?
+  2. Welchen Vorteil und welchen Nachteil hat das Verhalten von Python?
+  3. Angenommen, die fehlerhafte Zeile stünde in einem Programmteil, der nur am Jahresende ausgeführt wird. Was folgt daraus für die Arbeit mit Python?
 tip: |
-  Überlege für jede Zeile: Wird sie überhaupt ausgeführt? In C# entscheidet darüber schon der Build.
+  Überlege für jede Zeile: Wird sie überhaupt ausgeführt? In Python entscheidet das der Programmablauf, in C# prüft der Compiler vorab alle Zeilen. Abschnitt 1.5 zeigt genau diesen Fall.
 solution: |
-  1. **Python:** Zeile 1 und 2 laufen problemlos – die Variable wechselt einfach ihren Typ. Erst in Zeile 3 bricht das Programm **zur Laufzeit** mit einem `TypeError` ab, weil Text und Zahl nicht addiert werden können.
-     **C#:** Das Programm startet gar nicht. Der **Compiler** meldet schon beim Build in Zeile 2 einen Fehler, weil ein `string` nicht in eine `int`-Variable passt.
+  1. **Python:** Zeile 1 und 2 laufen problemlos – die Variable enthält danach einfach einen Text statt einer Zahl. Erst in Zeile 3 bricht das Programm **zur Laufzeit** ab:
 
-  2. **Vorteil:** Der Fehler wird gefunden, bevor irgendjemand das Programm benutzt – auch in Programmteilen, die selten ausgeführt werden.
-     **Nachteil:** Man muss mehr schreiben (Typen angeben) und kann nicht „mal eben" etwas ausprobieren, ohne dass der Compiler zufrieden ist.
+     ```text
+     TypeError: can only concatenate str (not "int") to str
+     ```
+
+     **C#:** Das Programm startet gar nicht. Der **Compiler** meldet schon beim Build in Zeile 2 einen Fehler, weil ein Text nicht in eine `int`-Variable passt.
+
+  2. **Vorteil:** Man schreibt weniger und kann sofort ausprobieren, ohne vorher Typen festzulegen. **Nachteil:** Der Fehler wird erst gefunden, wenn die Zeile läuft – im schlechtesten Fall beim Kunden.
+
+  3. Der Fehler bliebe monatelang unentdeckt. Deshalb muss man Python-Programme **gezielt testen** – mit Testfällen, die jeden Programmteil mindestens einmal durchlaufen –, statt sich darauf zu verlassen, dass das Programm einmal fehlerfrei gestartet ist.

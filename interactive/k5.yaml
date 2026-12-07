@@ -1,116 +1,251 @@
-casts:
-  type: predict
-  title: "Vorhersage: Was macht der Cast?"
-  code: |
-    double preis = 3.99;
-    int euro = (int)preis;
-    int negativ = (int)-2.7;
-    int summe = (int)(2.5 + 2.4);
-    Console.WriteLine(euro);
-    Console.WriteLine(negativ);
-    Console.WriteLine(summe);
-  answer: |
-    3
-    -2
-    4
-  hint: "Ein Cast rundet nicht – er schneidet die Nachkommastellen ab."
-  explain: "`(int)3.99` → 3 und `(int)-2.7` → −2: Abgeschnitten wird immer **in Richtung 0**. In Zeile 4 wird zuerst die Klammer berechnet (`2.5 + 2.4` = 4.9), dann abgeschnitten: 4."
-
-tryparse_ablauf:
+while_trace:
   type: trace
-  title: "Tracer: TryParse mit gültiger und ungültiger Eingabe"
-  intro: "Zwei Eingaben, zwei Versuche. Beobachte die `bool`-Variablen und was in `zahl1` und `zahl2` landet."
+  title: Countdown mit while
+  intro: Achte darauf, wie oft Zeile 2 ausgeführt wird – die Bedingung wird vor **jedem** Durchlauf geprüft.
   code: |
-    string eingabe1 = "42";
-    string eingabe2 = "zwölf";
-    bool ok1 = int.TryParse(eingabe1, out int zahl1);
-    bool ok2 = int.TryParse(eingabe2, out int zahl2);
-    Console.WriteLine(ok1 + ": " + zahl1);
-    Console.WriteLine(ok2 + ": " + zahl2);
+    zahl = 3
+    while zahl > 0:
+        print(zahl)
+        zahl -= 1
+    print("Start!")
   steps:
     - line: 1
-      set: { eingabe1: '"42"' }
-      note: Ein Text, der wie eine Zahl aussieht.
+      set: { zahl: "3" }
+      note: Der Startwert wird einmal vor der Schleife festgelegt.
     - line: 2
-      set: { eingabe2: '"zwölf"' }
-      note: Ein Text, der keine Zahl in Ziffern ist.
+      note: "Bedingung prüfen: `3 > 0` ist **True** – der Rumpf wird ausgeführt."
     - line: 3
-      set: { zahl1: "42", ok1: "true" }
-      note: "Die Umwandlung gelingt: `TryParse` schreibt 42 in `zahl1` und gibt `true` zurück."
+      out: "3\n"
     - line: 4
-      set: { zahl2: "0", ok2: "false" }
-      note: "Die Umwandlung scheitert – aber **ohne Absturz**. `TryParse` gibt `false` zurück und setzt `zahl2` auf 0."
+      set: { zahl: "2" }
+      note: "`zahl -= 1` verringert den Wert um 1. Danach geht es zurück zum Schleifenkopf."
+    - line: 2
+      note: "`2 > 0` ist **True** – nächster Durchlauf."
+    - line: 3
+      out: "2\n"
+    - line: 4
+      set: { zahl: "1" }
+    - line: 2
+      note: "`1 > 0` ist **True** – nächster Durchlauf."
+    - line: 3
+      out: "1\n"
+    - line: 4
+      set: { zahl: "0" }
+    - line: 2
+      note: "`0 > 0` ist **False** – die Schleife endet. Die Bedingung wurde viermal geprüft, der Rumpf dreimal ausgeführt."
     - line: 5
-      out: "True: 42\n"
-      note: "`bool`-Werte erscheinen in der Ausgabe als `True` bzw. `False`."
-    - line: 6
-      out: "False: 0\n"
-      note: "Achtung: Die 0 ist kein echtes Ergebnis. Ob `zahl2` brauchbar ist, verrät nur `ok2`."
+      out: "Start!\n"
+      note: Das Programm läuft mit der ersten nicht eingerückten Zeile hinter der Schleife weiter.
 
-nullable_predict:
-  type: predict
-  title: "Vorhersage: null, ?? und ?."
+eingabe_parsons:
+  type: parsons
+  title: "Eingabeschleife zusammensetzen"
+  prompt: "Das Programm soll so lange nach einer Stückzahl fragen, bis eine ganze Zahl ab 1 eingegeben wird. Bringe die Zeilen in die richtige Reihenfolge – die Einrückung ist schon vorgegeben."
+  lines:
+    - "while True:"
+    - "    eingabe = input(\"Stückzahl: \")"
+    - "    if eingabe.isdigit() and int(eingabe) >= 1:"
+    - "        break"
+    - "    print(\"Bitte eine ganze Zahl ab 1 eingeben.\")"
+    - "anzahl = int(eingabe)"
+    - "print(f\"{anzahl} Stück notiert.\")"
+  explain: "Erst fragen, dann prüfen: Bei gültiger Eingabe verlässt `break` die Schleife, sonst folgt der Hinweis und der nächste Durchlauf. Die Umwandlung mit `int()` steht **hinter** der Schleife – dort ist sicher, dass `eingabe` nur aus Ziffern besteht."
+
+range_quiz:
+  type: quiz
+  title: "Welche Werte liefert range()?"
+  questions:
+    - q: "Welche Werte durchläuft `i` bei `for i in range(4):`?"
+      options:
+        - "1, 2, 3, 4"
+        - "0, 1, 2, 3"
+        - "0, 1, 2, 3, 4"
+      correct: 1
+      explain: "`range(4)` beginnt bei 0 und endet **vor** der 4. Das sind genau vier Durchläufe."
+    - q: "Die Zahlen von 1 bis **einschließlich** 10 sollen ausgegeben werden. Welcher Schleifenkopf passt?"
+      options:
+        - "`for i in range(10):`"
+        - "`for i in range(1, 10):`"
+        - "`for i in range(1, 11):`"
+      correct: 2
+      explain: "Der Stopp-Wert gehört nicht mehr dazu – für „bis einschließlich 10“ muss dort 11 stehen."
+    - q: "Wie oft läuft der Rumpf bei `for i in range(10, 0, -2):`?"
+      options:
+        - "5-mal (10, 8, 6, 4, 2)"
+        - "6-mal (10, 8, 6, 4, 2, 0)"
+        - "gar nicht"
+      correct: 0
+      explain: "Rückwärts in Zweierschritten bis **vor** die 0: 10, 8, 6, 4, 2."
+    - q: "Was passiert bei `for i in range(5, 1):`?"
+      options:
+        - "Python meldet einen Fehler"
+        - "Die Schleife zählt automatisch rückwärts: 5, 4, 3, 2"
+        - "Der Rumpf wird kein einziges Mal ausgeführt"
+      correct: 2
+      explain: "Ohne negative Schrittweite zählt `range` aufwärts. Von 5 aus ist die 1 nicht erreichbar – die Folge ist leer, ganz ohne Fehlermeldung."
+
+break_continue_trace:
+  type: trace
+  title: break und continue im Zusammenspiel
+  intro: Welche Zahlen werden ausgegeben? Überlege erst selbst und prüfe dann Schritt für Schritt.
   code: |
-    int? punkte = null;
-    Console.WriteLine(punkte.HasValue);
-    Console.WriteLine(punkte ?? 0);
-    punkte = 7;
-    Console.WriteLine(punkte.HasValue);
-    Console.WriteLine(punkte.Value + 1);
-    string? name = null;
-    Console.WriteLine(name?.Length ?? -1);
+    for i in range(1, 7):
+        if i == 2:
+            continue
+        if i == 5:
+            break
+        print(i)
+    print("Fertig")
+  steps:
+    - line: 1
+      set: { i: "1" }
+      note: "`range(1, 7)` liefert die Werte 1 bis 6. `i` bekommt den ersten Wert."
+    - line: 2
+      note: "`1 == 2` ist False – der Block wird übersprungen."
+    - line: 4
+      note: "`1 == 5` ist False."
+    - line: 6
+      out: "1\n"
+    - line: 1
+      set: { i: "2" }
+      note: "Zurück zum Schleifenkopf: `i` bekommt den nächsten Wert."
+    - line: 2
+      note: "`2 == 2` ist **True**."
+    - line: 3
+      note: "`continue`: Der Rest dieses Durchlaufs wird übersprungen – es geht direkt mit dem nächsten Wert weiter."
+    - line: 1
+      set: { i: "3" }
+      note: "Die 2 wurde nicht ausgegeben."
+    - line: 2
+      note: "`3 == 2` ist False."
+    - line: 4
+      note: "`3 == 5` ist False."
+    - line: 6
+      out: "3\n"
+    - line: 1
+      set: { i: "4" }
+    - line: 2
+      note: "`4 == 2` ist False."
+    - line: 4
+      note: "`4 == 5` ist False."
+    - line: 6
+      out: "4\n"
+    - line: 1
+      set: { i: "5" }
+    - line: 2
+      note: "`5 == 2` ist False."
+    - line: 4
+      note: "`5 == 5` ist **True**."
+    - line: 5
+      note: "`break`: Die Schleife wird sofort komplett verlassen – obwohl `range(1, 7)` noch die 6 liefern würde."
+    - line: 7
+      out: "Fertig\n"
+      note: "Die 5 und die 6 wurden nie ausgegeben. `i` behält nach der Schleife seinen letzten Wert 5."
+
+sterne_predict:
+  type: predict
+  title: "Was geben die verschachtelten Schleifen aus?"
+  code: |
+    for zeile in range(1, 4):
+        for spalte in range(zeile):
+            print("*", end="")
+        print()
   answer: |
-    False
-    0
-    True
-    8
-    -1
-  hint: "`bool`-Werte werden mit großem Anfangsbuchstaben ausgegeben. Was liefert `?.`, wenn links `null` steht?"
-  explain: "Solange `punkte` `null` ist, liefert `HasValue` `False` und `??` den Ersatzwert 0. In der letzten Zeile ist `name` `null` – `name?.Length` ergibt deshalb `null` (statt abzustürzen), und `??` ersetzt das durch −1."
+    *
+    **
+    ***
+  hint: "Die innere Schleife läuft `zeile`-mal: in der ersten Zeile einmal, in der zweiten zweimal …"
+  explain: "Die äußere Schleife liefert 1, 2 und 3. Die innere gibt jeweils so viele Sterne aus, wie `zeile` angibt – ohne Zeilenumbruch. Das `print()` dahinter gehört zur äußeren Schleife und schließt jede Zeile ab."
+
+schleifen_bughunt:
+  type: bughunt
+  title: Vier Schleifen, vier Fehler
+  prompt: Jede der vier Schleifen enthält genau einen Fehler – die Kommentare sagen, was gemeint war. Python meldet bei keinem davon einen Fehler. Klicke die fehlerhaften Zeilen an.
+  code: |
+    # 1: die Zahlen 0 bis 4 ausgeben
+    i = 0
+    while i < 5:
+        print(i)
+    i += 1
+
+    # 2: die Zahlen 1 bis 10 ausgeben
+    for k in range(1, 10):
+        print(k)
+
+    # 3: Countdown von 10 bis 1
+    n = 10
+    while n > 0:
+        print(n)
+        n += 1
+
+    # 4: Summe von 1 bis 3 berechnen
+    for zahl in range(1, 4):
+        summe = 0
+        summe += zahl
+    print(summe)
+  bugs:
+    - line: 5
+      explain: "Die Zeile ist nicht eingerückt und gehört deshalb nicht zum Rumpf. `i` bleibt 0 – eine Endlosschleife, die pausenlos 0 ausgibt."
+    - line: 8
+      explain: "Off-by-one: `range(1, 10)` endet bei 9, weil der Stopp-Wert nicht dazugehört. Richtig ist `range(1, 11)`."
+    - line: 15
+      explain: "`n` wird größer statt kleiner – die Bedingung `n > 0` bleibt wahr. Für einen Countdown muss es `n -= 1` heißen."
+    - line: 19
+      explain: "Der Startwert steht **im** Rumpf: `summe` wird in jedem Durchlauf wieder auf 0 gesetzt. Am Ende steht dort 3 statt 6. Die Zeile gehört vor die Schleife."
+  explain: Keiner dieser Fehler erzeugt eine Fehlermeldung. Deshalb lohnt es sich, bei jeder Schleife Start, Ende, Veränderung und Einrückung bewusst zu prüfen – und mit null, einem und vielen Durchläufen zu testen.
 
 abschlussquiz:
   type: quiz
-  title: "Abschlussquiz: Konvertierungen und Null-Werte"
+  title: Kapitel 5 im Überblick
   questions:
-    - q: Welche Konvertierung führt der Compiler automatisch durch?
-      options:
-        - "`double` → `int`"
-        - "`int` → `double`"
-        - "`string` → `int`"
-        - "`long` → `int`"
-      correct: 1
-      explain: "Implizit geht es nur, wenn garantiert nichts verloren geht – jeder `int` lässt sich als `double` darstellen."
-    - q: "Auf einem deutschen Windows: Was ergibt `double.Parse(\"2.5\")`?"
-      options:
-        - "2,5"
-        - "25"
-        - "Eine FormatException"
-      correct: 1
-      explain: "In der Kultur de-DE ist der Punkt das Tausendertrennzeichen und wird überlesen. Die Kommazahl müsste als \"2,5\" eingegeben werden."
-    - q: Was passiert bei diesem Code, wenn der Benutzer `abc` eingibt?
+    - q: Wie oft wird „Hallo“ ausgegeben?
       code: |
-        string? eingabe = Console.ReadLine();
-        bool ok = int.TryParse(eingabe, out int wert);
-        Console.WriteLine(ok + " " + wert);
+        for i in range(4):
+            print("Hallo")
       options:
-        - "Das Programm stürzt mit einer FormatException ab"
-        - "Ausgabe: False 0"
-        - "Ausgabe: True abc"
-        - "Das Programm lässt sich nicht kompilieren"
+        - 3-mal
+        - 4-mal
+        - 5-mal
       correct: 1
-      explain: "`TryParse` wirft keine Ausnahme. Es gibt `false` zurück und setzt die `out`-Variable auf 0."
-    - q: Worin unterscheiden sich `""` und `null`?
+      explain: "`i` nimmt die Werte 0, 1, 2 und 3 an – das sind vier Durchläufe. Die Zahl in `range(4)` ist die Anzahl der Durchläufe."
+    - q: Wann wird bei `while` die Bedingung geprüft?
       options:
-        - "Gar nicht – beides bedeutet leerer Text"
-        - "`\"\"` ist ein vorhandener Text ohne Zeichen, `null` bedeutet, dass es gar keinen Text gibt"
-        - "`null` ist die Zahl 0"
+        - "Vor jedem Durchlauf – ist sie gleich zu Beginn falsch, läuft der Rumpf gar nicht"
+        - "Nach jedem Durchlauf – der Rumpf läuft deshalb mindestens einmal"
+        - "Nur ein einziges Mal, ganz am Anfang"
+      correct: 0
+      explain: "`while` prüft am Schleifenkopf. Soll der Rumpf mindestens einmal laufen, nimmt man `while True:` mit `break`."
+    - q: Was bewirkt `continue` in einer Schleife?
+      options:
+        - Die Schleife wird sofort komplett beendet
+        - Das Programm wird beendet
+        - Der Rest des aktuellen Durchlaufs wird übersprungen, die Schleife läuft mit dem nächsten Durchlauf weiter
+      correct: 2
+      explain: "`continue` überspringt nur den aktuellen Durchlauf. Komplett verlassen wird die Schleife mit `break`."
+    - q: Was gibt dieses Programm aus?
+      code: |
+        x = 1
+        while x < 20:
+            x = x * 2
+        print(x)
+      options:
+        - "16"
+        - "20"
+        - "32"
+      correct: 2
+      explain: "`x` wird 2, 4, 8, 16 – und weil `16 < 20` noch wahr ist, ein weiteres Mal verdoppelt: 32. Erst dann ist die Bedingung falsch."
+    - q: "Welche Aussagen stimmen?"
+      options:
+        - "Der Startwert eines Zählers oder einer Summe gehört **vor** die Schleife"
+        - "`range(1, 5)` liefert die Werte 1, 2, 3, 4 und 5"
+        - "Eine `for`-Schleife kann auch die Zeichen eines Textes durchlaufen"
+        - "In verschachtelten Schleifen beendet `break` alle Schleifen auf einmal"
+      correct: [0, 2]
+      explain: "Der Stopp-Wert von `range` gehört nicht dazu (1 bis 4), und `break` verlässt nur die innerste Schleife, in der es steht."
+    - q: "Du testest eine Schleife, die die Summe von 1 bis n berechnet. Welche Werte für n sind als Testfälle am wertvollsten?"
+      options:
+        - "50, 60 und 70"
+        - "0, 1 und ein größerer Wert wie 100"
+        - "Nur 100 – wenn das stimmt, stimmt alles"
       correct: 1
-      explain: "Bei `\"\"` liefert `.Length` den Wert 0. Bei `null` führt derselbe Zugriff zu einer `NullReferenceException`."
-    - q: Welche Aussagen über `int?` stimmen?
-      options:
-        - "Eine `int?`-Variable kann `null` enthalten"
-        - "`.HasValue` verrät, ob ein Wert vorhanden ist"
-        - "`int?` ist dasselbe wie `string`"
-        - "`.Value` ist immer gefahrlos möglich"
-      correct: [0, 1]
-      explain: "`int?` ist ein `int` mit der zusätzlichen Möglichkeit „kein Wert“. `.Value` wirft eine Ausnahme, wenn `null` drinsteht – sicherer ist `??`."
+      explain: "Null, ein und viele Durchläufe: Die Randfälle 0 und 1 decken falsche Startwerte und Off-by-one-Fehler auf, die bei großen Werten leicht untergehen."

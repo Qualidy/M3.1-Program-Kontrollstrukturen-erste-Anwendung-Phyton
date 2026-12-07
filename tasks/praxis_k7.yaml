@@ -1,354 +1,590 @@
-titel: Versandkostenrechner für einen Online-Shop
+titel: Lagerverwaltung für einen Schreibwarenladen
 dauer: ca. 3 Stunden
 intro: |
-  Ein Online-Shop für Fahrradteile möchte die Versandkosten automatisch berechnen. Du baust den Rechner Schritt für Schritt: erst planen, dann Testfälle festlegen, dann programmieren und am Ende systematisch testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+  Der Schreibwarenladen „Papierkram" führt seinen Lagerbestand bisher auf einem Zettel neben der Kasse. Du baust dafür ein kleines Programm – Schritt für Schritt: erst planen, dann den Bestand als Dictionary abbilden, Buchungen und Auswertungen ergänzen, die Daten zu echten Datensätzen ausbauen und am Ende systematisch testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **lauffähiges Programm aus Funktionen** und **Tests mit Beispielwerten** vor.
 
-  Die Fachabteilung liefert diese Regeln (Gewicht und Warenwert sind **ganze Zahlen** in kg bzw. Euro):
+  Der Zettel von heute Morgen:
+
+  | Artikel | Bestand | Verkaufspreis |
+  |---|---|---|
+  | Bleistift | 40 | 0,80 Euro |
+  | Heft | 25 | 1,50 Euro |
+  | Radiergummi | 8 | 0,60 Euro |
+  | Ordner | 12 | 2,90 Euro |
+  | Textmarker | 5 | 1,20 Euro |
+
+  Die Inhaberin nennt diese Regeln:
 
   | Regel | Inhalt |
   |---|---|
-  | Gewicht | bis 2 kg: 4 Euro · über 2 bis 10 kg: 7 Euro · über 10 bis 30 kg: 15 Euro · über 30 kg: kein Versand möglich |
-  | Zielland | `DE`: kein Aufschlag · `AT` oder `CH`: 5 Euro Aufschlag · alle anderen Länder: 12 Euro Aufschlag |
-  | Express | auf Wunsch (`j`/`n`): 8 Euro Aufschlag |
-  | Gratisversand | Ab 100 Euro Warenwert entfällt der **Gewichtspreis** – aber nur bei Versand nach `DE`. Aufschläge bleiben. |
+  | Wareneingang | Die Menge ist eine **positive ganze Zahl**. Ein unbekannter Artikel wird **neu angelegt**. |
+  | Entnahme | Nur für **vorhandene** Artikel und höchstens so viel, wie im Lager liegt. Sonst wird nichts gebucht. |
+  | Nachbestellen | Alle Artikel mit **weniger als 10** Stück gehören auf die Nachbestellliste. |
 etappen:
-  - title: Regeln verstehen und Ablauf planen
+  - title: Daten modellieren und Ablauf planen
     dauer: 30 min
     question: |
-      Noch kein Visual Studio – erst denken, dann tippen.
+      Noch kein Editor – erst denken, dann tippen.
 
-      1. Rechne **von Hand** drei Beispiele aus: (a) 5 kg, 20 Euro, `DE`, kein Express · (b) 5 kg, 20 Euro, `FR`, Express · (c) 5 kg, 150 Euro, `CH`, Express.
-      2. Erstelle eine **EVA-Übersicht**: Welche vier Eingaben gibt es? Welche Teilbeträge werden berechnet? Was wird ausgegeben?
-      3. Schreibe den Ablauf als **Pseudocode**. Markiere am Rand, wo du in C# `if`/`else if` und wo du `switch` einsetzen willst – und warum.
-      4. Notiere **zwei Fragen an die Fachabteilung**, die die Regeln offenlassen.
+      1. Spiele diese vier Vorgänge **von Hand** auf dem Zettel durch und notiere den Bestand danach: (a) Eingang 20 Radiergummi · (b) Entnahme 30 Bleistift · (c) Entnahme 15 Ordner · (d) Eingang 15 Locher.
+      2. Bestimme für den **Start-** und den **Endbestand** jeweils: Stück insgesamt, Nachbestellliste, Artikel mit dem größten Bestand.
+      3. Entscheide: Passt für „Artikel → Stückzahl" eine **Liste** oder ein **Dictionary** besser? Begründe in zwei Sätzen.
+      4. Schreibe den Ablauf einer **Entnahme** als Pseudocode – mit allen Fällen aus der Regeltabelle.
+      5. Notiere **zwei Fragen an die Inhaberin**, die die Regeln offenlassen.
 
-      **Fertig, wenn:** die drei Beispielergebnisse feststehen und dein Pseudocode alle vier Regeln enthält.
+      **Fertig, wenn:** Start- und Endwerte feststehen, deine Wahl der Datenstruktur begründet ist und der Pseudocode drei Fälle unterscheidet.
     tip: |
-      Zerlege das Ergebnis in drei Teilbeträge: `gewichtspreis`, `laenderaufschlag`, `expressaufschlag`. Jeder Teilbetrag bekommt seine eigene Verzweigung, am Ende wird addiert.
+      Vorgang (c) ist eine Falle: Prüfe ihn gegen die Regel „höchstens so viel, wie im Lager liegt". Bei der Datenstruktur hilft die Frage aus Abschnitt 7.5: Greifst du über eine **Position** oder über einen **Namen** zu?
     solution: |
-      **Beispiele:** (a) 7 + 0 + 0 = **7 Euro** · (b) 7 + 12 + 8 = **27 Euro** · (c) 7 + 5 + 8 = **20 Euro** (Gratisversand gilt nur für `DE`).
+      **Bestand danach:** Bleistift 10 · Heft 25 · Radiergummi 28 · Ordner 12 (Vorgang c wird abgelehnt – es liegen nur 12 im Lager) · Textmarker 5 · Locher 15 (neu).
 
-      **EVA:** Eingabe: Gewicht, Warenwert, Zielland, Express · Verarbeitung: Gewichtspreis, Länderaufschlag, Expressaufschlag, Gratisversand prüfen, Summe · Ausgabe: Versandkosten oder Hinweis.
+      | | Start | Ende |
+      |---|---|---|
+      | Stück insgesamt | 90 | 95 |
+      | Nachbestellliste | Radiergummi, Textmarker | Textmarker |
+      | Größter Bestand | Bleistift (40) | Radiergummi (28) |
 
-      **Pseudocode:**
+      Bleistift steht am Ende mit genau 10 Stück **nicht** auf der Nachbestellliste – die Regel lautet „weniger als 10".
+
+      **Datenstruktur:** ein Dictionary. Gefragt wird immer nach einem Namen („Wie viele Ordner?"), jeder Artikel kommt genau einmal vor, und die Position auf dem Zettel spielt keine Rolle.
+
+      **Pseudocode Entnahme:**
 
       ```text
-      EINGABE gewicht, warenwert, land, express
-      WENN gewicht > 30 DANN
-          AUSGABE "kein Versand möglich"
+      EINGABE name, menge
+      WENN name nicht im Bestand DANN
+          AUSGABE "Fehler: Artikel gibt es nicht"
+      SONST WENN menge > bestand von name DANN
+          AUSGABE "Fehler: nicht genug vorhanden"
       SONST
-          WENN gewicht <= 2 DANN gewichtspreis ← 4          (else-if-Kette: Bereiche)
-          SONST WENN gewicht <= 10 DANN gewichtspreis ← 7
-          SONST gewichtspreis ← 15
-
-          FALLS land                                         (switch: feste Einzelwerte)
-              "DE": laenderaufschlag ← 0
-              "AT", "CH": laenderaufschlag ← 5
-              sonst: laenderaufschlag ← 12
-
-          WENN warenwert >= 100 UND land = "DE" DANN gewichtspreis ← 0
-          WENN express = "j" DANN expressaufschlag ← 8 SONST expressaufschlag ← 0
-
-          AUSGABE gewichtspreis + laenderaufschlag + expressaufschlag
+          bestand von name ← bestand von name - menge
+          AUSGABE "entnommen"
       ENDE WENN
       ```
 
-      **Mögliche Rückfragen:** Was gilt bei `de` in Kleinbuchstaben? Was, wenn bei Express etwas anderes als `j` oder `n` eingegeben wird? Sind 0 kg oder ein negativer Warenwert erlaubt?
-  - title: Testfälle ableiten
-    dauer: 30 min
+      **Mögliche Rückfragen:** Zählt „bleistift" in Kleinbuchstaben als derselbe Artikel? Soll ein Artikel mit Bestand 0 gelöscht werden oder stehen bleiben? Was passiert bei einer Menge von 0?
+  - title: Bestand als Dictionary anlegen und anzeigen
+    dauer: 25 min
     question: |
-      Lege **vor dem Programmieren** fest, woran du später erkennst, dass dein Programm stimmt.
+      Lege in VS Code die Datei `lager.py` an.
 
-      1. Lege eine Tabelle mit den Spalten **Gewicht · Warenwert · Land · Express · Warum dieser Test? · Erwartete Ausgabe · Tatsächliche Ausgabe · OK?** an. Die letzten beiden Spalten bleiben noch leer.
-      2. Trage mindestens **12 Testfälle** ein. Sie müssen abdecken: alle Gewichtsgrenzen (je einmal **auf** und **knapp über** der Grenze: 2/3, 10/11, 30/31), alle drei Ländergruppen, Express ja und nein, den Gratisversand (99 und 100 Euro, `DE` und nicht `DE`) und mindestens zwei ungültige Eingaben.
-      3. Rechne jede erwartete Ausgabe **von Hand** aus.
-      4. Gegenprobe: Geh die Regeltabelle aus der Einleitung Zeile für Zeile durch und hake ab, welcher deiner Testfälle die Regel prüft. Ergänze, was fehlt.
+      1. Lege den Startbestand als Dictionary `bestand` an (Artikelname → Stückzahl). Die Preise lässt du noch weg.
+      2. Schreibe eine Funktion `zeige_bestand(bestand)`, die alle Artikel **alphabetisch sortiert** in der Form `Heft: 25 Stück` ausgibt und darunter die Anzahl der verschiedenen Artikel.
+      3. Bei einem leeren Dictionary soll die Funktion `Das Lager ist leer.` ausgeben.
+      4. Rufe die Funktion zweimal auf: mit dem Startbestand und mit `{}`.
 
-      **Fertig, wenn:** jede Regel und jede Grenze durch mindestens einen Testfall abgedeckt ist.
+      **Fertig, wenn:** fünf sortierte Zeilen und `5 verschiedene Artikel` erscheinen – und beim zweiten Aufruf nur die Meldung.
     tip: |
-      Ändere pro Testfall möglichst nur **eine** Sache gegenüber einem Normalfall (z. B. 5 kg, 20 Euro, `DE`, `n`). So siehst du später sofort, welche Regel kaputt ist.
+      `sorted(bestand)` liefert die **Schlüssel** in alphabetischer Reihenfolge als Liste. Über diese Liste läufst du mit `for` und schlägst die Stückzahl mit `bestand[name]` nach. Den leeren Fall erledigst du am Anfang der Funktion mit einem frühen `return`.
     solution: |
-      | Gewicht | Wert | Land | Express | Warum | Erwartet |
-      |---|---|---|---|---|---|
-      | 2 | 20 | DE | n | Grenze 2 kg | 4 Euro |
-      | 3 | 20 | DE | n | knapp über 2 kg | 7 Euro |
-      | 10 | 20 | DE | n | Grenze 10 kg | 7 Euro |
-      | 11 | 20 | DE | n | knapp über 10 kg | 15 Euro |
-      | 30 | 20 | DE | n | Grenze 30 kg | 15 Euro |
-      | 31 | 20 | DE | n | zu schwer | kein Versand |
-      | 5 | 20 | AT | n | Aufschlag AT/CH | 12 Euro |
-      | 5 | 20 | FR | j | sonstiges Land + Express | 27 Euro |
-      | 5 | 100 | DE | n | Gratisversand, Grenze 100 | 0 Euro |
-      | 5 | 99 | DE | n | knapp unter 100 | 7 Euro |
-      | 5 | 150 | CH | j | Gratisversand gilt nur DE | 20 Euro |
-      | abc | 20 | DE | n | keine Zahl | Ungültige Eingabe. |
-      | 0 | 20 | DE | n | Gewicht nicht positiv | Ungültige Eingabe. |
-  - title: Eingaben absichern und Gewichtspreis berechnen
+      ```python
+      def zeige_bestand(bestand):
+          """Gibt alle Artikel alphabetisch sortiert aus."""
+          if len(bestand) == 0:
+              print("Das Lager ist leer.")
+              return
+          for name in sorted(bestand):
+              print(f"{name}: {bestand[name]} Stück")
+          print(f"{len(bestand)} verschiedene Artikel")
+
+
+      bestand = {
+          "Bleistift": 40,
+          "Heft": 25,
+          "Radiergummi": 8,
+          "Ordner": 12,
+          "Textmarker": 5,
+      }
+
+      zeige_bestand(bestand)
+      zeige_bestand({})
+      ```
+
+      ```text
+      Bleistift: 40 Stück
+      Heft: 25 Stück
+      Ordner: 12 Stück
+      Radiergummi: 8 Stück
+      Textmarker: 5 Stück
+      5 verschiedene Artikel
+      Das Lager ist leer.
+      ```
+
+      Das Dictionary selbst bleibt in der Reihenfolge des Eintragens – `sorted` erzeugt nur für die Ausgabe eine sortierte Liste der Namen.
+  - title: Wareneingang und Entnahme mit Menü
     dauer: 35 min
     question: |
-      Jetzt in Visual Studio: neues Konsolenprojekt `Versandkosten`.
+      Jetzt wird gebucht.
 
-      1. Lies **Gewicht** und **Warenwert** mit `int.TryParse` ein und merke dir jeweils in einer `bool`-Variable, ob die Umwandlung geklappt hat.
-      2. Prüfe zuerst die **ungültigen Fälle**: keine Zahl, Gewicht ≤ 0 oder negativer Warenwert → Ausgabe `Ungültige Eingabe.`
-      3. Prüfe danach den Sonderfall **über 30 kg** → `Pakete über 30 kg können nicht verschickt werden.`
-      4. Berechne im letzten `else`-Zweig den **Gewichtspreis** mit einer `else if`-Kette und gib ihn aus.
-      5. Teste mit den Gewichten 2, 3, 10, 11, 30, 31, 0 und `abc`.
+      1. Schreibe `wareneingang(bestand, name, menge)` und `entnahme(bestand, name, menge)`. Beide **verändern** das übergebene Dictionary nach den Regeln aus der Einleitung und geben eine **Meldung als Text** zurück – zum Beispiel `20 Stück Radiergummi eingebucht.` oder `Fehler: Nur 12 Stück Ordner vorhanden.`
+      2. Schreibe `lies_menge()`: Die Funktion fragt nach einer Menge und liefert eine positive ganze Zahl – oder `None`, wenn die Eingabe ungültig ist.
+      3. Baue in `main()` ein Menü in einer Schleife: `1 Bestand · 2 Wareneingang · 3 Entnahme · 0 Ende`. Ungültige Auswahlen und ungültige Mengen führen zu einer Meldung, nie zu einem Absturz.
+      4. Spiele die Vorgänge (a) bis (d) aus Etappe 1 durch und vergleiche den Bestand mit deinem Zettel.
 
-      **Fertig, wenn:** die Gewichts-Testfälle aus Etappe 2 den richtigen Gewichtspreis liefern und keine Eingabe das Programm abstürzen lässt.
+      **Fertig, wenn:** der angezeigte Bestand nach den vier Vorgängen mit deiner Handrechnung übereinstimmt und Vorgang (c) abgelehnt wurde.
     tip: |
-      Achte auf die **Reihenfolge** der Bedingungen: Nach `gewicht <= 2` genügt `gewicht <= 10` – dass das Gewicht über 2 liegt, steht an dieser Stelle schon fest.
+      Die Funktionen bekommen das Dictionary als Parameter und ändern es direkt – ein `return bestand` ist nicht nötig (Abschnitt 7.6). Prüfe in `entnahme` zuerst mit `not in`, ob es den Artikel gibt; erst danach darfst du `bestand[name]` nachschlagen. Für `lies_menge` genügt `eingabe.isdigit()` – und denke an die 0.
     solution: |
-      ```csharp
-      Console.Write("Gewicht in kg: ");
-      bool okGewicht = int.TryParse(Console.ReadLine(), out int gewicht);
-      Console.Write("Warenwert in Euro: ");
-      bool okWert = int.TryParse(Console.ReadLine(), out int warenwert);
+      ```python
+      def wareneingang(bestand, name, menge):
+          """Bucht einen Eingang. Verändert bestand, liefert eine Meldung."""
+          if name in bestand:
+              bestand[name] = bestand[name] + menge
+              return f"{menge} Stück {name} eingebucht."
+          bestand[name] = menge
+          return f"Neuer Artikel {name} mit {menge} Stück angelegt."
 
-      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0)
-      {
-          Console.WriteLine("Ungültige Eingabe.");
-      }
-      else if (gewicht > 30)
-      {
-          Console.WriteLine("Pakete über 30 kg können nicht verschickt werden.");
-      }
-      else
-      {
-          int gewichtspreis;
-          if (gewicht <= 2)
-          {
-              gewichtspreis = 4;
-          }
-          else if (gewicht <= 10)
-          {
-              gewichtspreis = 7;
-          }
-          else
-          {
-              gewichtspreis = 15;
-          }
 
-          Console.WriteLine("Gewichtspreis: " + gewichtspreis + " Euro");
-      }
+      def entnahme(bestand, name, menge):
+          """Bucht eine Entnahme. Verändert bestand nur, wenn sie möglich ist."""
+          if name not in bestand:
+              return f"Fehler: {name} gibt es nicht im Lager."
+          if menge > bestand[name]:
+              return f"Fehler: Nur {bestand[name]} Stück {name} vorhanden."
+          bestand[name] = bestand[name] - menge
+          return f"{menge} Stück {name} entnommen."
+
+
+      def lies_menge():
+          """Fragt nach einer Menge. Liefert eine positive ganze Zahl oder None."""
+          eingabe = input("Menge: ").strip()
+          if eingabe.isdigit() and int(eingabe) > 0:
+              return int(eingabe)
+          return None
+
+
+      def main():
+          bestand = {
+              "Bleistift": 40,
+              "Heft": 25,
+              "Radiergummi": 8,
+              "Ordner": 12,
+              "Textmarker": 5,
+          }
+          while True:
+              print()
+              print("1 Bestand  2 Wareneingang  3 Entnahme  0 Ende")
+              auswahl = input("Auswahl: ").strip()
+              if auswahl == "0":
+                  break
+              elif auswahl == "1":
+                  zeige_bestand(bestand)
+              elif auswahl == "2" or auswahl == "3":
+                  name = input("Artikel: ").strip()
+                  menge = lies_menge()
+                  if name == "" or menge is None:
+                      print("Fehler: Bitte einen Namen und eine positive ganze Zahl eingeben.")
+                  elif auswahl == "2":
+                      print(wareneingang(bestand, name, menge))
+                  else:
+                      print(entnahme(bestand, name, menge))
+              else:
+                  print("Ungültige Auswahl.")
+          print("Auf Wiedersehen.")
+
+
+      main()
       ```
-  - title: Zielland, Express und Gratisversand ergänzen
-    dauer: 35 min
-    question: |
-      Das Programm wächst um die übrigen drei Regeln.
 
-      1. Lies zusätzlich **Zielland** und **Express** (`j`/`n`) als Text ein – direkt nach dem Warenwert.
-      2. Bestimme den **Länderaufschlag** mit `switch`. `AT` und `CH` teilen sich einen Block.
-      3. Setze den **Gratisversand** um: Ab 100 Euro Warenwert **und** Zielland `DE` wird der Gewichtspreis 0.
-      4. Bestimme den **Expressaufschlag** und gib statt des Gewichtspreises die **Gesamtkosten** aus: `Versandkosten: … Euro`.
-      5. Probiere die drei Beispiele aus Etappe 1 aus.
+      `zeige_bestand` aus Etappe 2 bleibt unverändert darüber stehen. Dass die Funktionen eine Meldung **zurückgeben** statt sie selbst auszugeben, zahlt sich in Etappe 6 aus: Rückgabewerte lassen sich mit `assert` prüfen, Bildschirmausgaben nicht.
 
-      **Fertig, wenn:** die Beispiele (a), (b) und (c) aus Etappe 1 die Ergebnisse 7, 27 und 20 Euro liefern.
-    tip: |
-      Jeder `case`-Block endet mit `break`. Für „alle anderen Länder" gibt es `default`. Der Gratisversand braucht eine **kombinierte** Bedingung mit `&&`.
-    solution: |
-      Vollständiges Programm (Inhalt von `Main`):
-
-      ```csharp
-      Console.Write("Gewicht in kg: ");
-      bool okGewicht = int.TryParse(Console.ReadLine(), out int gewicht);
-      Console.Write("Warenwert in Euro: ");
-      bool okWert = int.TryParse(Console.ReadLine(), out int warenwert);
-      Console.Write("Zielland (z. B. DE): ");
-      string? land = Console.ReadLine();
-      Console.Write("Express (j/n): ");
-      string? express = Console.ReadLine();
-
-      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0)
-      {
-          Console.WriteLine("Ungültige Eingabe.");
-      }
-      else if (gewicht > 30)
-      {
-          Console.WriteLine("Pakete über 30 kg können nicht verschickt werden.");
-      }
-      else
-      {
-          int gewichtspreis;
-          if (gewicht <= 2)
-          {
-              gewichtspreis = 4;
-          }
-          else if (gewicht <= 10)
-          {
-              gewichtspreis = 7;
-          }
-          else
-          {
-              gewichtspreis = 15;
-          }
-
-          int laenderaufschlag;
-          switch (land)
-          {
-              case "DE":
-                  laenderaufschlag = 0;
-                  break;
-              case "AT":
-              case "CH":
-                  laenderaufschlag = 5;
-                  break;
-              default:
-                  laenderaufschlag = 12;
-                  break;
-          }
-
-          if (warenwert >= 100 && land == "DE")
-          {
-              gewichtspreis = 0;
-          }
-
-          int expressaufschlag = 0;
-          if (express == "j")
-          {
-              expressaufschlag = 8;
-          }
-
-          int gesamt = gewichtspreis + laenderaufschlag + expressaufschlag;
-          Console.WriteLine("Versandkosten: " + gesamt + " Euro");
-      }
-      ```
-  - title: Testprotokoll ausfüllen und Code selbst prüfen
+      Die Reihenfolge der Prüfungen in `entnahme` ist wichtig: Stünde der Mengenvergleich zuerst, würde `bestand[name]` bei einem unbekannten Artikel mit einem `KeyError` abbrechen.
+  - title: Auswertungen – Summe, Nachbestellliste, größter Posten
     dauer: 30 min
     question: |
-      Jetzt zeigt sich, ob Plan und Programm zusammenpassen.
+      Die Inhaberin möchte auf einen Blick sehen, wie es um das Lager steht.
 
-      1. Führe **alle** Testfälle aus Etappe 2 durch und trage die **tatsächliche Ausgabe** und **OK?** ein.
-      2. Weicht etwas ab: Entscheide zuerst, ob das **Programm** oder der **Testfall** falsch ist. Behebe den Fehler und führe danach **alle** Testfälle erneut durch – nicht nur den einen.
-      3. Notiere mindestens **eine Abweichung**, die du gefunden hast, mit Ursache und Behebung.
-      4. **Selbst-Review:** Lies dein Programm von oben nach unten, als hätte es jemand anderes geschrieben, und beantworte schriftlich: Sind alle Namen sprechend? Ist die Einrückung sauber (++ctrl+k++, ++ctrl+d++)? Gibt es überflüssige oder überlappende Bedingungen? Ist jeder Zweig erreichbar? Halte **zwei Verbesserungen** fest und setze sie um.
+      1. `gesamtstueckzahl(bestand)` liefert die Summe aller Stückzahlen.
+      2. `nachbestellliste(bestand, grenze=10)` liefert eine **alphabetisch sortierte Liste** der Namen aller Artikel, deren Bestand **unter** der Grenze liegt.
+      3. `groesster_posten(bestand)` liefert den **Namen** des Artikels mit dem höchsten Bestand – oder `None`, wenn das Lager leer ist. Schreibe das Suchmuster von Hand.
+      4. Ergänze den Menüpunkt `4 Auswertung`, der alle drei Ergebnisse ausgibt. Die Namen der Nachbestellliste stehen in **einer** Zeile, durch Komma getrennt; ist sie leer, erscheint `Nachbestellen: nichts`.
 
-      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du zwei Verbesserungen aus dem Selbst-Review umgesetzt hast.
+      **Fertig, wenn:** die Auswertung für Start- und Endbestand genau die Werte aus deiner Tabelle in Etappe 1 zeigt.
     tip: |
-      Typische Funde: `<` statt `<=` an einer Grenze, der Gratisversand wird **vor** der Gewichtsberechnung geprüft und danach wieder überschrieben, oder ein vergessenes `break`.
+      Für die Summe genügt `sum(bestand.values())`. Die Nachbestellliste ist das Sammelmuster: leere Liste anlegen, mit `items()` durchlaufen, bei Treffer `append`. Für die Ausgabe in einer Zeile: `", ".join(liste)`. Beim größten Posten merkst du dir den **Namen** des bisherigen Spitzenreiters – Startwert `None`.
     solution: |
-      Mit dem Programm aus Etappe 4 liefern alle 13 Testfälle aus Etappe 2 die erwartete Ausgabe. Die ausgegebenen Texte lauten vollständig z. B. `Versandkosten: 27 Euro` bzw. `Pakete über 30 kg können nicht verschickt werden.`
+      ```python
+      MELDEBESTAND = 10
 
-      Beispiel für einen dokumentierten Fehler:
 
-      | Testfall | Erwartet | Tatsächlich | Ursache | Behebung |
-      |---|---|---|---|---|
-      | 10 kg, 20 Euro, DE, n | 7 Euro | 15 Euro | `gewicht < 10` statt `gewicht <= 10` | Vergleichsoperator korrigiert, alle Tests wiederholt |
+      def gesamtstueckzahl(bestand):
+          return sum(bestand.values())
 
-      **Review-Kriterien:** Pseudocode und Programm haben denselben Aufbau; `if` für Bereiche, `switch` für feste Werte; jede Variable hat einen sprechenden Namen; kein Zweig ist unerreichbar.
-  - title: Abschluss-Check
-    dauer: 15 min
+
+      def nachbestellliste(bestand, grenze=MELDEBESTAND):
+          """Liefert die Namen aller Artikel unter der Grenze, alphabetisch."""
+          knapp = []
+          for name, menge in bestand.items():
+              if menge < grenze:
+                  knapp.append(name)
+          return sorted(knapp)
+
+
+      def groesster_posten(bestand):
+          """Liefert den Namen des Artikels mit dem höchsten Bestand oder None."""
+          bester = None
+          for name, menge in bestand.items():
+              if bester is None or menge > bestand[bester]:
+                  bester = name
+          return bester
+
+
+      def zeige_auswertung(bestand):
+          print(f"Stück insgesamt: {gesamtstueckzahl(bestand)}")
+          knapp = nachbestellliste(bestand)
+          if len(knapp) == 0:
+              print("Nachbestellen: nichts")
+          else:
+              print(f"Nachbestellen: {', '.join(knapp)}")
+          posten = groesster_posten(bestand)
+          if posten is not None:
+              print(f"Größter Posten: {posten} ({bestand[posten]} Stück)")
+      ```
+
+      Im Menü kommt ein Zweig `elif auswahl == "4": zeige_auswertung(bestand)` hinzu. Ausgabe nach den vier Vorgängen:
+
+      ```text
+      Stück insgesamt: 95
+      Nachbestellen: Textmarker
+      Größter Posten: Radiergummi (28 Stück)
+      ```
+
+      Die Bedingung `bester is None or …` nutzt die Kurzschlussauswertung: Beim ersten Durchlauf ist `bester` noch `None`, und `bestand[None]` würde scheitern – so weit kommt es aber nicht, weil der linke Teil schon wahr ist.
+  - title: Umbau – jeder Artikel wird ein Datensatz
+    dauer: 35 min
     question: |
-      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+      Neue Anforderung: Das Programm soll den **Lagerwert** berechnen. Dafür braucht jeder Artikel zusätzlich einen Preis – „Name → Zahl" reicht nicht mehr. Du stellst die Daten auf eine **Liste von Dictionaries** um. Speichere dazu eine Kopie deiner Datei als `lager2.py`.
 
-      - Der **Pseudocode** aus Etappe 1 und das Programm haben denselben Aufbau.
-      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
-      - Das Programm läuft mit einem **Normalfall** und reagiert auf eine **ungültige Eingabe** mit einer Meldung statt mit einem Absturz.
-      - Du kannst an einer Stelle im Code begründen, warum dort `if` bzw. `switch` steht.
+      1. Schreibe `beispiel_lager()`: Die Funktion gibt den Startbestand als Liste zurück; jeder Artikel ist ein Dictionary mit den Schlüsseln `name`, `menge` und `preis`.
+      2. Schreibe `finde_artikel(lager, name)`: Sie liefert das **Dictionary** des Artikels oder `None`.
+      3. Passe `wareneingang` und `entnahme` an. Beide nutzen `finde_artikel`. `wareneingang` bekommt einen vierten Parameter `preis=0.0`, der nur beim Neuanlegen gebraucht wird.
+      4. Passe die Auswertungen an und ergänze `lagerwert(lager)` – die Summe aus Menge mal Preis.
+      5. Im Menü fragt der Wareneingang bei einem **neuen** Artikel zusätzlich nach dem Preis (`lies_preis()`; Komma und Punkt sollen beide funktionieren).
 
-      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
-
-      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
-
-      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+      **Fertig, wenn:** die Auswertung zu Beginn `Lagerwert: 115.10 Euro` zeigt und nach den vier Vorgängen aus Etappe 1 (Locher zu 4,50 Euro) `170.60 Euro`.
+    tip: |
+      `finde_artikel` ist das Suchmuster „erster Treffer": Schleife über die Liste, bei passendem Namen sofort `return artikel`, nach der Schleife `return None`. Wichtig für Schritt 3: Die Funktion gibt **keine Kopie** zurück, sondern das Dictionary aus der Liste – wenn du darin `artikel["menge"]` änderst, ist die Änderung im Lager angekommen. Für `lies_preis` ersetzt du zuerst das Komma durch einen Punkt; `text.replace(".", "", 1).isdigit()` prüft dann, ob außer höchstens einem Punkt nur Ziffern vorkommen.
     solution: |
-      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Was** würdest du beim nächsten Mal anders machen?
+      ```python
+      MELDEBESTAND = 10
 
-      Zum Mitnehmen: Die offenen Fragen aus Etappe 1 (Kleinschreibung, unbekannte Express-Eingabe) sind **Lücken in den Anforderungen**. Die klärt man mit der Fachabteilung – nicht stillschweigend im Code.
-  - title: Eingaben toleranter machen
+
+      def beispiel_lager():
+          """Liefert bei jedem Aufruf ein frisches Lager mit dem Startbestand."""
+          return [
+              {"name": "Bleistift", "menge": 40, "preis": 0.80},
+              {"name": "Heft", "menge": 25, "preis": 1.50},
+              {"name": "Radiergummi", "menge": 8, "preis": 0.60},
+              {"name": "Ordner", "menge": 12, "preis": 2.90},
+              {"name": "Textmarker", "menge": 5, "preis": 1.20},
+          ]
+
+
+      def finde_artikel(lager, name):
+          """Liefert das Dictionary des Artikels oder None, wenn es ihn nicht gibt."""
+          for artikel in lager:
+              if artikel["name"] == name:
+                  return artikel
+          return None
+
+
+      def zeige_bestand(lager):
+          if len(lager) == 0:
+              print("Das Lager ist leer.")
+              return
+          for artikel in lager:
+              print(f"{artikel['name']}: {artikel['menge']} Stück zu {artikel['preis']:.2f} Euro")
+          print(f"{len(lager)} verschiedene Artikel")
+
+
+      def wareneingang(lager, name, menge, preis=0.0):
+          """Bucht einen Eingang. Unbekannte Artikel werden mit preis neu angelegt."""
+          artikel = finde_artikel(lager, name)
+          if artikel is None:
+              lager.append({"name": name, "menge": menge, "preis": preis})
+              return f"Neuer Artikel {name} mit {menge} Stück angelegt."
+          artikel["menge"] = artikel["menge"] + menge
+          return f"{menge} Stück {name} eingebucht."
+
+
+      def entnahme(lager, name, menge):
+          artikel = finde_artikel(lager, name)
+          if artikel is None:
+              return f"Fehler: {name} gibt es nicht im Lager."
+          if menge > artikel["menge"]:
+              return f"Fehler: Nur {artikel['menge']} Stück {name} vorhanden."
+          artikel["menge"] = artikel["menge"] - menge
+          return f"{menge} Stück {name} entnommen."
+
+
+      def gesamtstueckzahl(lager):
+          summe = 0
+          for artikel in lager:
+              summe = summe + artikel["menge"]
+          return summe
+
+
+      def lagerwert(lager):
+          """Summe aus Menge mal Preis über alle Artikel."""
+          wert = 0
+          for artikel in lager:
+              wert = wert + artikel["menge"] * artikel["preis"]
+          return wert
+
+
+      def nachbestellliste(lager, grenze=MELDEBESTAND):
+          knapp = []
+          for artikel in lager:
+              if artikel["menge"] < grenze:
+                  knapp.append(artikel["name"])
+          return sorted(knapp)
+
+
+      def groesster_posten(lager):
+          """Liefert den Artikel (Dictionary) mit der höchsten Menge oder None."""
+          if len(lager) == 0:
+              return None
+          bester = lager[0]
+          for artikel in lager:
+              if artikel["menge"] > bester["menge"]:
+                  bester = artikel
+          return bester
+
+
+      def lies_preis():
+          """Liefert einen Preis als float oder None. Komma und Punkt sind erlaubt."""
+          eingabe = input("Preis in Euro: ").strip().replace(",", ".")
+          if eingabe.replace(".", "", 1).isdigit():
+              return float(eingabe)
+          return None
+      ```
+
+      `lies_menge` bleibt, wie es war. `zeige_auswertung` bekommt die Zeile `print(f"Lagerwert: {lagerwert(lager):.2f} Euro")` und gibt den größten Posten jetzt als `posten['name']` und `posten['menge']` aus. Der Buchungszweig im Menü lautet:
+
+      ```python
+              elif auswahl == "2" or auswahl == "3":
+                  name = input("Artikel: ").strip()
+                  menge = lies_menge()
+                  if name == "" or menge is None:
+                      print("Fehler: Bitte einen Namen und eine positive ganze Zahl eingeben.")
+                  elif auswahl == "3":
+                      print(entnahme(lager, name, menge))
+                  elif finde_artikel(lager, name) is not None:
+                      print(wareneingang(lager, name, menge))
+                  else:
+                      preis = lies_preis()
+                      if preis is None:
+                          print("Fehler: Das ist kein gültiger Preis.")
+                      else:
+                          print(wareneingang(lager, name, menge, preis))
+      ```
+
+      In `main()` beginnt das Programm mit `lager = beispiel_lager()`.
+
+      Zwei Beobachtungen zum Umbau: Die Funktionen heißen noch gleich und liefern dieselben Meldungen – das Menü musste sich kaum ändern. Und weil `finde_artikel` das **Original-Dictionary** zurückgibt, genügt in `entnahme` die Zuweisung an `artikel["menge"]`; ein Zurückschreiben in die Liste ist nicht nötig. Der Lagerwert wird mit `:.2f` ausgegeben, weil beim Rechnen mit Kommazahlen winzige Rundungsreste entstehen können.
+  - title: Systematisch testen
+    dauer: 25 min
+    question: |
+      Bevor die Inhaberin das Programm bekommt, sicherst du die Funktionen mit Beispielwerten ab.
+
+      1. Schreibe eine Funktion `teste_alles()` mit `assert`-Prüfungen für `finde_artikel`, `wareneingang`, `entnahme`, `gesamtstueckzahl`, `lagerwert`, `nachbestellliste` und `groesster_posten`. Am Ende gibt sie `Alle Tests bestanden.` aus. Rufe sie vor `main()` auf.
+      2. Decke mindestens diese Pfade ab: bekannter und unbekannter Artikel · Entnahme **genau** des Bestands und **eins mehr** · Nachbestellgrenze mit 9 und 10 Stück · **leeres Lager** bei allen Auswertungen.
+      3. Jeder Test, der bucht, beginnt mit einem **frischen** Lager aus `beispiel_lager()`. Überlege: Was würde passieren, wenn alle Tests dieselbe Liste benutzten?
+      4. Teste das Menü von Hand und führe ein kleines Protokoll (Eingabe · erwartet · tatsächlich) für fünf Fälle, darunter mindestens drei ungültige Eingaben.
+
+      **Fertig, wenn:** `Alle Tests bestanden.` erscheint und dein Protokoll keine Abweichung zeigt – oder du jede Abweichung behoben hast.
+    tip: |
+      Meldungen prüfst du direkt: `assert entnahme(lager, "Tacker", 1) == "Fehler: Tacker gibt es nicht im Lager."` Zustände prüfst du über `finde_artikel(lager, "Ordner")["menge"]`. Beim Lagerwert vergleichst du besser `round(lagerwert(lager), 2)` mit dem erwarteten Wert. Für die Nachbestellgrenze kannst du ein Mini-Lager mit einem einzigen Artikel direkt im Test hinschreiben.
+    solution: |
+      ```python
+      def teste_alles():
+          # finde_artikel
+          lager = beispiel_lager()
+          assert finde_artikel(lager, "Heft")["menge"] == 25
+          assert finde_artikel(lager, "Tacker") is None
+          assert finde_artikel([], "Heft") is None
+
+          # wareneingang: bekannter und neuer Artikel
+          lager = beispiel_lager()
+          wareneingang(lager, "Radiergummi", 20)
+          assert finde_artikel(lager, "Radiergummi")["menge"] == 28
+          wareneingang(lager, "Locher", 15, 4.50)
+          assert len(lager) == 6
+          assert finde_artikel(lager, "Locher")["preis"] == 4.50
+
+          # entnahme: Grenzwerte
+          lager = beispiel_lager()
+          entnahme(lager, "Ordner", 12)                   # genau der Bestand
+          assert finde_artikel(lager, "Ordner")["menge"] == 0
+          lager = beispiel_lager()
+          meldung = entnahme(lager, "Ordner", 13)         # eins zu viel
+          assert finde_artikel(lager, "Ordner")["menge"] == 12
+          assert meldung == "Fehler: Nur 12 Stück Ordner vorhanden."
+          assert entnahme(lager, "Tacker", 1) == "Fehler: Tacker gibt es nicht im Lager."
+
+          # Auswertungen
+          lager = beispiel_lager()
+          assert gesamtstueckzahl(lager) == 90
+          assert round(lagerwert(lager), 2) == 115.10
+          assert nachbestellliste(lager) == ["Radiergummi", "Textmarker"]
+          assert nachbestellliste([{"name": "A", "menge": 9, "preis": 1.0}]) == ["A"]
+          assert nachbestellliste([{"name": "A", "menge": 10, "preis": 1.0}]) == []
+          assert groesster_posten(lager)["name"] == "Bleistift"
+
+          # leeres Lager
+          assert gesamtstueckzahl([]) == 0
+          assert lagerwert([]) == 0
+          assert nachbestellliste([]) == []
+          assert groesster_posten([]) is None
+
+          print("Alle Tests bestanden.")
+
+
+      teste_alles()
+      main()
+      ```
+
+      **Zu Schritt 3:** Mit einer gemeinsamen Liste hingen die Tests voneinander ab. Der Eingang von 20 Radiergummis aus dem zweiten Block würde die Erwartung `gesamtstueckzahl(lager) == 90` weiter unten kaputt machen – und zwar abhängig von der Reihenfolge der Tests. Deshalb ist `beispiel_lager()` eine **Funktion**, die jedes Mal eine neue Liste baut. Eine Variable `START = [...]`, die überall weitergereicht wird, wäre immer dieselbe Liste (Abschnitt 7.6).
+
+      **Beispiel für das Menü-Protokoll:**
+
+      | Eingabe | Erwartet |
+      |---|---|
+      | `9` im Menü | Ungültige Auswahl. |
+      | Entnahme, `Heft`, Menge `abc` | Fehler: Bitte einen Namen und eine positive ganze Zahl eingeben. |
+      | Entnahme, `Heft`, Menge `0` | dieselbe Fehlermeldung |
+      | Entnahme, `heft`, Menge `1` | Fehler: heft gibt es nicht im Lager. (Groß-/Kleinschreibung zählt) |
+      | Eingang, `Kleber`, Menge `3`, Preis `abc` | Fehler: Das ist kein gültiger Preis. – Kleber wird nicht angelegt |
+      | Eingang, `Locher`, Menge `15`, Preis `4,50` | Neuer Artikel Locher mit 15 Stück angelegt. |
+
+      Der vierte Fall ist kein Programmfehler, sondern eine offene Frage aus Etappe 1 – notiere solche Funde für das Gespräch mit der Auftraggeberin.
+  - title: Suchen und sauber auflisten
     dauer: 20 min
     bonus: true
     question: |
-      Bisher zählt `de` als „anderes Land", und bei Express gilt alles außer `j` als nein.
+      Bei 200 Artikeln will niemand die ganze Liste lesen.
 
-      1. Sorge dafür, dass die Länderkürzel `DE`, `AT` und `CH` auch komplett in **Kleinbuchstaben** (`de`, `at`, `ch`) erkannt werden. Mischformen wie `De` musst du nicht abdecken.
-      2. Bei Express sollen nur `j`, `J`, `n` und `N` gültig sein – alles andere führt zu `Ungültige Eingabe.`
-      3. Ergänze dein Testprotokoll um mindestens **drei** passende Testfälle.
+      1. Schreibe `suche(lager, begriff)`: Sie liefert eine **Liste** aller Artikel, deren Name den Begriff **enthält** – Groß- und Kleinschreibung egal. `suche(lager, "er")` findet also Radiergummi, Ordner und Textmarker.
+      2. Schreibe `zeige_tabelle(artikel_liste)`: Sie gibt die Artikel **alphabetisch sortiert** und in sauberen Spalten aus.
+      3. Ergänze den Menüpunkt `5 Suche`. Ohne Treffer erscheint `Nichts gefunden.`
+      4. Ergänze `teste_alles()` um Tests für `suche` – auch für „kein Treffer" und das leere Lager.
 
-      **Fertig, wenn:** `de` überall wie `DE` behandelt wird – auch beim Gratisversand –, `J` als Express zählt und die Express-Eingabe `x` abgelehnt wird.
+      **Fertig, wenn:** die Suche nach `er` drei Artikel in Spalten zeigt und die neuen Tests durchlaufen.
     tip: |
-      Mehrere `case`-Marken dürfen sich einen Block teilen – das gilt auch für `"DE"` und `"de"`. Für Express kombinierst du Vergleiche mit `||` bzw. `&&`. Achtung: Das Länderkürzel wird an **zwei** Stellen deines Programms geprüft.
+      `in` funktioniert auch zwischen zwei Texten: `"er" in "ordner"` ist `True`. Wandle beide Seiten mit `lower()` um. Eine Liste von Dictionaries lässt sich nicht direkt mit `sorted` sortieren – sammle zuerst die **Namen** in einer Liste, sortiere diese und hole dir zu jedem Namen den Artikel mit `finde_artikel`. Spaltenbreiten gibst du im f-String an: `{text:<14}` füllt linksbündig auf 14 Zeichen auf, `{zahl:>5}` rechtsbündig auf 5.
     solution: |
-      Geänderte Stellen – der Rest des Programms bleibt unverändert:
+      ```python
+      def suche(lager, begriff):
+          """Liefert alle Artikel, deren Name den Begriff enthält (Groß/Klein egal)."""
+          treffer = []
+          for artikel in lager:
+              if begriff.lower() in artikel["name"].lower():
+                  treffer.append(artikel)
+          return treffer
 
-      ```csharp
-      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0
-          || (express != "j" && express != "J" && express != "n" && express != "N"))
-      {
-          Console.WriteLine("Ungültige Eingabe.");
-      }
+
+      def zeige_tabelle(artikel_liste):
+          namen = []
+          for artikel in artikel_liste:
+              namen.append(artikel["name"])
+          for name in sorted(namen):
+              artikel = finde_artikel(artikel_liste, name)
+              print(f"{artikel['name']:<14}{artikel['menge']:>5} Stück{artikel['preis']:>8.2f} Euro")
       ```
 
-      ```csharp
-      switch (land)
-      {
-          case "DE":
-          case "de":
-              laenderaufschlag = 0;
-              break;
-          case "AT":
-          case "at":
-          case "CH":
-          case "ch":
-              laenderaufschlag = 5;
-              break;
-          default:
-              laenderaufschlag = 12;
-              break;
-      }
+      Im Menü:
 
-      if (warenwert >= 100 && (land == "DE" || land == "de"))
-      {
-          gewichtspreis = 0;
-      }
-
-      int expressaufschlag = 0;
-      if (express == "j" || express == "J")
-      {
-          expressaufschlag = 8;
-      }
+      ```python
+              elif auswahl == "5":
+                  treffer = suche(lager, input("Suchbegriff: ").strip())
+                  if len(treffer) == 0:
+                      print("Nichts gefunden.")
+                  else:
+                      zeige_tabelle(treffer)
       ```
 
-      Die Klammern um `land == "DE" || land == "de"` sind nötig, weil `&&` stärker bindet als `||` (Kapitel 6.4).
+      ```text
+      Ordner           12 Stück    2.90 Euro
+      Radiergummi       8 Stück    0.60 Euro
+      Textmarker        5 Stück    1.20 Euro
+      ```
 
-      | Gewicht | Wert | Land | Express | Warum | Erwartet |
-      |---|---|---|---|---|---|
-      | 5 | 20 | de | n | Kleinschreibung | 7 Euro |
-      | 5 | 100 | de | n | Gratisversand mit Kleinschreibung | 0 Euro |
-      | 5 | 20 | DE | J | großes J | 15 Euro |
-      | 5 | 20 | DE | x | unbekannte Express-Eingabe | Ungültige Eingabe. |
-  - title: Kostenaufstellung ausgeben
-    dauer: 15 min
+      Tests:
+
+      ```python
+          lager = beispiel_lager()
+          assert len(suche(lager, "er")) == 3
+          assert suche(lager, "HEFT")[0]["name"] == "Heft"
+          assert suche(lager, "xyz") == []
+          assert suche([], "a") == []
+          assert len(suche(lager, "")) == 5
+      ```
+
+      Der letzte Test hält eine Eigenheit fest: Der leere Text ist in **jedem** Text enthalten, eine leere Suche liefert also alles. Ob das gewünscht ist oder das Menü leere Suchbegriffe ablehnen soll, ist wieder eine fachliche Entscheidung.
+  - title: Buchungsprotokoll mit „Rückgängig"
+    dauer: 20 min
     bonus: true
     question: |
-      Kundinnen und Kunden wollen sehen, **wie** sich die Versandkosten zusammensetzen.
+      Vertippt – 50 statt 5 Stück entnommen. Die Inhaberin wünscht sich eine Rückgängig-Funktion.
 
-      1. Gib vor der Gesamtsumme die drei Teilbeträge einzeln aus.
-      2. Ist der Gewichtspreis wegen des Gratisversands entfallen, erscheint dahinter der Hinweis `(Gratisversand)`.
+      1. Führe in `main()` eine Liste `protokoll`. Hänge nach jeder **erfolgreichen** Buchung ein Dictionary mit `art` (`"Eingang"` oder `"Entnahme"`), `name` und `menge` an.
+      2. Menüpunkt `6 Protokoll` gibt alle Vorgänge nummeriert aus.
+      3. Schreibe `rueckgaengig(lager, protokoll)`: Sie nimmt den **letzten** Vorgang aus dem Protokoll, macht ihn im Lager rückgängig und liefert eine Meldung. Ist das Protokoll leer, liefert sie `Es gibt nichts rückgängig zu machen.`
+      4. Teste: zwei Buchungen, zweimal rückgängig – der Bestand muss wieder dem Start entsprechen. Ein drittes Rückgängig darf nicht abstürzen.
 
-      **Fertig, wenn:** für 5 kg, 150 Euro, `DE`, Express die Zeilen `Gewichtspreis: 0 Euro (Gratisversand)`, `Länderaufschlag: 0 Euro`, `Expressaufschlag: 8 Euro` und `Versandkosten: 8 Euro` erscheinen.
+      **Fertig, wenn:** dein Test aus Schritt 4 als `assert`-Block in `teste_alles()` steht und durchläuft.
+    tip: |
+      Ob eine Buchung erfolgreich war, erkennst du an der Meldung: `if "Fehler" not in meldung:`. Für Schritt 3 ist `protokoll.pop()` wie gemacht – es entfernt den letzten Eintrag **und** gibt ihn zurück. Ein zurückgenommener Eingang ist eine Verringerung der Menge, eine zurückgenommene Entnahme eine Erhöhung.
     solution: |
-      Merke dir in einer `bool`-Variable, ob der Gratisversand gegriffen hat, und ersetze die Ausgabe am Ende (hast du die vorige Zusatz-Etappe umgesetzt, bleibt deine erweiterte Länderprüfung in der ersten Zeile stehen):
+      Im Buchungszweig des Menüs wird die Meldung zwischengespeichert:
 
-      ```csharp
-      bool gratis = warenwert >= 100 && land == "DE";
-      if (gratis)
-      {
-          gewichtspreis = 0;
-      }
-
-      // … Expressaufschlag wie bisher …
-
-      int gesamt = gewichtspreis + laenderaufschlag + expressaufschlag;
-
-      if (gratis)
-      {
-          Console.WriteLine("Gewichtspreis: 0 Euro (Gratisversand)");
-      }
-      else
-      {
-          Console.WriteLine("Gewichtspreis: " + gewichtspreis + " Euro");
-      }
-      Console.WriteLine("Länderaufschlag: " + laenderaufschlag + " Euro");
-      Console.WriteLine("Expressaufschlag: " + expressaufschlag + " Euro");
-      Console.WriteLine("Versandkosten: " + gesamt + " Euro");
+      ```python
+                  elif auswahl == "3":
+                      meldung = entnahme(lager, name, menge)
+                      print(meldung)
+                      if "Fehler" not in meldung:
+                          protokoll.append({"art": "Entnahme", "name": name, "menge": menge})
       ```
+
+      Für den Wareneingang entsprechend mit `"art": "Eingang"`. Dazu kommen:
+
+      ```python
+      def zeige_protokoll(protokoll):
+          if len(protokoll) == 0:
+              print("Noch keine Buchungen.")
+          for nr in range(len(protokoll)):
+              vorgang = protokoll[nr]
+              print(f"{nr + 1}. {vorgang['art']}: {vorgang['menge']} Stück {vorgang['name']}")
+
+
+      def rueckgaengig(lager, protokoll):
+          """Nimmt den letzten Vorgang zurück. Verändert lager und protokoll."""
+          if len(protokoll) == 0:
+              return "Es gibt nichts rückgängig zu machen."
+          vorgang = protokoll.pop()
+          artikel = finde_artikel(lager, vorgang["name"])
+          if vorgang["art"] == "Eingang":
+              artikel["menge"] = artikel["menge"] - vorgang["menge"]
+          else:
+              artikel["menge"] = artikel["menge"] + vorgang["menge"]
+          return f"Zurückgenommen: {vorgang['art']} {vorgang['menge']} Stück {vorgang['name']}"
+      ```
+
+      Test:
+
+      ```python
+          lager = beispiel_lager()
+          protokoll = []
+          entnahme(lager, "Heft", 5)
+          protokoll.append({"art": "Entnahme", "name": "Heft", "menge": 5})
+          wareneingang(lager, "Ordner", 3)
+          protokoll.append({"art": "Eingang", "name": "Ordner", "menge": 3})
+          rueckgaengig(lager, protokoll)
+          assert finde_artikel(lager, "Ordner")["menge"] == 12
+          rueckgaengig(lager, protokoll)
+          assert finde_artikel(lager, "Heft")["menge"] == 25
+          assert protokoll == []
+          assert rueckgaengig(lager, protokoll) == "Es gibt nichts rückgängig zu machen."
+      ```
+
+      Die Prüfung auf das leere Protokoll steht **vor** dem `pop()` – sonst endet das dritte Rückgängig mit `IndexError: pop from empty list`. Eine Vereinfachung bleibt: Wird der Eingang eines **neu angelegten** Artikels zurückgenommen, bleibt der Artikel mit 0 Stück im Lager stehen. Wer das ändern will, merkt sich im Protokoll zusätzlich, ob der Artikel neu war, und entfernt ihn dann mit `lager.remove(artikel)`.

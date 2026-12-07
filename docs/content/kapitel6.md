@@ -1,15 +1,16 @@
-# Kapitel 6 – Operatoren
+# Kapitel 6 – Funktionen
 
 {{ fortschritt(6) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Mit **arithmetischen Operatoren** rechnen – inklusive Ganzzahldivision und Modulo
-- Werte mit **Zuweisungsoperatoren** verändern und `++` / `--` richtig einsetzen
-- Mit **Vergleichsoperatoren** und **logischen Operatoren** Bedingungen formulieren
-- **Operator-Prioritäten** in der Übersicht kennen und Ausdrücke sicher lesen
-- Die wichtigsten Rechenhelfer der **`Math`-Klasse** verwenden
+- Logik mit **`def`** in **Funktionen** kapseln, statt Code zu kopieren
+- Funktionen mit **Parametern** und **Rückgabewerten** schreiben und aufrufen
+- **`return`** von **`print`** unterscheiden und erklären, woher `None` kommt
+- **Standardwerte** und **benannte Argumente** einsetzen
+- Erklären, wo **lokale Variablen** gültig sind
+- Ein Programm nach dem Muster **Eingabe → Verarbeitung → Ausgabe** gliedern, **dokumentieren** und Funktionen mit **Beispielwerten testen**
 </div>
 
 ---
@@ -21,319 +22,437 @@
 3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
-    Was ergibt `7 / 2`? Und was ergibt `2 + 3 * 4`?
-    Schreibt eure Antworten **in den Chat**, bevor es jemand ausprobiert – wir lösen im Call gemeinsam auf.
+    In Kapitel 5 hast du den Block „fragen, prüfen, wiederholen" kennengelernt. In einem Programm mit drei Eingaben steht er dreimal fast identisch da.
+    Schreib in den Chat: **Was passiert, wenn darin ein Fehler steckt – oder die Fehlermeldung anders lauten soll?**
 
 ---
 
-## 6.1 Rechnen: arithmetische Operatoren
+## 6.1 Warum Funktionen – und wie sie aufgebaut sind
 
-Seit Kapitel 4 können deine Programme Werte speichern, seit Kapitel 5 sicher einlesen. Jetzt sollen sie etwas damit **tun**: Preise addieren, Zeiten umrechnen, Durchschnitte bilden. Dafür gibt es Operatoren.
+Bisher stand dein gesamter Code einfach untereinander in der Datei. Bei zwanzig Zeilen ist das in Ordnung, bei zweihundert findet niemand mehr etwas wieder. Dazu kommt das Problem aus dem Einstieg: Kopierter Code enthält kopierte Fehler – und jede Änderung muss an jeder Kopie einzeln erfolgen.
 
-Ein **Operator** ist ein Zeichen, das Werte zu einem neuen Wert verknüpft. Die Werte, auf die er wirkt, heißen **Operanden**, das Ganze ist ein **Ausdruck**: In `3 + 4` ist `+` der Operator, `3` und `4` sind die Operanden, und der Ausdruck hat den Wert `7`.
+Eine **Funktion** ist ein benannter Block von Anweisungen. Du schreibst ihn **einmal** und rufst ihn über seinen Namen **beliebig oft** auf.
 
-| Operator | Bedeutung | Beispiel | Ergebnis |
-|---|---|---|---|
-| `+` | Addition | `7 + 2` | `9` |
-| `-` | Subtraktion | `7 - 2` | `5` |
-| `*` | Multiplikation | `7 * 2` | `14` |
-| `/` | Division | `7 / 2` | `3` (!) |
-| `%` | Modulo: Rest der Division | `7 % 2` | `1` |
+=== "Vorher: alles kopiert"
 
-Plus, Minus und Mal verhalten sich wie auf dem Taschenrechner. Bei `/` und `%` wartet dagegen die erste Überraschung.
-
-### Ganzzahldivision
-
-Teilst du zwei **ganze Zahlen**, ist auch das Ergebnis eine ganze Zahl. Die Nachkommastellen werden **abgeschnitten**, nicht gerundet – so wie du in der Grundschule gerechnet hast: „7 geteilt durch 2 ist 3, Rest 1".
-
-```csharp
-Console.WriteLine(7 / 2);            // 3    – int / int ergibt int
-Console.WriteLine(7 / 2.0);          // 3,5  – ein Operand ist double, also wird mit Komma gerechnet
-Console.WriteLine(-7 / 2);           // -3   – auch bei negativen Zahlen wird abgeschnitten (Richtung 0)
-
-int summe = 7;
-int anzahl = 2;
-double falsch = summe / anzahl;             // 3   – erst wird ganzzahlig gerechnet, dann gespeichert
-double richtig = (double)summe / anzahl;    // 3,5 – der Cast macht aus summe einen double
-```
-
-Der Typ der Variable **links** vom `=` spielt für die Rechnung keine Rolle. Entscheidend sind allein die Operanden: Erst wenn mindestens einer von ihnen ein Kommatyp ist, rechnet C# mit Nachkommastellen. Den Cast `(double)` kennst du aus Kapitel 5.
-
-!!! warning "Der häufigste Rechenfehler in C#"
-    `double schnitt = summe / anzahl;` liefert bei zwei `int`-Variablen eine ganze Zahl – das Programm läuft, rechnet aber falsch. Abhilfe: `(double)summe / anzahl`. Achte auf die Position: `(double)(summe / anzahl)` wäre zu spät, weil dann schon ganzzahlig geteilt wurde.
-
-### Modulo – der Rest
-
-`%` liefert den **Rest** einer Ganzzahldivision. Das klingt nach einem Exoten, ist aber einer der nützlichsten Operatoren überhaupt:
-
-```csharp
-Console.WriteLine(14 % 2);     // 0  → Rest 0 heißt: 14 ist durch 2 teilbar, also gerade
-Console.WriteLine(15 % 2);     // 1  → ungerade
-Console.WriteLine(135 / 60);   // 2  → 135 Minuten sind 2 volle Stunden ...
-Console.WriteLine(135 % 60);   // 15 → ... und 15 Minuten Rest
-Console.WriteLine(1234 % 10);  // 4  → die letzte Ziffer einer Zahl
-Console.WriteLine(-7 % 2);     // -1 → der Rest behält das Vorzeichen der linken Zahl
-```
-
-Merke dir das Paar: **`/` sagt, wie oft etwas ganz hineinpasst – `%` sagt, was übrig bleibt.** Damit zerlegst du Sekunden in Stunden und Minuten, Cent-Beträge in Münzen oder prüfst, ob eine Zahl teilbar ist.
-
-### `+` mit Text
-
-Ist einer der Operanden ein `string`, **verkettet** `+` statt zu rechnen. Ausgewertet wird von links nach rechts – das führt zu einer beliebten Falle:
-
-```csharp
-Console.WriteLine("1" + 2 + 3);            // 123 – "1" + 2 ist "12", dann "12" + 3
-Console.WriteLine(1 + 2 + "3");            // 33  – erst 1 + 2 = 3, dann 3 + "3"
-Console.WriteLine("Summe: " + 2 + 3);      // Summe: 23
-Console.WriteLine("Summe: " + (2 + 3));    // Summe: 5 – Klammern erzwingen das Rechnen
-```
-
-Sobald links ein Text steht, wird alles Weitere angehängt. Soll in einer Ausgabe gerechnet werden, setze die Rechnung in **Klammern**.
-
-{{ widget("k6", "arithmetik") }}
-
----
-
-## 6.2 Zuweisen und zählen
-
-Ein Punktestand steigt, ein Lagerbestand sinkt, ein Zähler läuft hoch: Sehr oft soll eine Variable ihren **eigenen Wert verändern**. Aus Kapitel 4 kennst du dafür `punkte = punkte + 10;` – erst rechts rechnen, dann links speichern.
-
-### Zusammengesetzte Zuweisung
-
-Weil dieses Muster ständig vorkommt, gibt es **Kurzformen**. Sie tun exakt dasselbe, sind aber schneller geschrieben und leichter zu lesen:
-
-| Kurzform | Bedeutet | `x` vorher 10 → nachher |
-|---|---|---|
-| `x += 3` | `x = x + 3` | `13` |
-| `x -= 3` | `x = x - 3` | `7` |
-| `x *= 3` | `x = x * 3` | `30` |
-| `x /= 3` | `x = x / 3` | `3` |
-| `x %= 3` | `x = x % 3` | `1` |
-
-Lies `x += 3` als „erhöhe x um 3". Auch hier gilt die Ganzzahldivision: `x /= 3` macht aus 10 eine 3. Bei Texten hängt `+=` an: Nach `text += "!"` ist der Text um ein Ausrufezeichen länger.
-
-### Um eins erhöhen: `++` und `--`
-
-Am häufigsten zählt man in Einerschritten. Dafür gibt es die kürzeste Form: `zaehler++;` erhöht um 1 (**Inkrement**), `zaehler--;` verringert um 1 (**Dekrement**). In Kapitel 8 begegnet dir `i++` in fast jeder Schleife.
-
-```csharp
-int besucher = 0;
-besucher++;                      // 1
-besucher++;                      // 2
-besucher += 10;                  // 12
-besucher--;                      // 11
-Console.WriteLine(besucher);     // 11
-```
-
-`++` darf vor oder hinter der Variable stehen. Als **eigene Anweisung** macht das keinen Unterschied. Wichtig wird die Position erst, wenn du den Ausdruck im selben Atemzug weiterverwendest – schreibe `zaehler++;` deshalb am besten immer in eine eigene Zeile.
-
-??? info "Exkurs: Präfix und Postfix im Detail"
-    Steht `++` **hinter** der Variable (Postfix), liefert der Ausdruck den **alten** Wert und erhöht danach. Steht es **davor** (Präfix), wird erst erhöht und dann der **neue** Wert geliefert:
-
-    ```csharp
-    int a = 5;
-    int b = a++;    // b = 5, danach ist a = 6
-    int c = ++a;    // a wird 7, dann c = 7
-    Console.WriteLine(a + " " + b + " " + c);   // 7 5 7
+    ```python
+    flaeche_bad = 2 * 3
+    print(f"Bad: {flaeche_bad} m²")
+    flaeche_kueche = 3 * 4
+    print(f"Küche: {flaeche_kueche} m²")
+    flaeche_flur = 1 * 5
+    print(f"Flur: {flaeche_flur} m²")
     ```
 
-    Solche Zeilen sind beliebte Prüfungs- und Quizfragen. In echtem Code gelten sie als schwer lesbar – wer `b = a; a++;` schreibt, wird von allen verstanden.
+=== "Nachher: mit Funktion"
 
-{{ widget("k6", "zuweisung") }}
+    ```python
+    def zeige_flaeche(raum, laenge, breite):
+        flaeche = laenge * breite
+        print(f"{raum}: {flaeche} m²")
+
+
+    zeige_flaeche("Bad", 2, 3)        # Bad: 6 m²
+    zeige_flaeche("Küche", 3, 4)      # Küche: 12 m²
+    zeige_flaeche("Flur", 1, 5)       # Flur: 5 m²
+    ```
+
+Soll die Ausgabe künftig „qm" statt „m²" lauten, änderst du in der zweiten Fassung **eine** Zeile. Funktionen bringen damit drei Vorteile: **keine Wiederholungen**, ein Hauptprogramm, das sich liest wie ein **Inhaltsverzeichnis**, und Bausteine, die sich **einzeln testen** lassen.
+
+Du benutzt Funktionen schon seit Montag: `print(...)`, `input(...)`, `int(...)` und `range(...)` sind Funktionen, die Python mitbringt. Neu ist nur, dass du jetzt eigene schreibst.
+
+### Der Aufbau einer Funktion
+
+```python
+def addiere(a, b):            # Funktionskopf: def, Name, Parameterliste, Doppelpunkt
+    summe = a + b             # Rumpf – eingerückt
+    return summe              # Ergebnis zurückgeben
+
+
+ergebnis = addiere(3, 4)      # Aufruf
+print(ergebnis)               # 7
+```
+
+Die erste Zeile heißt **Funktionskopf**. Er besteht aus vier Teilen:
+
+| Teil | Im Beispiel | Bedeutung |
+|---|---|---|
+| **Schlüsselwort** | `def` | kurz für *define* – „hier wird eine Funktion definiert" |
+| **Name** | `addiere` | snake_case wie bei Variablen, beginnt mit einem Verb – `berechne_summe`, `zeige_menue`, `ist_gueltig` |
+| **Parameterliste** | `(a, b)` | welche Werte die Funktion erwartet. Leere Klammern `()`, wenn sie nichts braucht |
+| **Doppelpunkt** | `:` | leitet den Block ein – wie bei `if`, `while` und `for` |
+
+Darunter folgt der **Rumpf**: alle Zeilen, die um vier Leerzeichen eingerückt sind. Die erste Zeile, die wieder ganz links beginnt, gehört nicht mehr zur Funktion. Zwischen einer Funktion und dem übrigen Code lässt man üblicherweise **zwei Leerzeilen** – das ist reine Lesbarkeit, Python verlangt es nicht.
+
+### Erst definieren, dann aufrufen
+
+Python liest eine Datei von oben nach unten. Bei einem `def` merkt es sich die Funktion nur – **ausgeführt** wird der Rumpf erst beim Aufruf. Deshalb muss die Definition im Ablauf **vor** dem ersten Aufruf stehen:
+
+```python
+begruesse("Mia")              # NameError: name 'begruesse' is not defined
+
+
+def begruesse(name):
+    print(f"Hallo {name}!")
+```
+
+Die Regel für deine Programme: **oben** alle Funktionen, **darunter** das Hauptprogramm, das sie aufruft.
+
+!!! info "DRY – Don't Repeat Yourself"
+    Wenn du Code **kopierst und leicht anpasst**, fehlt fast immer eine Funktion. Was sich zwischen den Kopien unterscheidet, wird zum **Parameter**.
+
+{{ widget("k6", "funktionskopf_cloze") }}
 
 ---
 
-## 6.3 Vergleichen und verknüpfen
+## 6.2 Aufruf, Parameter und Rückgabewert
 
-Bisher haben deine Programme gerechnet. Bald sollen sie **entscheiden**: Ist die Person volljährig? Reicht das Guthaben? Liegt die Eingabe im erlaubten Bereich? Jede dieser Fragen hat nur zwei mögliche Antworten – ja oder nein, also einen `bool`.
+Eine Funktion zu schreiben bewirkt noch nichts – sie läuft erst, wenn sie **aufgerufen** wird. Was passiert bei `ergebnis = addiere(3, 4)` genau?
 
-### Vergleichsoperatoren
+1. Das Programm **springt** aus dem Hauptprogramm in die Funktion `addiere`.
+2. Die Parameter erhalten die übergebenen Werte: `a` wird 3, `b` wird 4.
+3. Der Rumpf läuft von oben nach unten.
+4. `return summe` beendet die Funktion und schickt den Wert 7 **zurück an die Aufrufstelle**.
+5. Dort steht jetzt sinngemäß `ergebnis = 7` – das Hauptprogramm läuft weiter.
 
-Ein Vergleich stellt eine Ja/Nein-Frage, das Ergebnis ist immer `true` oder `false`:
+{{ widget("k6", "aufruf_trace") }}
 
-| Operator | Frage | Beispiel | Ergebnis |
+### Parameter und Argumente
+
+Die **Parameter** `a` und `b` sind die Platzhalter in der Definition. Die **Argumente** `3` und `4` sind die konkreten Werte beim Aufruf. Die Anzahl muss zusammenpassen – sonst bricht Python an der Aufrufstelle mit einem `TypeError` ab:
+
+```python
+addiere(3, 4)         # passt: zwei Argumente für zwei Parameter
+addiere(3)            # TypeError: addiere() missing 1 required positional argument: 'b'
+addiere(3, 4, 5)      # TypeError: addiere() takes 2 positional arguments but 3 were given
+```
+
+Die Meldungen sind wörtlich zu nehmen: Beim ersten Fehler **fehlt** das Argument für `b`, beim zweiten wurden drei Werte übergeben, obwohl die Funktion nur zwei annimmt.
+
+Als Argument darf alles stehen, was einen Wert liefert: ein fester Wert, eine Variable, eine Rechnung oder sogar ein weiterer Funktionsaufruf – `addiere(preis, 2 * menge)` oder `addiere(int(input("Zahl: ")), 10)`.
+
+!!! warning "Python prüft die Typen nicht beim Aufruf"
+    Welchen Datentyp ein Parameter haben soll, steht nirgends im Funktionskopf. `addiere("3", 4)` wird deshalb zunächst akzeptiert – der Fehler tritt erst **im Rumpf** auf, wenn `"3" + 4` gerechnet werden soll. Umso wichtiger sind sprechende Parameternamen und Tests.
+
+### `return` und Funktionen ohne Rückgabe
+
+=== "Mit Rückgabewert"
+
+    ```python
+    def verdopple(zahl):
+        return zahl * 2
+
+
+    # Aufruf: Das Ergebnis wird weiterverwendet
+    doppelt = verdopple(21)           # 42
+    print(verdopple(5))               # 10 – direkt ausgeben geht auch
+    ```
+
+=== "Ohne Rückgabewert"
+
+    ```python
+    def zeige_trennlinie():
+        print("-" * 20)
+
+
+    # Aufruf: steht als eigene Anweisung
+    zeige_trennlinie()
+    ```
+
+- `return` **beendet** die Funktion sofort und liefert den Wert dahinter an die Aufrufstelle.
+- Eine Funktion mit Rückgabewert **liefert** nur – sie gibt nichts auf dem Bildschirm aus. Wer das Ergebnis nicht speichert oder weiterverwendet, verliert es.
+- Eine Funktion ohne `return` **tut** etwas (zum Beispiel ausgeben), liefert aber nichts Brauchbares.
+
+### `return` ist nicht `print`
+
+Das ist die häufigste Verwechslung in diesem Kapitel. `print` zeigt einen Wert **dem Menschen** vor dem Bildschirm. `return` gibt einen Wert **dem Programm** zurück, damit es damit weiterarbeiten kann.
+
+```python
+def flaeche_mit_print(laenge, breite):
+    print(laenge * breite)            # zeigt 12 an – und liefert nichts
+
+
+def flaeche_mit_return(laenge, breite):
+    return laenge * breite            # liefert 12 – und zeigt nichts an
+
+
+kosten = flaeche_mit_return(3, 4) * 25    # 300 – mit dem Ergebnis lässt sich rechnen
+kosten = flaeche_mit_print(3, 4) * 25     # zeigt 12 an, dann TypeError
+```
+
+Die letzte Zeile scheitert, weil jede Funktion **ohne** `return` automatisch den besonderen Wert **`None`** zurückgibt – „nichts". Und `None * 25` kann Python nicht rechnen. Siehst du irgendwo ein unerwartetes `None` in der Ausgabe, fehlt fast immer ein `return`.
+
+Enthält die Funktion eine Verzweigung, braucht **jeder** Weg ein `return`:
+
+```python
+def bewerte(punkte):
+    if punkte >= 50:
+        return "bestanden"        # Funktion endet hier
+    return "nicht bestanden"      # wird nur erreicht, wenn die Bedingung falsch war
+```
+
+Fehlt die letzte Zeile, liefert `bewerte(30)` kein Ergebnis, sondern `None` – ohne jede Fehlermeldung.
+
+{{ widget("k6", "return_oder_print") }}
+
+---
+
+## 6.3 Standardwerte und benannte Argumente
+
+Ein Shop rechnet Nettopreise in Bruttopreise um. Fast immer gilt der Steuersatz 19 %, nur bei Büchern und Lebensmitteln sind es 7 %. Muss man die 19 deshalb bei jedem Aufruf hinschreiben? Nein – ein Parameter kann einen **Standardwert** bekommen:
+
+```python
+def berechne_brutto(netto, steuersatz=19):
+    return netto * (1 + steuersatz / 100)
+
+
+print(berechne_brutto(100))        # 119.0 – steuersatz ist 19
+print(berechne_brutto(100, 7))     # 107.0 – steuersatz ist 7
+```
+
+Lässt du das Argument weg, gilt der Standardwert; gibst du eines an, ersetzt es ihn. Das kennst du bereits von `print`: Dessen Parameter `sep` und `end` haben die Standardwerte `" "` und `"\n"`.
+
+!!! warning "Standardwerte stehen hinten"
+    Parameter **mit** Standardwert müssen in der Parameterliste **hinter** denen ohne stehen. `def berechne_brutto(steuersatz=19, netto):` ist ein `SyntaxError` – Python könnte beim Aufruf `berechne_brutto(100)` nicht entscheiden, welcher Parameter gemeint ist.
+
+### Benannte Argumente
+
+Bisher hat die **Position** entschieden: das erste Argument für den ersten Parameter, das zweite für den zweiten. Du darfst beim Aufruf aber auch den **Namen** des Parameters dazuschreiben:
+
+```python
+def begruesse(name, gruss="Hallo"):
+    print(f"{gruss}, {name}!")
+
+
+begruesse("Mia")                          # Hallo, Mia!
+begruesse("Mia", "Guten Morgen")          # Guten Morgen, Mia!
+begruesse("Mia", gruss="Moin")            # Moin, Mia!
+begruesse(gruss="Servus", name="Mia")     # Servus, Mia! – Reihenfolge egal
+```
+
+Benannte Argumente machen Aufrufe **lesbar**: Bei `berechne_brutto(100, steuersatz=7)` muss niemand in der Definition nachschlagen, was die 7 bedeutet. Auch das kennst du schon – `print("a", "b", sep="-")` ist ein Aufruf mit benanntem Argument.
+
+Zwei Regeln gelten beim Mischen:
+
+| Aufruf | Ergebnis | Begründung |
+|---|---|---|
+| `begruesse("Mia", gruss="Moin")` | funktioniert | erst Position, dann Name |
+| `begruesse(gruss="Moin", "Mia")` | `SyntaxError` | nach einem benannten Argument darf kein Positionsargument mehr folgen |
+| `begruesse("Mia", name="Ben")` | `TypeError` | `name` bekäme zwei Werte – einmal per Position, einmal per Name |
+| `begruesse()` | `TypeError` | `name` hat keinen Standardwert und fehlt |
+
+{{ widget("k6", "aufrufe_sort") }}
+
+---
+
+## 6.4 Lokale Variablen und Gültigkeitsbereich
+
+Eine Funktion soll den Punktestand verdoppeln. Sie rechnet richtig – und trotzdem steht danach der alte Wert da. Dieser Effekt überrascht fast jeden, der mit Funktionen anfängt.
+
+```python
+def verdopple_falsch(zahl):
+    zahl = zahl * 2               # ändert nur die lokale Variable zahl
+
+
+punkte = 10
+verdopple_falsch(punkte)
+print(punkte)                     # 10 – unverändert!
+```
+
+Der Parameter `zahl` ist eine **eigene Variable**, die beim Aufruf den Wert 10 bekommt. Weist die Funktion ihrem Parameter etwas Neues zu, bleibt die Variable des Aufrufers unberührt. Ein Ergebnis kommt nur über `return` zurück – richtig wäre also `punkte = verdopple(punkte)` mit der Funktion aus Abschnitt 6.2.
+
+### Lokal heißt: nur in der Funktion
+
+Parameter und alle Variablen, denen du **in** einer Funktion etwas zuweist, sind **lokal**: Sie entstehen beim Aufruf und verschwinden, sobald die Funktion endet. Außerhalb sind sie unbekannt:
+
+```python
+def addiere(a, b):
+    summe = a + b
+    return summe
+
+
+addiere(1, 2)
+print(summe)                      # NameError: name 'summe' is not defined
+```
+
+| Frage | Antwort |
+|---|---|
+| Kennt das Hauptprogramm die Variable `summe` aus `addiere`? | Nein – `NameError`. |
+| Dürfen zwei Funktionen je eine Variable `summe` haben? | Ja – es sind zwei völlig verschiedene Variablen. |
+| Wie kommt ein Wert **hinein** in eine Funktion? | Als Argument über einen Parameter. |
+| Wie kommt ein Wert **heraus**? | Über `return`. |
+
+Diese Abschottung ist gewollt: Eine Funktion kann nicht versehentlich Variablen einer anderen verändern. Du musst beim Schreiben nur die Funktion selbst im Kopf haben, nicht das ganze Programm.
+
+### Variablen des Hauptprogramms
+
+Variablen, die außerhalb aller Funktionen entstehen, heißen **global**. Eine Funktion kann sie **lesen** – technisch funktioniert das:
+
+```python
+steuersatz = 19
+
+
+def berechne_brutto(netto):
+    return netto * (1 + steuersatz / 100)     # liest die globale Variable
+```
+
+Guter Stil ist es nicht. Die Funktion hängt jetzt von etwas ab, das irgendwo anders im Programm steht: Ihr Ergebnis lässt sich aus dem Aufruf `berechne_brutto(100)` nicht mehr vorhersagen, und testen kannst du sie nur, wenn die globale Variable passend gesetzt ist. Die Fassung aus Abschnitt 6.3 mit dem Parameter `steuersatz=19` ist die bessere.
+
+!!! info "Die Regel für dieses Modul"
+    Alles, was eine Funktion braucht, bekommt sie als **Parameter**. Alles, was sie liefert, gibt sie mit **`return`** zurück. Globale Variablen verwenden wir nur für feste Werte, die sich nie ändern.
+
+??? info "Exkurs: `global` – wenn die Funktion doch eine globale Variable ändern soll"
+    Versucht eine Funktion, einer globalen Variable etwas zuzuweisen, legt Python stattdessen eine **neue lokale** Variable an. Das führt zu einer verwirrenden Meldung:
+
+    ```python
+    zaehler = 0
+
+
+    def erhoehe():
+        zaehler = zaehler + 1     # UnboundLocalError: cannot access local variable 'zaehler' ...
+
+
+    erhoehe()
+    ```
+
+    Wegen der Zuweisung gilt `zaehler` in der ganzen Funktion als lokal – und hat rechts vom `=` noch keinen Wert. Mit der Zeile `global zaehler` am Anfang des Rumpfs ließe sich das erzwingen. In fremdem Code wirst du das sehen; für eigene Funktionen ist `zaehler = erhoehe(zaehler)` mit `return` fast immer die klarere Lösung.
+
+{{ widget("k6", "funktionen_bughunt") }}
+
+---
+
+## 6.5 Ein Programm mit Funktionen strukturieren
+
+Wie zerlegt man ein Programm sinnvoll in Funktionen? Die beste Vorlage kennst du seit Kapitel 2: das **EVA-Prinzip**. Ein gut gegliedertes Programm zeigt es direkt im Code: Das Hauptprogramm enthält nur die Abfolge der Schritte, die Details stecken in **Eingabe-**, **Verarbeitungs-** und **Ausgabe-Funktionen**.
+
+| Art | Aufgabe | Typische Namen | Nutzt `input`/`print`? |
 |---|---|---|---|
-| `==` | gleich? | `5 == 5` | `true` |
-| `!=` | ungleich? | `5 != 5` | `false` |
-| `<` / `>` | kleiner? / größer? | `3 < 5` | `true` |
-| `<=` / `>=` | kleiner oder gleich? / größer oder gleich? | `5 >= 6` | `false` |
+| **Eingabe** | fragt, prüft, liefert einen gültigen Wert | `lies_ganzzahl`, `lies_preis` | ja |
+| **Verarbeitung** | rechnet oder entscheidet, liefert ein Ergebnis | `berechne_flaeche`, `ist_volljaehrig` | **nein** |
+| **Ausgabe** | zeigt Ergebnisse an | `zeige_ergebnis`, `zeige_menue` | ja |
 
-```csharp
-int alter = 17;
-bool volljaehrig = alter >= 18;
-Console.WriteLine(volljaehrig);              // False
-Console.WriteLine("Hallo" == "hallo");       // False – bei Texten zählt Groß-/Kleinschreibung
+Verarbeitungs-Funktionen kommen ohne `input` und `print` aus – so kannst du sie mit festen Werten testen (Abschnitt 6.6) und später in einem Programm mit Fenstern oder einer Webseite wiederverwenden.
+
+```python
+def lies_ganzzahl(frage):
+    """Fragt so lange, bis eine ganze Zahl ab 0 eingegeben wurde."""
+    while True:
+        eingabe = input(frage).strip()
+        if eingabe.isdigit():
+            return int(eingabe)
+        print("Bitte eine ganze Zahl eingeben.")
+
+
+def berechne_flaeche(laenge, breite):
+    """Gibt die Fläche eines Rechtecks zurück."""
+    return laenge * breite
+
+
+def main():
+    laenge = lies_ganzzahl("Länge in m: ")            # Eingabe
+    breite = lies_ganzzahl("Breite in m: ")
+    flaeche = berechne_flaeche(laenge, breite)        # Verarbeitung
+    print(f"Fläche: {flaeche} m²")                    # Ausgabe
+
+
+main()
 ```
 
-Das Ergebnis eines Vergleichs lässt sich in einer `bool`-Variable speichern, ausgeben oder – ab Kapitel 7 – als Bedingung verwenden. Die Konsole schreibt Wahrheitswerte groß: `True` und `False`.
+Drei Dinge sind neu:
 
-!!! warning "`=` ist nicht `==`"
-    Ein Gleichheitszeichen **weist zu**, zwei **vergleichen**. `alter = 18` ändert die Variable, `alter == 18` stellt nur eine Frage. Die Verwechslung gehört zu den häufigsten Tippfehlern – lies `==` deshalb bewusst als „ist gleich?".
+**Das Eingabe-Muster als Funktion.** `lies_ganzzahl` ist die Schleife „wiederholen bis gültig" aus Kapitel 5 – nur steht sie jetzt **einmal** im Programm und wird zweimal aufgerufen. Das `return` mitten in der Schleife beendet Schleife und Funktion zugleich; ein `break` ist nicht mehr nötig. Die unterschiedliche Frage ist der Parameter.
 
-### Logische Operatoren
+**Der Docstring.** Der Text in dreifachen Anführungszeichen direkt unter dem Funktionskopf heißt **Docstring**. Er beschreibt in einem Satz, **was** die Funktion tut – nicht, wie. VS Code zeigt ihn an, wenn du mit der Maus über einen Aufruf fährst, und `help(berechne_flaeche)` gibt ihn in der REPL aus.
 
-Oft hängt eine Entscheidung von **mehreren** Fragen ab: „volljährig **und** mit Ticket", „Wochenende **oder** Feiertag". Dafür verknüpfst du Wahrheitswerte:
+**Die Funktion `main`.** Auch das Hauptprogramm steckt in einer Funktion; ganz unten steht nur noch der Aufruf `main()`. So sind `laenge`, `breite` und `flaeche` lokale Variablen von `main` – keine andere Funktion kann sie versehentlich benutzen. Der Name `main` ist eine Konvention, kein Schlüsselwort.
 
-| `a` | `b` | `a && b` (UND) | <code>a &#124;&#124; b</code> (ODER) | `!a` (NICHT) |
+!!! info "Eine Funktion – eine Aufgabe"
+    Brauchst du im Namen ein „und" (`lies_und_berechne_und_zeige`), sind es eigentlich mehrere Funktionen. Passt die Funktion nicht mehr auf eine Bildschirmseite, gilt dasselbe.
+
+??? info "Exkurs: Die Zeile `if __name__ == '__main__':`"
+    In fast jedem größeren Python-Programm endet die Datei so:
+
+    ```python
+    if __name__ == "__main__":
+        main()
+    ```
+
+    Python setzt die Variable `__name__` automatisch: Sie hat den Wert `"__main__"`, wenn die Datei **direkt gestartet** wird. Wird die Datei dagegen von einer anderen Datei aus eingebunden, um ihre Funktionen wiederzuverwenden, hat `__name__` einen anderen Wert – und `main()` läuft dann nicht ungefragt los. Solange dein Programm aus einer einzigen Datei besteht, verhalten sich beide Schreibweisen gleich.
+
+??? info "Exkurs: Mehrere Werte zurückgeben"
+    Hinter `return` dürfen mehrere Werte stehen, durch Komma getrennt. Beim Aufruf verteilst du sie auf ebenso viele Variablen:
+
+    ```python
+    def kleinste_und_groesste(a, b, c):
+        return min(a, b, c), max(a, b, c)
+
+
+    kleinste, groesste = kleinste_und_groesste(3, 9, 5)
+    print(kleinste, groesste)         # 3 9
+    ```
+
+    Genau genommen liefert die Funktion **einen** Wert – ein *Tupel* aus zwei Teilen, das Python beim Zuweisen wieder auspackt. Tupel lernst du in Kapitel 7 kennen.
+
+---
+
+## 6.6 Funktionen testen
+
+Ein Programm aus einem Stück kannst du nur als Ganzes testen: starten, Eingaben tippen, Ausgabe ablesen. Eine Verarbeitungs-Funktion dagegen lässt sich **einzeln** prüfen – mit festen Beispielwerten, ganz ohne Tastatur. Die Testfälle leitest du ab wie in Kapitel 4: jeder Pfad einmal, dazu die Grenzwerte.
+
+Beispiel: Eine Funktion ermittelt den Eintrittspreis im Schwimmbad.
+
+```python
+def ermittle_preis(alter):
+    """Gibt den Eintrittspreis in Euro zurück."""
+    if alter < 6:
+        return 0
+    elif alter < 18:
+        return 3
+    return 6
+```
+
+Die Testtabelle hat pro Zeile einen **Aufruf** und das **erwartete Ergebnis**:
+
+| Nr. | Aufruf | Warum dieser Fall? | Erwartet | Tatsächlich |
 |---|---|---|---|---|
-| `true` | `true` | `true` | `true` | `false` |
-| `true` | `false` | `false` | `true` | `false` |
-| `false` | `true` | `false` | `true` | `true` |
-| `false` | `false` | `false` | `false` | `true` |
+| 1 | `ermittle_preis(5)` | direkt unter der Grenze 6 | `0` | |
+| 2 | `ermittle_preis(6)` | genau die Grenze | `3` | |
+| 3 | `ermittle_preis(17)` | direkt unter der Grenze 18 | `3` | |
+| 4 | `ermittle_preis(18)` | genau die Grenze | `6` | |
+| 5 | `ermittle_preis(40)` | Normalfall Erwachsene | `6` | |
 
-`&&` ist streng: nur wahr, wenn **beide** Seiten wahr sind. `||` ist großzügig: wahr, sobald **mindestens eine** Seite wahr ist – auch wenn beide stimmen. `!` dreht einen Wahrheitswert um.
+Die Spalte **Tatsächlich** füllst du am schnellsten in der REPL oder mit ein paar `print`-Zeilen am Dateiende: `print(ermittle_preis(5))`.
 
-```csharp
-int alter = 20;
-bool hatTicket = false;
-bool istWochenende = true;
+### Tests, die sich selbst prüfen: `assert`
 
-Console.WriteLine(alter >= 18 && hatTicket);       // False – das Ticket fehlt
-Console.WriteLine(hatTicket || istWochenende);     // True  – eine Seite genügt
-Console.WriteLine(!hatTicket);                     // True  – "hat kein Ticket"
-Console.WriteLine(alter >= 13 && alter <= 19);     // False – Bereichsprüfung "13 bis 19"
+Fünf Ausgaben mit einer Tabelle zu vergleichen ist mühsam – und nach jeder Änderung an der Funktion müsstest du es wiederholen. Mit **`assert`** („stelle sicher") prüft Python selbst:
+
+```python
+assert ermittle_preis(5) == 0
+assert ermittle_preis(6) == 3
+assert ermittle_preis(17) == 3
+assert ermittle_preis(18) == 6
+assert ermittle_preis(40) == 6
+print("Alle Tests bestanden.")
 ```
 
-Die letzte Zeile zeigt ein wichtiges Muster: Die mathematische Schreibweise `13 <= alter <= 19` gibt es in C# nicht. Ein Bereich besteht immer aus **zwei Vergleichen**, verbunden mit `&&`.
+Hinter `assert` steht eine Bedingung. Ist sie **wahr**, passiert nichts und es geht weiter. Ist sie **falsch**, bricht das Programm an dieser Zeile mit einem `AssertionError` ab – die Zeilennummer in der Fehlermeldung verrät, welcher Testfall gescheitert ist. Erscheint am Ende „Alle Tests bestanden.", stimmen alle fünf.
 
-### Kurzschlussauswertung
+Hätte sich jemand vertippt und `alter <= 6` geschrieben, würde der zweite `assert` anschlagen: Genau die Grenze deckt den Fehler auf.
 
-C# wertet `&&` und `||` von links nach rechts aus und **hört auf, sobald das Ergebnis feststeht**: Bei `false && …` kann nur noch `false` herauskommen, bei `true || …` nur noch `true`. Die rechte Seite wird dann gar nicht mehr angeschaut.
+!!! warning "Vorsicht bei Kommazahlen"
+    Rechnen mit `float` ist nicht immer exakt: `0.1 + 0.2 == 0.3` ergibt `False`. Vergleiche Kommazahlen in Tests deshalb gerundet – zum Beispiel `assert round(durchschnitt, 2) == 1.67`.
 
-```csharp
-int zahl = 10;
-int nenner = 0;
-bool ok = nenner != 0 && zahl / nenner > 2;
-Console.WriteLine(ok);     // False – die Division wurde übersprungen, kein Absturz
-```
+Mit `assert` testest du nur Funktionen, die etwas **zurückgeben**. Auch deshalb lohnt die Trennung aus Abschnitt 6.5: Was rechnet oder entscheidet, steht in Verarbeitungs-Funktionen mit `return` – und ist damit automatisch testbar. Eingabe- und Ausgabe-Funktionen prüfst du weiterhin von Hand mit einem Testprotokoll.
 
-!!! info "Kurzschluss als Schutz"
-    Steht die **Schutzbedingung zuerst**, kann der gefährliche Teil dahinter nicht mehr schaden. Umgekehrt – `zahl / nenner > 2 && nenner != 0` – würde zuerst geteilt, und das Programm stürzte mit einer `DivideByZeroException` ab.
-
-??? info "Exkurs: `&` und `|` – die Geschwister ohne Kurzschluss"
-    Neben `&&` und `||` gibt es die einfachen Zeichen `&` und `|`. Auf `bool`-Werten liefern sie dieselben Ergebnisse, werten aber **immer beide Seiten** aus. `nenner != 0 & zahl / nenner > 2` stürzt bei `nenner` gleich 0 also ab.
-
-    Ihre eigentliche Aufgabe haben `&` und `|` bei ganzen Zahlen: Dort verknüpfen sie die einzelnen **Bits**, etwa in der Netzwerktechnik bei Subnetzmasken. Für Bedingungen nimmst du immer die doppelten Zeichen.
-
-??? info "Exkurs: Bedingungen umformen nach De Morgan"
-    Eine verneinte Verknüpfung lässt sich auflösen, indem man beide Teile verneint und den Operator tauscht:
-
-    - `!(a && b)` ist dasselbe wie `!a || !b`
-    - `!(a || b)` ist dasselbe wie `!a && !b`
-
-    Beispiel: „nicht (volljährig und mit Ticket)" bedeutet „minderjährig **oder** ohne Ticket". Die Regel hilft, schwer lesbare Bedingungen mit vorangestelltem `!` verständlicher zu schreiben.
-
-{{ widget("k6", "logik") }}
-
----
-
-## 6.4 Operator-Prioritäten
-
-Was ergibt `2 + 3 * 4`? Aus der Schule weißt du: 14, nicht 20 – Punkt vor Strich. In C# stehen aber oft Rechnung, Vergleich und Logik in **einem** Ausdruck, etwa `preis * menge > 100 && istKunde`. Die **Priorität** legt fest, was zuerst ausgewertet wird. Von **hoch** (zuerst) nach **niedrig** (zuletzt):
-
-| Rang | Operatoren | Gruppe |
-|---|---|---|
-| 1 | `( )` · `x++` · `x--` | Klammern, Postfix |
-| 2 | `!` · `-x` · `++x` · `--x` | Unär (ein Operand) |
-| 3 | `*` · `/` · `%` | Punktrechnung |
-| 4 | `+` · `-` | Strichrechnung |
-| 5 | `<` · `>` · `<=` · `>=` | Vergleich |
-| 6 | `==` · `!=` | Gleichheit |
-| 7 | `&&` | Logisches UND |
-| 8 | <code>&#124;&#124;</code> | Logisches ODER |
-| 9 | `=` · `+=` · `-=` … | Zuweisung |
-
-Die Tabelle musst du nicht auswendig lernen. Zwei Merksätze decken fast alles ab: **„Rechnen vor Vergleichen vor Logik"** und **„UND vor ODER"**. Die Zuweisung kommt ganz zum Schluss – deshalb wird die rechte Seite immer komplett ausgerechnet, bevor gespeichert wird.
-
-```csharp
-int preis = 30;
-int menge = 4;
-bool istKunde = false;
-
-bool rabatt = preis * menge > 100 && istKunde || menge >= 10;
-//            ^^^^^^^^^^^^^ 1. rechnen:    120
-//            ^^^^^^^^^^^^^^^^^^^ 2. vergleichen: 120 > 100 ist true, 4 >= 10 ist false
-//            3. UND: true && false ist false
-//            4. ODER: false || false ist false
-Console.WriteLine(rabatt);     // False
-```
-
-Bei **gleichem Rang** geht es von links nach rechts: `10 - 4 - 3` ergibt `3`, nicht `9`. Und wenn du unsicher bist: **Setze Klammern.** Sie kosten nichts, ändern nichts an der Geschwindigkeit und zeigen jedem Leser, was du gemeint hast.
-
-Im Labor siehst du Schritt für Schritt, wie C# rechnet. **Erst vorhersagen, dann eintippen:**
-
-1. `7 / 2 * 2` – warum kommt nicht `7` heraus?
-2. `true || false && false` – setze Klammern so, dass `false` herauskommt.
-3. `false && 1 / 0 == 1` – warum gibt es keinen Fehler? Und bei `true && 1 / 0 == 1`? (In Visual Studio lehnt der Compiler eine Division durch die feste Zahl `0` schon beim Build ab; mit einer Variable als Nenner verhält sich C# wie hier im Labor.)
-
-{{ lab("expr", "Ausdrucks-Labor: Reihenfolge der Auswertung") }}
-
----
-
-## 6.5 Rechenhelfer: die `Math`-Klasse
-
-Mit den fünf Rechenoperatoren kommst du weit – aber wie rundest du auf zwei Nachkommastellen, ziehst eine Wurzel oder findest die größere von zwei Zahlen? Für solche Standardaufgaben bringt .NET die Klasse **`Math`** mit. Du rufst sie wie `Console` über den Klassennamen auf:
-
-| Aufruf | Bedeutung | Ergebnis |
-|---|---|---|
-| `Math.Round(2.567, 2)` | auf 2 Nachkommastellen runden | `2,57` |
-| `Math.Round(7.4)` | auf eine ganze Zahl runden | `7` |
-| `Math.Floor(7.9)` / `Math.Ceiling(7.1)` | immer abrunden / immer aufrunden | `7` / `8` |
-| `Math.Pow(2, 10)` | Potenz: 2 hoch 10 | `1024` |
-| `Math.Sqrt(16)` | Quadratwurzel | `4` |
-| `Math.Max(3, 7)` / `Math.Min(3, 7)` | die größere / die kleinere Zahl | `7` / `3` |
-| `Math.Abs(-5)` | Betrag: Abstand zu 0, ohne Vorzeichen | `5` |
-
-```csharp
-double netto = 17.8143;
-Console.WriteLine(Math.Round(netto, 2));        // 17,81
-
-int a = 12;
-int b = 30;
-Console.WriteLine(Math.Max(a, b));              // 30
-Console.WriteLine(Math.Abs(a - b));             // 18 – der Abstand, egal in welcher Reihenfolge
-
-int flaeche = (int)Math.Pow(5, 2);              // Pow liefert double – für int brauchst du den Cast
-Console.WriteLine(flaeche);                     // 25
-```
-
-Zwei Dinge fallen auf. Erstens gibt es in C# **keinen** Potenz-Operator: `5 ^ 2` rechnet etwas völlig anderes, für Potenzen brauchst du `Math.Pow`. Zweitens liefern `Pow`, `Sqrt`, `Floor` und `Ceiling` immer einen `double` – auch wenn das Ergebnis glatt ist.
-
-`Math.Round` rundet genau auf der Mitte (`,5`) zur **geraden** Nachbarzahl: `Math.Round(2.5)` ergibt `2`, `Math.Round(3.5)` ergibt `4`. Dasselbe Verhalten kennst du von `Convert.ToInt32` aus Kapitel 5. Beachte auch den Unterschied zwischen **Wert** und **Anzeige**: `Math.Round(2.5, 2)` bleibt `2,5` – es werden keine Nullen angehängt.
-
----
-
-## 6.6 Ausdrücke lesen und schreiben
-
-Operatoren selbst sind schnell gelernt. Schwierig wird es, wenn mehrere zusammenkommen und du **fremden Code lesen** musst. Geh dann immer in derselben Reihenfolge vor:
-
-1. **Klammern** von innen nach außen auflösen.
-2. **Rechnen:** erst Punkt-, dann Strichrechnung – und bei jeder Division fragen: zwei ganze Zahlen?
-3. **Vergleichen:** Aus Zahlen werden Wahrheitswerte.
-4. **Logik:** erst `!`, dann `&&`, dann `||` – und an den Kurzschluss denken.
-5. **Zuweisen:** Erst jetzt wird gespeichert.
-
-Beim **Schreiben** gilt das Umgekehrte: Mach es deinen Lesern leicht. Lange Ausdrücke darfst du in Zwischenschritte zerlegen – eine zusätzliche Variable mit sprechendem Namen erklärt oft mehr als ein Kommentar:
-
-```csharp
-// schwer zu lesen
-bool einlass = alter >= 18 && hatTicket || istMitarbeiter && !istGesperrt;
-
-// dasselbe in Schritten
-bool istZahlenderGast = alter >= 18 && hatTicket;
-bool istAktiverMitarbeiter = istMitarbeiter && !istGesperrt;
-bool einlassKlar = istZahlenderGast || istAktiverMitarbeiter;
-```
-
-Beide Fassungen liefern dasselbe Ergebnis. Die zweite kann man aber vorlesen – und im Debugger siehst du jeden Zwischenwert einzeln.
+{{ widget("k6", "tests_quiz") }}
 
 !!! live "Live-Coding"
-    Bei geteiltem Bildschirm bauen wir einen **Zeit-Umrechner**:
+    Bei geteiltem Bildschirm bauen wir einen **Temperatur-Umrechner** um:
 
-    1. Sekunden mit `Convert.ToInt32(Console.ReadLine())` einlesen.
-    2. Mit `/` und `%` in Stunden, Minuten und Sekunden zerlegen.
-    3. Absichtlich `double anteil = sekunden / 86400;` schreiben – im Chat sammeln, warum immer `0` herauskommt.
-    4. Den Tagesanteil mit `Math.Round` auf zwei Nachkommastellen runden.
+    1. Ausgangspunkt ist ein Programm ohne Funktionen, in dem die Umrechnungsformel dreimal kopiert ist.
+    2. Wir ziehen `celsius_in_fahrenheit(celsius)` und `lies_ganzzahl(frage)` heraus und lassen ein `return` absichtlich weg – woran erkennen wir den Fehler?
+    3. Wir schreiben drei `assert`-Zeilen (0 °C, 100 °C, −40 °C) und bauen einen Tippfehler in die Formel ein. Welche Zeile meldet sich?
 
 ---
 

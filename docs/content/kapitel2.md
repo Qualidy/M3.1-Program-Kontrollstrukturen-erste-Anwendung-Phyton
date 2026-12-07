@@ -1,15 +1,15 @@
-# Kapitel 2 – Vom Pseudocode zum ersten Programm
+# Kapitel 2 – Vom Algorithmus zum ersten Programm
 
 {{ fortschritt(2) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
+- Probleme **algorithmisch** angehen: in eindeutige, kleine Schritte zerlegen
 - Abläufe in **sprachneutralem Pseudocode** beschreiben – zur Planung, zur Verständigung und als Grundlage für **Testfälle**
-- Aus Pseudocode Schritt für Schritt **gut lesbaren C#-Code** ableiten
-- **Visual Studio** einrichten, dich in der Oberfläche zurechtfinden, ein Konsolenprojekt anlegen, erstellen (**Build**) und starten (**Run**)
-- Mit `Console.Write`, `Console.WriteLine` und `Console.ReadLine` Texte **aus- und eingeben**
-- Ein vollständiges kleines Programm nach dem **EVA-Prinzip** lesen und typische Anfangsprobleme selbst beheben
+- Den Weg vom **Quellcode zur Ausführung** nachvollziehen und die Werkzeuge dafür einrichten: **REPL**, **VS Code** und das **Terminal**
+- Dein erstes Programm schreiben: **„Hello World"** und Ausgaben mit **`print()`**
+- **Fehlermeldungen** lesen und typische Anfangsprobleme selbst beheben
 </div>
 
 ---
@@ -17,7 +17,7 @@
 ## So gehst du vor
 
 1. Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen **Exkurs**-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.
-2. Lege das erste Projekt in Visual Studio **wirklich mit an** – nur lesen reicht hier nicht.
+2. Tippe die Beispiele ab Abschnitt 2.4 **wirklich mit** – nur lesen reicht hier nicht.
 3. Bearbeite die **Kurzübungen**. Im **Praxis-Teil** arbeitest du danach mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
@@ -26,14 +26,51 @@
 
 ---
 
-## 2.1 Pseudocode und das EVA-Prinzip
+## 2.1 Algorithmisch denken
 
-Niemand baut ein Haus, indem er einfach anfängt zu mauern – erst kommt der Plan. Beim Programmieren ist die Versuchung groß, sofort zu tippen. Das rächt sich: Man kämpft gleichzeitig mit dem Problem **und** mit Semikolons und Klammern. Der Bauplan eines Programms heißt **Pseudocode**.
+Ein Computer ist schnell, aber er denkt nicht mit. Sagst du einem Menschen „Koch mir bitte einen Kaffee", klappt das – er weiß, wo die Tassen stehen, und merkt selbst, wenn das Wasser fehlt. Ein Computer braucht jede Kleinigkeit ausdrücklich und in der richtigen Reihenfolge. Eine solche Schritt-für-Schritt-Anleitung heißt **Algorithmus**.
 
-Pseudocode beschreibt einen Ablauf in einer Mischung aus Alltagssprache und festen Schlüsselwörtern. Er ist **sprachneutral** – derselbe Pseudocode lässt sich in C#, Python oder Java umsetzen. Du kennst ihn aus M3.2; hier dient er als Bauplan für echten Code und erfüllt drei Zwecke:
+Algorithmen kennst du aus dem Alltag: ein Kochrezept, die Aufbauanleitung für ein Regal, die schriftliche Division aus der Schule. Damit eine Anleitung als Algorithmus taugt, muss sie drei Eigenschaften haben:
 
-- **Planung:** Du löst zuerst das Problem und kümmerst dich erst danach um Semikolons und Klammern.
-- **Verständigung:** Auch Personen ohne C#-Kenntnisse können den Ablauf lesen und prüfen.
+| Eigenschaft | Bedeutung | Gegenbeispiel |
+|---|---|---|
+| **Eindeutig** | Jeder Schritt lässt nur eine Deutung zu. | „etwas Salz", „kurz umrühren" |
+| **Ausführbar** | Jeder Schritt ist für den Ausführenden machbar. | „Finde die beste Lösung" |
+| **Endlich** | Nach endlich vielen Schritten ist Schluss. | „Rühre, bis es perfekt ist" |
+
+### Zerlegen, bis jeder Schritt klar ist
+
+Algorithmisches Denken bedeutet vor allem: **zerlegen**. Du nimmst ein Problem und teilst es so lange in kleinere Schritte, bis jeder Schritt offensichtlich ist. „Berechne den Preis für den Kinobesuch" ist noch zu grob. Zerlegt wird daraus:
+
+1. Frage, wie viele Karten gebraucht werden.
+2. Frage, was eine Karte kostet.
+3. Multipliziere die Anzahl mit dem Kartenpreis.
+4. Nenne das Ergebnis.
+
+Erst jetzt könnte es auch jemand ausführen, der nie im Kino war – oder eben ein Computer.
+
+### Drei Bausteine genügen
+
+So verschieden Programme sind: Ihre Abläufe bestehen immer aus denselben drei Bausteinen. Diese Bausteine begleiten dich durch die ganze Woche:
+
+| Baustein | Bedeutung | Alltagsbeispiel | Kapitel |
+|---|---|---|---|
+| **Sequenz** | Schritte nacheinander, von oben nach unten | Wasser einfüllen, Pulver einfüllen, einschalten | 2 und 3 |
+| **Verzweigung** | je nach Bedingung den einen oder anderen Weg gehen | Wenn kein Wasser da ist, erst nachfüllen | 4 |
+| **Wiederholung** | Schritte mehrfach ausführen | Rühre, bis sich der Zucker aufgelöst hat | 5 |
+
+Heute bleiben wir bei der Sequenz: Programme, die stur von oben nach unten laufen.
+
+---
+
+## 2.2 Pseudocode und das EVA-Prinzip
+
+Niemand baut ein Haus, indem er einfach anfängt zu mauern – erst kommt der Plan. Beim Programmieren ist die Versuchung groß, sofort zu tippen. Das rächt sich: Man kämpft gleichzeitig mit dem Problem **und** mit Klammern und Anführungszeichen. Der Bauplan eines Programms heißt **Pseudocode**.
+
+Pseudocode beschreibt einen Algorithmus in einer Mischung aus Alltagssprache und festen Schlüsselwörtern. Er ist **sprachneutral** – derselbe Pseudocode lässt sich in Python, C# oder Java umsetzen. Er erfüllt drei Zwecke:
+
+- **Planung:** Du löst zuerst das Problem und kümmerst dich erst danach um die Schreibweise der Programmiersprache.
+- **Verständigung:** Auch Personen ohne Python-Kenntnisse können den Ablauf lesen und prüfen.
 - **Testfälle:** Aus jedem Schritt und jeder Bedingung ergibt sich, was später getestet werden muss.
 
 ### Regeln für guten Pseudocode
@@ -47,7 +84,7 @@ Pseudocode ist nicht genormt, aber ein paar Regeln haben sich bewährt – auch 
 | **Zuweisung mit Pfeil** | `rabatt ← 10` (lies: „rabatt wird zu 10") |
 | **Sprechende Namen** | `bestellwert` statt `b` |
 | **Einrücken, was zusammengehört** | die Zeilen zwischen `WENN` und `ENDE WENN` |
-| **Keine sprachspezifischen Details** | kein `int`, kein `;`, kein `Console.WriteLine` |
+| **Keine sprachspezifischen Details** | kein `print`, kein `input`, keine Python-Schreibweise |
 
 Ein Online-Shop gibt ab 100 Euro Bestellwert 10 Prozent Rabatt. Zwei Versuche, das aufzuschreiben:
 
@@ -55,7 +92,7 @@ Ein Online-Shop gibt ab 100 Euro Bestellwert 10 Prozent Rabatt. Zwei Versuche, d
 
     ```text
     Der Benutzer gibt was ein und dann schauen wir, ob es mehr als 100 ist,
-    dann gibt es Rabatt, sonst nicht. int r = 10; Am Ende ausgeben.
+    dann gibt es Rabatt, sonst nicht. print(r) Am Ende ausgeben.
     ```
 
 === "Pseudocode"
@@ -82,7 +119,7 @@ Ein Online-Shop gibt ab 100 Euro Bestellwert 10 Prozent Rabatt. Zwei Versuche, d
       <div class="nsd-action">Ausgabe: rabatt</div>
     </div>
 
-Der erste Versuch ist ein Fließtext: Die Reihenfolge ist unklar („mehr als 100" oder „mindestens 100"?), Namen fehlen, und mittendrin steht plötzlich C#. Der zweite sagt in sieben Zeilen eindeutig, was passiert. Das **Struktogramm** zeigt denselben Ablauf als Bild – beide Darstellungen sind gleichwertig.
+Der erste Versuch ist ein Fließtext: Die Reihenfolge ist unklar („mehr als 100" oder „mindestens 100"?), Namen fehlen, und mittendrin steht plötzlich Python. Der zweite sagt in sieben Zeilen eindeutig, was passiert. Das **Struktogramm** zeigt denselben Ablauf als Bild – beide Darstellungen sind gleichwertig.
 
 ### Das EVA-Prinzip
 
@@ -104,9 +141,9 @@ Im Rabatt-Beispiel ist der Bestellwert die **Eingabe**, das Prüfen und Festlege
 
 ---
 
-## 2.2 Vom Pseudocode zu C# – und zu Testfällen
+## 2.3 Vom Pseudocode zu Python – und zu Testfällen
 
-Ein guter Plan macht das Programmieren fast zur Übersetzungsarbeit. Wir planen ein Programm, das Länge und Breite eines Rechtecks abfragt und die Fläche ausgibt. Jede Pseudocode-Zeile wird zu **einer** C#-Zeile; Namen und Reihenfolge bleiben erhalten. So kann jeder beide Fassungen nebeneinanderlegen und vergleichen.
+Ein guter Plan macht das Programmieren fast zur Übersetzungsarbeit. Wir planen ein Programm, das Länge und Breite eines Rechtecks abfragt und die Fläche ausgibt. Der Python-Code daneben ist eine **Vorschau**: Du musst ihn heute noch nicht selbst schreiben können – wichtig ist, dass du den Plan darin wiedererkennst. Namen und Reihenfolge bleiben erhalten.
 
 === "Pseudocode"
 
@@ -119,15 +156,13 @@ Ein guter Plan macht das Programmieren fast zur Übersetzungsarbeit. Wir planen 
     AUSGABE "Fläche: ", flaeche, " cm²"
     ```
 
-=== "C#"
+=== "Python"
 
-    ```csharp
-    Console.Write("Länge in cm: ");
-    int laenge = int.Parse(Console.ReadLine());
-    Console.Write("Breite in cm: ");
-    int breite = int.Parse(Console.ReadLine());
-    int flaeche = laenge * breite;
-    Console.WriteLine("Fläche: " + flaeche + " cm²");
+    ```python
+    laenge = int(input("Länge in cm: "))
+    breite = int(input("Breite in cm: "))
+    flaeche = laenge * breite
+    print("Fläche:", flaeche, "cm²")
     ```
 
 === "Testfälle"
@@ -141,13 +176,17 @@ Ein guter Plan macht das Programmieren fast zur Übersetzungsarbeit. Wir planen 
 
 ### Zeile für Zeile übersetzen
 
-| Pseudocode | C# | Was neu ist |
+| Pseudocode | Python | Was neu ist |
 |---|---|---|
-| `AUSGABE "Text"` | `Console.Write("Text");` | fester Befehl, Klammern, Semikolon |
-| `EINGABE laenge` | `int laenge = int.Parse(Console.ReadLine());` | ein **Datentyp** (`int` für ganze Zahlen) und die Umwandlung von Text in eine Zahl |
-| `flaeche ← laenge * breite` | `int flaeche = laenge * breite;` | `=` statt Pfeil |
+| `AUSGABE "Text"` | `print("Text")` | fester Befehl, runde Klammern |
+| `AUSGABE "Frage"` + `EINGABE laenge` | `laenge = int(input("Frage"))` | Frage und Eingabe verschmelzen zu einer Zeile; `int(…)` macht aus dem getippten Text eine ganze Zahl |
+| `flaeche ← laenge * breite` | `flaeche = laenge * breite` | `=` statt Pfeil |
 
-Neu in C# sind nur Details: ein **Datentyp** (`int` für ganze Zahlen), `=` statt Pfeil, Klammern und das **Semikolon** am Zeilenende. Gerechnet wird in beiden Fassungen mit `+`, `-`, `*` (mal) und `/` (geteilt); es gilt Punkt vor Strich, und runde Klammern wirken wie in der Mathematik: `2 * (laenge + breite)`. Die einzelnen Befehle erklären die Abschnitte 2.4 und 2.5 genau.
+Der Python-Code ist kaum länger als der Plan – deshalb gilt Python als gut lesbar. Gerechnet wird in beiden Fassungen mit `+`, `-`, `*` (mal) und `/` (geteilt); es gilt Punkt vor Strich, und runde Klammern wirken wie in der Mathematik: `2 * (laenge + breite)`. Ausgaben mit `print` schreibst du ab Abschnitt 2.5 selbst; Eingaben mit `input` und alles rund um Variablen folgen in **Kapitel 3**.
+
+Wie das Programm abläuft, kannst du trotzdem schon verfolgen:
+
+{{ widget("k2", "vorschau_trace") }}
 
 ### Testfälle aus dem Pseudocode ableiten
 
@@ -159,102 +198,136 @@ Die Testfälle entstehen schon **vor** dem Programmieren. Ein Testfall besteht i
 
 Testfall 4 zeigt den Wert des Vorgehens: Der Pseudocode regelt nicht, was bei Text statt Zahl passiert. Solche Lücken findest du auf dem Papier, nicht erst beim Kunden.
 
-{{ widget("k2", "pseudo_zu_csharp") }}
+{{ widget("k2", "pseudo_zu_python") }}
 
 ---
 
-## 2.3 Visual Studio: Projekt anlegen, Build und Run
+## 2.4 Vom Quellcode zur Ausführung: deine Werkzeuge
 
-Theoretisch könntest du C#-Code im Windows-Editor schreiben und den Compiler von Hand aufrufen. Praktisch macht das niemand: Eine **Entwicklungsumgebung** (*IDE*, Integrated Development Environment) bündelt Editor, Compiler und Fehlersuche in einem Programm. Für C# ist das **Visual Studio** von Microsoft.
+Ein Python-Programm ist zunächst nur Text: der **Quellcode**. Er steht in einer Datei mit der Endung **`.py`**. Damit etwas passiert, muss der **Python-Interpreter** diese Datei lesen und Zeile für Zeile ausführen (Kapitel 1). Ohne Interpreter ist eine `.py`-Datei so nützlich wie ein Rezept ohne Koch.
 
-Installiere die kostenlose **Community Edition** (2022 oder neuer) und wähle im Installer die Workload **„.NET-Desktopentwicklung"**. Auf macOS und Linux nutzt du stattdessen Visual Studio Code mit dem *C# Dev Kit* und legst das Projekt mit `dotnet new console --use-program-main` an.
+```mermaid
+flowchart LR
+    A([Du schreibst<br>hallo.py]) --> B([Interpreter<br>python hallo.py]) --> C([Ausgabe<br>im Terminal])
+```
+
+Dafür brauchst du drei Werkzeuge – alle kostenlos:
+
+| Werkzeug | Was es ist | Wozu |
+|---|---|---|
+| **Python-Interpreter** | das Programm `python`, Download von python.org (Version 3.12 oder neuer) | führt deinen Code aus |
+| **Terminal** | Textfenster für Befehle (unter Windows: PowerShell) | startet den Interpreter und zeigt die Ausgaben |
+| **VS Code** | Editor von Microsoft, mit der **Python-Erweiterung** | hier schreibst du den Code – mit Farben, Vorschlägen und eingebautem Terminal |
+
+!!! warning "Windows: das Häkchen beim Installieren"
+    Setze im Python-Installer auf der ersten Seite das Häkchen **„Add python.exe to PATH"**. Ohne es findet das Terminal den Befehl `python` nicht. Ob alles geklappt hat, zeigt `python --version` im Terminal – es antwortet mit etwas wie `Python 3.13.1`. Auf macOS und Linux heißt der Befehl meist `python3`.
+
+### Die REPL: Python zum Ausprobieren
+
+Tippst du im Terminal nur `python` und drückst ++enter++, startet der Interpreter im **interaktiven Modus**. Die drei Pfeile `>>>` bedeuten: Python wartet auf deine Eingabe. Jede Zeile wird sofort ausgeführt und das Ergebnis angezeigt:
+
+```pycon
+>>> 2 + 3 * 4
+14
+>>> (2 + 3) * 4
+20
+>>> 10 / 4
+2.5
+>>> print("Hallo")
+Hallo
+```
+
+Dieser Modus heißt **REPL** – *Read, Evaluate, Print, Loop*: lesen, auswerten, ausgeben, von vorn. Die REPL ist dein Taschenrechner und dein Versuchslabor: Wenn du nicht sicher bist, was ein Befehl tut, probier ihn dort aus. Mit `exit()` verlässt du sie wieder. Dezimalzahlen schreibt Python mit **Punkt** statt Komma – also `2.5`, nicht `2,5`.
+
+Der Haken: Schließt du die REPL, ist alles Getippte weg. Für Programme, die bleiben sollen, brauchst du eine Datei.
+
+### Ein Programm als Datei: Schreiben, Speichern, Starten
 
 !!! live "Live-Coding"
     Ich teile meinen Bildschirm – klicke jeden Schritt direkt mit:
 
-    1. Visual Studio starten → **„Neues Projekt erstellen"**
-    2. Vorlage **„Konsolen-App"** mit dem Etikett **C#** wählen (nicht „.NET Framework")
-    3. Projektname `ErstesProgramm`, Framework **.NET 8** oder neuer
-    4. Häkchen bei **„Keine Anweisungen der obersten Ebene verwenden"** setzen → *Erstellen*
-    5. Mit ++ctrl+f5++ starten – in der Konsole erscheint `Hello, World!`
+    1. Lege einen Ordner `python-kurs` an und öffne ihn in VS Code über **Datei → Ordner öffnen**.
+    2. Erstelle im Explorer links die Datei `hallo.py` – die Endung `.py` ist wichtig.
+    3. Tippe `print("Hallo Welt!")` und speichere mit ++ctrl+s++.
+    4. Öffne das Terminal über **Terminal → Neues Terminal** und starte mit `python hallo.py`.
+    5. Im Terminal erscheint `Hallo Welt!` – dein erstes Programm läuft.
 
-Durch das Häkchen zeigt Visual Studio in `Program.cs` das vollständige Grundgerüst mit `namespace`, `class` und `Main` – die Details klären wir in Kapitel 3. Für heute gilt: **Dein Code steht zwischen den geschweiften Klammern von `Main`**, dort, wo jetzt `Console.WriteLine("Hello, World!");` steht.
+Statt den Befehl zu tippen, kannst du auch oben rechts auf das Dreieck **▷ (Python-Datei ausführen)** klicken; VS Code tippt den Befehl dann für dich ins Terminal. Der Weg ist immer derselbe Kreislauf: **schreiben → speichern → starten → Ausgabe lesen**. Vergisst du das Speichern, läuft noch die alte Fassung – ein weißer Punkt am Dateireiter zeigt ungespeicherte Änderungen.
 
-### Die Oberfläche
-
-Visual Studio wirkt am Anfang überladen. Für diese Woche brauchst du nur vier Bereiche:
+Für diese Woche brauchst du in VS Code nur drei Bereiche:
 
 | Bereich | Wo | Wozu |
 |---|---|---|
+| **Explorer** | links | Zeigt die Dateien deines Ordners. Ein Klick öffnet eine Datei. |
 | **Editor** | Mitte | Hier schreibst du den Code. Farben zeigen, was der Editor erkannt hat; Wellenlinien markieren Probleme. |
-| **Projektmappen-Explorer** | rechts | Zeigt alle Dateien des Projekts. Ein Doppelklick auf `Program.cs` öffnet den Code. |
-| **Fehlerliste** | unten | Listet nach dem Build alle Fehler und Warnungen mit Zeilennummer auf. |
-| **Konsolenfenster** | eigenes Fenster | Erscheint beim Start – hier läuft dein Programm. |
+| **Terminal** | unten | Hier startest du das Programm, und hier erscheinen Ausgaben und Fehlermeldungen. |
 
-Beim Tippen schlägt der Editor passende Befehle vor: Nach `Console.` erscheint eine Liste, aus der du mit den Pfeiltasten auswählst und mit ++tab++ übernimmst. Das spart Tipparbeit und verhindert Schreibfehler.
+REPL oder Datei? Beide führen denselben Python-Code aus – sie haben nur unterschiedliche Stärken:
 
-### Build und Run
+{{ widget("k2", "repl_oder_datei") }}
 
-Der Code muss übersetzt werden, bevor er läuft (Kapitel 1). In Visual Studio sind das zwei Schritte, die meist zusammen ausgelöst werden: Beim **Build** („Erstellen") prüft und übersetzt der Compiler den Code. Beim **Run** („Starten") wird das fertige Programm ausgeführt.
+??? info "Exkurs: IDE, Editor – und Alternativen zu VS Code"
+    Eine **IDE** (*Integrated Development Environment*) bündelt Editor, Ausführung und Fehlersuche in einem Programm. VS Code ist streng genommen ein Editor, der erst durch Erweiterungen zur IDE wird. Eine „große" Python-IDE ist **PyCharm**; besonders einfach sind **IDLE** (wird mit Python mitinstalliert) und **Thonny**.
 
-| Tasten | Wirkung |
-|---|---|
-| ++ctrl+shift+b++ | **erstellt** nur (Build) – gut, um schnell auf Fehler zu prüfen |
-| ++f5++ | erstellt und startet **mit** Debugger (Werkzeug zur Fehlersuche, kommt später) |
-| ++ctrl+f5++ | erstellt und startet **ohne** Debugger – unser Standard in dieser Woche |
-
-Schlägt der Build fehl, startet nichts. Dann steht in der **Fehlerliste** am unteren Rand, in welcher Zeile das Problem liegt. Eine **rote** Wellenlinie im Code markiert einen Fehler, eine **grüne** nur eine Warnung.
-
-??? info "Exkurs: Was beim Build auf der Festplatte passiert"
-    Im Projektordner legt Visual Studio beim Build zwei Unterordner an. In **`obj`** liegen Zwischenergebnisse des Compilers – die kannst du ignorieren. In **`bin\Debug\net8.0`** (die Zahl hängt von der .NET-Version ab) liegt das fertige Programm: `ErstesProgramm.dll` enthält den IL-Code aus Kapitel 1, `ErstesProgramm.exe` ist ein kleiner Starter dafür.
-
-    Du kannst die `.exe` per Doppelklick starten – ganz ohne Visual Studio. Beide Ordner darfst du jederzeit löschen; beim nächsten Build entstehen sie neu.
+    Welches Werkzeug du benutzt, ist dem Interpreter egal: Eine `.py`-Datei ist reiner Text und läuft überall gleich. Wir arbeiten mit VS Code, weil es kostenlos ist, auf allen Betriebssystemen läuft und dir auch in späteren Modulen wieder begegnet.
 
 ---
 
-## 2.4 Ausgaben in der Konsole
+## 2.5 Hello World und `print()`
 
-Ein Programm, das rechnet, aber nichts anzeigt, nützt niemandem. Die einfachste Form der Ausgabe ist Text in der **Konsole** – dem Textfenster, in dem unser Programm läuft. Dafür gibt es zwei Befehle, die sich nur in einem Punkt unterscheiden:
+Das erste Programm in einer neuen Sprache gibt traditionell „Hello World" aus. In Python ist es eine einzige Zeile:
 
-```csharp
-Console.Write("Guten ");            // bleibt in derselben Zeile
-Console.WriteLine("Morgen!");       // schreibt und springt in die nächste Zeile
-Console.WriteLine();                // ganz ohne Text: eine Leerzeile
-Console.WriteLine("Bis bald.");
-
-// Ausgabe:
-// Guten Morgen!
-//
-// Bis bald.
+```python
+print("Hello World!")
 ```
 
-`Console.WriteLine("Text");` gibt Text aus und springt **in die nächste Zeile**. `Console.Write("Text");` bleibt **in derselben Zeile** – praktisch für eine Frage, hinter der direkt getippt werden soll. `Console.WriteLine();` ganz ohne Text gibt eine **Leerzeile** aus.
+`print` ist eine **Funktion** – ein fertiger Befehl, den Python mitbringt. Hinter dem Namen stehen **runde Klammern**, und in den Klammern steht, **was** ausgegeben werden soll. Text steht in **Anführungszeichen**; alles dazwischen wird Zeichen für Zeichen ausgegeben, auch Leerzeichen. Python erlaubt doppelte (`"Text"`) und einfache (`'Text'`) Anführungszeichen – wichtig ist nur, dass Anfang und Ende zusammenpassen. Wir verwenden doppelte.
 
-Der Text steht immer in **doppelten Anführungszeichen**. Alles dazwischen wird Zeichen für Zeichen ausgegeben – auch Leerzeichen. Vergisst du das Leerzeichen hinter `"Guten "`, steht in der Konsole `GutenMorgen!`.
+Jedes `print` beendet seine Ausgabe mit einem **Zeilenumbruch**. Mehrere `print`-Zeilen ergeben also mehrere Ausgabezeilen, und `print()` ganz ohne Inhalt erzeugt eine **Leerzeile**:
 
-### Texte und Variablen verbinden
+```python
+print("Guten Morgen!")
+print()
+print("Bis bald.")
 
-Meist soll nicht nur fester Text erscheinen, sondern auch ein berechneter Wert. Dafür gibt es zwei Wege:
-
-```csharp
-string name = "Mia";
-int alter = 31;
-
-// Weg 1: Verkettung mit +
-Console.WriteLine("Hallo " + name + ", du bist " + alter + " Jahre alt.");
-
-// Weg 2: String-Interpolation mit $
-Console.WriteLine($"Hallo {name}, du bist {alter} Jahre alt.");
-
-// Beide geben aus: Hallo Mia, du bist 31 Jahre alt.
+# Ausgabe:
+# Guten Morgen!
+#
+# Bis bald.
 ```
 
-Bei der **Verkettung** hängt `+` Texte und Werte aneinander. Das funktioniert, wird bei längeren Sätzen aber unübersichtlich: viele Anführungszeichen, und die Leerzeichen vergisst man leicht.
+Die Zeilen hinter `#` sind **Kommentare** – Notizen für Menschen, die der Interpreter überspringt (mehr dazu in Kapitel 3).
 
-Bei der **String-Interpolation** steht vor dem Anführungszeichen ein `$`, und alles in geschweiften Klammern wird durch den Wert der Variable ersetzt. Der Satz bleibt als Ganzes lesbar. In den Klammern darf sogar gerechnet werden: `{alter + 1}`.
+### Text oder Rechnung?
 
-!!! warning "Das vergessene Dollarzeichen"
-    Ohne das `$` ist `"Hallo {name}"` ein ganz normaler Text – in der Konsole steht dann wörtlich `Hallo {name}`. Der Compiler meldet dabei **keinen** Fehler. Siehst du geschweifte Klammern in deiner Ausgabe, fehlt fast immer das `$`.
+Ob etwas in Anführungszeichen steht, macht einen großen Unterschied:
+
+```python
+print("2 + 3")      # Text: wird genau so ausgegeben   -> 2 + 3
+print(2 + 3)        # Rechnung: wird erst ausgerechnet -> 5
+```
+
+In Anführungszeichen ist `2 + 3` nur eine Folge von fünf Zeichen. Ohne Anführungszeichen rechnet Python zuerst und gibt dann das Ergebnis aus.
+
+### Mehrere Werte in einer Zeile
+
+Meist soll beides zusammen erscheinen: ein erklärender Text und ein berechneter Wert. Dafür übergibst du `print` mehrere Werte, **durch Kommas getrennt**:
+
+```python
+print("Karten:", 3)
+print("Gesamtpreis:", 3 * 12, "Euro")
+
+# Ausgabe:
+# Karten: 3
+# Gesamtpreis: 36 Euro
+```
+
+Die Werte in den Klammern heißen **Argumente**. `print` gibt sie nacheinander aus und setzt zwischen zwei Argumente **automatisch ein Leerzeichen** – du musst es nicht selbst in den Text schreiben.
+
+!!! warning "Komma oder Punkt?"
+    Das Komma **trennt Argumente** – es ist kein Dezimalkomma. `print(1,5 + 2)` gibt deshalb `1 7` aus: erst die `1`, dann das Ergebnis von `5 + 2`. Gemeint war `print(1.5 + 2)`, und das ergibt `3.5`.
+
+Beim Teilen fällt dir etwas auf: `print(8 / 2)` gibt `4.0` aus, nicht `4`. Eine Division mit `/` liefert in Python immer eine Dezimalzahl. Warum das so ist und wie du es änderst, klären wir in Kapitel 3.
 
 ??? info "Exkurs: Anführungszeichen und Zeilenumbrüche im Text"
     Wie gibt man ein Anführungszeichen aus, wenn es doch das Ende des Textes markiert? Mit einem vorangestellten Rückstrich (*Backslash*). Solche Kombinationen heißen **Escape-Zeichen**:
@@ -266,67 +339,69 @@ Bei der **String-Interpolation** steht vor dem Anführungszeichen ein `$`, und a
     | `\t` | Tabulator (Einrückung) |
     | `\\` | ein einzelner Rückstrich |
 
-    `Console.WriteLine("Sie sagte: \"Hallo\"");` gibt `Sie sagte: "Hallo"` aus. Und `Console.WriteLine("Zeile 1\nZeile 2");` schreibt mit einem Befehl zwei Zeilen.
+    `print("Sie sagte: \"Hallo\"")` gibt `Sie sagte: "Hallo"` aus. Und `print("Zeile 1\nZeile 2")` schreibt mit einem Befehl zwei Zeilen. Oft geht es einfacher: Steht der Text in **einfachen** Anführungszeichen, dürfen doppelte ohne Rückstrich darin vorkommen – `print('Sie sagte: "Hallo"')`.
 
-{{ widget("k2", "write_writeline") }}
-
----
-
-## 2.5 Eingaben von der Tastatur
-
-Bisher stehen alle Werte fest im Code. Wirklich nützlich wird ein Programm erst, wenn es auf den Menschen vor dem Bildschirm reagiert. Den Gegenpart zu `WriteLine` bildet `Console.ReadLine()`.
-
-`Console.ReadLine()` hält das Programm an, bis der Benutzer etwas tippt und ++enter++ drückt. Das Ergebnis ist **immer Text** (`string`) – auch wenn `42` getippt wurde. Einen Text speicherst du direkt in einer `string`-Variable; zum Rechnen wandelst du ihn mit `int.Parse(…)` in eine ganze Zahl um:
-
-```csharp
-Console.Write("Wie heißt du? ");
-string name = Console.ReadLine();
-Console.Write("Wie alt bist du? ");
-int alter = int.Parse(Console.ReadLine());
-Console.WriteLine($"{name}, nächstes Jahr bist du {alter + 1}.");
-```
-
-### Fragen – lesen – umwandeln
-
-Für jede Eingabe wiederholt sich dasselbe Muster aus zwei Zeilen: Erst stellt `Console.Write` die **Frage**, dann **liest** `Console.ReadLine()` die Antwort. Ohne die Frage sähe der Benutzer nur einen blinkenden Cursor und wüsste nicht, was das Programm von ihm will.
-
-Soll mit der Antwort gerechnet werden, kommt als dritter Schritt das **Umwandeln** dazu. `int.Parse(Console.ReadLine())` liest von innen nach außen: Erst liefert `ReadLine` den Text `"42"`, dann macht `int.Parse` daraus die Zahl `42`.
-
-Warum ist das nötig? Für den Computer sind `"42"` und `42` zwei völlig verschiedene Dinge: ein Text aus den Zeichen 4 und 2 – und eine Zahl, mit der man rechnen kann. Vergisst du das Umwandeln, lehnt der Compiler die Zeile ab:
-
-```csharp
-int alter = Console.ReadLine();    // Compilerfehler: Text passt nicht in eine int-Variable
-```
-
-!!! warning "Grüne Wellenlinie unter ReadLine"
-    Visual Studio unterstreicht `Console.ReadLine()` hier grün. Das ist eine **Warnung**, kein Fehler – dein Programm läuft. Tippt jemand bei `int.Parse` etwas wie `abc` ein, bricht das Programm ab; in der Konsole steht dann eine Meldung mit `System.FormatException`. Was hinter beidem steckt und wie du den Abbruch verhinderst, klären wir in **Kapitel 5**.
-
-{{ widget("k2", "eingabe_trace") }}
+{{ widget("k2", "print_ausgabe") }}
 
 ---
 
 ## 2.6 Ein ganzes Programm – und erste Hilfe
 
-Zum Schluss alles zusammen: ein vollständiges Programm, das den Weg dieses Kapitels zeigt. Es berechnet, was ein Kinobesuch kostet. Die grauen Zeilen hinter `//` sind **Kommentare** – Notizen für Menschen, die der Compiler ignoriert (mehr dazu in Kapitel 3).
+Zum Schluss alles zusammen: ein vollständiges Programm, das berechnet, was ein Kinobesuch kostet. Die Werte stehen noch fest im Code – drei Karten zu je 12 Euro und zweimal Popcorn zu je 5 Euro.
 
-```csharp
-// Eingabe
-Console.Write("Welcher Film? ");
-string film = Console.ReadLine();
-Console.Write("Wie viele Karten? ");
-int karten = int.Parse(Console.ReadLine());
-Console.Write("Preis pro Karte in Euro: ");
-int kartenpreis = int.Parse(Console.ReadLine());
+```python
+# Kinobesuch: 3 Karten zu je 12 Euro, 2 x Popcorn zu je 5 Euro
 
-// Verarbeitung
-int gesamtpreis = karten * kartenpreis;
-
-// Ausgabe
-Console.WriteLine();
-Console.WriteLine($"{karten} Karten für {film} kosten {gesamtpreis} Euro.");
+print("Kinobesuch: Dune")
+print("----------------")
+print("Karten: ", 3 * 12, "Euro")
+print("Popcorn:", 2 * 5, "Euro")
+print()
+print("Gesamt: ", 3 * 12 + 2 * 5, "Euro")
+print("Pro Person:", (3 * 12 + 2 * 5) / 2, "Euro")
 ```
 
-Mit den Eingaben `Dune`, `3` und `12` erscheint nach einer Leerzeile `3 Karten für Dune kosten 36 Euro.` Das **EVA-Prinzip** ist direkt im Code sichtbar: Erst werden alle Daten eingelesen, dann wird gerechnet, zuletzt ausgegeben. Halte diese Reihenfolge ein – Programme, die Eingabe, Rechnung und Ausgabe wild mischen, sind schwer zu lesen und schwer zu testen.
+```text
+Kinobesuch: Dune
+----------------
+Karten:  36 Euro
+Popcorn: 10 Euro
+
+Gesamt:  46 Euro
+Pro Person: 23.0 Euro
+```
+
+Das Programm läuft als **Sequenz** von oben nach unten: Jede Zeile wird genau einmal ausgeführt. In der letzten Zeile sorgen die Klammern dafür, dass erst addiert und dann geteilt wird.
+
+Zwei Schwächen fallen auf: Die Rechnung `3 * 12` steht mehrfach im Code, und für einen anderen Film musst du das Programm umschreiben. Beides lösen **Variablen** und **Eingaben** – das Thema von Kapitel 3. Dann wird auch das EVA-Prinzip vollständig sichtbar; im Moment fehlt unserem Programm noch das E.
+
+### Fehlermeldungen lesen
+
+Früher oder später antwortet Python statt mit einer Ausgabe mit einer **Fehlermeldung**. Das ist kein Grund zur Sorge, sondern eine Hilfe: Der Interpreter sagt dir, **wo** er nicht weiterkam und **warum**. Fehlt zum Beispiel das schließende Anführungszeichen, erscheint:
+
+```text
+  File "hallo.py", line 1
+    print("Hallo Welt!)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+So liest du die Meldung: Die **letzte Zeile** nennt die Art des Fehlers und eine Beschreibung – hier ein `SyntaxError`, ein Verstoß gegen die Schreibregeln („nicht abgeschlossener Text"). Darüber stehen **Datei** und **Zeilennummer**, und das Zeichen `^` zeigt auf die Stelle, an der Python gestolpert ist. Die Meldungen sind englisch; die wichtigsten lernst du schnell kennen:
+
+| Meldung (letzte Zeile) | Bedeutung | Typische Ursache |
+|---|---|---|
+| `SyntaxError: unterminated string literal` | Ein Text wurde nicht beendet. | Anführungszeichen am Ende fehlt |
+| `SyntaxError: '(' was never closed` | Eine Klammer wurde nie geschlossen. | `)` am Zeilenende fehlt |
+| `NameError: name 'Print' is not defined` | Python kennt diesen Namen nicht. | Tippfehler oder Großschreibung – es heißt `print` |
+| `NameError: name 'Hallo' is not defined` | Python hält das Wort für einen Namen. | Anführungszeichen um den Text vergessen |
+| `IndentationError: unexpected indent` | Die Zeile ist unerwartet eingerückt. | Leerzeichen am Zeilenanfang |
+
+!!! warning "Python achtet auf Großschreibung und Einrückung"
+    `print`, `Print` und `PRINT` sind für Python drei verschiedene Namen – nur der erste existiert. Und Leerzeichen am **Zeilenanfang** haben in Python eine Bedeutung (ab Kapitel 4 bilden sie Blöcke). Beginne deshalb jede Zeile vorerst ganz links.
+
+Ein Syntaxfehler verhindert, dass das Programm überhaupt startet – auch die fehlerfreien Zeilen davor werden dann nicht ausgeführt. Behebe immer **einen** Fehler, speichere, starte neu. Alles Weitere zur Fehlersuche folgt in Kapitel 9.
+
+{{ widget("k2", "erste_fehler") }}
 
 ### Wenn es nicht klappt
 
@@ -334,12 +409,12 @@ Am ersten Tag stolpert fast jeder über dieselben Dinge. Bevor du im Chat fragst
 
 | Was du siehst | Wahrscheinliche Ursache | Lösung |
 |---|---|---|
-| Das Programm startet nicht, rote Wellenlinie im Code | Compilerfehler | **Fehlerliste** lesen: Sie nennt die Zeile. Meist fehlt ein Semikolon, eine Klammer oder ein Anführungszeichen. |
-| In der Ausgabe steht `{name}` statt des Namens | Das `$` vor dem Text fehlt | `$` ergänzen |
-| Wörter kleben aneinander (`HalloMia`) | Leerzeichen im Text vergessen | Leerzeichen **innerhalb** der Anführungszeichen ergänzen |
-| Das Programm wartet und tut nichts | Es steht bei `ReadLine` und wartet auf deine Eingabe | etwas tippen und ++enter++ drücken |
-| Das Programm bricht nach einer Eingabe ab | Text statt Zahl bei `int.Parse` eingegeben | nur ganze Zahlen eingeben – die saubere Lösung kommt in Kapitel 5 |
-| Der Build schlägt fehl, obwohl der Code stimmt | Das Programm läuft noch in einem offenen Konsolenfenster | Konsolenfenster schließen, neu starten |
+| Das Terminal meldet, `python` sei nicht gefunden | Python ist nicht installiert oder nicht im PATH | Installation prüfen (Häkchen „Add python.exe to PATH"), auf macOS `python3` verwenden |
+| `can't open file … No such file or directory` | Das Terminal steht im falschen Ordner, oder der Dateiname ist falsch geschrieben | In VS Code den richtigen **Ordner** öffnen, Dateinamen prüfen |
+| `SyntaxError`, obwohl die Zeile wie Python aussieht | Du hast `python hallo.py` **in der REPL** getippt (`>>>`) | REPL mit `exit()` verlassen, dann den Befehl im Terminal eingeben |
+| Die alte Ausgabe erscheint trotz Änderung | Datei nicht gespeichert | ++ctrl+s++ drücken, neu starten |
+| Wörter kleben aneinander (`HalloMia`) | Alles steht in **einem** Text ohne Leerzeichen | Leerzeichen im Text ergänzen oder zwei Argumente mit Komma übergeben |
+| In der Ausgabe steht die Rechnung statt des Ergebnisses | Die Rechnung steht in Anführungszeichen | Anführungszeichen um die Rechnung entfernen |
 
 ---
 

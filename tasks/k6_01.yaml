@@ -1,26 +1,51 @@
-title: Ausdrücke von Hand auswerten
+title: Erste eigene Funktionen
 difficulty: 1
 question: |
-  Bestimme **ohne Computer** Wert und Datentyp der folgenden Ausdrücke. Prüfe dein Ergebnis anschließend im Ausdrucks-Labor (Abschnitt 6.4).
+  Schreibe ein Programm mit drei Funktionen und rufe jede im Hauptprogramm mindestens einmal auf:
 
-  1. `20 / 6`
-  2. `20 % 6`
-  3. `20 / 6.0 > 3`
-  4. `4 + 6 / 2 * 3`
-  5. `(4 + 6) / (2 * 3)`
-  6. `10 > 5 && 3 > 7 || 2 == 2`
-  7. `!(4 < 2) && 9 % 3 == 0`
+  1. `begruesse(name)` – gibt `Hallo <name>!` aus (kein Rückgabewert).
+  2. `berechne_rechteck_flaeche(laenge, breite)` – gibt die Fläche **zurück**.
+  3. `ist_gerade(zahl)` – gibt `True` zurück, wenn die Zahl gerade ist, sonst `False`.
+
+  Notiere für jede Funktion: Welche Parameter hat sie? Gibt sie etwas zurück – und wenn ja, welchen Datentyp?
 tip: |
-  Arbeite in der Reihenfolge der Prioritäten: Klammern → Punktrechnung → Strichrechnung → Vergleiche → `&&` → `||`. Schreibe nach jedem Schritt den verkürzten Ausdruck neu auf.
+  Gibt die Funktion nur etwas aus → `print` im Rumpf, kein `return`. Liefert sie ein Ergebnis → `return`. Gerade Zahlen erkennst du mit dem Rest-Operator `%` aus Kapitel 3. Denke daran: erst alle Funktionen definieren, darunter die Aufrufe.
 solution: |
-  | Ausdruck | Zwischenschritte | Wert | Typ |
-  |---|---|---|---|
-  | `20 / 6` | Ganzzahldivision | `3` | `int` |
-  | `20 % 6` | 20 = 3 · 6 + 2 | `2` | `int` |
-  | `20 / 6.0 > 3` | 3,33… > 3 | `true` | `bool` |
-  | `4 + 6 / 2 * 3` | 4 + 3 * 3 → 4 + 9 | `13` | `int` |
-  | `(4 + 6) / (2 * 3)` | 10 / 6 | `1` | `int` |
-  | `10 > 5 && 3 > 7 ¦¦ 2 == 2` | true && false ¦¦ true → false ¦¦ true | `true` | `bool` |
-  | `!(4 < 2) && 9 % 3 == 0` | !false && 0 == 0 → true && true | `true` | `bool` |
+  ```python
+  def begruesse(name):
+      print(f"Hallo {name}!")
 
-  (In der Tabelle steht `¦¦` für das logische ODER.)
+
+  def berechne_rechteck_flaeche(laenge, breite):
+      return laenge * breite
+
+
+  def ist_gerade(zahl):
+      return zahl % 2 == 0
+
+
+  begruesse("Ada")
+
+  flaeche = berechne_rechteck_flaeche(4, 5)
+  print(f"Fläche: {flaeche}")
+
+  print(f"Ist 7 gerade? {ist_gerade(7)}")
+  print(f"Ist 8 gerade? {ist_gerade(8)}")
+  ```
+
+  Ausgabe:
+
+  ```text
+  Hallo Ada!
+  Fläche: 20
+  Ist 7 gerade? False
+  Ist 8 gerade? True
+  ```
+
+  | Funktion | Parameter | Rückgabe |
+  |---|---|---|
+  | `begruesse` | `name` | keine (liefert `None`) |
+  | `berechne_rechteck_flaeche` | `laenge`, `breite` | Zahl (`int`, bei Kommazahlen `float`) |
+  | `ist_gerade` | `zahl` | Wahrheitswert (`bool`) |
+
+  Der Vergleich `zahl % 2 == 0` ergibt bereits `True` oder `False` – ein `if` mit zwei `return`-Zeilen ist nicht nötig.

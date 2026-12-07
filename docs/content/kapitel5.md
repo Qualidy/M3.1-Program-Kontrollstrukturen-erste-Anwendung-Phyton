@@ -1,15 +1,16 @@
-# Kapitel 5 – Konvertierungen und Null-Werte
+# Kapitel 5 – Schleifen
 
 {{ fortschritt(5) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- **Implizite** und **explizite** Konvertierungen unterscheiden und Informationsverlust erkennen
-- Text in Zahlen umwandeln und zurück – mit `Parse`, `TryParse`, `Convert` und `ToString`
-- Erklären, warum **Komma und Punkt** bei Ein- und Ausgabe von der Kultur abhängen
-- Benutzereingaben **absturzsicher** verarbeiten
-- Erklären, was `null` bedeutet, und mit **Nullable-Typen**, `??` und `?.` sicher damit umgehen
+- Wiederholte Abläufe mit **`while`** und **`for`** programmieren
+- Mit **`range()`** zählen – vorwärts, rückwärts und in Schritten
+- Schleifen mit **`break`** vorzeitig beenden und mit **`continue`** einen Durchlauf überspringen
+- Die Standardmuster **Zählen, Summieren und Suchen** erkennen und selbst anwenden
+- Eingaben **so lange wiederholen**, bis sie gültig sind
+- Typische Schleifenfehler **erkennen, vermeiden und gezielt testen**
 </div>
 
 ---
@@ -21,305 +22,414 @@
 3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
-    Ein Programm fragt: „Wie alt bist du?" Jemand tippt `zwölf`, jemand anderes drückt nur ++enter++.
-    Schreibt in den Chat: **Was soll das Programm in diesen Fällen tun?**
+    Die Zahlen von 1 bis 5 gibst du mit fünf `print`-Zeilen aus. **Und wenn es 5.000 sein sollen – oder so viele, wie der Benutzer eingibt?**
+    Schreib in den Chat: Wo begegnet dir im Alltag das Muster „Wiederhole, solange …" oder „Für jedes … tue …"?
 
 ---
 
-## 5.1 Implizit und explizit konvertieren
+## 5.1 Die `while`-Schleife
 
-In Kapitel 4 hast du gelernt: Jede Variable hat einen festen Typ, und der ändert sich nie. Trotzdem müssen Werte ständig den Typ wechseln – die Stückzahl (`int`) wird mit einem Preis (`decimal`) verrechnet, ein Messwert (`double`) soll als ganze Zahl angezeigt werden. Der Typ der **Variable** bleibt, aber vom **Wert** entsteht eine Kopie in einem anderen Typ. Das nennt man **Konvertierung**.
+Bisher lief jedes Programm einmal von oben nach unten durch – mit Verzweigungen höchstens auf verschiedenen Wegen. Viele Aufgaben bestehen aber aus Wiederholungen: so lange fragen, bis die Eingabe stimmt; jeden Monat Zinsen berechnen; von 10 herunterzählen. Den Code dafür zu kopieren scheitert spätestens, wenn die Anzahl erst beim Ausführen feststeht.
 
-### Implizit: Wenn nichts verloren gehen kann
+Eine **Schleife** wiederholt einen Block von Anweisungen. Der Block heißt **Rumpf**, ein einzelner Durchgang **Durchlauf** (oder *Iteration*). Die einfachste Schleife ist `while`: Sie wiederholt den Rumpf, **solange** eine Bedingung wahr ist.
 
-Schüttest du ein kleines Glas in einen großen Eimer, geht nichts daneben. Genauso ist es, wenn der Zieltyp jeden Wert des Ausgangstyps aufnehmen kann: C# wandelt dann **automatisch** um, ohne dass du etwas schreiben musst. Das heißt **implizite Konvertierung**.
+```python
+zahl = 3                # Startwert
+while zahl > 0:         # Bedingung: wird VOR jedem Durchlauf geprüft
+    print(zahl)         # 3, dann 2, dann 1
+    zahl -= 1           # Veränderung – ohne diese Zeile: Endlosschleife!
+print("Start!")         # erst hier geht es weiter, wenn zahl > 0 falsch ist
+```
+
+Der Aufbau gleicht dem `if` aus Kapitel 4: Bedingung, **Doppelpunkt**, darunter der **eingerückte** Block. Der Unterschied: Nach dem Block springt Python **zurück zum Schleifenkopf** und prüft die Bedingung erneut. Erst wenn sie falsch ist, geht es mit der ersten nicht eingerückten Zeile weiter.
 
 ```mermaid
-flowchart LR
-    A([int]) --> B([long])
-    B --> C([double])
-    A --> D([decimal])
+flowchart TD
+    A([Start]) --> B{Bedingung<br>wahr?}
+    B -- ja --> C[Rumpf ausführen]
+    C --> B
+    B -- nein --> D([weiter hinter der Schleife])
 ```
 
-```csharp
-int anzahl = 42;
-long gross = anzahl;          // implizit: int passt immer in long
-double komma = anzahl;        // implizit: 42 wird zu 42.0
-Console.WriteLine(komma);     // 42
+Weil die Bedingung **am Anfang** steht, kann es sein, dass der Rumpf **kein einziges Mal** läuft – etwa wenn `zahl` schon mit 0 startet. Die Schreibweise `zahl -= 1` ist die Kurzform von `zahl = zahl - 1`; genauso gibt es `+=`, `*=` und `/=`.
+
+!!! info "Drei Zutaten"
+    Jede Schleife braucht einen **Startwert**, eine **Bedingung** und eine **Veränderung**, die die Bedingung irgendwann falsch macht. Fehlt eine davon, läuft die Schleife gar nicht – oder für immer.
+
+{{ widget("k5", "while_trace") }}
+
+### Die Endlosschleife
+
+Fehlt die Veränderung oder läuft sie in die falsche Richtung, bleibt die Bedingung für immer wahr. Das Programm „hängt" und gibt endlos dasselbe aus:
+
+```python
+i = 1
+while i <= 5:
+    print(i)            # gibt endlos 1 aus
+                        # i += 1 fehlt – die Bedingung bleibt für immer wahr
 ```
 
-Die Pfeile gelten nur in **eine** Richtung. Den Weg zurück – vom Eimer ins Glas – geht C# nicht von selbst.
+Im Terminal brichst du ein solches Programm mit ++ctrl+c++ ab. Python meldet dann `KeyboardInterrupt` – das ist kein Fehler in deinem Code, sondern nur die Quittung für den Abbruch.
 
-### Explizit: Der Cast
+Probiere im Labor aus – **erst vorhersagen, dann einstellen**:
 
-Passt der Wert möglicherweise nicht in den Zieltyp, verweigert der Compiler die Umwandlung. Du musst sie mit einem **Cast** ausdrücklich verlangen: dem Zieltyp in runden Klammern vor dem Wert. Damit sagst du dem Compiler: „Ich weiß, dass dabei etwas verloren gehen kann – mach es trotzdem."
+1. Start `0`, Bedingung `<`, Grenze `5`, Schrittweite `1`: Wie viele Durchläufe – und welchen Wert hat `i` danach?
+2. Ändere nur die Bedingung auf `<=`. Was ändert sich?
+3. Zähle rückwärts von 10 bis 1.
+4. Was passiert bei Schrittweite `0`?
 
-```csharp
-double preis = 3.99;
-int falsch = preis;           // Fehler CS0266: geht nicht implizit
-int euro = (int)preis;        // explizit (Cast): 3
-
-Console.WriteLine((int)7.9);      // 7   – Nachkommastellen fallen weg
-Console.WriteLine((int)-2.7);     // -2  – auch bei negativen Zahlen: Richtung 0
-Console.WriteLine((int)0.99);     // 0
-```
-
-Zwischen `double` und `decimal` wandelt C# **nie** automatisch um – hier brauchst du in beide Richtungen einen Cast, etwa `(decimal)liter * literpreis`. Ein Cast gilt nur für den Wert direkt dahinter; soll eine ganze Rechnung umgewandelt werden, klammerst du sie: `(int)(a + b)`.
-
-!!! warning "Ein Cast schneidet ab – er rundet nicht"
-    `(int)3.99` ergibt `3`, nicht `4`. Und passt ein Wert gar nicht in den Zieltyp (z. B. 3 Milliarden in ein `int`), entsteht **ohne Fehlermeldung** ein falsches Ergebnis (Überlauf). Die Verantwortung liegt bei dir.
-
-??? info "Exkurs: Was beim Überlauf passiert – und wie man ihn sichtbar macht"
-    Ein `long` mit dem Wert 3 Milliarden passt nicht in ein `int`, dessen Grenze bei rund 2,1 Milliarden liegt. Der Cast kopiert einfach die unteren 32 Bit – heraus kommt eine völlig andere Zahl:
-
-    ```csharp
-    long einwohner = 3000000000;
-    int zuKlein = (int)einwohner;
-    Console.WriteLine(zuKlein);       // -1294967296
-    ```
-
-    Wer lieber einen Absturz als ein falsches Ergebnis möchte, schreibt `checked((int)einwohner)`. Dann löst der Überlauf eine `OverflowException` aus. In Programmen, die mit Geld oder Messwerten rechnen, ist ein lauter Fehler fast immer besser als ein stiller.
-
-{{ widget("k5", "casts") }}
+{{ lab("loop", "while-Schleife ausprobieren") }}
 
 ---
 
-## 5.2 Text in Zahlen umwandeln: `Parse`
+## 5.2 Eingaben wiederholen, bis sie stimmen
 
-`Console.ReadLine()` liefert **immer Text** – auch bei der Eingabe `42` bekommst du den String `"42"`: die Zeichen `4` und `2`, keine Zahl. Rechnen lässt sich damit nicht. Ein Cast hilft hier nicht weiter (`(int)"42"` ist ein Compilerfehler), denn Text und Zahl sind grundverschieden gespeichert. Der Text muss **gelesen und gedeutet** werden – englisch *to parse*.
+In Kapitel 4 hast du Eingaben mit `.isdigit()` geprüft und bei einem Fehler eine Meldung ausgegeben – danach war das Programm zu Ende. Freundlicher ist es, **noch einmal zu fragen**. Wie oft das nötig ist, weiß vorher niemand: ein klarer Fall für `while`.
 
-### Von Text zu Zahl
+Das Problem dabei: Du musst erst fragen, bevor du prüfen kannst. Die Abbruchbedingung steht also nicht am Anfang, sondern **mitten im Rumpf**. Dafür schreibt man in Python eine absichtliche Endlosschleife und verlässt sie mit **`break`**, sobald die Eingabe passt:
 
-Jeder Zahlentyp bringt dafür eine Methode `Parse` mit:
+```python
+while True:                                     # läuft, bis break erreicht wird
+    eingabe = input("Wie alt bist du? ")
+    if eingabe.isdigit():
+        break                                   # gültig – Schleife verlassen
+    print("Das war keine ganze Zahl.")          # nur bei ungültiger Eingabe
 
-```csharp
-int alter = int.Parse("42");             // 42
-double groesse = double.Parse("1,82");   // 1.82 (auf deutschem System)
-int mitLeerzeichen = int.Parse(" 7 ");   // 7 – Leerzeichen am Rand stören nicht
-
-int kaputt = int.Parse("zwölf");         // 💥 FormatException – das Programm bricht ab
+alter = int(eingabe)                            # hier ist die Umwandlung sicher
+print(f"Nächstes Jahr bist du {alter + 1}.")
 ```
 
-Kann der Text nicht als Zahl gelesen werden, wirft `Parse` eine **Ausnahme** (*Exception*): `FormatException` bei ungültigem oder leerem Text (für `int.Parse` ist schon `"17,0"` ungültig), `OverflowException` bei zu großen Zahlen, `ArgumentNullException` bei `null`. Eine Ausnahme, um die sich niemand kümmert, beendet das Programm – das ist der „Absturz", den du in Kapitel 2 schon gesehen hast.
+`while True` hat eine Bedingung, die immer wahr ist. Der einzige Ausgang ist das `break` – es beendet die Schleife sofort, und das Programm macht hinter ihr weiter. Dieses Muster – **fragen, prüfen, wiederholen** – brauchst du ab jetzt in jedem Programm, das Zahlen einliest.
 
-### Von Zahl zu Text
+Soll die Zahl zusätzlich in einem Bereich liegen, erweiterst du die Prüfung mit `and`:
 
-Der Rückweg ist ungefährlich, denn jede Zahl lässt sich als Text schreiben. Dafür hat jeder Wert die Methode `ToString()`. Oft brauchst du sie gar nicht selbst aufzurufen: Beim Verketten mit `+` und in der String-Interpolation erledigt C# das automatisch.
-
-```csharp
-int punkte = 42;
-string text = punkte.ToString();              // "42"
-Console.WriteLine("Punkte: " + punkte);       // Punkte: 42  – automatisch umgewandelt
-Console.WriteLine($"Punkte: {punkte}");       // Punkte: 42
-
-double anteil = 0.5;
-Console.WriteLine(anteil.ToString());         // 0,5  – deutsches System: Komma
+```python
+if eingabe.isdigit() and int(eingabe) <= 120:
+    break
 ```
 
-### Komma oder Punkt? Die Kultur entscheidet
+Die Reihenfolge ist wichtig: `int(eingabe)` wird nur ausgewertet, wenn `isdigit()` schon wahr ist – bei `"abc"` käme es sonst zum Absturz.
 
-Die letzte Zeile zeigt eine Falle. Im **Quellcode** schreibst du `0.5` – immer mit Punkt, egal wo auf der Welt. Bei **Ein- und Ausgabe** richtet sich .NET dagegen nach der Spracheinstellung des Betriebssystems, der **Kultur**. In Deutschland (`de-DE`) ist das **Komma** das Dezimaltrennzeichen und der Punkt trennt die Tausender – in den USA ist es genau umgekehrt.
+=== "Pseudocode"
 
-| Eingabetext | `double.Parse` auf deutschem System | Warum |
+    ```text
+    WIEDERHOLE
+        EINGABE eingabe
+        WENN eingabe ungültig DANN
+            AUSGABE "Das war keine ganze Zahl."
+        ENDE WENN
+    BIS eingabe gültig
+    ```
+
+=== "Python"
+
+    ```python
+    while True:
+        eingabe = input("Wie alt bist du? ")
+        if eingabe.isdigit():
+            break
+        print("Das war keine ganze Zahl.")
+    ```
+
+Im Pseudocode erkennst du die Schleifen an ihren Schlüsselwörtern: `SOLANGE bedingung … ENDE SOLANGE` wird zu `while bedingung:`, `WIEDERHOLE … BIS bedingung` zu `while True:` mit `break`.
+
+!!! warning "Genau ein Ausgang"
+    Eine `while True`-Schleife ist erlaubt und üblich – solange es einen **gut sichtbaren** Ausgang gibt. Vergisst du das `break` oder steht es in einem Zweig, der nie erreicht wird, hast du eine echte Endlosschleife.
+
+{{ widget("k5", "eingabe_parsons") }}
+
+---
+
+## 5.3 `for` und `range()`
+
+Beim Zählen mit `while` stehen Startwert, Bedingung und Veränderung an drei verschiedenen Stellen – und die Veränderung vergisst man leicht. Wenn du **vorher weißt, wie oft** wiederholt wird, ist `for` die erste Wahl:
+
+```python
+for i in range(5):
+    print(i)            # 0, 1, 2, 3, 4
+```
+
+Lies die Zeile als Satz: „**Für jedes** `i` **in** der Zahlenfolge `range(5)` …". Die **Schleifenvariable** `i` bekommt in jedem Durchlauf automatisch den nächsten Wert – du musst weder hochzählen noch eine Bedingung formulieren. Eine Endlosschleife ist mit `for` praktisch ausgeschlossen.
+
+`range()` liefert die Zahlenfolge. Es gibt drei Formen:
+
+| Aufruf | Bedeutung | Werte |
 |---|---|---|
-| `"3,5"` | 3,5 | Komma = Dezimaltrennzeichen |
-| `"3.5"` | **35** | der Punkt gilt als Tausenderpunkt und wird überlesen |
-| `"1.000"` | 1000 | Tausenderpunkt |
-| `"1,000"` | 1 | eins Komma null null null |
+| `range(5)` | von 0 bis **vor** 5 | 0, 1, 2, 3, 4 |
+| `range(1, 6)` | von 1 bis **vor** 6 | 1, 2, 3, 4, 5 |
+| `range(0, 21, 5)` | von 0 bis vor 21 in Fünferschritten | 0, 5, 10, 15, 20 |
+| `range(10, 0, -1)` | rückwärts von 10 bis **vor** 0 | 10, 9, …, 1 |
 
-!!! warning "Kultur: Die 35 ist kein Absturz"
-    `double.Parse("3.5")` ergibt auf einem deutschen Windows **35** – ohne Fehlermeldung. Das Programm rechnet einfach mit einer zehnmal zu großen Zahl weiter. Solche Fehler findest du nur, wenn du Eingaben mit Punkt **und** mit Komma testest.
+!!! warning "Der Endwert gehört nicht dazu"
+    `range(1, 5)` endet bei **4**. Für „von 1 bis einschließlich n" schreibst du `range(1, n + 1)`. Der Vorteil dieser Regel: `range(5)` läuft genau **5-mal** – die Zahl in der Klammer ist die Anzahl der Durchläufe.
 
-Teste im Labor nacheinander `3.5`, `3,5`, `1.000` und eine leere Eingabe – jeweils in beiden Kulturen. Setze dann den Haken bei `s = null`.
+Die Namen der drei Angaben sind **Start**, **Stopp** und **Schrittweite**. Passt die Richtung nicht zusammen – etwa `range(5, 0)` ohne negative Schrittweite –, ist die Folge einfach **leer**: Der Rumpf läuft kein einziges Mal, eine Fehlermeldung gibt es nicht.
 
-??? info "Exkurs: Die Kultur selbst festlegen"
-    Manchmal soll ein Programm überall gleich arbeiten – etwa beim Lesen einer Datei, in der Zahlen immer mit Punkt stehen. Dann gibst du die Kultur ausdrücklich an. Die „neutrale" Kultur heißt `InvariantCulture` und verhält sich wie die englische Schreibweise:
+Brauchst du die Zahl im Rumpf gar nicht, sondern willst nur etwas mehrfach tun, schreibst du trotzdem `for i in range(3):` – die Variable bleibt dann eben ungenutzt.
 
-    ```csharp
-    using System.Globalization;
+Probiere im Labor aus – wieder **erst vorhersagen**:
 
-    double wert = double.Parse("3.5", CultureInfo.InvariantCulture);   // 3.5 – überall
-    Console.WriteLine(wert.ToString(CultureInfo.InvariantCulture));    // 3.5 – mit Punkt
+1. `range(2, 10)`: erster Wert, letzter Wert, Anzahl der Durchläufe?
+2. Welche Angaben liefern genau 10, 8, 6, 4, 2?
+3. Was passiert bei `range(5, 0)` – und was bei Schrittweite `0`?
+
+{{ lab("range", "range() ausprobieren") }}
+
+### `for` über die Zeichen eines Textes
+
+`for` kann nicht nur Zahlenfolgen durchlaufen. Ein Text ist für Python eine **Folge einzelner Zeichen** – die Schleifenvariable bekommt nacheinander jedes Zeichen:
+
+```python
+wort = "Python"
+for zeichen in wort:
+    print(zeichen)      # P, y, t, h, o, n – jedes in einer eigenen Zeile
+```
+
+Es gibt hier keinen Zähler und keine Grenzen, die falsch sein könnten: Die Schleife besucht **jedes Zeichen genau einmal**. In Kapitel 7 wirst du auf dieselbe Weise Listen durchlaufen.
+
+### `for` oder `while`?
+
+Jede `for`-Schleife lässt sich auch als `while` schreiben – dieselbe Aufgabe, zwei Schreibweisen:
+
+=== "for"
+
+    ```python
+    for i in range(1, 4):
+        print(i)
     ```
 
-    Faustregel aus der Praxis: Was ein **Mensch** tippt oder liest, folgt seiner Kultur. Was **Programme** untereinander austauschen (Dateien, Schnittstellen), nutzt `InvariantCulture`.
+=== "while"
 
-{{ lab("parse", "Parse-Labor: Was passiert mit dieser Eingabe?") }}
+    ```python
+    i = 1
+    while i <= 3:
+        print(i)
+        i += 1
+    ```
+
+Die Wahl ist eine Frage der **Lesbarkeit**: Die passende Schleife zeigt dem Leser sofort, was gemeint ist.
+
+| Situation | Schleife |
+|---|---|
+| Anzahl der Durchläufe steht **vorher fest** („10-mal", „von 1 bis n") | `for` mit `range()` |
+| **Jedes Zeichen** eines Textes (später: jedes Element einer Liste) | `for … in …` |
+| Wiederholen, **solange** etwas gilt – eventuell auch gar nicht | `while bedingung:` |
+| **Mindestens einmal** ausführen, Abbruch mittendrin (Eingaben, Menüs) | `while True:` mit `break` |
+
+Im Pseudocode steht für die Zählschleife meist `FÜR i VON 1 BIS n … ENDE FÜR` – in Python wird daraus `for i in range(1, n + 1):`.
+
+{{ widget("k5", "range_quiz") }}
 
 ---
 
-## 5.3 Sicher umwandeln: `TryParse`
+## 5.4 `break` und `continue`
 
-Ein Programm, das bei einem Tippfehler abstürzt, ist unbrauchbar. Menschen vertippen sich, drücken zu früh ++enter++ oder schreiben „zwölf" statt „12" – das ist der Normalfall, kein Ausnahmefall. Ein gutes Programm rechnet damit.
+Du suchst unter tausend Bestellnummern eine bestimmte und findest sie an dritter Stelle. Die restlichen 997 noch zu prüfen wäre Zeitverschwendung. Für solche Fälle gibt es zwei Anweisungen, die in den normalen Ablauf einer Schleife eingreifen. Beide funktionieren in `while` **und** `for`.
 
-`TryParse` **versucht** die Umwandlung und meldet per `bool`, ob es geklappt hat – ganz ohne Ausnahme. Die Methode liefert also gleich **zwei** Ergebnisse: die Antwort „hat es geklappt?" als Rückgabewert und die Zahl selbst über einen zweiten Weg.
+### `break` – die Schleife sofort verlassen
 
-### Schritt für Schritt
+`break` kennst du aus Abschnitt 5.2: Es beendet die **gesamte Schleife** sofort. Das Programm macht hinter der Schleife weiter.
 
-```csharp
-bool hatGeklappt = int.TryParse("42", out int zahl);
-Console.WriteLine(hatGeklappt);    // True
-Console.WriteLine(zahl);           // 42
-
-bool nochmal = int.TryParse("zwölf", out int andereZahl);
-Console.WriteLine(nochmal);        // False
-Console.WriteLine(andereZahl);     // 0
+```python
+for zahl in range(100, 201):
+    if zahl % 17 == 0:
+        print(f"Erste durch 17 teilbare Zahl: {zahl}")     # 102
+        break                                              # gefunden – der Rest interessiert nicht mehr
 ```
 
-Das Schlüsselwort `out` bedeutet: „In diese Variable schreibt die Methode ihr Ergebnis hinein." Mit `out int zahl` wird die Variable an Ort und Stelle deklariert – du musst sie nicht vorher anlegen. Bei Misserfolg steht dort `0`. `Parse` und `TryParse` gibt es für jeden Zahlentyp, z. B. `double.TryParse` und `decimal.Parse`.
+### `continue` – nur diesen Durchlauf überspringen
 
-Die `0` allein sagt dir allerdings nicht, ob jemand wirklich `0` eingetippt hat oder Unsinn. Entscheidend ist deshalb immer der `bool`-Wert.
+`continue` überspringt den **Rest des aktuellen Durchlaufs** und macht mit dem nächsten weiter – bei `for` mit dem nächsten Wert, bei `while` mit der nächsten Prüfung der Bedingung.
 
-### Das Muster für Benutzereingaben
-
-Mit dem `bool` muss das Programm zwei Wege gehen können: weiterrechnen oder eine Meldung ausgeben. Dafür braucht es eine Verzweigung. Das `if` lernst du in **Kapitel 7** genau kennen – lies es hier als „wenn … sonst …":
-
-```csharp
-Console.Write("Wie alt bist du? ");
-string? eingabe = Console.ReadLine();
-
-if (int.TryParse(eingabe, out int alter))
-{
-    Console.WriteLine("Nächstes Jahr bist du " + (alter + 1) + ".");
-}
-else
-{
-    Console.WriteLine("Das war keine gültige ganze Zahl.");
-}
+```python
+for i in range(1, 7):
+    if i % 2 == 0:
+        continue        # gerade Zahlen überspringen
+    print(i)            # 1, 3, 5
 ```
 
-Lies den Kopf als Satz: „**Wenn** sich die Eingabe in ein `int` umwandeln lässt, **dann** …". Im ersten Block steht alles, was die Zahl braucht – nur dort ist sicher, dass `alter` einen sinnvollen Wert hat. Im `else`-Block steht die Reaktion auf die Fehleingabe.
+| | `break` | `continue` |
+|---|---|---|
+| Wirkung | beendet die **ganze** Schleife | beendet nur den **aktuellen** Durchlauf |
+| Danach geht es weiter … | hinter der Schleife | mit dem nächsten Durchlauf |
+| Typischer Einsatz | Suche abbrechen, Eingabeschleife verlassen | einzelne Werte auslassen |
 
-**Merke:** `Parse` für Texte, die *sicher* eine Zahl enthalten. `TryParse` für alles, was ein Mensch eingetippt hat.
+!!! warning "Sparsam einsetzen"
+    Viele `break` und `continue` machen eine Schleife schwer lesbar. Nutze sie dort, wo sie den Code **einfacher** machen. Vorsicht bei `continue` in einer `while`-Schleife: Steht die Veränderung (`i += 1`) **hinter** dem `continue`, wird sie übersprungen – und du hast eine Endlosschleife.
 
-{{ widget("k5", "tryparse_ablauf") }}
+{{ widget("k5", "break_continue_trace") }}
+
+??? info "Exkurs: `for … else` – der Zweig für „nichts gefunden“"
+    Python erlaubt ein `else` hinter einer Schleife. Es wird ausgeführt, wenn die Schleife **normal zu Ende** gelaufen ist – also **nicht** durch `break` verlassen wurde:
+
+    ```python
+    for zahl in range(20, 23):
+        if zahl % 17 == 0:
+            print(f"Gefunden: {zahl}")
+            break
+    else:
+        print("Keine passende Zahl im Bereich.")    # wird ausgegeben
+    ```
+
+    Das ist praktisch für Suchen, aber selbst erfahrene Entwickler stolpern über die Bedeutung. In diesem Modul verwenden wir stattdessen eine Merkvariable (Abschnitt 5.5).
+
+---
+
+## 5.5 Drei Muster: Zählen, Summieren, Suchen
+
+Fast alle Schleifen, die dir im Berufsalltag begegnen, sind Varianten von drei Mustern. Allen gemeinsam ist eine **Merkvariable**, die du **vor** der Schleife mit einem Startwert anlegst und im Rumpf veränderst. Als Beispiel dient ein Würfelprotokoll – jede Ziffer ist ein Wurf:
+
+```python
+wuerfe = "3625146"
+```
+
+### Zählen
+
+Wie oft trifft etwas zu? Der Zähler startet bei 0 und wächst bei jedem Treffer um 1.
+
+```python
+anzahl_sechsen = 0                  # Zähler – muss VOR der Schleife stehen
+for wurf in wuerfe:
+    if wurf == "6":
+        anzahl_sechsen += 1
+print(anzahl_sechsen)               # 2
+```
+
+### Summieren
+
+Wie groß ist alles zusammen? Die Summe startet bei 0, in jedem Durchlauf kommt ein Wert dazu.
+
+```python
+summe = 0
+for wurf in wuerfe:
+    summe += int(wurf)              # das Zeichen "3" wird zur Zahl 3
+print(summe)                        # 27
+```
+
+Stünde `summe = 0` **im** Rumpf, würde die Variable in jedem Durchlauf wieder auf 0 gesetzt – am Ende bliebe nur der letzte Wert übrig. Mit Zähler und Summe zusammen berechnest du auch den **Durchschnitt**: Summe geteilt durch Anzahl.
+
+### Suchen
+
+Beim Suchen gibt es zwei Varianten.
+
+**Der erste Treffer:** Du merkst dir die Fundstelle und brichst mit `break` ab. Der Startwert der Merkvariable bedeutet „noch nichts gefunden" – üblich ist `-1` oder `0`, also ein Wert, der als echtes Ergebnis nicht vorkommen kann.
+
+```python
+erste_sechs = 0                     # 0 bedeutet: (noch) keine Sechs gefunden
+nummer = 0
+for wurf in wuerfe:
+    nummer += 1                     # der wievielte Wurf ist das?
+    if wurf == "6":
+        erste_sechs = nummer
+        break
+print(erste_sechs)                  # 2
+```
+
+Nach der Schleife prüfst du mit `if erste_sechs == 0:`, ob die Suche erfolglos war – diesen Fall darfst du nie vergessen.
+
+**Der größte (oder kleinste) Wert:** Du merkst dir den bisherigen Rekord und ersetzt ihn, sobald ein besserer Wert kommt.
+
+```python
+hoechster = 0                       # kleiner als jeder mögliche Wurf
+for wurf in wuerfe:
+    if int(wurf) > hoechster:
+        hoechster = int(wurf)       # neuen Höchstwert merken
+print(hoechster)                    # 6
+```
+
+!!! warning "Der Startwert entscheidet"
+    Beim Maximum muss der Startwert **kleiner** sein als alle möglichen Werte, beim Minimum **größer**. Wer bei Temperaturen das Maximum mit 0 startet, bekommt an einem Frosttag das falsche Ergebnis 0. Sicherer ist es, mit dem **ersten echten Wert** zu starten.
+
+??? info "Exkurs: Das geht doch auch kürzer?"
+    Für viele dieser Aufgaben bringt Python fertige Werkzeuge mit: `wuerfe.count("6")` zählt, und für Listen (Kapitel 7) gibt es `sum()`, `min()` und `max()`. Im Alltag nutzt du sie selbstverständlich.
+
+    Die Muster von Hand zu beherrschen bleibt trotzdem wichtig: Sobald die Aufgabe nur ein wenig abweicht – „zähle alle Würfe über 3, aber nur bis zur ersten 1" –, hilft kein fertiges Werkzeug mehr. Außerdem sind sie Standardstoff in Prüfungsaufgaben mit Pseudocode.
+
+---
+
+## 5.6 Verschachtelte Schleifen
+
+Für alles Tabellenartige – Zeilen und Spalten – brauchst du eine Schleife **in** einer Schleife. Die äußere bestimmt die Zeile, die innere läuft für **jede** Zeile alle Spalten komplett durch:
+
+```python
+for zeile in range(1, 4):
+    for spalte in range(1, 5):
+        print(zeile * spalte, end=" ")      # end=" ": in derselben Zeile bleiben
+    print()                                 # Zeile abschließen
+```
+
+```text
+1 2 3 4 
+2 4 6 8 
+3 6 9 12 
+```
+
+Bei 3 äußeren und 4 inneren Durchläufen wird die innerste Zeile 3 · 4 = **12-mal** ausgeführt. Die beiden Schleifenvariablen brauchen verschiedene, sprechende Namen – `zeile` und `spalte` sagen mehr als `i` und `j`.
+
+Achte auf die Einrückung: Das `print()` ohne Argumente steht auf der Ebene der **inneren** `for`-Zeile. Es gehört damit zum Rumpf der äußeren Schleife und läuft einmal pro Zeile. Eine Ebene tiefer eingerückt, würde es nach jeder einzelnen Zahl einen Zeilenumbruch erzeugen.
+
+In verschachtelten Schleifen wirken `break` und `continue` nur auf die **innerste** Schleife, in der sie stehen.
+
+{{ widget("k5", "sterne_predict") }}
 
 !!! live "Live-Coding"
-    Gemeinsam im Call, der Dozent teilt den Bildschirm:
+    Bei geteiltem Bildschirm bauen wir eine **abgesicherte Einmaleins-Reihe**:
 
-    1. Alter mit `int.Parse(Console.ReadLine())` einlesen, starten und `zwölf` eingeben – den Absturz gemeinsam ansehen.
-    2. Auf `int.TryParse` umbauen und beide Fälle testen.
-    3. Körpergröße mit `double.TryParse` einlesen: einmal `1,82`, einmal `1.82` – Ergebnisse im Chat vergleichen.
-
----
-
-## 5.4 `Convert` und alle Wege im Vergleich
-
-Neben Cast und `Parse` gibt es einen dritten Weg, der dir in fremdem Code und in Prüfungsaufgaben ständig begegnet: die Klasse `Convert`. Sie ist das Schweizer Taschenmesser unter den Umwandlungen und kommt mit fast allen Grundtypen zurecht.
-
-```csharp
-int a = Convert.ToInt32("42");        // Text → int: 42
-double b = Convert.ToDouble("2,5");   // Text → double: 2.5 (deutsches System)
-int c = Convert.ToInt32(2.9);         // Kommazahl → int: 3  – gerundet!
-string d = Convert.ToString(42);      // Zahl → Text: "42"
-```
-
-Der Name `ToInt32` verwirrt zunächst: `Int32` ist der .NET-Name für `int` (eine ganze Zahl mit 32 Bit). Entsprechend heißt es `ToDouble`, `ToDecimal` und `ToString`.
-
-Zwei Besonderheiten unterscheiden `Convert` von den anderen Wegen. Erstens **rundet** es Kommazahlen, statt abzuschneiden: `Convert.ToInt32(2.9)` ergibt `3`, der Cast `(int)2.9` nur `2`. Zweitens liefert es bei `null` einfach `0`, wo `Parse` abstürzt. Bei ungültigem Text wie `"abc"` wirft aber auch `Convert` eine `FormatException` – für Benutzereingaben bleibt `TryParse` die erste Wahl.
-
-| | Cast `(int)x` | `int.Parse(s)` | `int.TryParse(s, out …)` | `Convert.ToInt32(x)` |
-|---|---|---|---|---|
-| Ausgangstyp | Zahlentypen | nur `string` | nur `string` | fast alles |
-| `2.9` → `int` | `2` (abgeschnitten) | – | – | `3` (gerundet) |
-| Ungültiger Text | Compilerfehler | 💥 Ausnahme | `false` | 💥 Ausnahme |
-| `null` | – | 💥 Ausnahme | `false` | `0` |
-| Typischer Einsatz | zwischen Zahlentypen | Text aus sicherer Quelle | **Benutzereingaben** | beliebige Grundtypen |
-
-Beim Runden gibt es eine Überraschung: Liegt der Wert **genau** in der Mitte, rundet `Convert` zur **geraden** Zahl. `Convert.ToInt32(2.5)` ergibt `2`, `Convert.ToInt32(3.5)` ergibt `4`. Dieses Verfahren heißt *Banker's Rounding*.
-
-??? info "Exkurs: Warum rundet .NET zur geraden Zahl?"
-    In der Schule lernt man: Bei ,5 wird aufgerundet. Macht man das mit tausenden Beträgen, werden die Summen systematisch zu groß – denn die Mitte wandert immer in dieselbe Richtung.
-
-    Rundet man stattdessen zur geraden Zahl, geht es etwa gleich oft nach oben wie nach unten: 0,5 → 0, 1,5 → 2, 2,5 → 2, 3,5 → 4. Die Fehler heben sich im Mittel auf. Banken und Statistiker nutzen das Verfahren seit Langem, daher der Name. Für alle Werte, die nicht genau auf ,5 enden, ändert sich nichts.
+    1. Start mit `reihe = int(input("Welche Reihe? "))` – mit der Eingabe `abc` zum Absturz bringen.
+    2. `while True` mit `isdigit()` und `break` darum legen, dann den Bereich 1 bis 10 ergänzen.
+    3. Die Reihe mit `for i in range(1, 11)` ausgeben – und absichtlich `range(1, 10)` schreiben: Wer findet den Fehler zuerst?
 
 ---
 
-## 5.5 `null` und Nullable-Typen
+## 5.7 Typische Fehler – und wie du Schleifen testest
 
-In einem Kundenformular bleibt das Feld „Zweiter Vorname" leer. Ein Schüler hat noch keine Note. Wie speichert man „hier gibt es keinen Wert"? Eine `0` als Note wäre gelogen, ein leerer Text beim Vornamen mehrdeutig. Für genau diesen Fall gibt es `null`.
+Schleifenfehler sind tückisch: Python meldet meist nichts, und das Programm läuft – nur einmal zu oft, einmal zu wenig oder ohne Ende.
 
-### Was `null` bedeutet
+**1. Die Endlosschleife.** Die Veränderung fehlt, steht falsch eingerückt **hinter** der Schleife oder läuft in die falsche Richtung (Abschnitt 5.1).
 
-Aus Kapitel 4 weißt du: Eine Variable eines **Referenztyps** enthält einen Verweis auf ein Objekt. `null` bedeutet: Sie zeigt auf **gar nichts**. Das ist nicht dasselbe wie der leere Text `""` – ein leerer Text ist ein Briefumschlag ohne Inhalt, `null` ist gar kein Briefumschlag.
+**2. Der Off-by-one-Fehler.** Ein Durchlauf zu viel oder zu wenig – meist, weil der Stopp-Wert von `range()` nicht mitgezählt wird oder `<` und `<=` verwechselt wurden:
 
-Gefährlich wird es, wenn du mit „nichts" etwas tun willst. Wer auf `null` zugreift (z. B. mit `name.Length`, der Anzahl der Zeichen eines Textes), löst eine **`NullReferenceException`** aus – einen der häufigsten Laufzeitfehler überhaupt:
-
-```csharp
-string? leer = "";
-Console.WriteLine(leer.Length);      // 0 – ein leerer Text hat null Zeichen
-
-string? nichts = null;
-Console.WriteLine(nichts.Length);    // 💥 NullReferenceException
+```python
+for i in range(1, 10):      # soll 1 bis 10 ausgeben – endet aber bei 9
+    print(i)
 ```
 
-### `string` und `string?`
+**3. Der Startwert im Rumpf.** Zähler oder Summe werden in jedem Durchlauf zurückgesetzt (Abschnitt 5.5).
 
-Damit solche Abstürze seltener werden, unterscheidet C# zwei Schreibweisen: `string` heißt „hier steht immer ein Text", `string?` heißt „hier kann auch `null` stehen". Das Fragezeichen ändert nichts am Verhalten des Programms. Es ist ein Versprechen an den Compiler – und der warnt dich, wenn du es zu brechen drohst.
+**4. Falsche Einrückung.** Eine Zeile, die eine Ebene zu weit links steht, gehört nicht mehr zum Rumpf und läuft nur **einmal** – nach der Schleife. Eine Zeile zu weit rechts läuft dagegen in **jedem** Durchlauf:
 
-!!! info "Die grüne Wellenlinie bei `Console.ReadLine()`"
-    `ReadLine()` gibt `string?` zurück, denn ohne weitere Eingabe liefert es `null`. `string eingabe = Console.ReadLine();` erzeugt deshalb die **Warnung CS8600** (kein Fehler). Sauber: `string eingabe = Console.ReadLine() ?? "";`
-
-### Nullable-Werttypen: `int?`
-
-Werttypen wie `int` oder `bool` enthalten immer einen Wert – ein `int` kann nicht „leer" sein. Hängst du ein Fragezeichen an, wird daraus ein **Nullable-Typ**, der zusätzlich `null` aufnehmen kann:
-
-```csharp
-int? note = null;                    // noch keine Note vergeben
-Console.WriteLine(note.HasValue);    // False
-
-note = 2;
-Console.WriteLine(note.HasValue);    // True
-Console.WriteLine(note.Value);       // 2 – bei null gäbe es hier eine Ausnahme
+```python
+summe = 0
+for i in range(1, 4):
+    summe += i
+    print(summe)            # zu weit eingerückt: gibt 1, 3 und 6 aus statt nur 6
 ```
 
-`HasValue` beantwortet die Frage „steht überhaupt etwas drin?", `Value` liefert den Inhalt. Die Reihenfolge ist wichtig: erst fragen, dann zugreifen.
+### Schleifen testen: null, einer, viele
 
-### Sicher zugreifen mit `??` und `?.`
+Bei Verzweigungen hast du Testfälle aus den **Pfaden** abgeleitet. Bei Schleifen kommt die **Anzahl der Durchläufe** dazu. Drei Fälle decken die meisten Fehler auf:
 
-Zwei Operatoren nehmen dir die ständige Nachfragerei ab:
-
-```csharp
-string? spitzname = null;
-string anzeige = spitzname ?? "Unbekannt";    // ?? = „falls null, nimm den Ersatzwert"
-Console.WriteLine(anzeige);                   // Unbekannt
-
-Console.WriteLine(spitzname?.Length ?? 0);    // ?. = „nur zugreifen, wenn nicht null" → 0
-
-int? bonus = null;
-int punkte = 10 + (bonus ?? 0);               // 10 – ohne Angabe zählt der Bonus als 0
-```
-
-`a ?? b` liest du als „a – oder b, falls a `null` ist". `a?.Length` liest du als „die Länge von a – oder `null`, falls es a gar nicht gibt". Beide zusammen ergeben in der mittleren Zeile: „die Länge des Spitznamens, und falls es keinen gibt, 0". Die Klammern in der letzten Zeile sind nötig, weil `+` sonst vor `??` gerechnet würde.
-
-??? info "Exkurs: Der Milliarden-Dollar-Fehler"
-    Die Idee, dass ein Verweis auch auf „nichts" zeigen darf, stammt aus dem Jahr 1965. Der britische Informatiker Tony Hoare baute sie in eine Programmiersprache ein – weil es so einfach umzusetzen war. Jahrzehnte später nannte er das seinen „Milliarden-Dollar-Fehler": Unzählige Abstürze und Sicherheitslücken gehen auf vergessene `null`-Prüfungen zurück.
-
-    Moderne Sprachen versuchen, den Schaden zu begrenzen. In C# ist das die Unterscheidung zwischen `string` und `string?` samt der Warnungen des Compilers: Fehler, die früher erst beim Kunden auffielen, zeigt heute schon die grüne Wellenlinie im Editor.
-
-{{ widget("k5", "nullable_predict") }}
-
----
-
-## 5.6 Welcher Weg wann?
-
-Vier Wege, ein Ziel – in der Praxis entscheidet die **Herkunft des Wertes**, welchen du nimmst. Stell dir zwei Fragen: *Ist es Text oder schon eine Zahl?* Und: *Kann der Wert ungültig sein?*
-
-| Situation | Mittel der Wahl | Beispiel |
+| Testfall | Beispiel: Summe von 1 bis n | Was er aufdeckt |
 |---|---|---|
-| Zahl in einen „größeren" Zahlentyp | nichts tun (implizit) | `double d = anzahl;` |
-| Zahl in einen „kleineren" Zahlentyp | Cast | `int euro = (int)preis;` |
-| Kommazahl **runden** statt abschneiden | `Convert` | `Convert.ToInt32(2.9)` |
-| Text, den ein **Mensch** eingetippt hat | `TryParse` | `int.TryParse(eingabe, out int zahl)` |
-| Text, der garantiert eine Zahl ist | `Parse` | `int.Parse("42")` |
-| Zahl in Text | `ToString()` oder Verkettung | `"Summe: " + summe` |
-| Wert kann fehlen | Nullable-Typ und `??` | `bonus ?? 0` |
+| **kein** Durchlauf | n = 0 → Summe 0 | Absturz oder falscher Startwert, wenn der Rumpf nie läuft |
+| **genau ein** Durchlauf | n = 1 → Summe 1 | Off-by-one-Fehler am Anfang |
+| **viele** Durchläufe | n = 100 → Summe 5050 | Fehler in der Veränderung, Off-by-one am Ende |
 
-Die drei häufigsten Fehler aus diesem Kapitel passieren **ohne** Fehlermeldung – genau das macht sie gefährlich:
+Dazu kommen bei Suchmustern die Fälle **„Treffer ganz vorn"**, **„Treffer ganz hinten"** und **„kein Treffer"**. Frage dich bei jeder Schleife: Was ist der **erste** Wert, was der **letzte**? Und was passiert bei **null** Durchläufen?
 
-- **Abschneiden statt runden:** `(int)2.99` ist `2`. Wer runden will, nimmt `Convert`.
-- **Punkt statt Komma:** `double.Parse("3.5")` ist auf einem deutschen System `35`.
-- **Die `0` nach `TryParse`:** Sie bedeutet nicht „der Benutzer hat 0 getippt". Prüfe immer den `bool`-Wert.
+??? info "Exkurs: Einer Schleife bei der Arbeit zusehen"
+    Wenn eine Schleife nicht tut, was sie soll, hilft Zusehen mehr als Grübeln. Die einfachste Methode: Setze **vorübergehend** ein `print` in den Rumpf, das die wichtigen Variablen zeigt.
+
+    ```python
+    summe = 0
+    for i in range(1, 4):
+        summe += i
+        print(f"i={i}, summe={summe}")      # Kontrollausgabe – später wieder löschen
+    ```
+
+    So erkennst du sofort, ob die Schleife einmal zu oft läuft oder sich eine Variable gar nicht bewegt. In Kapitel 9 lernst du den **Debugger** von VS Code kennen, der dasselbe ohne zusätzliche Zeilen leistet.
+
+{{ widget("k5", "schleifen_bughunt") }}
 
 ---
 

@@ -1,47 +1,39 @@
-title: Steckbrief
+title: Positiv, negativ oder null?
 difficulty: 1
 question: |
-  Lege in einem neuen Konsolenprojekt Variablen für einen Steckbrief an und gib sie aus:
+  Schreibe ein Programm, das eine ganze Zahl einliest und zwei Dinge ausgibt:
 
-  - Vorname (Text)
-  - Alter in Jahren
-  - Körpergröße in Metern (z. B. 1,82)
-  - Anfangsbuchstabe des Wohnorts
-  - Hat einen Führerschein? (ja/nein)
+  1. ob die Zahl **positiv**, **negativ** oder **null** ist,
+  2. ob die Zahl **gerade** oder **ungerade** ist.
 
-  Wähle für jede Information einen passenden Datentyp. Die Ausgabe soll so aussehen:
+  Beispiel:
 
+  ```text
+  Zahl: -7
+  Die Zahl ist negativ.
+  Die Zahl ist ungerade.
   ```
-  Name: Ada
-  Alter: 36
-  Größe: 1,82 m
-  Wohnort beginnt mit: B
-  Führerschein: True
-  ```
+
+  Du darfst hier davon ausgehen, dass wirklich eine ganze Zahl eingegeben wird.
 tip: |
-  Im Code schreibst du Kommazahlen mit **Punkt** (`1.82`). Auf einem deutschen Windows erscheint in der Ausgabe trotzdem ein Komma.
+  Das sind zwei voneinander unabhängige Fragen – also zwei getrennte Verzweigungen hintereinander. Für gerade/ungerade hilft der Rest-Operator `%` aus Kapitel 3.
 solution: |
-  ```csharp
-  namespace Steckbrief
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              string vorname = "Ada";
-              int alter = 36;
-              double groesse = 1.82;
-              char wohnortBuchstabe = 'B';
-              bool hatFuehrerschein = true;
+  ```python
+  zahl = int(input("Zahl: "))
 
-              Console.WriteLine("Name: " + vorname);
-              Console.WriteLine("Alter: " + alter);
-              Console.WriteLine("Größe: " + groesse + " m");
-              Console.WriteLine("Wohnort beginnt mit: " + wohnortBuchstabe);
-              Console.WriteLine("Führerschein: " + hatFuehrerschein);
-          }
-      }
-  }
+  if zahl > 0:
+      print("Die Zahl ist positiv.")
+  elif zahl < 0:
+      print("Die Zahl ist negativ.")
+  else:
+      print("Die Zahl ist null.")
+
+  if zahl % 2 == 0:
+      print("Die Zahl ist gerade.")
+  else:
+      print("Die Zahl ist ungerade.")
   ```
 
-  `bool`-Werte werden als `True` bzw. `False` ausgegeben – mit großem Anfangsbuchstaben.
+  Die erste Frage hat drei mögliche Antworten – deshalb `if`/`elif`/`else`. Die zweite ist davon unabhängig und bekommt ein eigenes `if`.
+
+  Sinnvolle Tests: `5`, `-7`, `0`, `8`.

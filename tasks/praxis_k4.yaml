@@ -1,269 +1,302 @@
-titel: Mitgliedsausweis für den TSV Musterstadt
+titel: Versandkostenrechner für einen Online-Shop
 dauer: ca. 3 Stunden
 intro: |
-  Der TSV Musterstadt möchte seine Mitgliederverwaltung digitalisieren. Du entwirfst das Datenmodell für ein Mitglied und baust daraus Schritt für Schritt ein Konsolenprogramm, das einen Mitgliedsausweis ausgibt. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen eine begründete Typentabelle, ein lauffähiges Programm `Mitgliedsausweis` und ein kleines Fehlerprotokoll vor.
+  Ein Online-Shop für Fahrradteile möchte die Versandkosten automatisch berechnen. Du baust den Rechner Schritt für Schritt: erst planen, dann Testfälle festlegen, dann programmieren und am Ende systematisch testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+
+  Die Fachabteilung liefert diese Regeln (Gewicht und Warenwert sind **ganze Zahlen** in kg bzw. Euro):
+
+  | Regel | Inhalt |
+  |---|---|
+  | Gewicht | bis 2 kg: 4 Euro · über 2 bis 10 kg: 7 Euro · über 10 bis 30 kg: 15 Euro · über 30 kg: kein Versand möglich |
+  | Zielland | `DE`: kein Aufschlag · `AT` oder `CH`: 5 Euro Aufschlag · alle anderen Länder: 12 Euro Aufschlag |
+  | Express | auf Wunsch (`j`/`n`): 8 Euro Aufschlag |
+  | Gratisversand | Ab 100 Euro Warenwert entfällt der **Gewichtspreis** – aber nur bei Versand nach `DE`. Aufschläge bleiben. |
 etappen:
-  - title: Datenmodell planen
+  - title: Regeln verstehen und Ablauf planen
     dauer: 30 min
     question: |
-      Zu jedem Mitglied gibt es: Mitgliedsnummer, Vor- und Nachname, Geburtsjahr, Postleitzahl, Telefonnummer, Monatsbeitrag in Euro, Körpergröße in Metern, Geschlecht als Kürzel (`m`, `w`, `d`), „aktives Mitglied?" und die Anzahl der Trainingsteilnahmen im laufenden Jahr.
+      Noch kein VS Code – erst denken, dann tippen.
 
-      1. Erstelle eine Tabelle mit den Spalten *Information – Variablenname – Datentyp – Begründung* für alle elf Angaben. Noch **kein** Code.
-      2. Verwende sprechende Namen in camelCase.
-      3. Markiere die zwei Angaben, bei denen du am längsten überlegt hast, und notiere, welche Alternative du verworfen hast.
+      1. Rechne **von Hand** drei Beispiele aus: (a) 5 kg, 20 Euro, `DE`, kein Express · (b) 5 kg, 20 Euro, `FR`, Express · (c) 5 kg, 150 Euro, `CH`, Express.
+      2. Erstelle eine **EVA-Übersicht**: Welche vier Eingaben gibt es? Welche Teilbeträge werden berechnet? Was wird ausgegeben?
+      3. Schreibe den Ablauf als **Pseudocode**. Markiere am Rand, wo du eine `if`/`elif`-Kette, wo ein einzelnes `if` und wo eine mit `and` oder `or` kombinierte Bedingung brauchst – und warum.
+      4. Notiere **zwei Fragen an die Fachabteilung**, die die Regeln offenlassen.
 
-      **Fertig, wenn:** jede Angabe einen Namen, einen Typ und eine Begründung in einem Satz hat.
+      **Fertig, wenn:** die drei Beispielergebnisse feststehen und dein Pseudocode alle vier Regeln enthält.
     tip: |
-      Stelle dir bei jeder Angabe die Frage aus Abschnitt 4.3: „Will ich damit rechnen?" Und: Was passiert mit einer Postleitzahl wie 01067, wenn sie als Zahl gespeichert wird?
+      Zerlege das Ergebnis in drei Teilbeträge: `gewichtspreis`, `laenderaufschlag`, `expressaufschlag`. Jeder Teilbetrag bekommt seine eigene Verzweigung, am Ende wird addiert.
     solution: |
-      | Information | Variablenname | Typ | Begründung |
-      |---|---|---|---|
-      | Mitgliedsnummer | `mitgliedsnummer` | `int` | fortlaufende ganze Zahl (`string` ist vertretbar, wenn Nummern Buchstaben enthalten können) |
-      | Vorname | `vorname` | `string` | Text |
-      | Nachname | `nachname` | `string` | Text |
-      | Geburtsjahr | `geburtsjahr` | `int` | ganze Zahl, das Alter lässt sich daraus berechnen |
-      | Postleitzahl | `postleitzahl` | `string` | keine Rechnung, führende Null muss erhalten bleiben |
-      | Telefonnummer | `telefonnummer` | `string` | keine Rechnung; `+`, Leerzeichen, führende Null |
-      | Monatsbeitrag | `monatsbeitrag` | `decimal` | Geldbetrag |
-      | Körpergröße | `groesseInMetern` | `double` | Messwert mit Nachkommastellen |
-      | Geschlecht | `geschlecht` | `char` | genau ein Zeichen |
-      | Aktiv? | `istAktiv` | `bool` | Ja/Nein-Aussage |
-      | Trainingsteilnahmen | `trainingsteilnahmen` | `int` | Anzahl, ganze Zahl |
+      **Beispiele:** (a) 7 + 0 + 0 = **7 Euro** · (b) 7 + 12 + 8 = **27 Euro** · (c) 7 + 5 + 8 = **20 Euro** (Gratisversand gilt nur für `DE`).
 
-  - title: Variablen anlegen und Ausweis ausgeben
-    dauer: 30 min
-    question: |
-      1. Lege in Visual Studio ein Konsolenprojekt `Mitgliedsausweis` an (mit dem Häkchen aus Kapitel 2, damit `Main` sichtbar ist).
-      2. Deklariere in `Main` alle elf Variablen aus deiner Tabelle und initialisiere sie mit Beispielwerten. Schreibe die Typen **aus** (kein `var`).
-      3. Gib einen übersichtlichen Ausweis aus – eine Zeile pro Angabe, mit Beschriftung.
-      4. Starte mit ++ctrl+f5++ und vergleiche: Wie werden `decimal`, `double` und `bool` in der Konsole dargestellt?
+      **EVA:** Eingabe: Gewicht, Warenwert, Zielland, Express · Verarbeitung: Gewichtspreis, Länderaufschlag, Expressaufschlag, Gratisversand prüfen, Summe · Ausgabe: Versandkosten oder Hinweis.
 
-      **Fertig, wenn:** das Programm ohne Fehler und ohne Warnungen startet und alle elf Angaben anzeigt.
-    tip: |
-      Denke an die Schreibweise der Literale: `12.50m` für `decimal`, `'w'` für `char`, `"01067"` für die Postleitzahl.
-    solution: |
-      ```csharp
-      namespace Mitgliedsausweis
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  int mitgliedsnummer = 1042;
-                  string vorname = "Samira";
-                  string nachname = "Yilmaz";
-                  int geburtsjahr = 1994;
-                  string postleitzahl = "01067";
-                  string telefonnummer = "+49 351 1234567";
-                  decimal monatsbeitrag = 12.50m;
-                  double groesseInMetern = 1.74;
-                  char geschlecht = 'w';
-                  bool istAktiv = true;
-                  int trainingsteilnahmen = 37;
-
-                  Console.WriteLine("Mitglied Nr. " + mitgliedsnummer);
-                  Console.WriteLine("Name:        " + vorname + " " + nachname);
-                  Console.WriteLine("Geburtsjahr: " + geburtsjahr);
-                  Console.WriteLine("PLZ:         " + postleitzahl);
-                  Console.WriteLine("Telefon:     " + telefonnummer);
-                  Console.WriteLine("Größe:       " + groesseInMetern + " m");
-                  Console.WriteLine("Geschlecht:  " + geschlecht);
-                  Console.WriteLine("Aktiv:       " + istAktiv);
-                  Console.WriteLine("Trainings:   " + trainingsteilnahmen);
-                  Console.WriteLine("Beitrag:     " + monatsbeitrag + " EUR / Monat");
-              }
-          }
-      }
-      ```
-
-      Zu 4: Auf einem deutschen Windows erscheinen `12,50` und `1,74` mit **Komma**, obwohl im Code ein Punkt steht. `true` wird als `True` ausgegeben.
-
-  - title: Konstanten und abgeleitete Werte
-    dauer: 30 min
-    question: |
-      1. Der Verein heißt immer gleich und erhebt eine einmalige Aufnahmegebühr von 25 €. Lege beides als **Konstante** an und gib den Vereinsnamen als Kopfzeile aus.
-      2. Lege eine Konstante `AktuellesJahr` an und berechne daraus das **Alter** in einer neuen Variable.
-      3. Berechne den **Jahresbeitrag** (12 Monatsbeiträge) und die **Kosten im ersten Jahr** (Jahresbeitrag plus Aufnahmegebühr). Gib alle drei Werte aus.
-      4. Rechne die drei Ergebnisse **vor dem Start** von Hand aus und vergleiche.
-      5. Der Vorstand schlägt vor, statt des Geburtsjahrs direkt das Alter zu speichern. Notiere in zwei Sätzen, was dagegen spricht.
-
-      **Fertig, wenn:** deine von Hand berechneten Werte mit der Konsolenausgabe übereinstimmen.
-    tip: |
-      Konstanten beginnen mit einem Großbuchstaben und brauchen ihren Wert direkt bei der Deklaration. `decimal` und `int` darfst du miteinander multiplizieren – das Ergebnis ist `decimal` (Abschnitt 4.3).
-    solution: |
-      Neu am Anfang von `Main`:
-
-      ```csharp
-      const string Vereinsname = "TSV Musterstadt";
-      const decimal Aufnahmegebuehr = 25.00m;
-      const int AktuellesJahr = 2026;
-      ```
-
-      Neu nach den Variablen:
-
-      ```csharp
-      int alter = AktuellesJahr - geburtsjahr;
-      decimal jahresbeitrag = monatsbeitrag * 12;
-      decimal kostenErstesJahr = jahresbeitrag + Aufnahmegebuehr;
-
-      Console.WriteLine("=== " + Vereinsname + " ===");
-      // ... bisherige Ausgaben ...
-      Console.WriteLine("Alter:       " + alter);
-      Console.WriteLine("Jahr:        " + jahresbeitrag + " EUR");
-      Console.WriteLine("Aufnahme:    " + Aufnahmegebuehr + " EUR einmalig");
-      Console.WriteLine("1. Jahr:     " + kostenErstesJahr + " EUR");
-      ```
-
-      Mit den Beispielwerten: Alter `32` (2026 − 1994), Jahresbeitrag `150,00` (12 × 12,50), erstes Jahr `175,00` (150,00 + 25,00).
-
-      Zu 5: Das Alter ändert sich jedes Jahr – ein gespeicherter Wert wäre schnell falsch. Das Geburtsjahr bleibt immer gültig, das Alter lässt sich daraus berechnen. Grundsatz: **Speichere die unveränderliche Information, berechne die abgeleitete.**
-
-  - title: Grenzen ausloten – Fehlerprotokoll
-    dauer: 30 min
-    question: |
-      Jetzt machst du dein Programm absichtlich kaputt – immer **eine** Änderung, Build mit ++ctrl+shift+b++, Meldung notieren, Änderung zurücknehmen.
-
-      Führe ein Protokoll mit den Spalten *Experiment – meine Vermutung – Fehlercode und Meldung – Erklärung*:
-
-      1. Entferne das `m` bei `12.50m`.
-      2. Schreibe den Vornamen in einfache Anführungszeichen: `'Samira'`.
-      3. Weise der Konstante `Aufnahmegebuehr` weiter unten einen neuen Wert zu.
-      4. Deklariere `int gaeste;` ohne Wert und gib `gaeste` aus.
-      5. Ändere `trainingsteilnahmen` auf den Typ `byte` und den Wert `300`. Prüfe vorher im Datentyp-Labor (Abschnitt 4.2), was `byte` aufnehmen kann.
-      6. Kein Compilerfehler, trotzdem falsch: Lege zusätzlich `int plzAlsZahl = 01067;` an und gib die Variable aus. Was fällt auf?
-
-      **Fertig, wenn:** dein Protokoll sechs Zeilen hat und das Programm am Ende wieder fehlerfrei läuft.
-    tip: |
-      Notiere deine Vermutung wirklich **vor** dem Build – so merkst du, wo dein Bild von den Datentypen noch nicht stimmt. Die vollständige Meldung steht in der Fehlerliste.
-    solution: |
-      | Nr. | Experiment | Meldung (sinngemäß) | Erklärung |
-      |---|---|---|---|
-      | 1 | `decimal monatsbeitrag = 12.50;` | CS0664 – ein `double`-Literal kann nicht implizit in `decimal` konvertiert werden, Suffix `M` verwenden | Eine Zahl mit Punkt ist immer `double`; erst `m` macht daraus `decimal` |
-      | 2 | `string vorname = 'Samira';` | CS1012 – zu viele Zeichen im Zeichenliteral | Einfache Anführungszeichen sind für **ein** Zeichen (`char`) reserviert |
-      | 3 | `Aufnahmegebuehr = 30.00m;` | CS0131 – die linke Seite einer Zuweisung muss eine Variable sein | Konstanten dürfen nach der Deklaration nicht geändert werden |
-      | 4 | `int gaeste; Console.WriteLine(gaeste);` | CS0165 – Verwendung der nicht zugewiesenen lokalen Variablen | Erst zuweisen, dann lesen |
-      | 5 | `byte trainingsteilnahmen = 300;` | CS0031 – der Konstantenwert 300 kann nicht in `byte` konvertiert werden | `byte` reicht nur von 0 bis 255 |
-      | 6 | `int plzAlsZahl = 01067;` | keine Meldung – Ausgabe `1067` | Die führende Null geht verloren: Der Compiler prüft den Typ, nicht den Sinn. Deshalb `string`. |
-
-      Die genauen Meldungstexte können je nach Visual-Studio-Version leicht abweichen – entscheidend sind Code und Ursache.
-
-  - title: Wert kopieren oder Verweis kopieren?
-    dauer: 35 min
-    question: |
-      Der Verein möchte die Trainingsteilnahmen der letzten drei Monate festhalten und ein zweites Mitglied „als Kopie" anlegen.
-
-      1. Ergänze am Ende von `Main` den folgenden Code – **noch nicht starten**:
-
-         ```csharp
-         int nummerNeu = mitgliedsnummer;
-         nummerNeu = nummerNeu + 1;
-
-         int[] teilnahmenProMonat = { 12, 15, 10 };
-         int[] sicherung = teilnahmenProMonat;
-         sicherung[0] = 99;
-
-         Console.WriteLine(mitgliedsnummer);
-         Console.WriteLine(nummerNeu);
-         Console.WriteLine(teilnahmenProMonat[0]);
-         Console.WriteLine(sicherung[0]);
-         ```
-
-      2. Schreibe deine Vorhersage der vier Ausgabezeilen auf und zeichne für die beiden Arrays ein Bild mit Variablen und Heap – so wie im Baustein „Array kopieren" in Abschnitt 4.5.
-      3. Starte das Programm und vergleiche.
-      4. Sieh dem Programm bei der Arbeit zu: Klicke in die Zeile `int nummerNeu = …` und drücke ++f9++ – der rote Punkt am Rand ist ein **Haltepunkt**. Starte mit ++f5++; das Programm hält an dieser Zeile an. Mit ++f10++ führst du jeweils **eine** Zeile aus. Unten im Fenster **Lokal** siehst du alle Variablen mit ihren aktuellen Werten (falls es fehlt: Menü *Debuggen → Fenster → Lokal*); Arrays klappst du mit dem kleinen Pfeil auf. Beobachte, was sich bei `sicherung[0] = 99;` ändert. Mit ++shift+f5++ beendest du den Durchlauf, ein weiteres ++f9++ entfernt den Haltepunkt.
-      5. Berechne mit `teilnahmenProMonat[1]` und `teilnahmenProMonat[2]` die Summe der Monate zwei und drei und gib sie aus.
-
-      **Fertig, wenn:** du in einem Satz erklären kannst, warum sich `mitgliedsnummer` nicht geändert hat, `teilnahmenProMonat[0]` aber schon.
-    tip: |
-      `int` ist ein Werttyp, `int[]` ein Referenztyp. Frag dich bei jeder Zuweisung mit `=`: Wird hier ein **Wert** kopiert oder ein **Verweis**?
-    solution: |
-      Ausgabe:
+      **Pseudocode:**
 
       ```text
-      1042
-      1043
-      99
-      99
+      EINGABE gewicht, warenwert, land, express
+      WENN gewicht > 30 DANN
+          AUSGABE "kein Versand möglich"
+      SONST
+          WENN gewicht <= 2 DANN gewichtspreis ← 4          (if/elif-Kette: Bereiche)
+          SONST WENN gewicht <= 10 DANN gewichtspreis ← 7
+          SONST gewichtspreis ← 15
+
+          WENN land = "DE" DANN laenderaufschlag ← 0         (if/elif-Kette, mittlerer Zweig mit or)
+          SONST WENN land = "AT" ODER land = "CH" DANN laenderaufschlag ← 5
+          SONST laenderaufschlag ← 12
+
+          WENN warenwert >= 100 UND land = "DE" DANN gewichtspreis ← 0      (einzelnes if mit and)
+          WENN express = "j" DANN expressaufschlag ← 8 SONST expressaufschlag ← 0
+
+          AUSGABE gewichtspreis + laenderaufschlag + expressaufschlag
+      ENDE WENN
       ```
 
-      `int nummerNeu = mitgliedsnummer;` kopiert den **Wert** 1042 – danach sind es zwei unabhängige Zahlen. `int[] sicherung = teilnahmenProMonat;` kopiert nur den **Verweis**: Es gibt weiterhin ein einziges Array mit zwei Namen. Die „Sicherung" ist also keine.
-
-      Zu 5:
-
-      ```csharp
-      int summe = teilnahmenProMonat[1] + teilnahmenProMonat[2];
-      Console.WriteLine("Monat 2 und 3: " + summe);   // 25
-      ```
-
-  - title: Selbst-Review und Abschluss-Check
-    dauer: 25 min
+      **Mögliche Rückfragen:** Was gilt bei `de` in Kleinbuchstaben? Was, wenn bei Express etwas anderes als `j` oder `n` eingegeben wird? Sind 0 kg oder ein negativer Warenwert erlaubt?
+  - title: Testfälle ableiten
+    dauer: 30 min
     question: |
-      1. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, und prüfe ihn anhand der Checkliste. Notiere **eine Stelle, die dir gut gelungen ist, und eine, die du verbessern kannst** – und setze die Verbesserung um.
-         - Sind alle Namen sprechend und in camelCase, Konstanten mit Großbuchstaben?
-         - Stehen Postleitzahl und Telefonnummer in einem `string`, der Beitrag in `decimal`?
-         - Gibt es „nackte" Zahlen im Code, die besser eine Konstante wären?
-         - Baut das Programm ohne Warnungen?
-      2. **Abschluss-Check (10 min):** Hake ab, was vorliegt:
-         - Typentabelle mit Begründung für jeden Typ
-         - lauffähiges Programm `Mitgliedsausweis`, das den Ausweis vollständig ausgibt
-         - Fehlerprotokoll mit sechs Einträgen
-         - eine Stelle im Code, an der du den Unterschied zwischen Wert- und Verweiskopie zeigen kannst
+      Lege **vor dem Programmieren** fest, woran du später erkennst, dass dein Programm stimmt.
 
-      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+      1. Lege eine Tabelle mit den Spalten **Gewicht · Warenwert · Land · Express · Warum dieser Test? · Erwartete Ausgabe · Tatsächliche Ausgabe · OK?** an. Die letzten beiden Spalten bleiben noch leer.
+      2. Trage mindestens **12 Testfälle** ein. Sie müssen abdecken: alle Gewichtsgrenzen (je einmal **auf** und **knapp über** der Grenze: 2/3, 10/11, 30/31), alle drei Ländergruppen, Express ja und nein, den Gratisversand (99 und 100 Euro, `DE` und nicht `DE`) und mindestens zwei ungültige Eingaben.
+      3. Rechne jede erwartete Ausgabe **von Hand** aus.
+      4. Gegenprobe: Geh die Regeltabelle aus der Einleitung Zeile für Zeile durch und hake ab, welcher deiner Testfälle die Regel prüft. Ergänze, was fehlt.
+
+      **Fertig, wenn:** jede Regel und jede Grenze durch mindestens einen Testfall abgedeckt ist.
+    tip: |
+      Ändere pro Testfall möglichst nur **eine** Sache gegenüber einem Normalfall (z. B. 5 kg, 20 Euro, `DE`, `n`). So siehst du später sofort, welche Regel kaputt ist.
+    solution: |
+      | Gewicht | Wert | Land | Express | Warum | Erwartet |
+      |---|---|---|---|---|---|
+      | 2 | 20 | DE | n | Grenze 2 kg | 4 Euro |
+      | 3 | 20 | DE | n | knapp über 2 kg | 7 Euro |
+      | 10 | 20 | DE | n | Grenze 10 kg | 7 Euro |
+      | 11 | 20 | DE | n | knapp über 10 kg | 15 Euro |
+      | 30 | 20 | DE | n | Grenze 30 kg | 15 Euro |
+      | 31 | 20 | DE | n | zu schwer | kein Versand |
+      | 5 | 20 | AT | n | Aufschlag AT/CH | 12 Euro |
+      | 5 | 20 | FR | j | sonstiges Land + Express | 27 Euro |
+      | 5 | 100 | DE | n | Gratisversand, Grenze 100 | 0 Euro |
+      | 5 | 99 | DE | n | knapp unter 100 | 7 Euro |
+      | 5 | 150 | CH | j | Gratisversand gilt nur DE | 20 Euro |
+      | abc | 20 | DE | n | keine Zahl | Ungültige Eingabe. |
+      | 0 | 20 | DE | n | Gewicht nicht positiv | Ungültige Eingabe. |
+      | 5 | -20 | DE | n | negativer Warenwert | Ungültige Eingabe. |
+  - title: Eingaben absichern und Gewichtspreis berechnen
+    dauer: 35 min
+    question: |
+      Jetzt in VS Code: Lege in deinem Kursordner die Datei `versandkosten.py` an.
+
+      1. Lies **Gewicht** und **Warenwert** zunächst als **Text** ein und entferne Leerzeichen am Rand.
+      2. Prüfe zuerst die **ungültigen Fälle**: Eine der beiden Eingaben besteht nicht nur aus Ziffern, oder das Gewicht ist 0 → Ausgabe `Ungültige Eingabe.`
+      3. Prüfe danach den Sonderfall **über 30 kg** → `Pakete über 30 kg können nicht verschickt werden.`
+      4. Berechne im letzten `else`-Zweig den **Gewichtspreis** mit einer `if`/`elif`-Kette und gib ihn aus.
+      5. Teste mit den Gewichten 2, 3, 10, 11, 30, 31, 0 und `abc`.
+
+      **Fertig, wenn:** die Gewichts-Testfälle aus Etappe 2 den richtigen Gewichtspreis liefern und keine Eingabe das Programm abstürzen lässt.
+    tip: |
+      Wandle erst mit `int()` um, **nachdem** `isdigit()` für beide Texte `True` geliefert hat – also im `else`-Zweig der Gültigkeitsprüfung. Achte auf die **Reihenfolge** der Bedingungen: Nach `gewicht <= 2` genügt `gewicht <= 10` – dass das Gewicht über 2 liegt, steht an dieser Stelle schon fest.
+    solution: |
+      ```python
+      gewicht_text = input("Gewicht in kg: ").strip()
+      wert_text = input("Warenwert in Euro: ").strip()
+
+      if not gewicht_text.isdigit() or not wert_text.isdigit():
+          print("Ungültige Eingabe.")
+      else:
+          gewicht = int(gewicht_text)
+          warenwert = int(wert_text)
+
+          if gewicht == 0:
+              print("Ungültige Eingabe.")
+          elif gewicht > 30:
+              print("Pakete über 30 kg können nicht verschickt werden.")
+          else:
+              if gewicht <= 2:
+                  gewichtspreis = 4
+              elif gewicht <= 10:
+                  gewichtspreis = 7
+              else:
+                  gewichtspreis = 15
+
+              print(f"Gewichtspreis: {gewichtspreis} Euro")
+      ```
+
+      Negative Zahlen fängt bereits `isdigit()` ab, weil das Minuszeichen keine Ziffer ist. Übrig bleibt nur das Gewicht 0 – ein Warenwert von 0 Euro ist dagegen erlaubt (z. B. bei einer Ersatzlieferung).
+  - title: Zielland, Express und Gratisversand ergänzen
+    dauer: 35 min
+    question: |
+      Das Programm wächst um die übrigen drei Regeln.
+
+      1. Lies zusätzlich **Zielland** und **Express** (`j`/`n`) als Text ein – direkt nach dem Warenwert.
+      2. Bestimme den **Länderaufschlag** mit einer `if`/`elif`-Kette. `AT` und `CH` teilen sich einen Zweig.
+      3. Setze den **Gratisversand** um: Ab 100 Euro Warenwert **und** Zielland `DE` wird der Gewichtspreis 0.
+      4. Bestimme den **Expressaufschlag** und gib statt des Gewichtspreises die **Gesamtkosten** aus: `Versandkosten: … Euro`.
+      5. Probiere die drei Beispiele aus Etappe 1 aus.
+
+      **Fertig, wenn:** die Beispiele (a), (b) und (c) aus Etappe 1 die Ergebnisse 7, 27 und 20 Euro liefern.
+    tip: |
+      Für `AT` und `CH` verknüpfst du zwei **vollständige** Vergleiche mit `or`. Für „alle anderen Länder" gibt es `else`. Der Gratisversand braucht eine **kombinierte** Bedingung mit `and` – und muss **nach** der Gewichtsberechnung stehen, sonst wird die 0 wieder überschrieben.
+    solution: |
+      Vollständiges Programm:
+
+      ```python
+      gewicht_text = input("Gewicht in kg: ").strip()
+      wert_text = input("Warenwert in Euro: ").strip()
+      land = input("Zielland (z. B. DE): ").strip()
+      express = input("Express (j/n): ").strip()
+
+      if not gewicht_text.isdigit() or not wert_text.isdigit():
+          print("Ungültige Eingabe.")
+      else:
+          gewicht = int(gewicht_text)
+          warenwert = int(wert_text)
+
+          if gewicht == 0:
+              print("Ungültige Eingabe.")
+          elif gewicht > 30:
+              print("Pakete über 30 kg können nicht verschickt werden.")
+          else:
+              if gewicht <= 2:
+                  gewichtspreis = 4
+              elif gewicht <= 10:
+                  gewichtspreis = 7
+              else:
+                  gewichtspreis = 15
+
+              if land == "DE":
+                  laenderaufschlag = 0
+              elif land == "AT" or land == "CH":
+                  laenderaufschlag = 5
+              else:
+                  laenderaufschlag = 12
+
+              if warenwert >= 100 and land == "DE":
+                  gewichtspreis = 0
+
+              expressaufschlag = 0
+              if express == "j":
+                  expressaufschlag = 8
+
+              gesamt = gewichtspreis + laenderaufschlag + expressaufschlag
+              print(f"Versandkosten: {gesamt} Euro")
+      ```
+
+      Die Variablen `gewichtspreis` und `laenderaufschlag` bekommen in **jedem** Zweig ihrer Kette einen Wert, `expressaufschlag` bekommt einen Startwert vor dem `if` – so existieren alle drei sicher, wenn am Ende addiert wird.
+  - title: Testprotokoll ausfüllen und Code selbst prüfen
+    dauer: 30 min
+    question: |
+      Jetzt zeigt sich, ob Plan und Programm zusammenpassen.
+
+      1. Führe **alle** Testfälle aus Etappe 2 durch und trage die **tatsächliche Ausgabe** und **OK?** ein.
+      2. Weicht etwas ab: Entscheide zuerst, ob das **Programm** oder der **Testfall** falsch ist. Behebe den Fehler und führe danach **alle** Testfälle erneut durch – nicht nur den einen.
+      3. Notiere mindestens **eine Abweichung**, die du gefunden hast, mit Ursache und Behebung.
+      4. **Selbst-Review:** Lies dein Programm von oben nach unten, als hätte es jemand anderes geschrieben, und beantworte schriftlich: Sind alle Namen sprechend? Ist überall mit genau 4 Leerzeichen pro Ebene eingerückt? Gibt es überflüssige oder überlappende Bedingungen? Ist jeder Zweig erreichbar? Halte **zwei Verbesserungen** fest und setze sie um.
+
+      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du zwei Verbesserungen aus dem Selbst-Review umgesetzt hast.
+    tip: |
+      Typische Funde: `<` statt `<=` an einer Grenze, der Gratisversand wird **vor** der Gewichtsberechnung geprüft und danach wieder überschrieben, eine Zeile ist eine Ebene zu wenig eingerückt und läuft deshalb immer – oder `land == "AT" or "CH"`, was jedes Land zu Österreich macht.
+    solution: |
+      Mit dem Programm aus Etappe 4 liefern alle 14 Testfälle aus Etappe 2 die erwartete Ausgabe. Die ausgegebenen Texte lauten vollständig z. B. `Versandkosten: 27 Euro` bzw. `Pakete über 30 kg können nicht verschickt werden.`
+
+      Beispiel für einen dokumentierten Fehler:
+
+      | Testfall | Erwartet | Tatsächlich | Ursache | Behebung |
+      |---|---|---|---|---|
+      | 10 kg, 20 Euro, DE, n | 7 Euro | 15 Euro | `gewicht < 10` statt `gewicht <= 10` | Vergleichsoperator korrigiert, alle Tests wiederholt |
+
+      **Review-Kriterien:** Pseudocode und Programm haben denselben Aufbau; die Eingaben werden geprüft, bevor gerechnet wird; jede Variable hat einen sprechenden Namen; kein Zweig ist unerreichbar; die Einrückung zeigt auf einen Blick, was wozu gehört.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+
+      - Der **Pseudocode** aus Etappe 1 und das Programm haben denselben Aufbau.
+      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
+      - Das Programm läuft mit einem **Normalfall** und reagiert auf eine **ungültige Eingabe** mit einer Meldung statt mit einem Absturz.
+      - Du kannst an einer Stelle im Code begründen, warum dort eine `elif`-Kette, ein einzelnes `if` oder ein verschachteltes `if` steht.
+
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
 
       **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
-
-      **Fertig, wenn:** du eine Verbesserung aus deinem Selbst-Review umgesetzt und deine Reflexion notiert hast.
     solution: |
-      Ein gutes Ergebnis erkennst du an diesen Punkten:
+      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Was** würdest du beim nächsten Mal anders machen?
 
-      - Jeder Typ in der Tabelle ist begründet; Postleitzahl und Telefonnummer sind `string`, der Beitrag ist `decimal`.
-      - Vereinsname, Aufnahmegebühr und aktuelles Jahr sind Konstanten.
-      - Alter, Jahresbeitrag und Kosten im ersten Jahr werden **berechnet**, nicht eingetippt.
-      - Das Fehlerprotokoll hat sechs Einträge mit Erklärung.
-      - Du kannst den Unterschied zwischen Wert- und Verweiskopie am eigenen Code zeigen.
-
-  - title: Ausweis mit Eingabe
+      Zum Mitnehmen: Die offenen Fragen aus Etappe 1 (Kleinschreibung, unbekannte Express-Eingabe) sind **Lücken in den Anforderungen**. Die klärt man mit der Fachabteilung – nicht stillschweigend im Code.
+  - title: Eingaben toleranter machen
     dauer: 20 min
     bonus: true
     question: |
-      Bisher stehen alle Werte fest im Code. Mache den Ausweis interaktiv – mit den Mitteln aus Kapitel 2:
+      Bisher zählt `de` als „anderes Land", und bei Express gilt alles außer `j` als nein.
 
-      1. Lies Vorname, Nachname und Postleitzahl mit `Console.ReadLine()` ein.
-      2. Lies das Geburtsjahr ein und wandle es mit `int.Parse(…)` in eine Zahl um.
-      3. Starte das Programm zweimal mit unterschiedlichen Personen.
-      4. Gib beim Geburtsjahr einmal `neunzehnhundert` ein. Was passiert? Notiere die Meldung – das Problem lösen wir in Kapitel 5.
+      1. Sorge dafür, dass die Länderkürzel unabhängig von der **Groß-/Kleinschreibung** erkannt werden (`de`, `De`, `DE`).
+      2. Bei Express sollen nur `j`, `J`, `n` und `N` gültig sein – alles andere führt zu `Ungültige Eingabe.`
+      3. Ergänze dein Testprotokoll um mindestens **vier** passende Testfälle.
 
-      **Fertig, wenn:** der Ausweis die eingegebenen Daten und das daraus berechnete Alter zeigt.
+      **Fertig, wenn:** `de` überall wie `DE` behandelt wird – auch beim Gratisversand –, `J` als Express zählt und die Express-Eingabe `x` abgelehnt wird.
+    tip: |
+      Vereinheitliche die Eingaben **einmal direkt beim Einlesen** mit `.upper()` bzw. `.lower()` – dann bleiben alle Vergleiche weiter unten unverändert. Die Express-Prüfung gehört zu den ungültigen Fällen ganz oben.
     solution: |
-      ```csharp
-      Console.Write("Vorname: ");
-      string vorname = Console.ReadLine();
-      Console.Write("Nachname: ");
-      string nachname = Console.ReadLine();
-      Console.Write("Postleitzahl: ");
-      string postleitzahl = Console.ReadLine();
-      Console.Write("Geburtsjahr: ");
-      int geburtsjahr = int.Parse(Console.ReadLine());
+      Geänderte Stellen – der Rest des Programms bleibt unverändert:
+
+      ```python
+      land = input("Zielland (z. B. DE): ").strip().upper()
+      express = input("Express (j/n): ").strip().lower()
+
+      if not gewicht_text.isdigit() or not wert_text.isdigit():
+          print("Ungültige Eingabe.")
+      elif express != "j" and express != "n":
+          print("Ungültige Eingabe.")
+      else:
+          gewicht = int(gewicht_text)
+          warenwert = int(wert_text)
+          # … weiter wie bisher …
       ```
 
-      Diese Zeilen **ersetzen** die bisherigen Deklarationen der vier Variablen.
+      Weil `land` jetzt immer in Großbuchstaben vorliegt, greifen die Länderprüfung **und** der Gratisversand ohne weitere Änderung. Das ist der Vorteil, Eingaben an **einer** Stelle zu vereinheitlichen, statt jeden Vergleich einzeln zu erweitern.
 
-      Die grünen Wellenlinien bei `ReadLine()` sind Warnungen – sie werden in Kapitel 5 erklärt. Bei der Eingabe `neunzehnhundert` bricht das Programm mit einer `FormatException` ab: `int.Parse` kann den Text nicht als Zahl lesen.
+      Beachte das `and` in der Express-Prüfung: Ungültig ist die Eingabe, wenn sie **weder** `j` **noch** `n` ist. Mit `or` wäre die Bedingung immer wahr – irgendeinem der beiden Werte ist jede Eingabe ungleich.
 
-  - title: Alles auf var umstellen
+      | Gewicht | Wert | Land | Express | Warum | Erwartet |
+      |---|---|---|---|---|---|
+      | 5 | 20 | de | n | Kleinschreibung | 7 Euro |
+      | 5 | 100 | De | n | Gratisversand mit gemischter Schreibung | 0 Euro |
+      | 5 | 20 | DE | J | großes J | 15 Euro |
+      | 5 | 20 | DE | x | unbekannte Express-Eingabe | Ungültige Eingabe. |
+  - title: Kostenaufstellung ausgeben
     dauer: 15 min
     bonus: true
     question: |
-      1. Ersetze bei allen lokalen Variablen den ausgeschriebenen Typ durch `var`. Ausnahme: Die Array-Zeile mit `{ 12, 15, 10 }` behält ihren Typ `int[]` – bei dieser Kurzschreibweise lässt der Compiler `var` nicht zu.
-      2. Fahre mit der Maus über jedes `var`: Welchen Typ hat der Compiler abgeleitet?
-      3. Entferne jetzt bei `var monatsbeitrag = 12.50m;` das `m`. An welcher Stelle meldet der Compiler jetzt einen Fehler – und warum ist das tückisch?
-      4. Versuche, auch die Konstanten mit `var` zu schreiben. Was meldet der Compiler?
+      Kundinnen und Kunden wollen sehen, **wie** sich die Versandkosten zusammensetzen.
 
-      **Fertig, wenn:** du erklären kannst, warum `var` bei Geldbeträgen besondere Aufmerksamkeit braucht.
+      1. Gib vor der Gesamtsumme die drei Teilbeträge einzeln aus.
+      2. Ist der Gewichtspreis wegen des Gratisversands entfallen, erscheint dahinter der Hinweis `(Gratisversand)`.
+
+      **Fertig, wenn:** für 5 kg, 150 Euro, `DE`, Express die Zeilen `Gewichtspreis: 0 Euro (Gratisversand)`, `Länderaufschlag: 0 Euro`, `Expressaufschlag: 8 Euro` und `Versandkosten: 8 Euro` erscheinen.
+    tip: |
+      Ein Vergleich liefert einen Wahrheitswert, den du in einer Variablen speichern kannst: `gratis = warenwert >= 100 and land == "DE"`. Diese Variable kannst du später ein zweites Mal als Bedingung verwenden.
     solution: |
-      Der Compiler leitet genau die Typen ab, die du vorher ausgeschrieben hattest – `var` ändert am Typ nichts. Die Zeile `int[] teilnahmenProMonat = { 12, 15, 10 };` behält den ausgeschriebenen Typ – `var` mit der Kurzschreibweise `{ … }` ist ein Compilerfehler (CS0820).
+      Merke dir in einer `bool`-Variable, ob der Gratisversand gegriffen hat, und ersetze die Ausgabe am Ende. Die Zeilen stehen – wie bisher – im innersten `else`-Zweig und sind entsprechend eingerückt:
 
-      Zu 3: Ohne `m` ist `12.50` ein `double`-Literal, also wird `monatsbeitrag` still zu `double` – und `jahresbeitrag` gleich mit. In diesen Zeilen gibt es keinen Fehler mehr, der dich warnt. Erst weiter unten bei `jahresbeitrag + Aufnahmegebuehr` meldet der Compiler einen Fehler, weil `double` und `decimal` nicht gemischt werden dürfen (Abschnitt 4.3). Mit ausgeschriebenem Typ fällt der Fehler direkt dort auf, wo er entsteht.
+      ```python
+              gratis = warenwert >= 100 and land == "DE"
+              if gratis:
+                  gewichtspreis = 0
 
-      Zu 4: `const var …` ist nicht erlaubt – bei Konstanten muss der Typ ausgeschrieben werden.
+              expressaufschlag = 0
+              if express == "j":
+                  expressaufschlag = 8
+
+              gesamt = gewichtspreis + laenderaufschlag + expressaufschlag
+
+              if gratis:
+                  print("Gewichtspreis: 0 Euro (Gratisversand)")
+              else:
+                  print(f"Gewichtspreis: {gewichtspreis} Euro")
+              print(f"Länderaufschlag: {laenderaufschlag} Euro")
+              print(f"Expressaufschlag: {expressaufschlag} Euro")
+              print(f"Versandkosten: {gesamt} Euro")
+      ```

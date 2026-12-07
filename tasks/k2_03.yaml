@@ -1,4 +1,4 @@
-title: Pseudocode übersetzen und testen
+title: Plan, Testfall und ein fehlerhaftes Skript
 difficulty: 3
 question: |
   Gegeben ist dieser Pseudocode für einen einfachen Bestellrechner (Preise in ganzen Euro):
@@ -11,48 +11,50 @@ question: |
   AUSGABE "Einzelpreis in Euro: "
   EINGABE einzelpreis
   gesamt ← stueckzahl * einzelpreis
-  AUSGABE stueckzahl, " x ", artikel, " kosten ", gesamt, " Euro."
+  AUSGABE stueckzahl, " x ", artikel, " zu je ", einzelpreis, " Euro"
+  AUSGABE "Gesamt: ", gesamt, " Euro"
   ```
 
   1. Leite **vor dem Programmieren** eine Testfalltabelle mit mindestens **vier** Testfällen ab (Normalfall, Grenzfälle, eine Fehleingabe).
-  2. Übersetze den Pseudocode **Zeile für Zeile** in C#. Übernimm die Variablennamen.
-  3. Starte das Programm für jeden Testfall mit ++ctrl+f5++ und trage ein, ob es sich wie erwartet verhält. Was passiert bei der Fehleingabe? Notiere, welche Meldung in der Konsole erscheint.
+  2. Eine Kollegin hat für **Testfall 1** (Maus, 3 Stück, 15 Euro) schon ein Skript mit festen Werten geschrieben – Eingaben lernst du erst in Kapitel 3. Leider enthält es Fehler. Tippe es als `bestellung.py` ab und bringe es zum Laufen. Notiere zu jedem Fehler die **Meldung** und deine **Korrektur**.
+
+      ```python
+      print("Bestellung")
+      Print("3 x Maus zu je 15 Euro")
+      print("Gesamt:, 3 + 15, "Euro")
+      print("Danke für deinen Einkauf!"
+      ```
+
+  3. Das Programm läuft jetzt ohne Fehlermeldung. Vergleiche die Ausgabe mit der **erwarteten Ausgabe** aus deiner Testfalltabelle. Stimmt sie? Wenn nicht: Welche Pseudocode-Zeile wurde falsch übersetzt?
 tip: |
-  `artikel` ist Text (`string`), `stueckzahl` und `einzelpreis` sind ganze Zahlen (`int`) – dort brauchst du `int.Parse`. Die letzte Pseudocode-Zeile wird am lesbarsten mit String-Interpolation. Was bei der Fehleingabe passiert, steht im Warnkasten von Abschnitt 2.5.
+  Python meldet immer nur einen Fehler auf einmal: beheben, speichern, neu starten, nächste Meldung lesen. Syntaxfehler werden zuerst gemeldet – noch bevor irgendeine Zeile läuft. Für Schritt 3: Lege die Zeile `gesamt ← stueckzahl * einzelpreis` neben die Rechnung im Skript.
 solution: |
   **Testfälle (Beispiel):**
 
-  | Nr. | Artikel | Stückzahl | Einzelpreis | Erwartete Ausgabe | Ergebnis |
+  | Nr. | Artikel | Stückzahl | Einzelpreis | Erwartete Ausgabe (letzte Zeile) | Art |
   |---|---|---|---|---|---|
-  | 1 | Maus | 3 | 15 | `3 x Maus kosten 45 Euro.` | ✓ |
-  | 2 | Kabel | 1 | 1 | `1 x Kabel kosten 1 Euro.` | ✓ |
-  | 3 | Monitor | 0 | 200 | `0 x Monitor kosten 0 Euro.` | ✓ (fachlich fragwürdig – sollte 0 erlaubt sein?) |
-  | 4 | Maus | drei | – | *im Pseudocode nicht geregelt* | Absturz mit `System.FormatException` |
+  | 1 | Maus | 3 | 15 | `Gesamt: 45 Euro` | Normalfall |
+  | 2 | Kabel | 1 | 1 | `Gesamt: 1 Euro` | kleinste sinnvolle Werte |
+  | 3 | Monitor | 0 | 200 | `Gesamt: 0 Euro` | Grenzfall (fachlich fragwürdig – sollte 0 erlaubt sein?) |
+  | 4 | Maus | drei | – | *im Pseudocode nicht geregelt* | Fehleingabe |
 
-  **Programm:**
+  **Fehler im Skript – in der Reihenfolge, in der Python sie meldet:**
 
-  ```csharp
-  namespace Bestellrechner
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              Console.Write("Artikel: ");
-              string artikel = Console.ReadLine();
+  | Zeile | Meldung | Korrektur |
+  |---|---|---|
+  | 3 | `SyntaxError: unterminated string literal` | Anführungszeichen hinter `Gesamt:` fehlt – `"Gesamt:",` |
+  | 4 | `SyntaxError: '(' was never closed` | schließende Klammer ergänzen |
+  | 2 | `NameError: name 'Print' is not defined` | `print` kleinschreiben |
 
-              Console.Write("Stückzahl: ");
-              int stueckzahl = int.Parse(Console.ReadLine());
+  Der `NameError` in Zeile 2 erscheint erst **zuletzt**: Solange Syntaxfehler in der Datei stecken, startet das Programm gar nicht. Erst danach läuft es Zeile für Zeile – gibt `Bestellung` aus und scheitert dann an `Print`.
 
-              Console.Write("Einzelpreis in Euro: ");
-              int einzelpreis = int.Parse(Console.ReadLine());
+  **Der vierte Fehler:** Das reparierte Programm gibt `Gesamt: 18 Euro` aus, erwartet waren 45. Im Skript steht `3 + 15` statt `3 * 15` – die Zeile `gesamt ← stueckzahl * einzelpreis` wurde falsch übersetzt. Das ist ein **Logikfehler**: Python meldet nichts, weil die Rechnung gültig ist – nur eben die falsche.
 
-              int gesamt = stueckzahl * einzelpreis;
-
-              Console.WriteLine($"{stueckzahl} x {artikel} kosten {gesamt} Euro.");
-          }
-      }
-  }
+  ```python
+  print("Bestellung")
+  print("3 x Maus zu je 15 Euro")
+  print("Gesamt:", 3 * 15, "Euro")
+  print("Danke für deinen Einkauf!")
   ```
 
-  **Erkenntnis:** Testfall 4 deckt eine Lücke im Pseudocode auf. `int.Parse` kann den Text „drei" nicht umwandeln und das Programm bricht mit einer `FormatException` ab. Wie man das abfängt, ist Thema von Kapitel 5.
+  **Erkenntnis:** Fehlermeldungen finden nur Verstöße gegen die Schreibregeln und unbekannte Namen. Ob das Programm das **Richtige** rechnet, zeigt allein der Vergleich mit dem vorher festgelegten Testfall.

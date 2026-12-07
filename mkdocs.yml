@@ -1,16 +1,16 @@
-site_name: "M3.2 Program: C# Einführung"
+site_name: "M3.1 Program: Kontrollstrukturen, erste Anwendung Python"
 
 nav:
   - Übersicht: index.md
-  - "Kapitel 1 – Programmiersprachen und C#": content/kapitel1.md
-  - "Kapitel 2 – Vom Pseudocode zum ersten Programm": content/kapitel2.md
-  - "Kapitel 3 – Grundgerüst und Syntax": content/kapitel3.md
-  - "Kapitel 4 – Variablen und Datentypen": content/kapitel4.md
-  - "Kapitel 5 – Konvertierungen und Null-Werte": content/kapitel5.md
-  - "Kapitel 6 – Operatoren": content/kapitel6.md
-  - "Kapitel 7 – Verzweigungen": content/kapitel7.md
-  - "Kapitel 8 – Schleifen": content/kapitel8.md
-  - "Kapitel 9 – Methoden": content/kapitel9.md
+  - "Kapitel 1 – Programmiersprachen und Python": content/kapitel1.md
+  - "Kapitel 2 – Vom Algorithmus zum ersten Programm": content/kapitel2.md
+  - "Kapitel 3 – Eingabe, Ausgabe und Variablen": content/kapitel3.md
+  - "Kapitel 4 – Verzweigungen": content/kapitel4.md
+  - "Kapitel 5 – Schleifen": content/kapitel5.md
+  - "Kapitel 6 – Funktionen": content/kapitel6.md
+  - "Kapitel 7 – Listen und Dictionaries": content/kapitel7.md
+  - "Kapitel 8 – Dateien lesen und schreiben": content/kapitel8.md
+  - "Kapitel 9 – Fehler finden und beheben": content/kapitel9.md
 
 theme:
   name: material

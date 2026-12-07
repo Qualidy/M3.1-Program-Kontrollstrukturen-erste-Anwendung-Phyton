@@ -1,54 +1,55 @@
-title: Wer zeigt worauf?
+title: Taschenrechner mit Absicherung
 difficulty: 3
 question: |
-  Gegeben ist dieser Code:
+  Schreibe einen Taschenrechner für ganze Zahlen ab 0:
 
-  ```csharp
-  int startwert = 10;
-  int kopie = startwert;
-  kopie = 20;
+  1. Lies zwei ganze Zahlen und ein Rechenzeichen (`+`, `-`, `*`, `/`, `%`) ein.
+  2. Werte das Rechenzeichen mit einer **`if`/`elif`-Kette** aus und gib die vollständige Rechnung aus, z. B. `7 * 6 = 42`.
+  3. Bei `/` und `%` darf **nicht durch 0** geteilt werden – gib stattdessen eine Meldung aus.
+  4. Ein unbekanntes Rechenzeichen führt zur Meldung `Unbekanntes Rechenzeichen.`
+  5. Ist eine der beiden Zahlen keine gültige ganze Zahl, soll das Programm das melden und gar nicht erst rechnen.
 
-  int[] original = { 1, 2, 3 };
-  int[] zweites = original;
-  zweites[2] = 30;
-
-  Console.WriteLine(startwert);
-  Console.WriteLine(original[2]);
-  ```
-
-  1. Was wird ausgegeben? Begründe mit den Begriffen **Werttyp**, **Referenztyp** und **Verweis**.
-  2. Zeichne für den Zustand nach der letzten Zuweisung ein Bild mit allen vier Variablen und dem Heap – so wie im Tracer „Array kopieren" in Abschnitt 4.5.
-  3. Ändere den Code so, dass `zweites` ein **eigenes, unabhängiges** Array mit denselben Startwerten ist. Welche Ausgabe entsteht dann?
+  Überlege dir vor dem Programmieren mindestens **acht Testfälle** – jeder Pfad einmal.
 tip: |
-  Zu 3: Du kennst bereits eine Schreibweise, mit der ein **neues** Array entsteht. Die Werte darfst du einzeln aus `original` übernehmen.
+  `/` und `%` haben dieselbe Schutzprüfung. Du kannst sie **vor** die Rechenzeichen-Kette ziehen: `elif (zeichen == "/" or zeichen == "%") and b == 0:`. Die Klammern sind wichtig, weil `and` stärker bindet als `or`.
 solution: |
-  **1. Ausgabe:**
+  ```python
+  text_a = input("Erste Zahl: ").strip()
+  zeichen = input("Rechenzeichen: ").strip()
+  text_b = input("Zweite Zahl: ").strip()
 
+  if not text_a.isdigit() or not text_b.isdigit():
+      print("Bitte nur ganze Zahlen eingeben.")
+  else:
+      a = int(text_a)
+      b = int(text_b)
+
+      if (zeichen == "/" or zeichen == "%") and b == 0:
+          print("Division durch 0 ist nicht möglich.")
+      elif zeichen == "+":
+          print(f"{a} + {b} = {a + b}")
+      elif zeichen == "-":
+          print(f"{a} - {b} = {a - b}")
+      elif zeichen == "*":
+          print(f"{a} * {b} = {a * b}")
+      elif zeichen == "/":
+          print(f"{a} / {b} = {a / b}")
+      elif zeichen == "%":
+          print(f"{a} % {b} = {a % b}")
+      else:
+          print("Unbekanntes Rechenzeichen.")
   ```
-  10
-  30
-  ```
 
-  `int` ist ein **Werttyp**: `kopie = startwert` kopiert den Wert 10. Die spätere Änderung von `kopie` betrifft `startwert` nicht.
-  `int[]` ist ein **Referenztyp**: `zweites = original` kopiert nur den **Verweis**. Beide Variablen zeigen auf dasselbe Array, deshalb ist die Änderung über `zweites` auch über `original` sichtbar.
+  Die Prüfung auf 0 steht **vor** den Rechenzweigen – so kommt das Programm bei `8 / 0` gar nicht erst bis zur Division. Bei `7 / 2` erscheint `3.5`: `/` liefert in Python immer eine Kommazahl, auch `8 / 2` ergibt `4.0` (Kapitel 3).
 
-  **2. Bild mit Variablen und Heap:**
-
-  | Variable | | Heap |
+  | Eingabe | Warum | Erwartet |
   |---|---|---|
-  | `startwert` = 10 | | |
-  | `kopie` = 20 | | |
-  | `original` | → | `{ 1, 2, 30 }` |
-  | `zweites` | → | (dasselbe Array) |
-
-  **3. Unabhängiges Array:**
-
-  ```csharp
-  int[] original = { 1, 2, 3 };
-  int[] zweites = { original[0], original[1], original[2] };
-  zweites[2] = 30;
-
-  Console.WriteLine(original[2]);   // 3
-  ```
-
-  Jetzt liegen **zwei** Arrays auf dem Heap. Die einzelnen `int`-Elemente sind Werttypen und werden beim Anlegen des zweiten Arrays kopiert.
+  | `7`, `+`, `6` | Pfad `+` | 7 + 6 = 13 |
+  | `7`, `-`, `9` | Pfad `-`, negatives Ergebnis | 7 - 9 = -2 |
+  | `7`, `*`, `6` | Pfad `*` | 7 * 6 = 42 |
+  | `7`, `/`, `2` | Pfad `/` | 7 / 2 = 3.5 |
+  | `7`, `%`, `2` | Pfad `%` | 7 % 2 = 1 |
+  | `7`, `/`, `0` | Division durch 0 | Division durch 0 ist nicht möglich. |
+  | `7`, `%`, `0` | Rest durch 0 | Division durch 0 ist nicht möglich. |
+  | `7`, `x`, `2` | unbekanntes Zeichen | Unbekanntes Rechenzeichen. |
+  | `abc`, `+`, `2` | keine Zahl | Bitte nur ganze Zahlen eingeben. |

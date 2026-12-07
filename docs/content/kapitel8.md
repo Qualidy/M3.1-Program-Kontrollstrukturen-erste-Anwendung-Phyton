@@ -1,15 +1,16 @@
-# Kapitel 8 – Schleifen
+# Kapitel 8 – Dateien lesen und schreiben
 
 {{ fortschritt(8) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Wiederholte Abläufe mit **`while`**, **`do-while`**, **`for`** und **`foreach`** programmieren
-- **Arrays** und Texte Element für Element durchlaufen
-- Schleifen mit **`break`** vorzeitig beenden und mit **`continue`** einen Durchlauf überspringen
-- Typische Schleifenfehler **erkennen und vermeiden**
-- Entscheiden, **welche Schleife** zu welcher Aufgabe passt
+- Dateien mit **`open()`** öffnen und die Modi **`"r"`**, **`"w"`** und **`"a"`** gezielt einsetzen
+- Mit dem **`with`-Kontextmanager** dafür sorgen, dass Dateien zuverlässig geschlossen werden
+- Textdateien **lesen** (`read()`, zeilenweise mit `for`) und **schreiben** (`write()`, `\n`)
+- **Pfade**, das **Arbeitsverzeichnis** und die **Zeichenkodierung** (`encoding="utf-8"`) einordnen
+- **CSV-Dateien** von Hand und mit dem Modul `csv` verarbeiten
+- Ergebnisse in einer **Protokolldatei** mit Zeitstempel festhalten
 </div>
 
 ---
@@ -21,392 +22,500 @@
 3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
-    Die Zahlen von 1 bis 5 gibst du mit fünf `Console.WriteLine` aus. **Und wenn es 5.000 sein sollen – oder so viele, wie der Benutzer eingibt?**
-    Schreib in den Chat: Wo begegnet dir im Alltag das Muster „Wiederhole, bis …" oder „Für jedes … tue …"?
+    Alle Programme bisher hatten ein kurzes Gedächtnis: Fenster zu – Daten weg.
+    Schreibt in den Chat: Welche Programme auf eurem Rechner **merken sich etwas** über das Beenden hinaus – und was genau (Spielstand, Einstellungen, Verlauf …)?
 
 ---
 
-## 8.1 `while` und `do-while`
+## 8.1 Dateien, Pfade und das Arbeitsverzeichnis
 
-Bisher lief jedes Programm einmal von oben nach unten durch. Viele Aufgaben bestehen aber aus Wiederholungen: so lange fragen, bis die Eingabe stimmt; jede Rechnung eines Monats prüfen; von 10 herunterzählen. Den Code dafür zu kopieren scheitert spätestens, wenn die Anzahl erst zur Laufzeit feststeht.
+Deine Inventarliste aus Kapitel 7 lebt in einer Variablen – also im **Arbeitsspeicher**. Sobald das Programm endet, räumt Python alles weg. Beim nächsten Start beginnt die Liste wieder leer.
 
-Eine **Schleife** wiederholt einen Block von Anweisungen, **solange** eine Bedingung wahr ist. Der Block heißt **Rumpf**, ein einzelner Durchgang **Durchlauf** (oder *Iteration*).
-
-### `while` – erst prüfen, dann ausführen
-
-Bei `while` steht die Bedingung am Anfang – die Schleife ist **kopfgesteuert**. Ist die Bedingung schon beim ersten Prüfen falsch, läuft der Rumpf **kein einziges Mal**.
-
-```csharp
-int zahl = 3;                   // Startwert
-while (zahl > 0)                // Bedingung: wird VOR jedem Durchlauf geprüft
-{
-    Console.WriteLine(zahl);    // 3, dann 2, dann 1
-    zahl--;                     // Veränderung – ohne diese Zeile: Endlosschleife!
-}
-Console.WriteLine("Start!");    // erst hier geht es weiter, wenn zahl > 0 falsch ist
-```
-
-Jede Schleife braucht drei Dinge: einen **Startwert**, eine **Bedingung** und eine **Veränderung**, die die Bedingung irgendwann falsch macht. Fehlt eines davon, läuft die Schleife gar nicht – oder für immer.
-
-### `do-while` – erst ausführen, dann prüfen
-
-Bei `do-while` steht die Bedingung am Ende – die Schleife ist **fußgesteuert**. Der Rumpf läuft deshalb **mindestens einmal**. Das passt genau auf Eingaben: Du musst erst fragen, bevor du prüfen kannst, ob die Antwort brauchbar ist.
-
-```csharp
-int alter;
-bool gueltig;
-do
-{
-    Console.Write("Wie alt bist du? ");
-    gueltig = int.TryParse(Console.ReadLine(), out alter);
-    if (!gueltig)
-    {
-        Console.WriteLine("Das war keine ganze Zahl.");
-    }
-} while (!gueltig);             // Achtung: hier steht ein Semikolon
-```
-
-Lies die letzte Zeile als „wiederhole, solange die Eingabe **nicht** gültig ist". Dieses Muster – **fragen, prüfen, wiederholen** – brauchst du ab jetzt in jedem Programm, das Zahlen einliest.
-
-Im `do-while`-Beispiel sind `alter` und `gueltig` **vor** dem `do` deklariert: Die Bedingung hinter `while` steht außerhalb des Blocks und kennt nur Variablen von dort. Soll die Zahl zusätzlich in einem Bereich liegen, hängst du die Prüfung mit `&&` an: `gueltig = int.TryParse(Console.ReadLine(), out alter) && alter >= 0 && alter <= 120;`
+Soll etwas **dauerhaft** bleiben, muss es auf die Festplatte: in eine **Datei**. Dateien sind außerdem die einfachste Art, Daten mit anderen Programmen auszutauschen – eine Textdatei öffnet jeder Editor, eine CSV-Datei jede Tabellenkalkulation.
 
 ```mermaid
 flowchart LR
-    subgraph W["while – kopfgesteuert"]
-        direction TB
-        W1([Start]) --> W2{Bedingung<br>wahr?}
-        W2 -- ja --> W3[Rumpf ausführen]
-        W3 --> W2
-        W2 -- nein --> W4([weiter])
-    end
-    subgraph D["do-while – fußgesteuert"]
-        direction TB
-        D1([Start]) --> D3[Rumpf ausführen]
-        D3 --> D2{Bedingung<br>wahr?}
-        D2 -- ja --> D3
-        D2 -- nein --> D4([weiter])
-    end
+    A[("Datei auf der Festplatte<br>bleibt erhalten")] -- lesen --> B["Programm<br>Variablen im Arbeitsspeicher"]
+    B -- schreiben --> A
+    B -. "Programmende:<br>Variablen sind weg" .-> C((" "))
 ```
+
+In diesem Kapitel arbeiten wir mit **Textdateien**: Dateien, deren Inhalt aus lesbaren Zeichen besteht – `.txt`, `.csv`, `.log`, aber auch deine `.py`-Dateien. Bilder, PDFs oder Word-Dokumente sind **Binärdateien** und brauchen eigene Werkzeuge.
+
+### Wo sucht Python eine Datei?
+
+Um eine Datei zu öffnen, nennst du ihren **Pfad**. Davon gibt es zwei Sorten:
+
+| | Beispiel | Bedeutung |
+|---|---|---|
+| **Relativer Pfad** | `"noten.csv"` · `"daten/noten.csv"` | ausgehend vom **Arbeitsverzeichnis** |
+| **Absoluter Pfad** | `"C:/Users/aylin/kurs/noten.csv"` | vollständig, ab dem Laufwerk bzw. der Wurzel |
+
+Das **Arbeitsverzeichnis** ist der Ordner, „in dem das Programm gerade steht". Im Terminal ist es der Ordner, der vor dem Prompt angezeigt wird – in VS Code normalerweise der **geöffnete Projektordner**, nicht unbedingt der Ordner, in dem deine `.py`-Datei liegt. Im Zweifel fragst du Python selbst:
+
+```python
+import os
+
+print(os.getcwd())      # z. B. C:\Users\aylin\kurs
+```
+
+Mit `import os` holst du dir das Modul `os` dazu – eine Sammlung fertiger Funktionen rund um das Betriebssystem. `getcwd` steht für *get current working directory*.
+
+!!! warning "Öffne in VS Code immer den Ordner"
+    Arbeite mit **Datei → Ordner öffnen** und lege Programm und Datendateien in **denselben** Ordner. Dann stimmen Arbeitsverzeichnis und Speicherort überein, und ein einfacher Dateiname wie `"noten.csv"` genügt. Die meisten „Datei nicht gefunden"-Fehler entstehen, weil das Programm in einem anderen Ordner sucht als du.
+
+### Pfade unter Windows
+
+Windows trennt Ordner mit dem Backslash `\`. In einem Python-String leitet der Backslash aber **Sonderzeichen** ein – `\n` ist ein Zeilenumbruch, `\t` ein Tabulator. Ein Pfad wie `"C:\neu\tabelle.txt"` enthält deshalb plötzlich einen Zeilenumbruch und einen Tabulator. Zwei Auswege:
+
+```python
+pfad = "C:/kurs/neu/tabelle.txt"       # Schrägstriche funktionieren auch unter Windows
+pfad = r"C:\kurs\neu\tabelle.txt"      # r"..." = roher String: Backslashes bleiben, wie sie sind
+```
+
+Am wenigsten Ärger hast du mit **relativen Pfaden und Schrägstrichen**: `"daten/noten.csv"` läuft unverändert unter Windows, macOS und Linux.
+
+??? info "Exkurs: Pfade zusammensetzen"
+    Wer Pfade aus Einzelteilen baut, überlässt das Trennzeichen am besten Python: `os.path.join("daten", "noten.csv")` ergibt unter Windows `daten\noten.csv`, unter macOS und Linux `daten/noten.csv`. In neuerem Code siehst du dafür oft das Modul `pathlib` – es kann dasselbe, nur objektorientiert: `Path("daten") / "noten.csv"`.
+
+---
+
+## 8.2 Dateien lesen
+
+Der Umgang mit einer Datei folgt immer demselben Dreischritt – wie bei einem Aktenordner: **aufschlagen, benutzen, zuklappen**.
+
+=== "Pseudocode"
+
+    ```text
+    ÖFFNE Datei "einkauf.txt" zum Lesen
+    LIES den Inhalt
+    SCHLIESSE die Datei
+    AUSGABE Inhalt
+    ```
+
+=== "Python"
+
+    ```python
+    with open("einkauf.txt", "r", encoding="utf-8") as datei:
+        inhalt = datei.read()
+
+    print(inhalt)
+    ```
+
+Lege zum Ausprobieren im Projektordner eine Datei `einkauf.txt` mit drei Zeilen an: `Brot`, `Käse`, `Äpfel`. Dann nimm die erste Zeile des Programms auseinander:
+
+| Teil | Bedeutung |
+|---|---|
+| `open("einkauf.txt", …)` | öffnet die Datei mit diesem Pfad |
+| `"r"` | der **Modus**: *read*, also lesen. `"r"` ist der Standard und darf wegfallen. |
+| `encoding="utf-8"` | die **Zeichenkodierung** – mehr dazu in Abschnitt 8.4. Gib sie **immer** an. |
+| `as datei` | der Name, unter dem du die geöffnete Datei im Block ansprichst |
+| `with … :` | der **Kontextmanager**: Am Ende des eingerückten Blocks wird die Datei automatisch geschlossen |
+
+`open()` liefert kein Stück Text, sondern ein **Dateiobjekt** – eine Art Lesezeichen in der geöffneten Datei. Erst Methoden wie `read()` holen den Inhalt.
+
+### Warum `with`?
+
+Eine geöffnete Datei ist beim Betriebssystem „ausgeliehen". Wird sie nicht geschlossen, können geschriebene Daten unvollständig auf der Festplatte ankommen, und andere Programme dürfen die Datei unter Umständen nicht anfassen. `with` nimmt dir das Schließen ab – auch dann, wenn im Block ein Fehler auftritt.
+
+Daraus folgt: Alles, was die **Datei** braucht, steht **eingerückt im Block**. Die gelesenen **Daten** stecken danach in normalen Variablen und bleiben erhalten – deshalb steht `print(inhalt)` oben schon wieder außerhalb.
+
+??? info "Exkurs: Öffnen und Schließen von Hand"
+    In älterem Code findest du die Langform:
+
+    ```python
+    datei = open("einkauf.txt", encoding="utf-8")
+    inhalt = datei.read()
+    datei.close()
+    ```
+
+    Das funktioniert – solange niemand das `close()` vergisst und zwischen Öffnen und Schließen kein Fehler passiert. `with` erledigt beides zuverlässig und ist heute der Standard.
+
+### Zeile für Zeile
+
+`read()` liefert die **gesamte** Datei als einen einzigen String, inklusive aller Zeilenumbrüche: `'Brot\nKäse\nÄpfel\n'`. Meistens willst du aber jede Zeile einzeln verarbeiten. Dafür durchläufst du das Dateiobjekt mit `for` – genau wie eine Liste:
+
+```python
+with open("einkauf.txt", encoding="utf-8") as datei:
+    for zeile in datei:
+        print(zeile)
+```
+
+```text
+Brot
+
+Käse
+
+Äpfel
+
+```
+
+Woher kommen die Leerzeilen? Jede Zeile in der Datei endet mit dem unsichtbaren Zeichen `\n`. Das gehört zum gelesenen Text – und `print` hängt noch einen eigenen Zeilenumbruch an. Die Lösung kennst du von `input()`: **`strip()`** entfernt Leerzeichen und Zeilenumbrüche an beiden Enden.
+
+```python
+nummer = 1
+
+with open("einkauf.txt", encoding="utf-8") as datei:
+    for zeile in datei:
+        artikel = zeile.strip()
+        print(f"{nummer}. {artikel}")
+        nummer += 1
+```
+
+```text
+1. Brot
+2. Käse
+3. Äpfel
+```
+
+!!! warning "Aus einer Datei kommt immer Text"
+    Wie bei `input()` liefert das Lesen **immer `str`** – auch wenn in der Datei `42` steht. Zum Rechnen wandelst du um: `int(zeile.strip())`. Praktisch: `int()` und `float()` stören sich nicht an Leerzeichen oder einem Zeilenumbruch am Rand, an einer **leeren Zeile** aber sehr wohl.
+
+Drei Wege zum Lesen im Überblick:
+
+| Aufruf | Liefert | Passt, wenn … |
+|---|---|---|
+| `datei.read()` | einen String mit dem ganzen Inhalt | du den Text am Stück brauchst |
+| `for zeile in datei:` | Zeile für Zeile, je ein String mit `\n` am Ende | du jede Zeile einzeln verarbeitest – der Normalfall |
+| `datei.readlines()` | eine Liste aller Zeilen | du die Zeilen mehrfach oder per Index brauchst |
+
+Im folgenden Baustein liest ein Programm Messwerte aus einer Datei – mit einer leeren Zeile mittendrin. Verfolge, was in `zeile` und `text` jeweils steht:
+
+{{ widget("k8", "lesen_trace") }}
+
+---
+
+## 8.3 Schreiben und Anhängen
+
+Zum Schreiben öffnest du die Datei in einem anderen **Modus** – und genau hier lauert die größte Gefahr dieses Kapitels.
+
+| Modus | Bedeutung | Datei fehlt | Datei existiert |
+|---|---|---|---|
+| `"r"` | lesen (*read*) | **Fehler** | wird gelesen |
+| `"w"` | schreiben (*write*) | wird angelegt | wird **sofort geleert** |
+| `"a"` | anhängen (*append*) | wird angelegt | neuer Text kommt **ans Ende** |
+
+```python
+with open("einkauf.txt", "w", encoding="utf-8") as datei:
+    datei.write("Brot\n")
+    datei.write("Käse\n")
+    datei.write("Äpfel\n")
+```
+
+**`write()`** schreibt genau den Text, den du übergibst – und **keinen Zeilenumbruch**. Anders als `print` beendet `write` die Zeile nicht von selbst; das `\n` gehört deshalb fast immer dazu. Ohne es stünde in der Datei `BrotKäseÄpfel`.
+
+!!! warning "Modus `w` löscht ohne Rückfrage"
+    Schon das **Öffnen** im Modus `"w"` leert eine vorhandene Datei – auch wenn danach gar nichts geschrieben wird. Es gibt keinen Papierkorb und keine Nachfrage. Prüfe den Dateinamen zweimal, und nimm `"a"`, wenn vorhandene Daten erhalten bleiben sollen.
+
+### Anhängen mit `"a"`
+
+Im Modus `"a"` bleibt der bisherige Inhalt stehen, und alles Neue landet dahinter. Das ist der richtige Modus für alles, was über mehrere Programmläufe **wächst**:
+
+```python
+artikel = input("Was fehlt noch? ")
+
+with open("einkauf.txt", "a", encoding="utf-8") as datei:
+    datei.write(artikel + "\n")
+```
+
+Starte das Programm dreimal – die Datei hat danach drei Zeilen mehr.
+
+### `write()` nimmt nur Text
+
+So wie beim Lesen immer `str` herauskommt, darf beim Schreiben nur `str` hinein. Eine Zahl direkt zu übergeben, endet mit `TypeError: write() argument must be str, not int`. Am bequemsten baust du die Zeile mit einem f-String – der wandelt Zahlen automatisch um:
+
+```python
+name = "Aylin"
+punkte = 87
+
+with open("ergebnis.txt", "w", encoding="utf-8") as datei:
+    datei.write(f"{name}: {punkte} Punkte\n")
+```
+
+### Eine Liste speichern
+
+Mit einer Schleife wandert eine ganze Liste in die Datei – ein Element pro Zeile:
+
+```python
+aufgaben = ["Bericht schreiben", "Müll rausbringen", "Python üben"]
+
+with open("aufgaben.txt", "w", encoding="utf-8") as datei:
+    for aufgabe in aufgaben:
+        datei.write(aufgabe + "\n")
+
+print(f"{len(aufgaben)} Aufgaben gespeichert.")
+```
+
+Und beim nächsten Programmstart liest du sie mit dem Muster aus Abschnitt 8.2 wieder ein: leere Liste anlegen, Datei zeilenweise durchlaufen, jede Zeile mit `strip()` säubern und per `append` anhängen. Damit hat dein Programm zum ersten Mal ein Gedächtnis.
+
+??? info "Exkurs: `print` kann auch in Dateien schreiben"
+    `print` kennt den Parameter `file`: `print("Punkte:", punkte, file=datei)` schreibt in die geöffnete Datei statt auf den Bildschirm – mit allem Komfort von `print`: Zahlen werden umgewandelt, und der Zeilenumbruch kommt automatisch. Wir bleiben in diesem Kapitel bei `write()`, weil du damit genau siehst, was in der Datei landet.
+
+{{ widget("k8", "modi") }}
+
+{{ widget("k8", "ueberschreiben") }}
+
+---
+
+## 8.4 Zeichenkodierung: Warum `encoding="utf-8"`?
+
+Auf der Festplatte gibt es keine Buchstaben – nur **Bytes**, also Zahlen von 0 bis 255. Eine **Zeichenkodierung** ist die Tabelle, die festlegt, welche Bytes für welches Zeichen stehen. Solange Schreiber und Leser dieselbe Tabelle benutzen, merkst du davon nichts. Benutzen sie verschiedene, entsteht Zeichensalat.
+
+Für die Buchstaben a–z, Ziffern und gängige Satzzeichen sind sich praktisch alle Kodierungen einig. Unterschiede gibt es bei allem anderen – und damit im Deutschen bei **ä, ö, ü, ß** und dem **€**-Zeichen.
+
+| Kodierung | Wo sie dir begegnet | Das Zeichen `ü` wird zu … |
+|---|---|---|
+| **UTF-8** | Standard im Web, unter Linux und macOS, in VS Code; kann **alle** Schriftzeichen und Emojis | zwei Bytes: `C3 BC` |
+| **cp1252** (auch „Windows-1252" oder „ANSI") | ältere Windows-Programme, viele Excel-Exporte | ein Byte: `FC` |
+
+Wird eine UTF-8-Datei mit der falschen Tabelle gelesen, hält das Programm die zwei Bytes von `ü` für zwei einzelne Zeichen:
+
+```python
+with open("gruss.txt", "w", encoding="utf-8") as datei:
+    datei.write("Grüße aus Köln\n")
+
+with open("gruss.txt", encoding="cp1252") as datei:      # falsche Tabelle!
+    print(datei.read())
+```
+
+```text
+GrÃ¼ÃŸe aus KÃ¶ln
+```
+
+Umgekehrt – eine cp1252-Datei als UTF-8 lesen – bricht Python mit einer Fehlermeldung ab, weil das einzelne Byte `FC` in UTF-8 nicht gültig ist:
+
+```text
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfc in position 2: invalid start byte
+```
+
+### Was passiert ohne Angabe?
+
+Lässt du `encoding` weg, nimmt Python die **Standardkodierung des Systems**. Unter macOS und Linux ist das UTF-8, unter einem deutschen **Windows** dagegen in der Regel **cp1252** – jedenfalls bis einschließlich Python 3.14; ab Python 3.15 gilt überall UTF-8. Dasselbe Programm kann sich also je nach Rechner und Python-Version unterschiedlich verhalten: Die Datei, die deine Kollegin am Mac geschrieben hat, zeigt bei dir unter Windows plötzlich `Ã¼`.
+
+!!! warning "Immer die Kodierung angeben"
+    Schreibe die Kodierung bei **jedem** `open()` einer Textdatei dazu – beim Lesen **und** beim Schreiben. Dann verhält sich dein Programm auf jedem Rechner gleich. Einzige Ausnahme: Du bekommst eine Datei, die nachweislich anders kodiert ist (etwa ein alter Excel-Export) – dann nennst du beim Lesen deren Kodierung, zum Beispiel `encoding="cp1252"`.
+
+So erkennst du das Problem in der Praxis:
+
+- **`Ã¼`, `Ã¤`, `ÃŸ` statt Umlauten:** Eine UTF-8-Datei wurde als cp1252 gelesen.
+- **`UnicodeDecodeError`:** Eine Datei in einer anderen Kodierung wurde als UTF-8 gelesen.
+- VS Code zeigt die Kodierung der geöffneten Datei **unten rechts in der Statusleiste** an. Ein Klick darauf öffnet die Datei mit einer anderen Kodierung oder speichert sie um.
+
+??? info "Exkurs: Zeilenenden unter Windows"
+    Auch beim Zeilenende gibt es zwei Traditionen: Linux und macOS speichern ein Zeichen (`\n`), Windows zwei (`\r\n`). Im Textmodus gleicht Python das für dich aus: Beim Lesen wird aus beiden Varianten `\n`, beim Schreiben wird `\n` unter Windows zu `\r\n`. In deinem Programm rechnest du deshalb **immer nur mit `\n`** – egal, auf welchem System es läuft.
+
+{{ widget("k8", "kodierung") }}
+
+---
+
+## 8.5 CSV-Dateien
+
+Eine Zeile pro Artikel reicht für eine Einkaufsliste. Sobald zu jedem Eintrag aber **mehrere Angaben** gehören – Name, Fach, Punkte –, brauchst du eine Tabelle. Das einfachste Tabellenformat ist **CSV** (*comma-separated values*): eine Textdatei, in der jede Zeile ein Datensatz ist und ein **Trennzeichen** die Spalten trennt.
+
+```text
+name;fach;punkte
+Aylin;Mathe;87
+Ben;Deutsch;64
+Chris;Mathe;92
+```
+
+Die erste Zeile ist üblicherweise die **Kopfzeile** mit den Spaltennamen. Als Trennzeichen ist international das Komma üblich; im deutschsprachigen Raum meist das **Semikolon**, weil das Komma schon als Dezimalzeichen vergeben ist – ein deutsches Excel schreibt und erwartet Semikolons. Wir verwenden in diesem Kurs das Semikolon.
+
+### CSV von Hand: `split` und `join`
+
+Für einfache Dateien genügt, was du aus Kapitel 7 kennst: `split(";")` zerlegt eine Zeile in eine Liste, `join` setzt eine Liste wieder zu einer Zeile zusammen.
+
+```python
+with open("noten.csv", encoding="utf-8") as datei:
+    datei.readline()                          # Kopfzeile lesen und verwerfen
+    for zeile in datei:
+        teile = zeile.strip().split(";")      # ["Aylin", "Mathe", "87"]
+        name = teile[0]
+        punkte = int(teile[2])
+        print(f"{name}: {punkte} Punkte")
+```
+
+```text
+Aylin: 87 Punkte
+Ben: 64 Punkte
+Chris: 92 Punkte
+```
+
+`readline()` liest genau **eine** Zeile; die Schleife macht danach bei der zweiten weiter. Die Reihenfolge `strip()` vor `split()` ist wichtig – sonst hängt das `\n` an der letzten Spalte.
+
+Beim Schreiben geht es umgekehrt. `join` verbindet nur Strings, Zahlen wandelst du vorher um – oder du baust die Zeile gleich als f-String:
+
+```python
+name = "Dana"
+fach = "Englisch"
+punkte = 78
+
+with open("noten.csv", "a", encoding="utf-8") as datei:
+    datei.write(f"{name};{fach};{punkte}\n")
+```
+
+### Wo die Handarbeit endet
+
+Was passiert, wenn ein Wert selbst ein Semikolon enthält – etwa der Name `Müller; Tom`? `split(";")` kann das nicht wissen und macht aus drei Spalten vier. Das CSV-Format löst das mit Anführungszeichen um den Wert: `"Müller; Tom";Mathe;55`. Solche Regeln selbst zu programmieren, ist fehleranfällig. Dafür bringt Python das Modul **`csv`** mit.
+
+### Das Modul `csv`
+
+```python
+import csv
+
+with open("noten.csv", encoding="utf-8", newline="") as datei:
+    leser = csv.reader(datei, delimiter=";")
+    next(leser)                               # Kopfzeile überspringen
+    for zeile in leser:
+        print(zeile)
+```
+
+```text
+['Aylin', 'Mathe', '87']
+['Ben', 'Deutsch', '64']
+['Chris', 'Mathe', '92']
+```
+
+Der **`csv.reader`** liefert jede Zeile fertig zerlegt als **Liste von Strings** – `strip()` und `split()` entfallen, und Anführungszeichen wertet er korrekt aus. `next(leser)` holt eine Zeile ab, ohne sie zu verwenden. Auch hier gilt: Es kommen **Strings** heraus; `int(zeile[2])` bleibt deine Aufgabe.
+
+Zum Schreiben gibt es das Gegenstück **`csv.writer`**. Seine Methode `writerow` nimmt eine Liste entgegen, wandelt Zahlen selbst um, setzt die Trennzeichen und – wo nötig – die Anführungszeichen:
+
+```python
+import csv
+
+with open("noten_neu.csv", "w", encoding="utf-8", newline="") as datei:
+    schreiber = csv.writer(datei, delimiter=";")
+    schreiber.writerow(["name", "fach", "punkte"])
+    schreiber.writerow(["Dana", "Englisch", 78])
+    schreiber.writerow(["Müller; Tom", "Mathe", 55])
+```
+
+```text
+name;fach;punkte
+Dana;Englisch;78
+"Müller; Tom";Mathe;55
+```
+
+!!! warning "CSV-Dateien mit `newline` öffnen"
+    Das Modul `csv` kümmert sich selbst um die Zeilenenden. Öffne CSV-Dateien deshalb immer mit `newline=""` – so empfiehlt es die Python-Dokumentation. Fehlt die Angabe beim Schreiben, entsteht unter **Windows** nach jeder Datenzeile eine **Leerzeile**.
+
+| | Von Hand (`split`/`join`) | Modul `csv` |
+|---|---|---|
+| Aufwand | kein Import, gut zum Verstehen | zwei Zeilen mehr |
+| Trennzeichen im Wert | geht schief | wird korrekt behandelt |
+| Zahlen beim Schreiben | selbst in Text umwandeln | erledigt `writerow` |
+| Passt für | einfache, selbst erzeugte Dateien | Dateien aus fremden Quellen, Austausch mit Excel |
+
+??? info "Exkurs: `DictReader` – Spalten mit Namen ansprechen"
+    `teile[2]` ist schwer zu lesen: Was war noch gleich Spalte 2? Der **`csv.DictReader`** verwendet die Kopfzeile als Schlüssel und liefert jede Zeile als **Dictionary**:
+
+    ```python
+    import csv
+
+    with open("noten.csv", encoding="utf-8", newline="") as datei:
+        for zeile in csv.DictReader(datei, delimiter=";"):
+            print(zeile["name"], zeile["punkte"])
+    ```
+
+    Die Kopfzeile musst du hier nicht überspringen – der `DictReader` verbraucht sie selbst. Fügt später jemand eine Spalte ein, funktioniert dein Programm weiter, weil es nach Namen sucht und nicht nach Position.
+
+??? info "Exkurs: CSV-Dateien für Excel"
+    Excel erkennt UTF-8 bei CSV-Dateien nur zuverlässig, wenn am Dateianfang eine unsichtbare Markierung steht, das sogenannte **BOM**. Python schreibt es mit `encoding="utf-8-sig"`. Wenn Umlaute in deinem Programm stimmen, in Excel aber als `Ã¼` erscheinen, liegt es fast immer daran. Zum Lesen solcher Dateien nimmst du ebenfalls `"utf-8-sig"`.
+
+{{ widget("k8", "csv_luecken") }}
+
+---
+
+## 8.6 Ergebnisse protokollieren
+
+Ein Programm, das nachts Messwerte auswertet oder Rechnungen erzeugt, schaut niemand beim Arbeiten zu. Am nächsten Morgen will man trotzdem wissen: Lief es durch? Wie viele Datensätze waren es? Gab es Auffälligkeiten? Die Antwort steht in einer **Protokolldatei** (englisch *log*) – einem Fahrtenbuch, in das das Programm fortlaufend einträgt, was es getan hat.
+
+Drei Zutaten machen ein brauchbares Protokoll aus: der **Anhängemodus** (`"a"`), damit nichts verloren geht, **eine Zeile pro Ereignis** und ein **Zeitstempel**.
+
+### Der Zeitstempel
+
+Datum und Uhrzeit liefert das Modul `datetime`:
+
+```python
+from datetime import datetime
+
+jetzt = datetime.now()
+print(jetzt)                                    # 2026-03-17 09:41:05.377514
+print(jetzt.strftime("%Y-%m-%d %H:%M:%S"))      # 2026-03-17 09:41:05
+print(jetzt.strftime("%d.%m.%Y"))               # 17.03.2026
+```
+
+`datetime.now()` liefert den aktuellen Zeitpunkt. **`strftime`** formt daraus einen Text nach deinem Muster: `%Y` steht für das Jahr, `%m` für den Monat, `%d` für den Tag, `%H`, `%M`, `%S` für Stunde, Minute und Sekunde. Die Schreibweise Jahr-Monat-Tag hat für Protokolle einen Vorteil: Alphabetisch sortiert ist automatisch zeitlich sortiert.
+
+### Eine Protokollfunktion
+
+Damit das Protokollieren im Programm nur **eine** Zeile kostet, kapselst du es in einer Funktion:
+
+```python
+from datetime import datetime
+
+
+def protokolliere(text):
+    """Hängt eine Zeile mit Zeitstempel an die Protokolldatei an."""
+    zeit = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open("protokoll.log", "a", encoding="utf-8") as datei:
+        datei.write(f"{zeit} | {text}\n")
+
+
+protokolliere("Programm gestartet")
+protokolliere("3 Datensätze eingelesen")
+```
+
+```text
+2026-03-17 09:41:05 | Programm gestartet
+2026-03-17 09:41:05 | 3 Datensätze eingelesen
+```
+
+Die Funktion öffnet die Datei bei jedem Aufruf neu und schließt sie sofort wieder. Das wirkt umständlich, hat aber einen Grund: Jede Zeile liegt sicher auf der Festplatte, auch wenn das Programm kurz danach abstürzt – und genau dann brauchst du das Protokoll am dringendsten.
+
+Was gehört hinein? Start und Ende des Programms, **Ergebnisse und Mengen** („3 Datensätze eingelesen", „Bericht geschrieben"), Warnungen und alles Ungewöhnliche. **Nicht** hinein gehören Passwörter und unnötige personenbezogene Daten – Protokolle werden oft weitergegeben und lange aufbewahrt.
+
+### Wenn die Datei fehlt
+
+Zum Schluss der häufigste Fehler dieses Kapitels. Öffnest du im Modus `"r"` eine Datei, die es nicht gibt, bricht das Programm ab:
+
+```text
+Traceback (most recent call last):
+  File "noten.py", line 1, in <module>
+    with open("notn.csv", encoding="utf-8") as datei:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'notn.csv'
+```
+
+Die letzte Zeile nennt Fehlerart und Dateinamen – lies sie genau. Meist ist es ein **Tippfehler** (wie hier), eine **doppelte Endung** (`noten.csv.txt`, weil Windows bekannte Endungen ausblendet) oder das **Arbeitsverzeichnis** aus Abschnitt 8.1. Übrigens: Auch `"w"` und `"a"` melden diesen Fehler, wenn der **Ordner** im Pfad fehlt – Dateien legt `open()` an, Ordner nicht.
+
+Vorerst vermeidest du den Absturz, indem du vorher nachsiehst. **`os.path.exists(pfad)`** liefert `True`, wenn es die Datei gibt:
+
+```python
+import os
+
+DATEINAME = "noten.csv"
+
+if os.path.exists(DATEINAME):
+    with open(DATEINAME, encoding="utf-8") as datei:
+        print(datei.read())
+else:
+    print(f"Die Datei {DATEINAME} wurde nicht gefunden.")
+    print(f"Gesucht in: {os.getcwd()}")
+```
+
+Der Dateiname steht hier als **Konstante** in Großbuchstaben am Programmanfang – so musst du ihn bei einer Änderung nur an einer Stelle anpassen. Wie du Fehler wie diesen **abfängst**, statt ihnen nur auszuweichen, lernst du in Kapitel 9 mit `try` und `except`.
+
+{{ widget("k8", "protokoll_puzzle") }}
+
+{{ widget("k8", "fehlersuche") }}
 
 !!! live "Live-Coding"
-    1. Start mit `int.Parse(Console.ReadLine())` – mit der Eingabe `abc` zum Absturz bringen.
-    2. Auf `int.TryParse` umstellen und `do-while` darum legen.
-    3. Erweitern: Die Zahl muss zusätzlich zwischen 0 und 120 liegen.
-
-??? info "Exkurs: `while (true)` – die Schleife ohne Ende"
-    Manchmal steht die Abbruchbedingung weder am Anfang noch am Ende, sondern mittendrin. Dann schreiben viele Entwickler eine absichtliche Endlosschleife und verlassen sie mit `break` (Abschnitt 8.4):
-
-    ```csharp
-    while (true)
-    {
-        Console.Write("Befehl (ende zum Beenden): ");
-        string? eingabe = Console.ReadLine();
-        if (eingabe == "ende")
-        {
-            break;                  // einziger Ausgang aus der Schleife
-        }
-        Console.WriteLine("Du hast eingegeben: " + eingabe);
-    }
-    ```
-
-    Das ist erlaubt und üblich – solange es **genau einen** gut sichtbaren Ausgang gibt.
-
-{{ widget("k8", "while_trace") }}
-
----
-
-## 8.2 Die `for`-Schleife
-
-Beim Zählen mit `while` stehen Startwert, Bedingung und Veränderung an drei verschiedenen Stellen – und die Veränderung vergisst man leicht. Wenn du **vorher weißt, wie oft** wiederholt wird, ist `for` die erste Wahl: Alle drei Teile stehen in **einer** Zeile, getrennt durch Semikolons.
-
-```csharp
-for (int i = 1; i <= 5; i++)
-{
-    Console.WriteLine(i);       // 1, 2, 3, 4, 5
-}
-```
-
-| Teil | Im Beispiel | Wann wird er ausgeführt? |
-|---|---|---|
-| **Initialisierung** | `int i = 1` | **einmal**, ganz am Anfang |
-| **Bedingung** | `i <= 5` | **vor jedem** Durchlauf – bei `false` ist Schluss |
-| **Schritt** | `i++` | **nach jedem** Durchlauf |
-
-Der Ablauf ist also: Initialisierung → Bedingung → Rumpf → Schritt → Bedingung → Rumpf → Schritt → … Nach dem fünften Durchlauf wird `i` zu 6, die Bedingung `6 <= 5` ist falsch, und das Programm macht hinter der Schleife weiter.
-
-Die Zählvariable heißt traditionell `i` und existiert nur innerhalb der Schleife. Schleifen lassen sich auch **verschachteln**: Steht eine Schleife im Rumpf einer anderen, läuft die innere bei **jedem** Durchlauf der äußeren komplett durch – bei 3 äußeren und 4 inneren Durchläufen also 12-mal. Die beiden Zählvariablen brauchen dann verschiedene Namen (z. B. `zeile` und `spalte`).
-
-### Rückwärts, in Schritten, mit Summe
-
-Die drei Teile kannst du frei wählen. `for (int i = 10; i >= 1; i--)` zählt **rückwärts** von 10 bis 1, `for (int i = 0; i <= 20; i += 5)` zählt in **Fünferschritten** (0, 5, 10, 15, 20).
-
-Oft soll eine Schleife etwas **aufsammeln**. Dafür legst du **vor** der Schleife eine Variable mit dem Startwert an und veränderst sie in jedem Durchlauf:
-
-```csharp
-int summe = 0;                  // Sammelvariable – muss VOR der Schleife stehen
-for (int i = 1; i <= 100; i++)
-{
-    summe += i;                 // in jedem Durchlauf kommt i dazu
-}
-Console.WriteLine(summe);       // 5050
-```
-
-Stünde `int summe = 0;` **im** Rumpf, würde die Variable in jedem Durchlauf neu angelegt – und wäre nach der Schleife gar nicht mehr bekannt.
-
-### Verschachtelte Schleifen
-
-Für alles Tabellenartige – Zeilen und Spalten – brauchst du eine Schleife in einer Schleife. Die äußere bestimmt die Zeile, die innere läuft für jede Zeile alle Spalten durch:
-
-```csharp
-for (int zeile = 1; zeile <= 3; zeile++)
-{
-    for (int spalte = 1; spalte <= 4; spalte++)
-    {
-        Console.Write(zeile * spalte + " ");
-    }
-    Console.WriteLine();        // Zeile abschließen
-}
-// Ausgabe:
-// 1 2 3 4
-// 2 4 6 8
-// 3 6 9 12
-```
-
-Probiere im Labor aus – **erst vorhersagen, dann einstellen**:
-
-1. `0`, `<`, `5`, Schritt `1`: Wie viele Durchläufe – und welchen Wert hat `i` danach?
-2. Ändere nur die Bedingung auf `<=`. Was ändert sich?
-3. Zähle rückwärts von 10 bis 1.
-4. Was passiert bei Schrittweite `0`?
-
-{{ lab("loop", "for-Schleife ausprobieren") }}
-
----
-
-## 8.3 Arrays durchlaufen: `for` und `foreach`
-
-Ein Wetterdienst speichert die Temperaturen eines Monats. Dreißig einzelne Variablen `tag1` bis `tag30` wären unbrauchbar – dafür gibt es das **Array** aus Kapitel 4: viele Werte desselben Typs unter **einem** Namen, angesprochen über den **Index**.
-
-```csharp
-int[] temperaturen = { 18, 21, 19, 24 };
-
-Console.WriteLine(temperaturen[0]);         // 18 – der Index beginnt bei 0
-Console.WriteLine(temperaturen.Length);     // 4  – Anzahl der Elemente
-Console.WriteLine(temperaturen[temperaturen.Length - 1]);   // 24 – das letzte Element
-```
-
-`Length` liefert die **Anzahl** der Elemente. Weil der Index bei 0 beginnt, hat das letzte Element den Index `Length - 1`. Erst mit Schleifen werden Arrays richtig nützlich: Der Code bleibt gleich, egal ob vier oder vierhundert Werte darin stehen.
-
-### `for` mit Index
-
-Die Zählvariable dient als Index. Die Standardform lautet: bei `0` beginnen, laufen **solange `i < Length`**.
-
-```csharp
-int hoechste = temperaturen[0];             // Startwert: das erste Element
-for (int i = 1; i < temperaturen.Length; i++)
-{
-    if (temperaturen[i] > hoechste)
-    {
-        hoechste = temperaturen[i];         // neuen Höchstwert merken
-    }
-}
-Console.WriteLine(hoechste);                // 24
-```
-
-### `foreach` – jedes Element genau einmal
-
-Brauchst du den Index gar nicht, geht es kürzer. Mit `foreach` besuchst du **jedes Element** genau einmal – ohne Zähler und Grenzen. Lies es wie einen Satz: „**Für jede** `temperatur` **in** `temperaturen` …"
-
-```csharp
-foreach (int temperatur in temperaturen)
-{
-    Console.WriteLine(temperatur + " Grad");    // 18 Grad, 21 Grad, 19 Grad, 24 Grad
-}
-```
-
-Das funktioniert auch mit den Zeichen (`char`) eines `string` – ein Text ist für `foreach` eine Folge einzelner Zeichen:
-
-```csharp
-string wort = "Schleife";
-int anzahlE = 0;
-foreach (char zeichen in wort)
-{
-    if (zeichen == 'e')
-    {
-        anzahlE++;
-    }
-}
-Console.WriteLine(anzahlE);                 // 2
-```
-
-| | `for` mit Index | `foreach` |
-|---|---|---|
-| Position bekannt? | ja, über `i` | nein |
-| Elemente ändern? | ja: `zahlen[i] = 0;` | nein – die Schleifenvariable ist nur zum Lesen |
-| Nur einen Teil durchlaufen? | ja, über Start und Bedingung | nein, immer alle |
-| Fehleranfällig? | Grenzen können falsch sein | praktisch nicht |
-
-Brauchst du die **Position** oder willst du Elemente **ändern**, nimm `for` mit Index. Der Index beginnt bei **0** und endet bei `Length - 1`. In allen anderen Fällen ist `foreach` die sicherere Wahl.
-
-!!! warning "Über das Ende hinaus"
-    `temperaturen[4]` gibt es bei vier Elementen nicht. Der Compiler bemerkt das nicht – das Programm stürzt erst zur Laufzeit mit einer **`IndexOutOfRangeException`** ab.
-
-??? info "Exkurs: Warum beginnt das Zählen bei 0?"
-    Der Index sagt nicht „das wievielte Element", sondern **wie weit** ein Element vom Anfang des Arrays entfernt ist. Das erste Element liegt direkt am Anfang – Abstand 0. Das zweite liegt ein Element weiter – Abstand 1.
-
-    Der Computer berechnet die Speicheradresse eines Elements als *Anfang + Index × Größe eines Elements*. Mit dem Start bei 0 geht diese Rechnung ohne Korrektur auf. Fast alle verbreiteten Sprachen (C, Java, Python, JavaScript) zählen deshalb ab 0.
-
----
-
-## 8.4 `break` und `continue`
-
-Du suchst in tausend Bestellungen eine bestimmte Nummer und findest sie an dritter Stelle. Die restlichen 997 noch zu prüfen wäre Zeitverschwendung. Für solche Fälle gibt es zwei Anweisungen, die in den normalen Ablauf einer Schleife eingreifen.
-
-### `break` – die Schleife sofort verlassen
-
-`break` beendet die **gesamte Schleife** sofort. Das Programm macht hinter der schließenden Klammer weiter.
-
-```csharp
-int[] bestellungen = { 120, 85, 310, 45, 500 };
-int gesucht = 310;
-int position = -1;                          // -1 bedeutet: (noch) nicht gefunden
-
-for (int i = 0; i < bestellungen.Length; i++)
-{
-    if (bestellungen[i] == gesucht)
-    {
-        position = i;
-        break;                              // gefunden – der Rest interessiert nicht mehr
-    }
-}
-Console.WriteLine(position);                // 2
-```
-
-### `continue` – nur diesen Durchlauf überspringen
-
-`continue` überspringt den **Rest des aktuellen Durchlaufs** und macht mit dem nächsten weiter. Bei `for` wird vorher noch der Schritt ausgeführt.
-
-```csharp
-for (int i = 1; i <= 6; i++)
-{
-    if (i % 2 == 0)
-    {
-        continue;                           // gerade Zahlen überspringen
-    }
-    Console.WriteLine(i);                   // 1, 3, 5
-}
-```
-
-| | `break` | `continue` |
-|---|---|---|
-| Wirkung | beendet die **ganze** Schleife | beendet nur den **aktuellen** Durchlauf |
-| Danach geht es weiter … | hinter der Schleife | mit dem nächsten Durchlauf |
-| Typischer Einsatz | Suche abbrechen, sobald etwas gefunden ist | einzelne Werte auslassen |
-
-!!! warning "Sparsam einsetzen"
-    Viele `break` und `continue` machen eine Schleife schwer lesbar. Nutze sie dort, wo sie den Code **einfacher** machen – z. B. um eine Suche zu beenden, sobald etwas gefunden wurde. In verschachtelten Schleifen wirken beide nur auf die **innerste** Schleife.
-
-{{ widget("k8", "break_continue_trace") }}
-
----
-
-## 8.5 Typische Fehler
-
-Schleifenfehler sind tückisch: Der Compiler ist meist zufrieden, und das Programm läuft – nur einmal zu oft, einmal zu wenig oder ohne Ende. Drei Fehler passieren fast jedem.
-
-### Die Endlosschleife
-
-Die Veränderung fehlt oder läuft in die falsche Richtung. Die Bedingung bleibt für immer wahr, das Programm „hängt". In der Konsole brichst du es mit ++ctrl+c++ ab.
-
-```csharp
-int i = 1;
-while (i <= 5)
-{
-    Console.WriteLine(i);       // gibt endlos 1 aus
-                                // i++ fehlt – die Bedingung bleibt für immer wahr
-}
-```
-
-### Der Off-by-one-Fehler
-
-Ein Durchlauf zu viel oder zu wenig – meist durch `<=` statt `<` oder einen falschen Startwert. Bei Arrays endet das mit einem Absturz:
-
-```csharp
-int[] zahlen = { 4, 8, 15 };
-for (int i = 0; i <= zahlen.Length; i++)    // <= ist ein Durchlauf zu viel
-{
-    Console.WriteLine(zahlen[i]);           // 4. Durchlauf: IndexOutOfRangeException
-}
-```
-
-### Das Semikolon nach dem Schleifenkopf
-
-Ein Semikolon direkt hinter der Bedingung ist ein **leerer Rumpf**. Der Block darunter gehört dann nicht mehr zur Schleife.
-
-```csharp
-int k = 0;
-while (k < 3);                  // Semikolon = leerer Rumpf → Endlosschleife
-{
-    Console.WriteLine(k);       // wird nie erreicht
-    k++;
-}
-```
-
-Visual Studio unterstreicht ein solches Semikolon grün – nimm diese Warnung ernst.
-
-!!! info "Grenzfälle prüfen"
-    Frage dich bei jeder Schleife: Was ist der **erste** Wert, was der **letzte**? Was passiert bei **null** Durchläufen? Bei einem Array mit 3 Elementen sind die Indizes `0`, `1`, `2` – deshalb `i < zahlen.Length`.
-
-??? info "Exkurs: Einer Schleife im Debugger zusehen"
-    Wenn eine Schleife nicht tut, was sie soll, hilft Zusehen mehr als Grübeln:
-
-    1. Klicke links neben die Zeile des Schleifenkopfs – ein roter Punkt erscheint (**Haltepunkt**, auch mit ++f9++).
-    2. Starte mit ++f5++. Das Programm hält an dieser Zeile an.
-    3. Mit ++f10++ führst du jeweils **eine** Zeile aus. Im Fenster **Lokal** siehst du, wie sich die Zählvariable verändert.
-    4. Mit ++shift+f5++ beendest du das Debuggen.
-
-    So erkennst du sofort, ob die Schleife einmal zu oft läuft oder die Zählvariable sich gar nicht bewegt.
-
-{{ widget("k8", "schleifen_bughunt") }}
-
----
-
-## 8.6 Welche Schleife wann?
-
-Grundsätzlich lässt sich jede Schleife durch jede andere ersetzen – dieselbe Aufgabe, zwei Schreibweisen:
-
-=== "for"
-
-    ```csharp
-    for (int i = 1; i <= 3; i++)
-    {
-        Console.WriteLine(i);
-    }
-    ```
-
-=== "while"
-
-    ```csharp
-    int i = 1;
-    while (i <= 3)
-    {
-        Console.WriteLine(i);
-        i++;
-    }
-    ```
-
-Die Wahl ist also keine Frage von richtig oder falsch, sondern der **Lesbarkeit**: Die passende Schleife zeigt dem Leser sofort, was gemeint ist.
-
-| Situation | Schleife |
-|---|---|
-| Anzahl der Durchläufe steht **vorher fest** („10-mal", „von 1 bis n") | `for` |
-| **Jedes Element** eines Arrays oder jedes Zeichen eines Textes | `foreach` |
-| Wiederholen, **solange** etwas gilt – eventuell auch gar nicht | `while` |
-| **Mindestens einmal** ausführen, danach prüfen (Eingaben, Menüs) | `do-while` |
-
-Zwei Fragen führen fast immer zur richtigen Wahl: **„Weiß ich vorher, wie oft?"** – dann `for` oder `foreach`. Wenn nicht: **„Muss der Rumpf mindestens einmal laufen?"** – dann `do-while`, sonst `while`.
-
-Im Pseudocode erkennst du die Schleifen an ihren Schlüsselwörtern wieder: `SOLANGE bedingung … ENDE SOLANGE` wird zu `while`, `WIEDERHOLE … SOLANGE bedingung` zu `do-while` und `FÜR i VON 1 BIS n` zu `for`.
+    Bei geteiltem Bildschirm bauen wir ein **Gästebuch**:
+
+    1. Einen Namen und einen Gruß einlesen und als Zeile `name;gruss` an `gaestebuch.csv` **anhängen**; danach alle Einträge nummeriert anzeigen.
+    2. Den Modus versehentlich auf `"w"` stellen – was ist nach dem nächsten Lauf passiert? Anschließend `encoding` beim Lesen auf `"cp1252"` ändern und einen Gruß mit Umlauten ansehen.
+    3. Die Datei umbenennen und die Fehlermeldung gemeinsam lesen. Mit `os.path.exists` absichern – weitere Testfälle sammeln wir im Chat.
 
 ---
 

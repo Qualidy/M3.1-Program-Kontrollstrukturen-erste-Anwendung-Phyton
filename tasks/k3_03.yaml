@@ -1,44 +1,48 @@
 title: Lesbaren Code daraus machen
 difficulty: 3
 question: |
-  Dieses Programm funktioniert – aber niemand möchte es warten:
+  Dieses Programm startet ohne Fehlermeldung – aber niemand möchte es warten, und es rechnet falsch:
 
-  ```csharp
-  using System;namespace n{internal class Program{static void Main(string[] args){
-  // int
-  int a=4;int b=250; /* b */
-  int c=a*b; // c ist a mal b
-  Console.WriteLine("Summe: "+c);}}}
+  ```python
+  # programm
+  a=input("Anzahl Monitore: ")
+  b=250 # b
+  c=input("Rabatt in Prozent: ")
+  d=a*b # d ist a mal b
+  e=d-c/100*d
+  print("Summe: {e} Euro")
   ```
 
-  1. Formatiere den Code so, dass **jede Anweisung in einer eigenen Zeile** steht und die Blöcke sauber **eingerückt** sind.
-  2. Ersetze `n`, `a`, `b` und `c` durch **sprechende Bezeichner** in der richtigen Schreibweise. Kontext: Ein Kunde bestellt 4 Monitore zu je 250 Euro.
-  3. Entferne **überflüssige** Kommentare und ergänze **einen hilfreichen**.
-  4. Im Programm steckt ein **Logikfehler in der Ausgabe**. Finde und behebe ihn.
+  Kontext: Ein Kunde bestellt Monitore zu je 250 Euro und bekommt einen Rabatt in Prozent.
+
+  1. Starte das Programm mit den Eingaben `4` und `10`. Lies die Fehlermeldung: In welcher Zeile bricht es ab – und warum **erst dort**?
+  2. Behebe die Fehler, sodass für `4` und `10` der Endpreis `900.00 Euro` ausgegeben wird. Es sind **drei** Stellen.
+  3. Ersetze `a` bis `e` durch **sprechende Namen** in snake_case. Der feste Stückpreis bekommt einen Namen in Großbuchstaben.
+  4. Entferne **überflüssige** Kommentare, ergänze **einen hilfreichen** und gliedere das Programm mit Leerzeilen nach EVA.
 tip: |
-  Die Schreibweisen stehen in Abschnitt 3.5: Namensräume in PascalCase, lokale Variablen in camelCase. Lies den Ausgabetext genau: Stimmt das Wort mit der Rechnung überein?
+  Überlege für jede Variable, welchen **Typ** sie nach der Zuweisung hat. `"4" * 250` ist erlaubt – nur kommt dabei etwas ganz anderes heraus als 1000. Lass dir Zwischenergebnisse mit `print(d)` anzeigen.
 solution: |
-  ```csharp
-  using System;
+  **Zu 1:** Das Programm bricht in der Zeile `e=d-c/100*d` ab: `TypeError: unsupported operand type(s) for /: 'str' and 'int'`. Die Zeile davor läuft noch durch, weil Text mal Zahl erlaubt ist: `"4" * 250` wiederholt den Text 250-mal. Erst `c/100` – Text geteilt durch Zahl – kann Python nicht ausführen. Die **Ursache** liegt also weiter oben als die Fehlerzeile.
 
-  namespace Bestellung
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              int stueckzahl = 4;
-              int einzelpreis = 250;   // Nettopreis in ganzen Euro
+  **Zu 2:** Die drei Fehler: Bei beiden `input`-Aufrufen fehlt die Umwandlung, und vor dem Ausgabetext fehlt das `f`.
 
-              int gesamtpreis = stueckzahl * einzelpreis;
+  ```python
+  STUECKPREIS = 250       # Euro pro Monitor, netto
 
-              Console.WriteLine("Gesamtpreis: " + gesamtpreis);
-          }
-      }
-  }
+  # Eingabe
+  anzahl = int(input("Anzahl Monitore: "))
+  rabatt_prozent = float(input("Rabatt in Prozent: "))
+
+  # Verarbeitung
+  listenpreis = anzahl * STUECKPREIS
+  rabatt = listenpreis * rabatt_prozent / 100
+  endpreis = listenpreis - rabatt
+
+  # Ausgabe
+  print(f"Endpreis: {endpreis:.2f} Euro")
   ```
 
-  - **Formatierung:** eine Anweisung pro Zeile, nach jeder `{` eine Stufe eingerückt.
-  - **Bezeichner:** `Bestellung` (PascalCase), `stueckzahl`, `einzelpreis`, `gesamtpreis` (camelCase, sprechend).
-  - **Kommentare:** `// int`, `/* b */` und `// c ist a mal b` wiederholen nur, was im Code steht. Hilfreich ist eine Angabe, die man dem Code **nicht** ansieht – z. B. Einheit oder Netto/Brutto.
-  - **Logikfehler:** Ausgegeben wurde „Summe", berechnet wird aber ein **Produkt** (der Gesamtpreis). Der Compiler kann solche inhaltlichen Fehler nicht finden.
+  - **Namen:** `anzahl`, `rabatt_prozent`, `listenpreis`, `rabatt`, `endpreis` sagen, was drinsteckt; `STUECKPREIS` ist als fester Wert erkennbar.
+  - **Kommentare:** `# programm`, `# b` und `# d ist a mal b` wiederholen nur den Code. Hilfreich ist, was man dem Code **nicht** ansieht – hier Einheit und netto.
+  - **Zwischenschritt:** Der Rabatt bekommt eine eigene Zeile. Das ist leichter zu lesen und zu prüfen als die Formel in einem Stück.
+  - **Ausgabetext:** „Summe" passte nicht – ausgegeben wird der Endpreis nach Rabatt. Solche inhaltlichen Fehler findet Python nie.

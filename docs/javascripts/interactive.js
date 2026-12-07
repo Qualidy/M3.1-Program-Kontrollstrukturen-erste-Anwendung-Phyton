@@ -48,16 +48,14 @@
     return String(code).replace(/\r/g, "").replace(/\n+$/, "").split("\n");
   }
 
-  /* ── C#-Syntaxhervorhebung (einfach, zeilenweise) ───────── */
+  /* ── Python-Syntaxhervorhebung (einfach, zeilenweise) ───── */
 
-  var KEYWORDS = ("abstract as base bool break byte case catch char checked class const continue decimal default " +
-    "delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in " +
-    "int interface internal is lock long namespace new null object operator out override params private protected " +
-    "public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try " +
-    "typeof uint ulong unchecked unsafe ushort using virtual void volatile while var when").split(" ");
+  var KEYWORDS = ("False None True and as assert async await break class continue def del elif else except finally " +
+    "for from global if import in is lambda nonlocal not or pass raise return try while with yield").split(" ");
   var KW = {};
   KEYWORDS.forEach(function (k) { KW[k] = 1; });
-  var TOKEN = /(\/\/.*$)|(\/\*.*?\*\/)|(\$?@?"(?:\\.|[^"\\])*"?)|('(?:\\.|[^'\\])')|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[fFdDmMlLuU]?\b)|([A-Za-z_][A-Za-z0-9_]*)/g;
+  // 1 Kommentar · 2 Zeichenkette (auch f"…", r"…") · 3 Zahl · 4 Bezeichner
+  var TOKEN = /(#.*$)|((?:\b[fFrRbBuU]{1,2})?(?:"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?))|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g;
 
   function hl(line, lang) {
     if (lang === "text") return esc(line);
@@ -66,14 +64,14 @@
     while ((m = TOKEN.exec(line))) {
       out += esc(line.slice(last, m.index));
       var t = m[0], cls = "";
-      if (m[1] || m[2]) cls = "c";
-      else if (m[3] || m[4]) cls = "s";
-      else if (m[5]) cls = "n";
-      else if (m[6]) {
+      if (m[1]) cls = "c";
+      else if (m[2]) cls = "s";
+      else if (m[3]) cls = "n";
+      else if (m[4]) {
         var rest = line.slice(m.index + t.length);
         if (KW[t]) cls = "k";
         else if (/^\s*\(/.test(rest)) cls = "f";
-        else if (/^[A-Z]/.test(t) && /^\s*[.<\[]/.test(rest)) cls = "t";
+        else if (/^[A-Z][A-Za-z]*(Error|Exception|Warning)$/.test(t)) cls = "t";
       }
       out += cls ? '<span class="hl-' + cls + '">' + esc(t) + "</span>" : esc(t);
       last = m.index + t.length;
@@ -587,267 +585,297 @@
 
   /* ── Labore ─────────────────────────────────────────────── */
 
-  var INT_MIN = -2147483648, INT_MAX = 2147483647;
+  // Python-Darstellung eines Strings (repr)
+  function pyRepr(s) {
+    var q = s.indexOf("'") >= 0 && s.indexOf('"') < 0 ? '"' : "'";
+    return q + s.replace(/\\/g, "\\\\").replace(q === "'" ? /'/g : /"/g, "\\" + q) + q;
+  }
+
+  // Python-Darstellung einer Gleitkommazahl
+  function pyFloat(v) {
+    if (isNaN(v)) return "nan";
+    if (!isFinite(v)) return v > 0 ? "inf" : "-inf";
+    if (Object.is(v, -0)) return "-0.0";
+    var s = String(v);
+    return /[.e]/.test(s) ? s : s + ".0";
+  }
 
   function labParse(root, data) {
-    data.title = data.title || "Parse-Labor: Was passiert mit dieser Eingabe?";
+    data.title = data.title || "Umwandlungs-Labor: Was macht Python aus dieser Eingabe?";
     var body = frame(root, "Labor", data);
     var ctl = el("div", "ix-form");
     ctl.innerHTML =
-      '<label>Eingabe <code>s</code><input class="ix-input" type="text" value="42" spellcheck="false" autocomplete="off"></label>' +
-      '<label class="ix-check"><input type="checkbox" data-r="null"> <code>s = null</code></label>' +
-      '<label>Kultur<select class="ix-input"><option value="de">de-DE (deutsches Windows)</option><option value="inv">Invariant / en-US</option></select></label>';
+      '<label class="ix-grow">Eingabe <code>s</code> (das, was <code>input()</code> liefert)<input class="ix-input ix-mono" type="text" value="42" spellcheck="false" autocomplete="off"></label>';
     body.appendChild(ctl);
+    var input = ctl.querySelector("input");
     var chips = el("div", "ix-chips");
-    ["42", " 42 ", "3,5", "3.5", "1.000", "zwölf", "", "-7", "9999999999", "true", "1e3"].forEach(function (v) {
-      chips.appendChild(btn(v === "" ? "(leer)" : '"' + esc(v) + '"', "ix-chip", function () {
-        input.value = v; isNull.checked = false; run();
-      }));
+    ["42", " 42 ", "3,5", "3.5", "1.000", "zwölf", "", "-7", "1e3", "False", "1_000"].forEach(function (v) {
+      chips.appendChild(btn(v === "" ? "(leer)" : esc(pyRepr(v)), "ix-chip", function () { input.value = v; run(); }));
     });
     body.appendChild(chips);
     var res = el("div", "ix-result");
     body.appendChild(res);
-    var input = ctl.querySelector('input[type="text"]');
-    var isNull = ctl.querySelector('input[type="checkbox"]');
-    var culture = ctl.querySelector("select");
 
-    function ex(name) { return { err: name }; }
-
-    function parseInt32(s) {
-      if (s === null) return ex("ArgumentNullException");
-      if (!/^\s*[+-]?\d+\s*$/.test(s)) return ex("FormatException");
-      var n = Number(s.trim());
-      if (n < INT_MIN || n > INT_MAX) return ex("OverflowException");
+    function toInt(s) {
+      var t = s.trim();
+      if (!/^[+-]?\d+(_\d+)*$/.test(t)) return { err: "ValueError: invalid literal for int() with base 10: " + pyRepr(s) };
+      var n = Number(t.replace(/_/g, ""));
+      if (!Number.isSafeInteger(n)) return { val: t.replace(/_/g, "").replace(/^\+/, "") };
       return { val: String(n) };
     }
-    function parseDouble(s, cul) {
-      if (s === null) return ex("ArgumentNullException");
-      var group = cul === "de" ? "." : ",", dec = cul === "de" ? "," : ".";
-      var t = s.trim(), m = /^([+-]?)([^eE]*)((?:[eE][+-]?\d+)?)$/.exec(t);
-      if (!m) return ex("FormatException");
-      var parts = m[2].split(dec);
-      if (parts.length > 2) return ex("FormatException");
-      var ip = parts[0].split(group).join(""), fp = parts.length === 2 ? parts[1] : "";
-      if (!/^\d*$/.test(ip) || !/^\d*$/.test(fp) || !(ip + fp).length) return ex("FormatException");
-      var v = Number(m[1] + (ip || "0") + "." + (fp || "0") + m[3]);
-      var str = String(v);
-      if (cul === "de") str = str.replace(".", ",");
-      return { val: str };
-    }
-    function parseBool(s) {
-      if (s === null) return ex("ArgumentNullException");
-      var t = s.trim().toLowerCase();
-      if (t === "true") return { val: "True" };
-      if (t === "false") return { val: "False" };
-      return ex("FormatException");
+    function toFloat(s) {
+      var t = s.trim();
+      var special = /^[+-]?(inf|infinity|nan)$/i.test(t);
+      var D = "\\d+(?:_\\d+)*";
+      var numeric = new RegExp("^[+-]?(?:" + D + "\\.?(?:" + D + ")?|\\." + D + ")(?:[eE][+-]?" + D + ")?$").test(t);
+      if (!special && !numeric) return { err: "ValueError: could not convert string to float: " + pyRepr(s) };
+      if (special) return { val: /nan/i.test(t) ? "nan" : (t.charAt(0) === "-" ? "-inf" : "inf") };
+      return { val: pyFloat(Number(t.replace(/_/g, ""))) };
     }
     function cell(r) {
-      return r.err ? '<span class="ix-bad">💥 ' + r.err + "</span>" : '<span class="ix-good">' + esc(r.val) + "</span>";
+      return r.err ? '<span class="ix-bad">💥 ' + esc(r.err) + "</span>" : '<span class="ix-good">' + esc(r.val) + "</span>";
     }
-    function tryCell(r, zero) {
-      return r.err ? '<span class="ix-warn">false</span> · Variable = ' + zero : '<span class="ix-good">true</span> · Variable = ' + esc(r.val);
-    }
+    function good(v) { return '<span class="ix-good">' + esc(v) + "</span>"; }
 
     function run() {
-      var s = isNull.checked ? null : input.value;
-      input.disabled = isNull.checked;
-      var c = culture.value;
-      var i = parseInt32(s), d = parseDouble(s, c), b = parseBool(s);
-      var convInt = s === null ? { val: "0" } : i;
-      var shown = s === null ? "null" : '"' + esc(s) + '"';
+      var s = input.value;
+      var i = toInt(s), f = toFloat(s), fk = toFloat(s.replace(/,/g, "."));
       var rows = [
-        ["int.Parse(s)", cell(i)],
-        ["int.TryParse(s, out int zahl)", tryCell(i, "0")],
-        ["Convert.ToInt32(s)", cell(convInt)],
-        ["double.Parse(s)", cell(d)],
-        ["double.TryParse(s, out double wert)", tryCell(d, "0")],
-        ["bool.Parse(s)", cell(b)]
+        ["int(s)", cell(i)],
+        ["float(s)", cell(f)],
+        ['float(s.replace(",", "."))', cell(fk)],
+        ["s.strip()", good(pyRepr(s.trim()))],
+        ["s.isdigit()", good(/^\d+$/.test(s) ? "True" : "False")],
+        ["len(s)", good(String(Array.from(s).length))],
+        ["bool(s)", good(s.length ? "True" : "False")]
       ];
-      var hint = "";
-      if (s !== null && !d.err && /[.,]/.test(s)) {
-        hint = '<p class="ix-hint">Achtung Kultur: Auf einem deutschen System ist <code>,</code> das Dezimaltrennzeichen und <code>.</code> der Tausenderpunkt – bei <code>Invariant</code> ist es umgekehrt. Schalte die Kultur um und vergleiche.</p>';
+      var hints = [];
+      if (/^\s*[+-]?\d+,\d+\s*$/.test(s)) {
+        hints.push("Python erwartet einen <strong>Dezimalpunkt</strong>. Ein Komma musst du vor dem Umwandeln ersetzen – siehe dritte Zeile.");
       }
-      res.innerHTML = '<p class="ix-hint">s = <code>' + shown + "</code></p>" +
+      if (/^\s*[+-]?\d{1,3}(\.\d{3})+\s*$/.test(s)) {
+        hints.push("Achtung: Den deutschen <strong>Tausenderpunkt</strong> liest Python als Dezimalpunkt – aus „eintausend“ wird so eine Eins.");
+      }
+      if (i.err && !f.err && /^\s*[+-]?\d*\.\d*\s*$/.test(s)) {
+        hints.push("<code>int()</code> wandelt nur Text um, der wie eine <strong>ganze</strong> Zahl aussieht. Mit Nachkommastellen geht es über <code>float(s)</code>.");
+      }
+      if (s !== s.trim() && !i.err) {
+        hints.push("Leerzeichen am Rand stören <code>int()</code> und <code>float()</code> nicht – <code>isdigit()</code> aber schon.");
+      }
+      if (/^\s*-\d+\s*$/.test(s)) {
+        hints.push("<code>isdigit()</code> prüft nur auf Ziffern: Das Minuszeichen ist keine Ziffer, deshalb <code>False</code>.");
+      }
+      if (/^(false|0|nein)$/i.test(s.trim())) {
+        hints.push("<code>bool(s)</code> prüft nur, ob der Text <strong>leer</strong> ist. Jeder nicht leere Text ergibt <code>True</code> – auch dieser.");
+      }
+      if (s === "") {
+        hints.push("Die leere Eingabe (nur Enter gedrückt) ist der häufigste Grund für einen <code>ValueError</code>.");
+      }
+      res.innerHTML = '<p class="ix-hint">s = <code>' + esc(pyRepr(s)) + "</code></p>" +
         '<table class="ix-table"><tr><th>Aufruf</th><th>Ergebnis</th></tr>' +
         rows.map(function (r) { return "<tr><td><code>" + esc(r[0]) + "</code></td><td>" + r[1] + "</td></tr>"; }).join("") +
-        "</table>" + hint;
+        "</table>" + hints.map(function (h) { return '<p class="ix-hint">' + h + "</p>"; }).join("");
     }
     input.addEventListener("input", run);
-    isNull.addEventListener("change", run);
-    culture.addEventListener("change", run);
     run();
   }
 
-  var TYPES = [
-    ["bool", "System.Boolean", "1 Byte", "true / false", "false", "bool istAktiv = true;", null],
-    ["byte", "System.Byte", "1 Byte", "0 bis 255", "0", "byte alter = 42;", ["0", "255"]],
-    ["short", "System.Int16", "2 Bytes", "−32.768 bis 32.767", "0", "short hoehe = 1200;", ["-32768", "32767"]],
-    ["int", "System.Int32", "4 Bytes", "−2.147.483.648 bis 2.147.483.647", "0", "int anzahl = 42;", ["-2147483648", "2147483647"]],
-    ["long", "System.Int64", "8 Bytes", "ca. ±9,2 Trillionen", "0", "long einwohner = 8_100_000_000L;", ["-9223372036854775808", "9223372036854775807"]],
-    ["float", "System.Single", "4 Bytes", "ca. ±3,4 × 10³⁸ (6–9 Stellen genau)", "0", "float temperatur = 21.5f;", null],
-    ["double", "System.Double", "8 Bytes", "ca. ±1,7 × 10³⁰⁸ (15–17 Stellen genau)", "0", "double pi = 3.14159;", null],
-    ["decimal", "System.Decimal", "16 Bytes", "ca. ±7,9 × 10²⁸ (28–29 Stellen genau)", "0", "decimal preis = 19.99m;", null],
-    ["char", "System.Char", "2 Bytes", "ein einzelnes Zeichen (UTF-16)", "'\\0'", "char note = 'A';", null],
-    ["string", "System.String", "variabel (Referenztyp)", "beliebig langer Text", "null", 'string name = "Ada";', null]
-  ];
+  function pills(values, endless) {
+    return values.slice(0, 24).map(function (v) { return '<span class="ix-pill">' + v + "</span>"; }).join("") +
+      (values.length > 24 ? '<span class="ix-pill ix-pill--more">… ' + (endless ? "∞" : "+" + (values.length - 24)) + "</span>" : "");
+  }
 
   function labRange(root, data) {
-    data.title = data.title || "Datentyp-Labor: Passt der Wert in den Typ?";
+    data.title = data.title || "range-Labor: Welche Werte liefert range()?";
     var body = frame(root, "Labor", data);
     var ctl = el("div", "ix-form");
-    ctl.innerHTML = '<label>Datentyp<select class="ix-input">' +
-      TYPES.map(function (t, i) { return '<option value="' + i + '"' + (t[0] === "int" ? " selected" : "") + ">" + t[0] + "</option>"; }).join("") +
-      '</select></label><label>Ganzzahl testen<input class="ix-input" type="text" value="300" inputmode="numeric" autocomplete="off"></label>';
+    ctl.innerHTML =
+      '<label>Start<input class="ix-input ix-num" type="number" data-k="start" value="0"></label>' +
+      '<label>Stopp<input class="ix-input ix-num" type="number" data-k="stop" value="5"></label>' +
+      '<label>Schrittweite<input class="ix-input ix-num" type="number" data-k="step" value="1"></label>';
     body.appendChild(ctl);
     var res = el("div", "ix-result");
     body.appendChild(res);
-    var sel = ctl.querySelector("select"), inp = ctl.querySelector("input");
 
+    function val(k) { return parseInt(ctl.querySelector('[data-k="' + k + '"]').value, 10); }
     function run() {
-      var t = TYPES[sel.value];
-      var html = '<table class="ix-table">' +
-        "<tr><th>.NET-Typ</th><td><code>" + t[1] + "</code></td></tr>" +
-        "<tr><th>Speicher</th><td>" + t[2] + "</td></tr>" +
-        "<tr><th>Wertebereich</th><td>" + t[3] + "</td></tr>" +
-        "<tr><th>Standardwert</th><td><code>" + esc(t[4]) + "</code></td></tr>" +
-        "<tr><th>Beispiel</th><td><code>" + esc(t[5]) + "</code></td></tr></table>";
-      inp.disabled = !t[6];
-      var raw = inp.value.trim().replace(/[._\s]/g, "");
-      if (t[6] && /^-?\d+$/.test(raw)) {
-        var v = BigInt(raw), lo = BigInt(t[6][0]), hi = BigInt(t[6][1]);
-        html += v >= lo && v <= hi
-          ? '<p class="ix-feedback is-ok"><code>' + t[0] + " x = " + raw + ";</code> – passt.</p>"
-          : '<p class="ix-feedback is-bad"><code>' + t[0] + " x = " + raw + ";</code> – passt nicht: Der Compiler meldet einen Fehler, weil der Wert außerhalb von " + t[3] + " liegt.</p>";
-      } else if (t[6] && raw) {
-        html += '<p class="ix-feedback is-info">Bitte eine ganze Zahl eingeben.</p>';
-      } else if (!t[6]) {
-        html += '<p class="ix-hint">Der Bereichstest funktioniert nur für die Ganzzahltypen.</p>';
+      var start = val("start"), stop = val("stop"), step = val("step");
+      if (isNaN(start) || isNaN(stop) || isNaN(step)) { res.innerHTML = '<p class="ix-feedback is-info">Bitte ganze Zahlen eingeben.</p>'; return; }
+      var args = step !== 1 ? start + ", " + stop + ", " + step : start !== 0 ? start + ", " + stop : String(stop);
+      var code = "for i in range(" + args + "):\n    print(i)";
+      res.innerHTML = "";
+      res.appendChild(codeBlock(code, "python", { numbers: false }));
+      if (step === 0) {
+        res.appendChild(el("p", "ix-feedback is-bad", "<strong>ValueError: range() arg 3 must not be zero</strong><br>Mit Schrittweite 0 käme die Schleife nie voran – Python lehnt das sofort ab."));
+        return;
       }
-      res.innerHTML = html;
+      var values = [], i = start, LIMIT = 1000;
+      while ((step > 0 ? i < stop : i > stop) && values.length < LIMIT) { values.push(i); i += step; }
+      var total = Math.max(0, Math.ceil((stop - start) / step));
+      res.appendChild(el("div", "ix-pills", pills(values, false) || '<span class="ix-empty">Der Schleifenrumpf wird nie ausgeführt.</span>'));
+      res.appendChild(el("p", "ix-feedback " + (total ? "is-ok" : "is-info"),
+        total ? "<strong>" + total + (total === 1 ? " Durchlauf." : " Durchläufe.") + "</strong> Der Stoppwert <code>" + stop + "</code> selbst gehört <strong>nicht</strong> mehr dazu."
+          : "<strong>0 Durchläufe.</strong> Von <code>" + start + "</code> aus ist <code>" + stop + "</code> mit Schrittweite <code>" + step + "</code> nicht erreichbar – der Bereich ist leer. Das ist kein Fehler."));
+      if (args !== start + ", " + stop + ", " + step) {
+        res.appendChild(el("p", "ix-hint", "Ausführlich geschrieben: <code>range(" + start + ", " + stop + ", " + step + ")</code>. Start 0 und Schrittweite 1 darf man weglassen."));
+      }
     }
-    sel.addEventListener("change", run);
-    inp.addEventListener("input", run);
+    ctl.addEventListener("input", run);
     run();
   }
 
-  /* Ausdrucks-Labor: wertet C#-Ausdrücke Schritt für Schritt aus */
+  /* Ausdrucks-Labor: wertet Python-Ausdrücke Schritt für Schritt aus */
 
-  var BIN_PREC = { "||": 1, "&&": 2, "==": 3, "!=": 3, "<": 4, ">": 4, "<=": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6 };
+  var CMP = { "==": 1, "!=": 1, "<": 1, ">": 1, "<=": 1, ">=": 1 };
 
   function exprParse(src) {
-    var re = /\s*(\d+\.\d+|\d+|true|false|\|\||&&|==|!=|<=|>=|[-+*\/%<>!()])/y, toks = [], m;
+    var re = /\s*(\d+\.\d*|\.\d+|\d+|True\b|False\b|and\b|or\b|not\b|\*\*|\/\/|==|!=|<=|>=|[-+*\/%<>()])/y, toks = [], m;
     re.lastIndex = 0;
     while (re.lastIndex < src.length) {
-      if (/^\s*$/.test(src.slice(re.lastIndex))) break;
-      var at = re.lastIndex;
+      var rest = src.slice(re.lastIndex);
+      if (/^\s*$/.test(rest)) break;
       m = re.exec(src);
-      if (!m) throw new Error('Unbekanntes Zeichen bei „' + src.slice(at).trim().slice(0, 8) + '“. Erlaubt sind Zahlen, true/false, Klammern und Operatoren.');
+      if (!m) {
+        var bad = rest.trim();
+        if (/^(true|false)\b/.test(bad)) throw new Error("Python schreibt Wahrheitswerte groß: True und False.");
+        if (/^&&/.test(bad)) throw new Error("In Python heißt das logische UND and – nicht &&.");
+        if (/^\|\|/.test(bad)) throw new Error("In Python heißt das logische ODER or – nicht ||.");
+        if (/^!/.test(bad)) throw new Error("In Python heißt das logische NICHT not – das Ausrufezeichen gibt es nur in !=.");
+        if (/^=/.test(bad)) throw new Error("Ein einzelnes = ist eine Zuweisung. Zum Vergleichen brauchst du ==.");
+        if (/^,/.test(bad)) throw new Error("Python erwartet einen Dezimalpunkt, kein Komma: 3.5 statt 3,5.");
+        throw new Error("Unbekanntes Zeichen bei „" + bad.slice(0, 8) + "“. Erlaubt sind Zahlen, True/False, Klammern und Operatoren.");
+      }
       toks.push(m[1]);
     }
     var p = 0;
     function lit(t) {
-      if (t === "true" || t === "false") return { k: "lit", t: "bool", v: t === "true" };
-      return { k: "lit", t: t.indexOf(".") >= 0 ? "double" : "int", v: Number(t) };
+      if (t === "True" || t === "False") return { k: "lit", t: "bool", v: t === "True" };
+      return { k: "lit", t: t.indexOf(".") >= 0 ? "float" : "int", v: Number(t) };
     }
-    function primary() {
-      var t = toks[p++];
-      if (t === undefined) throw new Error("Der Ausdruck ist unvollständig.");
-      if (t === "(") {
-        var e = binary(1);
-        if (toks[p++] !== ")") throw new Error("Es fehlt eine schließende Klammer.");
-        return { k: "par", e: e };
-      }
-      if (t === "!" || t === "-" || t === "+") return { k: "un", op: t, e: primary() };
-      if (/^(\d|true|false)/.test(t)) return lit(t);
-      throw new Error("Unerwartetes „" + t + "“.");
+    function bin(op, l, r) { return { k: "bin", op: op, l: l, r: r }; }
+    function orExpr() {
+      var left = andExpr();
+      while (toks[p] === "or") { p++; left = bin("or", left, andExpr()); }
+      return left;
     }
-    function binary(min) {
-      var left = primary();
-      while (p < toks.length && BIN_PREC[toks[p]] >= min) {
+    function andExpr() {
+      var left = notExpr();
+      while (toks[p] === "and") { p++; left = bin("and", left, notExpr()); }
+      return left;
+    }
+    function notExpr() {
+      if (toks[p] === "not") { p++; return { k: "un", op: "not", e: notExpr() }; }
+      return comparison();
+    }
+    function comparison() {
+      var left = arith();
+      if (CMP[toks[p]]) {
         var op = toks[p++];
-        left = { k: "bin", op: op, l: left, r: binary(BIN_PREC[op] + 1) };
+        left = bin(op, left, arith());
+        if (CMP[toks[p]]) throw new Error("Verkettete Vergleiche wie 1 < 2 < 3 beherrscht Python – dieses Labor aber nicht. Schreibe sie mit and aus.");
       }
       return left;
     }
-    var tree = binary(1);
+    function arith() {
+      var left = term();
+      while (toks[p] === "+" || toks[p] === "-") { var op = toks[p++]; left = bin(op, left, term()); }
+      return left;
+    }
+    function term() {
+      var left = factor();
+      while (toks[p] === "*" || toks[p] === "/" || toks[p] === "//" || toks[p] === "%") { var op = toks[p++]; left = bin(op, left, factor()); }
+      return left;
+    }
+    function factor() {
+      if (toks[p] === "-" || toks[p] === "+") { var op = toks[p++]; return { k: "un", op: op, e: factor() }; }
+      return power();
+    }
+    function power() {
+      var base = atom();
+      if (toks[p] === "**") { p++; return bin("**", base, factor()); }
+      return base;
+    }
+    function atom() {
+      var t = toks[p++];
+      if (t === undefined) throw new Error("Der Ausdruck ist unvollständig.");
+      if (t === "(") {
+        var e = orExpr();
+        if (toks[p++] !== ")") throw new Error("Es fehlt eine schließende Klammer.");
+        return { k: "par", e: e };
+      }
+      if (/^(\d|\.\d|True|False)/.test(t)) return lit(t);
+      throw new Error("Unerwartetes „" + t + "“.");
+    }
+    var tree = orExpr();
     if (p < toks.length) throw new Error("Unerwartetes „" + toks[p] + "“.");
     return tree;
   }
 
   function litStr(n) {
-    if (n.t === "bool") return n.v ? "true" : "false";
-    if (n.t === "double") {
-      if (!isFinite(n.v)) return isNaN(n.v) ? "NaN" : (n.v > 0 ? "∞" : "-∞");
-      var s = String(Math.round(n.v * 1e10) / 1e10);
-      return s.indexOf(".") < 0 && s.indexOf("e") < 0 ? s + ".0" : s;
-    }
+    if (n.t === "bool") return n.v ? "True" : "False";
+    if (n.t === "float") return pyFloat(n.v);
     return String(n.v);
   }
   function exprRender(n, mark) {
     var s;
     if (n.k === "lit") s = esc(litStr(n));
     else if (n.k === "par") s = "(" + exprRender(n.e, mark) + ")";
-    else if (n.k === "un") s = esc(n.op) + exprRender(n.e, mark);
+    else if (n.k === "un") s = esc(n.op) + (n.op === "not" ? " " : "") + exprRender(n.e, mark);
     else s = exprRender(n.l, mark) + " " + esc(n.op) + " " + exprRender(n.r, mark);
     return n === mark ? '<mark class="ix-mark">' + s + "</mark>" : s;
   }
   function isLit(n) { return n.k === "lit"; }
+  function truthy(n) { return n.t === "bool" ? n.v : n.v !== 0; }
   function exprNext(n) {
     if (n.k === "lit") return null;
-    if (n.k === "par") return isLit(n.e) ? n : exprNext(n.e);
-    if (n.k === "un") return isLit(n.e) ? n : exprNext(n.e);
+    if (n.k === "par" || n.k === "un") return isLit(n.e) ? n : exprNext(n.e);
     if (!isLit(n.l)) return exprNext(n.l);
-    if ((n.op === "&&" && n.l.t === "bool" && !n.l.v) || (n.op === "||" && n.l.t === "bool" && n.l.v)) return n;
+    if ((n.op === "and" && !truthy(n.l)) || (n.op === "or" && truthy(n.l))) return n;
     if (!isLit(n.r)) return exprNext(n.r);
     return n;
   }
-  function num(n, op) {
-    if (n.t === "bool") throw new Error("Typfehler: „" + op + "“ lässt sich nicht auf bool anwenden.");
-    return n.v;
+  function numLit(t, v) {
+    if (t === "int" && !Number.isSafeInteger(v)) throw new Error("Diese Zahl ist zu groß für das Labor. Python selbst rechnet mit beliebig großen ganzen Zahlen – probiere es in der REPL.");
+    return { k: "lit", t: t, v: v };
   }
   function exprReduce(n) {
-    var note = "";
     if (n.k === "par") return { lit: n.e, note: "Klammer aufgelöst" };
     if (n.k === "un") {
-      if (n.op === "!") {
-        if (n.e.t !== "bool") throw new Error("Typfehler: „!“ braucht einen bool-Wert.");
-        return { lit: { k: "lit", t: "bool", v: !n.e.v }, note: "logisches NICHT" };
-      }
-      return { lit: { k: "lit", t: n.e.t, v: n.op === "-" ? -num(n.e, "-") : num(n.e, "+") }, note: "Vorzeichen" };
+      if (n.op === "not") return { lit: { k: "lit", t: "bool", v: !truthy(n.e) }, note: "not kehrt den Wahrheitswert um" };
+      var u = Number(n.e.v);
+      return { lit: numLit(n.e.t === "float" ? "float" : "int", n.op === "-" ? -u : u), note: "Vorzeichen" };
     }
-    var a = n.l, b = n.r, op = n.op;
-    if (op === "&&" || op === "||") {
-      if (a.t !== "bool") throw new Error("Typfehler: „" + op + "“ braucht bool-Werte.");
-      if (op === "&&" && !a.v) return { lit: { k: "lit", t: "bool", v: false }, note: "Kurzschluss: links steht false – die rechte Seite wird gar nicht mehr ausgewertet" };
-      if (op === "||" && a.v) return { lit: { k: "lit", t: "bool", v: true }, note: "Kurzschluss: links steht true – die rechte Seite wird gar nicht mehr ausgewertet" };
-      if (b.t !== "bool") throw new Error("Typfehler: „" + op + "“ braucht bool-Werte.");
-      return { lit: { k: "lit", t: "bool", v: b.v }, note: op === "&&" ? "logisches UND" : "logisches ODER" };
+    var a = n.l, b = n.r, op = n.op, bothBool = a.t === "bool" && b.t === "bool";
+    if (op === "and") {
+      if (!truthy(a)) return { lit: a, note: "Kurzschluss: links steht " + litStr(a) + " – die rechte Seite wird gar nicht mehr ausgewertet" };
+      return { lit: b, note: bothBool ? "logisches UND" : "links ist wahr – and liefert den rechten Wert" };
     }
-    if (op === "==" || op === "!=") {
-      if ((a.t === "bool") !== (b.t === "bool")) throw new Error("Typfehler: bool lässt sich nicht mit einer Zahl vergleichen.");
-      return { lit: { k: "lit", t: "bool", v: op === "==" ? a.v === b.v : a.v !== b.v }, note: "Vergleich ergibt bool" };
+    if (op === "or") {
+      if (truthy(a)) return { lit: a, note: "Kurzschluss: links steht " + litStr(a) + " – die rechte Seite wird gar nicht mehr ausgewertet" };
+      return { lit: b, note: bothBool ? "logisches ODER" : "links ist falsch – or liefert den rechten Wert" };
     }
-    var x = num(a, op), y = num(b, op);
-    if (op === "<" || op === ">" || op === "<=" || op === ">=") {
-      var r = op === "<" ? x < y : op === ">" ? x > y : op === "<=" ? x <= y : x >= y;
+    var x = Number(a.v), y = Number(b.v);
+    if (CMP[op]) {
+      var r = op === "==" ? x === y : op === "!=" ? x !== y : op === "<" ? x < y : op === ">" ? x > y : op === "<=" ? x <= y : x >= y;
       return { lit: { k: "lit", t: "bool", v: r }, note: "Vergleich ergibt bool" };
     }
-    var isInt = a.t === "int" && b.t === "int", v;
+    var isFloat = a.t === "float" || b.t === "float", mixed = isFloat && a.t !== b.t, note = "", v, t = isFloat ? "float" : "int";
+    if ((op === "/" || op === "//" || op === "%") && y === 0) throw new Error("ZeroDivisionError: division by zero – durch 0 kann auch Python nicht teilen.");
     if (op === "+") v = x + y;
     else if (op === "-") v = x - y;
     else if (op === "*") v = x * y;
-    else if (op === "/") {
-      if (isInt) {
-        if (y === 0) throw new Error("DivideByZeroException: Ganzzahl-Division durch 0.");
-        v = Math.trunc(x / y);
-        if (x % y !== 0) note = "Ganzzahl-Division: Nachkommastellen werden abgeschnitten";
-      } else v = x / y;
-    } else {
-      if (isInt && y === 0) throw new Error("DivideByZeroException: Modulo durch 0.");
-      v = x % y; note = "Rest der Division";
+    else if (op === "/") { v = x / y; t = "float"; note = isFloat ? "" : "/ liefert immer float – auch wenn die Division aufgeht"; }
+    else if (op === "//") { v = Math.floor(x / y); note = "Ganzzahl-Division: Es wird nach unten abgerundet"; }
+    else if (op === "%") { v = x - Math.floor(x / y) * y; note = "Rest der Division"; }
+    else {
+      if (x === 0 && y < 0) throw new Error("ZeroDivisionError: 0 lässt sich nicht mit einer negativen Zahl potenzieren.");
+      if (x < 0 && Math.floor(y) !== y) throw new Error("Das Ergebnis wäre eine komplexe Zahl – das führt hier zu weit.");
+      v = Math.pow(x, y);
+      if (y < 0) { t = "float"; note = "negativer Exponent → Ergebnis ist float"; } else note = "Potenz";
     }
-    if (!isInt && !note) note = a.t !== b.t ? "int und double gemischt → Ergebnis ist double" : "";
-    return { lit: { k: "lit", t: isInt ? "int" : "double", v: v }, note: note };
+    if (t === "float" && !isFinite(v)) throw new Error("OverflowError: Das Ergebnis ist zu groß für eine Gleitkommazahl.");
+    if (!note && mixed) note = "int und float gemischt → Ergebnis ist float";
+    return { lit: numLit(t, v), note: note };
   }
   function exprReplace(root, target, lit) {
     if (root === target) return lit;
@@ -857,14 +885,14 @@
   }
 
   function labExpr(root, data) {
-    data.title = data.title || "Ausdrucks-Labor: In welcher Reihenfolge rechnet C#?";
+    data.title = data.title || "Ausdrucks-Labor: In welcher Reihenfolge rechnet Python?";
     var body = frame(root, "Labor", data);
     var ctl = el("div", "ix-form");
     ctl.innerHTML = '<label class="ix-grow">Ausdruck<input class="ix-input ix-mono" type="text" value="2 + 3 * 4" spellcheck="false" autocomplete="off"></label>';
     body.appendChild(ctl);
     var input = ctl.querySelector("input");
     var chips = el("div", "ix-chips");
-    ["2 + 3 * 4", "(2 + 3) * 4", "7 / 2", "7 / 2.0", "7 % 2", "10 - 4 - 3", "5 > 3 && 2 > 8", "false && 1 / 0 == 1", "!(3 < 5) || 4 == 4", "1 + 2 * 3 % 4 - 5 / 2"].forEach(function (v) {
+    ["2 + 3 * 4", "(2 + 3) * 4", "7 / 2", "7 // 2", "7 % 2", "2 ** 10", "10 - 4 - 3", "-7 // 2", "0.1 + 0.2", "5 > 3 and 2 > 8", "False and 1 / 0 == 1", "not (3 < 5) or 4 == 4"].forEach(function (v) {
       chips.appendChild(btn(esc(v), "ix-chip", function () { input.value = v; run(); }));
     });
     body.appendChild(chips);
@@ -896,7 +924,7 @@
   }
 
   function labLoop(root, data) {
-    data.title = data.title || "Schleifen-Labor: Wie oft läuft die for-Schleife?";
+    data.title = data.title || "Schleifen-Labor: Wie oft läuft die while-Schleife?";
     var body = frame(root, "Labor", data);
     var ctl = el("div", "ix-form");
     ctl.innerHTML =
@@ -912,20 +940,18 @@
     function run() {
       var start = parseInt(val("start"), 10), end = parseInt(val("end"), 10), step = parseInt(val("step"), 10), op = val("op");
       if (isNaN(start) || isNaN(end) || isNaN(step)) { res.innerHTML = '<p class="ix-feedback is-info">Bitte ganze Zahlen eingeben.</p>'; return; }
-      var inc = step === 1 ? "i++" : step === -1 ? "i--" : step >= 0 ? "i += " + step : "i -= " + (-step);
-      var code = "for (int i = " + start + "; i " + op + " " + end + "; " + inc + ")\n{\n    Console.WriteLine(i);\n}";
+      var inc = step >= 0 ? "i += " + step : "i -= " + (-step);
+      var code = "i = " + start + "\nwhile i " + op + " " + end + ":\n    print(i)\n    " + inc;
       var test = { "<": function (a, b) { return a < b; }, "<=": function (a, b) { return a <= b; }, ">": function (a, b) { return a > b; }, ">=": function (a, b) { return a >= b; }, "!=": function (a, b) { return a !== b; } }[op];
       var values = [], i = start, LIMIT = 1000;
       while (test(i, end) && values.length < LIMIT) { values.push(i); i += step; }
       var endless = values.length >= LIMIT;
-      var shown = values.slice(0, 24).map(function (v) { return '<span class="ix-pill">' + v + "</span>"; }).join("") +
-        (values.length > 24 ? '<span class="ix-pill ix-pill--more">… ' + (endless ? "∞" : "+" + (values.length - 24)) + "</span>" : "");
       res.innerHTML = "";
-      res.appendChild(codeBlock(code, "csharp", { numbers: false }));
-      res.appendChild(el("div", "ix-pills", shown || '<span class="ix-empty">Der Rumpf wird nie ausgeführt.</span>'));
+      res.appendChild(codeBlock(code, "python", { numbers: false }));
+      res.appendChild(el("div", "ix-pills", pills(values, endless) || '<span class="ix-empty">Der Schleifenrumpf wird nie ausgeführt.</span>'));
       res.appendChild(el("p", "ix-feedback " + (endless ? "is-bad" : values.length ? "is-ok" : "is-info"),
-        endless ? "<strong>Endlosschleife.</strong> Die Bedingung wird praktisch nie falsch – das Programm hängt. (Hier nach " + LIMIT + " Durchläufen abgebrochen.)"
-          : values.length ? "<strong>" + values.length + " Durchläufe.</strong> Danach hat <code>i</code> den Wert <code>" + i + "</code> und die Bedingung <code>i " + esc(op) + " " + end + "</code> ist falsch."
+        endless ? "<strong>Endlosschleife.</strong> Die Bedingung wird praktisch nie falsch – das Programm hängt, bis du es mit Strg+C abbrichst. (Hier nach " + LIMIT + " Durchläufen gestoppt.)"
+          : values.length ? "<strong>" + values.length + (values.length === 1 ? " Durchlauf." : " Durchläufe.") + "</strong> Danach hat <code>i</code> den Wert <code>" + i + "</code> und die Bedingung <code>i " + esc(op) + " " + end + "</code> ist falsch."
             : "<strong>0 Durchläufe.</strong> Die Bedingung <code>" + start + " " + esc(op) + " " + end + "</code> ist schon beim ersten Prüfen falsch."));
     }
     ctl.addEventListener("input", run);

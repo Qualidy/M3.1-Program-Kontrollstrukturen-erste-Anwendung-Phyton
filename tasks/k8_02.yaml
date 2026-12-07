@@ -1,64 +1,62 @@
-title: Summe bis zur Null
+title: Textstatistik mit Ergebnisdatei
 difficulty: 2
 question: |
-  Schreibe ein Programm, das den Benutzer **immer wieder** nach einer ganzen Zahl fragt und alle Eingaben aufsummiert. Die Eingabe **0** beendet das Programm.
+  Lege in VS Code eine Datei `text.txt` an (als **UTF-8** speichern) und füge einen beliebigen Text mit mindestens sechs Zeilen ein – darunter **zwei leere Zeilen** und einige Wörter mit **Umlauten**.
 
-  Am Ende werden ausgegeben:
+  Schreibe ein Programm, das die Datei auswertet:
 
-  - die **Summe** aller Zahlen
-  - die **Anzahl** der eingegebenen Zahlen (ohne die abschließende 0)
-  - der **Durchschnitt** – aber nur, wenn mindestens eine Zahl eingegeben wurde
-
-  **Zusatz:** Ungültige Eingaben (z. B. `abc`) sollen das Programm nicht abstürzen lassen, sondern mit einem Hinweis übersprungen werden.
-
-  Leite vor dem Programmieren **drei Testfälle** ab (Eingaben und erwartete Ausgabe).
+  1. Prüfe zuerst, ob `text.txt` existiert. Fehlt sie, gib eine verständliche Meldung samt Arbeitsverzeichnis aus – das Programm darf **nicht abstürzen**.
+  2. Ermittle die Anzahl aller **Zeilen**, die Anzahl der **leeren Zeilen**, die Anzahl der **Wörter** und die **längste Zeile**.
+  3. Gib die Ergebnisse auf dem Bildschirm aus **und** schreibe sie in die Datei `statistik.txt`.
+  4. Erstelle eine kleine **Testtabelle**: Welche Datei-Inhalte solltest du ausprobieren (z. B. eine ganz leere Datei)? Was erwartest du jeweils?
 tip: |
-  Die Eingabe muss mindestens einmal erfolgen – welche Schleife passt? Für den Durchschnitt brauchst du eine Kommazahl: `(double)summe / anzahl`. Für den Zusatz hilft `continue`.
+  `zeile.strip().split()` – ohne Argument – zerlegt eine Zeile an beliebig vielen Leerzeichen in Wörter; bei einer leeren Zeile entsteht eine leere Liste. Für die längste Zeile verwendest du das Maximum-Muster aus Kapitel 5: bisher längste Zeile merken und bei jedem Durchlauf vergleichen. Sammle erst alle Ergebnisse in Variablen und schreibe die Ergebnisdatei **nach** dem Lesen in einem eigenen `with`-Block.
 solution: |
-  ```csharp
-  int summe = 0;
-  int anzahl = 0;
-  int zahl;
+  ```python
+  import os
 
-  do
-  {
-      Console.Write("Zahl (0 = Ende): ");
-      if (!int.TryParse(Console.ReadLine(), out zahl))
-      {
-          Console.WriteLine("Das war keine ganze Zahl.");
-          zahl = -1;      // irgendein Wert ungleich 0, damit die Schleife weiterläuft
-          continue;
-      }
+  EINGABE = "text.txt"
+  AUSGABE = "statistik.txt"
 
-      if (zahl != 0)
-      {
-          summe += zahl;
-          anzahl++;
-      }
-  } while (zahl != 0);
+  if not os.path.exists(EINGABE):
+      print(f"Die Datei {EINGABE} wurde nicht gefunden.")
+      print(f"Gesucht in: {os.getcwd()}")
+  else:
+      zeilen = 0
+      leere_zeilen = 0
+      woerter = 0
+      laengste = ""
 
-  Console.WriteLine("Summe: " + summe);
-  Console.WriteLine("Anzahl: " + anzahl);
+      with open(EINGABE, encoding="utf-8") as datei:
+          for zeile in datei:
+              text = zeile.strip()
+              zeilen += 1
+              if text == "":
+                  leere_zeilen += 1
+              woerter += len(text.split())
+              if len(text) > len(laengste):
+                  laengste = text
 
-  if (anzahl > 0)
-  {
-      double durchschnitt = (double)summe / anzahl;
-      Console.WriteLine("Durchschnitt: " + durchschnitt);
-  }
-  else
-  {
-      Console.WriteLine("Es wurden keine Zahlen eingegeben.");
-  }
+      ergebnis = [
+          f"Zeilen: {zeilen}",
+          f"davon leer: {leere_zeilen}",
+          f"Wörter: {woerter}",
+          f"Längste Zeile ({len(laengste)} Zeichen): {laengste}",
+      ]
+
+      with open(AUSGABE, "w", encoding="utf-8") as datei:
+          for eintrag in ergebnis:
+              print(eintrag)
+              datei.write(eintrag + "\n")
   ```
 
-  Bei `continue` in einer `do-while`-Schleife springt das Programm zur **Bedingung** am Ende. `TryParse` setzt `zahl` bei einer ungültigen Eingabe auf 0 – deshalb wird hier bewusst ein anderer Wert zugewiesen, sonst würde die Schleife enden.
+  Die Ergebniszeilen stehen in einer Liste – so werden Bildschirm und Datei aus **derselben** Quelle gefüllt und können nicht voneinander abweichen. Der Modus `"w"` ist hier richtig: Die Statistik soll bei jedem Lauf neu entstehen.
 
-  Mögliche Testfälle:
-
-  | Eingaben | Erwartete Ausgabe |
-  |---|---|
-  | 5, 10, 15, 0 | Summe 30, Anzahl 3, Durchschnitt 10 |
-  | 0 | Summe 0, Anzahl 0, „Es wurden keine Zahlen eingegeben." |
-  | 3, abc, 4, 0 | Hinweis bei `abc`, Summe 7, Anzahl 2, Durchschnitt 3,5 |
-
-  Auf einem deutschen Windows erscheint der Durchschnitt mit **Komma** (`3,5`).
+  | Inhalt von `text.txt` | Warum | Erwartet |
+  |---|---|---|
+  | sechs Zeilen, zwei davon leer | Normalfall | Zeilen: 6, davon leer: 2 |
+  | ganz leere Datei | Schleife läuft 0-mal | alles 0, längste Zeile leer |
+  | nur eine Zeile ohne Zeilenumbruch am Ende | letzte Zeile ohne `\n` | Zeilen: 1 |
+  | Zeile nur aus Leerzeichen | sieht leer aus | zählt als leer |
+  | Wörter mit ä, ö, ü, ß | Kodierung | Umlaute korrekt in `statistik.txt` |
+  | Datei umbenannt | Datei fehlt | Meldung, kein Absturz |

@@ -1,42 +1,42 @@
 titel: Technologie-Beratung im Softwarehaus
-dauer: ca. 2,5 Stunden
+dauer: ca. 3 Stunden
 intro: |
   Du arbeitest in einem kleinen Softwarehaus. Bevor programmiert wird, müssen Kunden beraten werden: Welche Sprache passt zu welchem Vorhaben – und warum? In diesem Praxis-Teil baust du dir Schritt für Schritt die Grundlage dafür auf und gibst am Ende eine begründete Empfehlung ab.
 
-  Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Lege ein Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende liegt eine überarbeitete, begründete Empfehlung für drei Kunden vor. Eine Entwicklungsumgebung brauchst du heute noch nicht.
+  Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Lege ein Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende liegen **zwei Sprach-Steckbriefe**, ein **Schaubild** und eine überarbeitete, begründete **Empfehlung für drei Kunden** vor. Programmieren musst du heute noch nicht – Python installierst du in Kapitel 2.
 etappen:
   - title: Sprach-Steckbriefe recherchieren
     dauer: 30 min
     question: |
-      Erstelle zwei Steckbriefe: einen für **C#** und einen für eine zweite Sprache deiner Wahl aus dieser Liste: Python, JavaScript, Java, C, PowerShell.
+      Erstelle zwei Steckbriefe: einen für **Python** und einen für eine zweite Sprache deiner Wahl aus dieser Liste: C#, JavaScript, Java, C, PowerShell.
 
       1. Lege für jede Sprache eine Tabelle mit diesen Zeilen an: **Erscheinungsjahr**, **entwickelt von**, **typische Einsatzgebiete** (mindestens drei), **kompiliert oder interpretiert**, **statisch oder dynamisch typisiert**, **unterstützte Paradigmen**, **ein bekanntes Produkt, das damit entwickelt wurde**.
-      2. Die Angaben zu C# stehen fast alle in diesem Kapitel (Abschnitte 1.2 bis 1.5). Den Rest und die zweite Sprache recherchierst du im Netz: Als Quellen genügen der **Wikipedia-Artikel** der Sprache und ihre **offizielle Webseite bzw. Dokumentation**. Suchbegriffe: „<Sprache> Programmiersprache", „<Sprache> Typisierung", „<Sprache> Paradigmen", „mit <Sprache> entwickelt". Notiere zu jeder Angabe, **woher** sie stammt (Link oder Abschnitt im Wiki).
+      2. Die Angaben zu Python stehen fast alle in diesem Kapitel (Abschnitte 1.2 bis 1.5). Den Rest und die zweite Sprache recherchierst du im Netz: Als Quellen genügen der **Wikipedia-Artikel** der Sprache und ihre **offizielle Webseite bzw. Dokumentation**. Suchbegriffe: „<Sprache> Programmiersprache", „<Sprache> Typisierung", „<Sprache> Paradigmen", „mit <Sprache> entwickelt". Notiere zu jeder Angabe, **woher** sie stammt (Link oder Abschnitt im Wiki).
       3. Markiere zwei Angaben, bei denen du unterschiedliche oder unklare Aussagen gefunden hast.
 
       **Fertig, wenn:** beide Steckbriefe vollständig sind und jede Zeile eine Quelle hat.
     tip: |
-      In Wikipedia-Artikeln stehen Erscheinungsjahr, Entwickler, Typisierung und Paradigmen meist gesammelt im Infokasten rechts oben. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Abschnitt 1.3).
+      In Wikipedia-Artikeln stehen Erscheinungsjahr, Entwickler, Typisierung und Paradigmen meist gesammelt im Infokasten rechts oben. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Exkurs in Abschnitt 1.3).
     solution: |
-      Mustersteckbrief C#:
+      Mustersteckbrief Python:
 
-      | Merkmal | C# |
+      | Merkmal | Python |
       |---|---|
-      | Erscheinungsjahr | 2002 |
-      | Entwickelt von | Microsoft |
-      | Einsatzgebiete | Geschäftsanwendungen, Web-Backends (ASP.NET Core), Spiele (Unity), Cloud-Dienste |
-      | Kompiliert / interpretiert | kompiliert: Quellcode → IL → Maschinencode (JIT) |
-      | Typisierung | statisch |
-      | Paradigmen | imperativ, objektorientiert, funktional |
-      | Bekanntes Produkt | viele Unity-Spiele, die Webseite Stack Overflow |
+      | Erscheinungsjahr | 1991 (Python 3: 2008) |
+      | Entwickelt von | Guido van Rossum; heute eine weltweite Gemeinschaft (Python Software Foundation) |
+      | Einsatzgebiete | Datenanalyse, KI, Automatisierung/Administration, Web-Backends |
+      | Kompiliert / interpretiert | interpretiert (intern: Quelltext → Bytecode → virtuelle Maschine) |
+      | Typisierung | dynamisch |
+      | Paradigmen | imperativ, objektorientiert, funktional – häufig als Skriptsprache genutzt |
+      | Bekanntes Produkt | Backend von Instagram, große Teile von YouTube |
 
       Kurzfassung für die zweite Sprache:
 
       | Sprache | Jahr | Entwickelt von | Einsatzgebiete | Übersetzung | Typisierung | Paradigmen | Bekanntes Produkt |
       |---|---|---|---|---|---|---|---|
-      | Python | 1991 | Guido van Rossum | Datenanalyse, KI, Automatisierung | interpretiert (intern über Bytecode) | dynamisch | imperativ, objektorientiert, funktional | Backend von Instagram |
-      | JavaScript | 1995 | Brendan Eich (Netscape) | Webseiten im Browser, Web-Server (Node.js), Apps | interpretiert, in modernen Browsern mit JIT | dynamisch | imperativ, objektorientiert, funktional | Weboberflächen wie Google Maps |
-      | Java | 1995 | Sun Microsystems (heute Oracle) | Unternehmenssoftware, Web-Backends, Android-Apps | kompiliert zu Bytecode, der in der JVM läuft – ähnlich wie C# | statisch | objektorientiert, imperativ, funktional | Minecraft (Java Edition) |
+      | C# | 2002 | Microsoft | Geschäftsanwendungen, Web-Backends, Spiele (Unity) | kompiliert zu Zwischencode, der in einer Laufzeitumgebung läuft | statisch | objektorientiert, imperativ, funktional | viele Unity-Spiele, die Webseite Stack Overflow |
+      | JavaScript | 1995 | Brendan Eich (Netscape) | Webseiten im Browser, Web-Server (Node.js), Apps | interpretiert, in modernen Browsern zusätzlich beschleunigt | dynamisch | imperativ, objektorientiert, funktional | Weboberflächen wie Google Maps |
+      | Java | 1995 | Sun Microsystems (heute Oracle) | Unternehmenssoftware, Web-Backends, Android-Apps | kompiliert zu Bytecode, der in der JVM läuft | statisch | objektorientiert, imperativ, funktional | Minecraft (Java Edition) |
       | C | 1972 | Dennis Ritchie (Bell Labs) | Betriebssysteme, Treiber, Embedded | kompiliert direkt zu Maschinencode | statisch | imperativ / prozedural | Linux-Kernel |
       | PowerShell | 2006 | Microsoft | Systemadministration, Automatisierung, Cloud-Verwaltung | interpretiert | dynamisch | imperativ, objektorientiert | Verwaltungsskripte für Windows-Netzwerke |
 
@@ -44,7 +44,17 @@ etappen:
   - title: Fremden Code lesen und vergleichen
     dauer: 30 min
     question: |
-      Ein Kollege hat dieselbe kleine Aufgabe in zwei Sprachen gelöst:
+      Eine Kollegin hat dieselbe kleine Aufgabe in zwei Sprachen gelöst:
+
+      ```python
+      # Python
+      preis = 4
+      anzahl = 3
+      summe = preis * anzahl
+      if summe > 10:
+          print("Versandkostenfrei")
+      print("Summe:", summe)
+      ```
 
       ```csharp
       // C#
@@ -58,26 +68,18 @@ etappen:
       Console.WriteLine("Summe: " + summe);
       ```
 
-      ```python
-      # Python
-      preis = 4
-      anzahl = 3
-      summe = preis * anzahl
-      if summe > 10:
-          print("Versandkostenfrei")
-      print("Summe: " + str(summe))
-      ```
-
-      Lesehilfe: `*` bedeutet „mal", `>` „größer als". `str(…)` wandelt in Python eine Zahl in Text um; die Zeile unter `if` wird nur ausgeführt, wenn die Bedingung stimmt.
+      Lesehilfe: `*` bedeutet „mal", `>` „größer als". Die eingerückte Zeile unter `if` wird nur ausgeführt, wenn die Bedingung stimmt.
 
       1. Beschreibe in zwei Sätzen, **was** das Programm tut, und notiere die **Ausgabe**.
-      2. Finde mindestens **fünf Unterschiede** in der Schreibweise und trage sie in eine Tabelle ein (Spalten: Merkmal, C#, Python).
+      2. Finde mindestens **fünf Unterschiede** in der Schreibweise und trage sie in eine Tabelle ein (Spalten: Merkmal, Python, C#).
       3. Gedankenexperiment: In beiden Programmen wird die erste Zeile so geändert, dass `preis` den Text `"vier"` statt der Zahl `4` bekommt. Was passiert jeweils – und **wann** fällt das Problem auf?
 
       **Fertig, wenn:** Ausgabe, Unterschiedstabelle und die Antwort zum Gedankenexperiment im Dokument stehen.
     tip: |
-      Achte auf: Zeilenende, Blöcke, Angabe von Datentypen, Kommentarzeichen, Name des Ausgabebefehls. Für Teil 3 hilft die Kurzübung „Statisch oder dynamisch?".
+      Achte auf: Zeilenende, Blöcke, Angabe von Datentypen, Kommentarzeichen, Name des Ausgabebefehls, Klammern um die Bedingung. Für Teil 3 hilft die Kurzübung „Statisch oder dynamisch?".
     solution: |
+      Das Programm multipliziert Preis und Anzahl. Liegt die Summe über 10, meldet es „Versandkostenfrei"; die Summe wird in jedem Fall ausgegeben.
+
       **Ausgabe (beide Programme):**
 
       ```text
@@ -85,61 +87,66 @@ etappen:
       Summe: 12
       ```
 
-      | Merkmal | C# | Python |
+      | Merkmal | Python | C# |
       |---|---|---|
-      | Datentyp | wird angegeben (`int preis`) | wird nicht angegeben |
-      | Anweisungsende | Semikolon | Zeilenende |
-      | Blöcke | geschweifte Klammern | Doppelpunkt und Einrückung |
-      | Bedingung | in runden Klammern | ohne Klammern |
-      | Ausgabe | `Console.WriteLine(…)` | `print(…)` |
-      | Kommentar | `//` | `#` |
-      | Zahl an Text hängen | geht direkt mit `+` | braucht `str(…)` |
+      | Datentyp | wird nicht angegeben | wird angegeben (`int preis`) |
+      | Anweisungsende | Zeilenende | Semikolon |
+      | Blöcke | Doppelpunkt und Einrückung | geschweifte Klammern |
+      | Bedingung | ohne Klammern | in runden Klammern |
+      | Ausgabe | `print(…)` | `Console.WriteLine(…)` |
+      | Kommentar | `#` | `//` |
+      | Text und Zahl ausgeben | durch Komma getrennt | mit `+` aneinandergehängt |
 
-      **Gedankenexperiment:** In C# meldet der **Compiler** schon beim Build einen Fehler – ein Text passt nicht in eine `int`-Variable; das Programm startet gar nicht. In Python startet das Programm und bricht erst **zur Laufzeit** ab, sobald mit dem Text wie mit einer Zahl gearbeitet wird. (Für Neugierige, das musstest du nicht wissen: `"vier" * 3` ergibt in Python sogar den Text `vierviervier`; der Abbruch mit `TypeError` kommt erst beim Vergleich `summe > 10`.)
+      **Gedankenexperiment:** In C# meldet der **Compiler** schon beim Build einen Fehler – ein Text passt nicht in eine `int`-Variable; das Programm startet gar nicht. In Python startet das Programm und bricht erst **zur Laufzeit** ab, sobald mit dem Text wie mit einer Zahl gearbeitet wird. (Für Neugierige, das musstest du nicht wissen: `"vier" * 3` ergibt in Python sogar den Text `vierviervier`; der Abbruch kommt erst beim Vergleich `summe > 10` mit der Meldung `TypeError: '>' not supported between instances of 'str' and 'int'`.)
   - title: Den Weg des Codes erklären
-    dauer: 25 min
+    dauer: 30 min
     question: |
-      Der Geschäftsführer eines Kunden fragt: „Warum müssen Sie das Programm erst ‚bauen'? Bei unserem Excel-Makro tippt man einfach los."
+      Die Geschäftsführerin eines Kunden fragt: „Ihr Kollege sagt, bei Python könne man ‚einfach loslegen', bei anderen Sprachen müsse man erst ‚bauen'. Was heißt das – und ist das nun gut oder schlecht?"
 
-      1. Zeichne ein Schaubild (Papier, Whiteboard-Tool oder Folie), das den Weg eines C#-Programms vom **Quellcode** bis zum **laufenden Programm** zeigt. Es muss die Begriffe **Compiler**, **IL**, **CLR/JIT** und **Maschinencode** enthalten.
-      2. Schreibe darunter eine Erklärung in **höchstens sechs Sätzen** – ohne Fachbegriff, der nicht im selben Satz erklärt wird.
-      3. Ergänze zwei Vorteile und einen Nachteil des Build-Schritts aus Sicht des Kunden.
+      1. Zeichne ein Schaubild (Papier, Whiteboard-Tool oder Folie) mit **zwei Wegen** vom Quellcode zum laufenden Programm: oben der Weg mit einem **Compiler**, unten der Weg mit einem **Interpreter** (Python). Es muss die Begriffe **Quellcode**, **Compiler**, **ausführbare Datei / Maschinencode**, **Interpreter** und **Anweisung für Anweisung** enthalten.
+      2. Markiere in beiden Wegen die Stelle, an der ein **Tippfehler in einem Befehlsnamen** auffällt.
+      3. Schreibe darunter eine Erklärung in **höchstens sechs Sätzen** – ohne Fachbegriff, der nicht im selben Satz erklärt wird.
+      4. Ergänze aus Sicht der Kundin je einen Vorteil und einen Nachteil des Interpreter-Wegs.
 
       **Fertig, wenn:** eine Person ohne IT-Kenntnisse dein Schaubild in einer Minute nacherzählen könnte.
     tip: |
-      Ein Alltagsvergleich hilft: Ein Bauplan wird vor Baubeginn vom Statiker geprüft – Fehler fallen auf, bevor das Haus steht.
+      Der Vergleich aus Abschnitt 1.3 hilft: Die Buchübersetzerin liefert vorab das ganze Werk, der Simultandolmetscher übersetzt Satz für Satz. Wer von beiden bemerkt einen Fehler im letzten Kapitel früher?
     solution: |
-      Schaubild: **Quellcode (.cs)** → *Compiler beim Build* → **IL (.dll/.exe)** → *CLR mit JIT beim Start* → **Maschinencode** → Programm läuft.
+      Schaubild:
 
-      Mögliche Erklärung: „Wir schreiben das Programm als Text, den Menschen lesen können. Ein Übersetzungsprogramm, der Compiler, prüft diesen Text vollständig und wandelt ihn in eine Zwischenform um. Findet er dabei Fehler, erfahren wir das sofort – nicht erst Ihre Mitarbeitenden. Beim Start übersetzt die Laufzeitumgebung die Zwischenform in die Sprache genau Ihres Rechners."
+      - **Compiler-Weg:** Quellcode → *Compiler übersetzt und prüft alles (Build)* → ausführbare Datei mit Maschinencode → Programm läuft. Der Tippfehler fällt **beim Build** auf.
+      - **Interpreter-Weg (Python):** Quellcode (`.py`) → *Interpreter liest die Datei* → führt Anweisung für Anweisung aus → Programm läuft. Der Tippfehler fällt **erst während der Ausführung** auf, wenn die Zeile erreicht wird.
 
-      Vorteile: Viele Fehler fallen vor der Auslieferung auf; das Programm läuft schnell. Nachteil: Jede Änderung braucht einen zusätzlichen Schritt, bevor man sie ausprobieren kann.
+      Mögliche Erklärung: „Wir schreiben ein Programm als Text, den Menschen lesen können. Der Rechner versteht diesen Text nicht direkt – er muss übersetzt werden. Manche Sprachen übersetzen das ganze Programm vorab mit einem Übersetzungsprogramm, dem Compiler; das nennt man ‚bauen'. Python wird stattdessen von einem Programm namens Interpreter gelesen, das die Befehle der Reihe nach sofort ausführt. Dadurch können wir Änderungen in Sekunden ausprobieren. Dafür zeigen sich manche Fehler erst, wenn die betroffene Stelle tatsächlich läuft – deshalb testen wir gründlich."
+
+      Vorteil: schnelle Anpassungen, kurze Wege vom Wunsch zum Ergebnis. Nachteil: Fehler in selten genutzten Programmteilen bleiben ohne Tests länger unentdeckt; außerdem läuft das Programm langsamer.
   - title: Drei Kunden, drei Empfehlungen
-    dauer: 30 min
+    dauer: 35 min
     question: |
       Drei Kunden fragen an:
 
-      - **Kunde A – Tischlerei (12 Mitarbeitende):** möchte eine Windows-Anwendung zur Auftragsverwaltung, die mindestens zehn Jahre genutzt werden soll.
-      - **Kunde B – Marktforschungsinstitut:** möchte Umfragedaten aus Excel-Dateien auswerten und Diagramme erzeugen. Die Auswertungen ändern sich fast wöchentlich.
-      - **Kunde C – IT-Abteilung eines Mittelständlers:** möchte, dass jede Nacht automatisch Benutzerkonten aus einer Liste angelegt werden.
+      - **Kunde A – Marktforschungsinstitut:** möchte Umfragedaten aus Excel- und CSV-Dateien auswerten und Diagramme erzeugen. Die Auswertungen ändern sich fast wöchentlich.
+      - **Kunde B – Tischlerei (12 Mitarbeitende):** möchte eine Windows-Anwendung mit Fenstern und Formularen zur Auftragsverwaltung, die mindestens zehn Jahre genutzt werden soll.
+      - **Kunde C – Hersteller von Heizungsreglern:** braucht die Steuerungssoftware für ein kleines Gerät mit sehr wenig Speicher, das in Millisekunden reagieren muss.
 
-      1. Empfiehl für jeden Kunden eine Sprache und begründe in **2–3 Sätzen**. Verwende je mindestens zwei dieser Kriterien: Typisierung, Wartbarkeit, Entwicklungsgeschwindigkeit, Plattform, vorhandene Bibliotheken.
+      1. Empfiehl für jeden Kunden eine Sprache und begründe in **2–3 Sätzen**. Verwende je mindestens zwei dieser Kriterien: Typisierung, Wartbarkeit, Entwicklungsgeschwindigkeit, Ausführungsgeschwindigkeit, Plattform, vorhandene Bibliotheken.
       2. Nenne für jeden Kunden **eine Alternative** und erkläre, warum du sie nicht gewählt hast.
       3. Formuliere pro Kunde **eine Rückfrage**, die du vor der endgültigen Entscheidung stellen würdest.
+      4. Ordne jedes Vorhaben ein: Ist es eher ein **Skript** oder eine **große Anwendung**? Welches **Paradigma** liegt nahe?
 
-      **Fertig, wenn:** für alle drei Kunden Empfehlung, Alternative und Rückfrage im Dokument stehen.
+      **Fertig, wenn:** für alle drei Kunden Empfehlung, Alternative, Rückfrage und Einordnung im Dokument stehen.
     tip: |
-      Es gibt nicht die eine richtige Lösung – entscheidend ist die Begründung. Denke auch daran, wer die Software später pflegen soll. Deine Steckbriefe aus Etappe 1 liefern die Argumente.
+      Es gibt nicht die eine richtige Lösung – entscheidend ist die Begründung. Python ist nicht für jeden Kunden die beste Antwort: Abschnitt 1.4 nennt die Grenzen. Deine Steckbriefe aus Etappe 1 liefern weitere Argumente.
     solution: |
-      | Kunde | Empfehlung | Begründung | Alternative |
-      |---|---|---|---|
-      | A | **C#** (.NET) | Langlebige Windows-Fachanwendung: statische Typisierung und gute Werkzeuge erleichtern die Wartung über viele Jahre | Python – schneller begonnen, aber Typfehler fallen erst zur Laufzeit auf |
-      | B | **Python** | Häufig wechselnde Auswertungen: schnelles Ausprobieren, starke Bibliotheken für Daten und Diagramme | C# – möglich, aber für wöchentlich neue Einmal-Auswertungen zu aufwendig |
-      | C | **PowerShell** | Administrative Automatisierung unter Windows: direkter Zugriff auf die Benutzerverwaltung, wenige Zeilen genügen | C# – für ein kurzes nächtliches Skript überdimensioniert |
+      | Kunde | Empfehlung | Begründung | Alternative | Einordnung |
+      |---|---|---|---|---|
+      | A | **Python** | Häufig wechselnde Auswertungen: schnelles Ausprobieren ohne Build, starke Bibliotheken für Daten und Diagramme | C# – möglich, aber für wöchentlich neue Einmal-Auswertungen zu aufwendig | Skripte, überwiegend imperativ |
+      | B | **C#** | Langlebige Windows-Fachanwendung: statische Typisierung und Compilerprüfung erleichtern die Wartung über viele Jahre; gute Werkzeuge für Oberflächen | Python – schneller begonnen, aber Typfehler fallen erst zur Laufzeit auf | große Anwendung, objektorientiert |
+      | C | **C** (oder C++/Rust) | Sehr wenig Speicher, harte Zeitvorgaben, direkte Kontrolle über die Hardware – das verlangt eine kompilierte, hardwarenahe Sprache | Python – zu langsam und zu speicherhungrig für dieses Gerät | Steuerungsprogramm, imperativ |
 
       Sinnvolle Rückfragen zielen auf Rahmenbedingungen: vorhandene Systeme, Kenntnisse im Haus, Budget, Betriebssystem, wer die Lösung später pflegt.
   - title: Die eigenen Empfehlungen auf die Probe stellen
-    dauer: 20 min
+    dauer: 25 min
     question: |
       Mach eine kurze Pause und lies deine drei Empfehlungen danach so, als hätte sie jemand anderes geschrieben.
 
@@ -157,17 +164,17 @@ etappen:
 
       | Kunde | Möglicher Einwand | Mögliche Antwort |
       |---|---|---|
-      | A | „C# kennt bei uns niemand." | Die Anwendung pflegt das Softwarehaus; entscheidend ist die langfristige Wartbarkeit |
-      | B | „Unsere Leute arbeiten nur mit Excel." | Python liest Excel-Dateien direkt; für einfache Auswertungen kann Excel vorerst genügen – als Rückfrage festhalten |
-      | C | „Läuft das auch auf unseren Linux-Servern?" | PowerShell gibt es auch für Linux; reine Linux-Umgebungen nutzen eher Bash – als Rückfrage festhalten |
+      | A | „Unsere Leute arbeiten nur mit Excel." | Python liest Excel- und CSV-Dateien direkt; für einfache Auswertungen kann Excel vorerst genügen – als Rückfrage festhalten |
+      | B | „C# kennt bei uns niemand." | Die Anwendung pflegt das Softwarehaus; entscheidend ist die langfristige Wartbarkeit |
+      | C | „Python lernt doch heute jeder – warum nicht damit?" | Auf dem Gerät fehlen Speicher und Rechenleistung für einen Interpreter; Python eignet sich höchstens für Testwerkzeuge am PC |
   - title: Abschluss-Check
     dauer: 15 min
     question: |
       Prüfe dein Dokument anhand dieser Checkliste:
 
-      - Die Steckbriefe aus Etappe 1 sind vollständig.
+      - Die Steckbriefe aus Etappe 1 sind vollständig und haben Quellen.
       - Der Codevergleich aus Etappe 2 enthält die Ausgabe, mindestens fünf Unterschiede und die Antwort zum Gedankenexperiment.
-      - Das Schaubild aus Etappe 3 kommt ohne unerklärte Fachbegriffe aus.
+      - Das Schaubild aus Etappe 3 zeigt beide Wege und kommt ohne unerklärte Fachbegriffe aus.
       - Jede der drei Empfehlungen nennt Sprache, zwei Kriterien, eine verworfene Alternative und eine Rückfrage.
 
       Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
@@ -181,25 +188,26 @@ etappen:
     dauer: 20 min
     bonus: true
     question: |
-      **Kunde D – Start-up:** möchte ein Spiel für PC und Konsole entwickeln und sucht dafür eine Engine samt Sprache.
+      **Kunde D – IT-Abteilung eines Mittelständlers:** möchte, dass jede Nacht automatisch Benutzerkonten aus einer Liste angelegt und alte Sicherungsdateien gelöscht werden. Im Haus laufen Windows- und Linux-Server.
 
-      1. Recherchiere zwei verbreitete Spiele-Engines und die Sprachen, mit denen man in ihnen programmiert. Eine Engine kennst du aus Abschnitt 1.4 (Unity). Suchbegriffe: „Spiele-Engine Vergleich", „Unity Programmiersprache", „Unreal Engine Programmiersprache"; als Quellen genügen die Webseiten der Hersteller und die Wikipedia-Artikel der Engines.
+      1. Recherchiere, welche Sprachen für solche Verwaltungsaufgaben üblich sind. Suchbegriffe: „Skriptsprache Systemadministration", „PowerShell Linux", „Bash Skript", „Python Automatisierung"; als Quellen genügen die Wikipedia-Artikel und die offiziellen Webseiten.
       2. Gib eine Empfehlung ab – nach demselben Muster wie in Etappe 4.
 
       **Fertig, wenn:** Empfehlung, Alternative und Rückfrage für Kunde D im Dokument stehen.
     solution: |
-      Naheliegend: **Unity mit C#** – große Community, viele Lernmaterialien, automatische Speicherverwaltung. Alternative: **Unreal Engine mit C++** – sehr leistungsfähig, aber deutlich steilere Lernkurve. Rückfrage: Welche Vorkenntnisse hat das Team, und wie anspruchsvoll soll die Grafik werden?
+      Naheliegend: **Python** – läuft unverändert auf Windows und Linux, bringt in der Standardbibliothek Werkzeuge für Dateien mit und ist gut lesbar, wenn mehrere Personen die Skripte pflegen. Alternative: **PowerShell** – unter Windows mit direktem Zugriff auf die Benutzerverwaltung oft noch kürzer, in gemischten Umgebungen aber weniger verbreitet; **Bash** nur für die Linux-Seite. Rückfrage: Wo werden die Benutzerkonten verwaltet (z. B. Active Directory), und welche Skriptsprache beherrscht das Team bereits?
   - title: Paradigmen im eigenen Alltag
-    dauer: 15 min
+    dauer: 20 min
     bonus: true
     question: |
-      Beschreibe einen Ablauf aus deinem Alltag (z. B. Kaffee kochen, Wäsche waschen) auf zwei Arten:
+      Beschreibe einen Ablauf aus deinem Alltag (z. B. Kaffee kochen, Wäsche waschen) auf drei Arten:
 
       1. **Imperativ:** als nummerierte Folge von Anweisungen.
       2. **Objektorientiert:** Welche „Objekte" gibt es, welche Eigenschaften haben sie, was können sie tun?
+      3. **Funktional:** als „Formel" – was geht hinein, was kommt heraus?
 
-      **Fertig, wenn:** beide Beschreibungen vorliegen und du in einem Satz sagen kannst, worin sie sich unterscheiden.
+      **Fertig, wenn:** alle drei Beschreibungen vorliegen und du in einem Satz sagen kannst, worin sie sich unterscheiden.
     solution: |
-      Beispiel Kaffee kochen. **Imperativ:** 1. Wasser einfüllen, 2. Filter einsetzen, 3. Pulver einfüllen, 4. Maschine einschalten, 5. warten, 6. Kaffee eingießen. **Objektorientiert:** Die `Kaffeemaschine` hat einen Wasserstand und einen Zustand (an/aus) und kann `Bruehen`; die `Tasse` hat ein Fassungsvermögen und kann gefüllt werden.
+      Beispiel Kaffee kochen. **Imperativ:** 1. Wasser einfüllen, 2. Filter einsetzen, 3. Pulver einfüllen, 4. Maschine einschalten, 5. warten, 6. Kaffee eingießen. **Objektorientiert:** Die `Kaffeemaschine` hat einen Wasserstand und einen Zustand (an/aus) und kann `bruehen`; die `Tasse` hat ein Fassungsvermögen und kann gefüllt werden. **Funktional:** `kaffee = bruehen(wasser, pulver)` – aus denselben Zutaten entsteht immer dasselbe Ergebnis.
 
-      Unterschied: Imperativ steht die **Reihenfolge der Schritte** im Mittelpunkt, objektorientiert die **beteiligten Dinge** mit ihren Daten und Fähigkeiten.
+      Unterschied: Imperativ steht die **Reihenfolge der Schritte** im Mittelpunkt, objektorientiert die **beteiligten Dinge** mit ihren Daten und Fähigkeiten, funktional der **Zusammenhang zwischen Eingabe und Ergebnis**.

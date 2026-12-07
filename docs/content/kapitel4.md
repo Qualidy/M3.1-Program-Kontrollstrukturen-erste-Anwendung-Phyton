@@ -1,15 +1,15 @@
-# Kapitel 4 – Variablen und Datentypen
+# Kapitel 4 – Verzweigungen
 
 {{ fortschritt(4) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Variablen **deklarieren**, **initialisieren**, ihnen neue Werte **zuweisen** und sie sinnvoll **benennen**
-- Die wichtigsten Datentypen und ihre **Grenzen** kennen und den **passenden Typ auswählen**
-- `var` und `const` richtig einsetzen
-- Den Unterschied zwischen **Werttypen** und **Referenztypen** erklären
-- Wissen, **wo** eine Variable gültig ist und welchen **Standardwert** ein Typ hat
+- Mit **Vergleichsoperatoren** Bedingungen formulieren, die `True` oder `False` ergeben
+- Mit **`if`**, **`else`** und **`elif`** Entscheidungen programmieren – und verstehen, warum die **Einrückung** dabei zum Programm gehört
+- Bedingungen mit **`and`**, **`or`** und **`not`** kombinieren oder Verzweigungen **verschachteln**
+- **Eingaben prüfen**, bevor du mit ihnen rechnest
+- Typische Fehler in Verzweigungen erkennen und aus den Pfaden **Testfälle** ableiten
 </div>
 
 ---
@@ -21,321 +21,474 @@
 3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
-    Ein Online-Shop speichert zu jedem Artikel: Bezeichnung, Preis, Lagerbestand und „ist lieferbar?".
-    Schreibt in den Chat: **Womit davon kann man rechnen, womit nicht?** Was ginge schief, wenn der Computer alles einfach als Text speichern würde?
+    Bisher liefen unsere Programme stur von oben nach unten. Wo muss ein Programm **entscheiden**?
+    Schreibt je ein Alltagsbeispiel als Satz mit **„Wenn …, dann …, sonst …"** in den Chat (Geldautomat, Online-Shop, Login …).
 
 ---
 
-## 4.1 Variablen anlegen und verändern
+## 4.1 Vergleiche und Wahrheitswerte
 
-Ein Programm, das sich nichts merken kann, ist nutzlos: Es müsste den Benutzer bei jeder Rechnung erneut nach seinem Namen und seinen Zahlen fragen. Programme brauchen also ein **Gedächtnis** – und das besteht aus Variablen.
+Alle Programme aus Kapitel 3 hatten etwas gemeinsam: Jede Zeile wurde genau einmal ausgeführt, von oben nach unten. Ein Geldautomat, der **immer** Geld ausgibt – egal, ob die PIN stimmt –, wäre aber unbrauchbar. Programme müssen auf Situationen **reagieren** können.
 
-Eine **Variable** ist ein benannter Speicherplatz. Stell sie dir als beschriftete Schublade vor: Das Etikett ist der **Name**, die Form der Schublade der **Datentyp**, und drin liegt genau **ein Wert**. Legst du einen neuen Wert hinein, ist der alte weg.
+Dafür braucht das Programm zuerst eine **Frage, die sich mit Ja oder Nein beantworten lässt**: Ist die PIN richtig? Ist der Kontostand hoch genug? Solche Fragen stellst du mit **Vergleichsoperatoren**. Das Ergebnis ist immer ein Wahrheitswert – der Datentyp `bool` aus Kapitel 3 mit seinen beiden Werten `True` und `False`.
 
-In C# musst du jede Schublade erst **anlegen**, bevor du sie benutzt. Dabei steht der Typ immer **vor** dem Namen:
-
-```csharp
-int punkte;                // Deklaration: Variable mit Typ und Namen anlegen
-punkte = 10;               // Zuweisung: Wert speichern (die erste heißt Initialisierung)
-int bonus = 5;             // Deklaration + Initialisierung in einem Schritt – der Normalfall
-punkte = punkte + bonus;   // erst rechts rechnen, dann links speichern
-Console.WriteLine(punkte); // 15
-```
-
-Die vierte Zeile wirkt mathematisch unsinnig – `punkte` kann ja nicht gleich `punkte + bonus` sein. Das `=` bedeutet in C# aber nicht „ist gleich", sondern **„wird zu"**: Erst wird die rechte Seite vollständig berechnet (10 + 5), dann wird das Ergebnis links gespeichert.
-
-| Begriff | Bedeutung | Beispiel |
-|---|---|---|
-| **Deklaration** | Variable mit Typ und Namen anlegen | `int punkte;` |
-| **Initialisierung** | der Variable zum ersten Mal einen Wert geben | `punkte = 10;` |
-| **Zuweisung** | einen (neuen) Wert speichern | `punkte = 25;` |
-
-!!! warning "Erst zuweisen, dann lesen"
-    Eine lokale Variable ohne Wert darfst du nicht verwenden: `int anzahl; Console.WriteLine(anzahl);` führt zum Compilerfehler **CS0165**. Initialisiere Variablen deshalb direkt bei der Deklaration. Und: Jeder Name darf im selben Block nur **einmal** deklariert werden – beim zweiten Mal schreibst du nur noch `punkte = …`, ohne `int` davor.
-
-### Gute Namen
-
-Der Compiler akzeptiert auch `x`, `a2` oder `zahl`. Du selbst verstehst deinen Code in drei Wochen aber nur, wenn die Namen sagen, **was** in der Schublade liegt. Aus Kapitel 3 kennst du die Regeln für Bezeichner – für Variablen kommen diese Gewohnheiten dazu:
-
-- **camelCase:** klein beginnen, jedes weitere Wort groß – `anzahlKunden`, `preisProStueck`.
-- **Sprechend statt kurz:** `lagerbestand` statt `lb`. Tipparbeit nimmt dir Visual Studio mit der Autovervollständigung ab.
-- **Wahrheitswerte als Aussage:** `istLieferbar`, `hatRabatt` – das liest sich später wie ein Satz.
-- **Umlaute und ß vermeiden:** erlaubt, aber sie machen in manchen Werkzeugen Ärger. Schreibe `groesse` statt `größe`.
-
-{{ widget("k4", "variable_leben") }}
-
----
-
-## 4.2 Die wichtigsten Datentypen
-
-Für den Computer ist alles im Speicher nur eine Folge aus Nullen und Einsen. Ob das Muster `01000001` die Zahl 65 oder der Buchstabe A ist, steht nirgends dabei. Genau das klärt der **Datentyp**: Er legt fest, **wie viel Platz** ein Wert bekommt, **wie** die Bits zu lesen sind und **was man mit dem Wert tun kann** – rechnen, vergleichen, aneinanderhängen.
-
-Weil C# statisch typisiert ist (Kapitel 1), bleibt der Typ einer Variable für immer gleich. Der Compiler kann deshalb schon beim Build prüfen, ob du versuchst, Text in eine Zahl-Schublade zu legen.
-
-| Typ | Wofür | Beispiel | Besonderheit |
+| Operator | Bedeutung | Beispiel | Ergebnis |
 |---|---|---|---|
-| `int` | ganze Zahlen | `int anzahl = 42;` | Standard, ca. ±2,1 Milliarden |
-| `long` | sehr große ganze Zahlen | `long einwohner = 8100000000L;` | Suffix `L` |
-| `double` | Kommazahlen | `double temperatur = 21.5;` | im Code **Punkt** als Dezimaltrenner; ca. 15 Stellen genau |
-| `float` | Kommazahlen mit wenig Speicher | `float gewicht = 72.5f;` | Suffix `f`; nur ca. 7 Stellen genau |
-| `decimal` | Geldbeträge | `decimal preis = 19.99m;` | Suffix `m` ist Pflicht; 28 Stellen genau |
-| `bool` | Wahrheitswert | `bool istAktiv = true;` | nur `true` oder `false` |
-| `char` | **ein** Zeichen | `char note = 'A';` | **einfache** Anführungszeichen |
-| `string` | Text | `string name = "Ada";` | **doppelte** Anführungszeichen |
+| `==` | gleich | `7 == 7` | `True` |
+| `!=` | ungleich | `7 != 7` | `False` |
+| `<` | kleiner als | `3 < 5` | `True` |
+| `>` | größer als | `3 > 5` | `False` |
+| `<=` | kleiner oder gleich | `5 <= 5` | `True` |
+| `>=` | größer oder gleich | `4 >= 5` | `False` |
 
-### Literale und ihre Suffixe
+Probiere es in der REPL aus – ein Vergleich ist ein Ausdruck wie jede Rechnung und liefert einen Wert:
 
-Ein fester Wert im Code – ein **Literal** – hat selbst schon einen Typ. `42` ist ein `int`, `"42"` ein `string`, und eine Zahl mit Punkt wie `19.99` ist für den Compiler **immer** ein `double`. Willst du einen anderen Kommatyp, hängst du einen Buchstaben an:
-
-```csharp
-double  temperatur = 21.5;      // ohne Suffix: double
-float   gewicht    = 72.5f;     // f wie float
-decimal preis      = 19.99m;    // m wie money
-decimal falsch     = 19.99;     // Fehler CS0664: double-Literal passt nicht in decimal
-
-Console.WriteLine(temperatur);  // 21,5  – die Ausgabe nutzt auf deutschem Windows das Komma
+```pycon
+>>> alter = 20
+>>> alter >= 18
+True
+>>> alter == 18
+False
+>>> ist_volljaehrig = alter >= 18
+>>> ist_volljaehrig
+True
 ```
 
-Im **Code** steht also immer ein Punkt, in der **Ausgabe** auf einem deutschen System ein Komma. Lange Zahlen darfst du zur besseren Lesbarkeit mit Unterstrichen gliedern: `int einwohner = 1_500_000;`.
+!!! warning "`=` weist zu, `==` vergleicht"
+    Ein einzelnes Gleichheitszeichen **speichert** einen Wert in einer Variablen. Erst das doppelte **fragt**, ob zwei Werte gleich sind. Lies `alter = 18` als „alter **wird** 18" und `alter == 18` als „**ist** alter gleich 18?".
 
-In der Praxis nimmst du für Kommazahlen `double` und für Geld `decimal`. `float` begegnet dir vor allem in der Spieleentwicklung und bei großen Datenmengen, wo Speicher zählt.
+### Texte vergleichen
 
-### Jeder Typ hat Grenzen
+Auch Texte lassen sich vergleichen. Python nimmt es dabei genau: Jedes Zeichen zählt, auch Groß- und Kleinschreibung und Leerzeichen.
 
-Eine Schublade hat eine feste Größe. Ein `int` belegt 4 Byte und reicht von −2.147.483.648 bis 2.147.483.647. Zu große **Literale** lehnt der Compiler ab. Entsteht der zu große Wert aber erst beim **Rechnen**, passiert etwas Tückisches:
-
-```csharp
-int groesste = 2147483647;      // größter int-Wert
-groesste = groesste + 1;
-Console.WriteLine(groesste);    // -2147483648  – kein Fehler, sondern ein Überlauf!
+```python
+print("Anna" == "Anna")     # True
+print("Anna" == "anna")     # False – großes A ist nicht kleines a
+print("ja" == "ja ")        # False – das Leerzeichen am Ende zählt mit
 ```
 
-Der Wert „läuft über" und springt ans andere Ende des Wertebereichs – wie ein Kilometerzähler, der nach 999999 wieder bei 000000 beginnt. Erwartest du sehr große Zahlen, nimm von Anfang an `long`. Im Labor kannst du für jeden Ganzzahltyp ausprobieren, welche Werte hineinpassen.
+### Die Falle: Text ist keine Zahl
 
-??? info "Exkurs: Bits, Bytes und warum es genau 2.147.483.647 sind"
-    Ein **Bit** ist eine einzelne 0 oder 1, acht Bits bilden ein **Byte**. Mit einem Byte lassen sich 2⁸ = 256 verschiedene Muster bilden – der Typ `byte` reicht deshalb von 0 bis 255.
+`input()` liefert immer Text (Kapitel 3). Vergleichst du diesen Text mit einer Zahl, passiert eines von zwei Dingen – beides ist nicht, was du willst:
 
-    Ein `int` hat 4 Byte = 32 Bit, also 2³² ≈ 4,29 Milliarden Muster. Die eine Hälfte steht für negative Zahlen, die andere für die Null und die positiven – daher die Grenzen −2.147.483.648 und +2.147.483.647.
+```python
+eingabe = "18"              # so kommt der Wert von input()
 
-    | Typ | Speicher | Typ | Speicher |
-    |---|---|---|---|
-    | `bool` | 1 Byte | `float` | 4 Byte |
-    | `char` | 2 Byte | `double` | 8 Byte |
-    | `int` | 4 Byte | `decimal` | 16 Byte |
-    | `long` | 8 Byte | `string` | je nach Länge |
+print(eingabe == 18)        # False – ein Text ist nie gleich einer Zahl
+print(eingabe >= 18)        # TypeError: '>=' not supported between instances of 'str' and 'int'
+```
 
-{{ lab("range", "Datentyp-Labor: Passt der Wert in den Typ?") }}
+`==` antwortet still mit `False`, die Größer-kleiner-Vergleiche brechen mit einem Fehler ab. Die Lösung kennst du schon: **erst umwandeln, dann vergleichen** – `int(eingabe) >= 18`.
+
+{{ widget("k4", "wahrheitswerte") }}
 
 ---
 
-## 4.3 Den passenden Typ wählen
+## 4.2 `if` und `else`
 
-Meist kommst du mit `int`, `double`, `string` und `bool` aus. Drei Entscheidungen brauchen etwas Nachdenken – und sind beliebte Prüfungsfragen.
-
-### Geld gehört in `decimal`
-
-`double` ist schnell und für Messwerte ideal, rechnet intern aber **binär**. Viele Dezimalbrüche, die für uns harmlos aussehen, lassen sich binär nicht exakt darstellen – so wie sich ⅓ nicht exakt als Dezimalzahl schreiben lässt. Die Abweichungen sind winzig, bei Geld summieren sie sich aber zu falschen Cent-Beträgen:
-
-```csharp
-double a = 0.1 + 0.2;
-Console.WriteLine(a);        // 0,30000000000000004
-
-decimal b = 0.1m + 0.2m;
-Console.WriteLine(b);        // 0,3
-```
-
-`decimal` rechnet dezimal, so wie wir auf Papier. Dafür ist es langsamer und braucht doppelt so viel Speicher – ein Preis, den man für korrekte Rechnungen gern zahlt.
-
-??? info "Exkurs: Warum ist 0,1 + 0,2 nicht 0,3?"
-    Im Dezimalsystem ist ⅓ = 0,3333… – die Ziffernfolge endet nie, irgendwo muss man abschneiden. Im Binärsystem trifft dasselbe Schicksal die 0,1: Sie ist binär 0,000110011001100… und endet ebenfalls nie.
-
-    Ein `double` hat nur 64 Bit Platz und speichert deshalb einen Wert, der **ganz knapp neben** 0,1 liegt. Dasselbe gilt für 0,2. Addiert man die beiden winzigen Fehler, landet das Ergebnis knapp neben 0,3 – und genau das zeigt die Ausgabe.
-
-    Das ist kein Fehler von C#: Python, Java und JavaScript rechnen genauso, weil alle denselben Standard (IEEE 754) verwenden.
-
-### Nicht alles aus Ziffern ist eine Zahl
-
-Mit einer Postleitzahl wie `01067` oder einer Telefonnummer rechnest du nie – niemand addiert zwei Postleitzahlen. Als `int` gespeichert, ginge außerdem die führende Null verloren: Aus `01067` würde `1067`. Solche Werte gehören in einen `string`.
-
-Umgekehrt gilt: Ein Alter oder eine Stückzahl als `string` zu speichern, ist genauso falsch – mit `"3"` kann der Computer nicht rechnen.
-
-### Typen beim Rechnen mischen
-
-Beim Rechnen mit `+`, `-`, `*` und `/` darfst du ein `int` mit einem `double` oder einem `decimal` mischen – das Ergebnis hat dann den Kommatyp: `4.99m * 3` ist ein `decimal`. Nur `double` und `decimal` lassen sich **nicht** direkt miteinander verrechnen; das meldet der Compiler als Fehler.
-
-```csharp
-decimal einzelpreis = 4.99m;
-int menge = 3;
-decimal gesamt = einzelpreis * menge;    // decimal * int → decimal
-Console.WriteLine(gesamt);               // 14,97
-```
-
-!!! info "Faustregel"
-    Frag dich: **„Will ich damit rechnen?"** Nein → `string`. Ja: ganze Zahl → `int`, Geld → `decimal`, sonstige Kommazahl → `double`. Ja/Nein-Aussage → `bool`.
-
-{{ widget("k4", "typwahl") }}
-
----
-
-## 4.4 `var` und `const`
-
-### `var` – der Compiler denkt mit
-
-In `string name = "Ada";` steht die Information „das ist Text" eigentlich doppelt da: einmal im Typ, einmal im Literal. Mit **`var`** überlässt du dem Compiler, den Typ aus dem zugewiesenen Wert **abzuleiten**.
-
-Wichtig: `var` ist nur eine Schreibabkürzung. Der Typ wird beim Build einmal festgelegt und bleibt für immer gleich – C# wird dadurch **nicht** dynamisch wie Python.
-
-```csharp
-var anzahl = 42;          // int – vom Compiler abgeleitet
-var preis = 19.99m;       // decimal
-var name = "Ada";         // string
-anzahl = "viele";         // Fehler CS0029: string passt nicht in int
-```
-
-Weil der Typ aus dem Wert abgeleitet wird, braucht `var` **immer** sofort einen Wert: `var x;` allein ist ein Compilerfehler.
-
-### `const` – Werte, die sich nie ändern
-
-Manche Werte stehen fest: der Mehrwertsteuersatz, die Anzahl der Monate, die maximale Zahl an Login-Versuchen. Schreibst du davor **`const`**, bekommt die Variable ihren Wert bei der Deklaration und darf danach nicht mehr geändert werden.
-
-```csharp
-const decimal MwStSatz = 0.19m;   // Konstanten beginnen mit Großbuchstaben
-decimal netto = 100m;
-decimal steuer = netto * MwStSatz;
-Console.WriteLine(steuer);        // 19,00
-
-MwStSatz = 0.07m;                 // Fehler CS0131: Konstante kann nicht geändert werden
-```
-
-Konstanten haben zwei Vorteile. Sie machen Code **lesbar**: `MaxVersuche` sagt mehr als eine nackte `3` irgendwo im Programm. Und sie machen ihn **änderbar**: Ändert sich der Steuersatz, passt du genau eine Zeile an – statt zwanzig Stellen zu suchen.
-
-Für dieses Modul gilt: Schreibe den Typ am Anfang **aus** (`int anzahl = 42;`). So trainierst du, in Datentypen zu denken; `var` lernst du lesen, weil es dir in fremdem Code ständig begegnet.
-
----
-
-## 4.5 Werttypen und Referenztypen
-
-Kopierst du ein Dokument am Kopierer, hast du zwei unabhängige Blätter. Schickst du dagegen einer Kollegin den **Link** zu einem geteilten Dokument, gibt es weiterhin nur eines – ändert sie etwas, siehst du es auch. Genau diese zwei Arten zu „kopieren" gibt es in C#.
-
-### Werttypen: Die Variable enthält den Wert
-
-Bei `int`, `double`, `decimal`, `bool` und `char` liegt der Wert **direkt** in der Variable. Eine Zuweisung kopiert ihn – danach gibt es zwei unabhängige Werte:
-
-```csharp
-int a = 5;
-int b = a;                  // der Wert 5 wird kopiert
-b = 99;
-Console.WriteLine(a);       // 5   – a hat von der Änderung nichts mitbekommen
-Console.WriteLine(b);       // 99
-```
-
-### Referenztypen: Die Variable enthält einen Verweis
-
-Der einfachste Referenztyp ist ein **Array**, eine Liste mehrerer Werte desselben Typs: `int[] zahlen = { 1, 2, 3 };`. Auf einzelne Elemente greifst du per Index zu – er beginnt bei **0**: `zahlen[0]` ist die `1`, und `zahlen[0] = 99;` überschreibt sie. Mehr zu Arrays folgt in Kapitel 8.
-
-Ein Array kann sehr groß sein. Es liegt deshalb nicht in der Variable selbst, sondern in einem eigenen Speicherbereich, dem **Heap**. In der Variable steht nur ein **Verweis** (eine Referenz) dorthin – der „Link". Eine Zuweisung kopiert nur diesen Verweis:
-
-```csharp
-int[] x = { 1, 2, 3 };
-int[] y = x;                // der Verweis wird kopiert – nicht das Array!
-y[0] = 99;
-Console.WriteLine(x[0]);    // 99  – x und y zeigen auf dasselbe Array
-```
+Mit einer Bedingung allein passiert noch nichts. Erst eine **Verzweigung** hängt Konsequenzen daran: Abhängig von der Bedingung nimmt das Programm den einen oder den anderen Weg.
 
 ```mermaid
-flowchart LR
-    subgraph V[Variablen]
-        a["a = 5"]
-        b["b = 99"]
-        x["x"]
-        y["y"]
-    end
-    subgraph H[Heap]
-        arr["Array: 99, 2, 3"]
-    end
-    x --> arr
-    y --> arr
+flowchart TD
+    A([Alter einlesen]) --> B{"alter >= 18 ?"}
+    B -- ja --> C[Ausgabe: volljährig]
+    B -- nein --> D[Ausgabe: minderjährig]
+    C --> E([weiter im Programm])
+    D --> E
 ```
 
-| | Werttyp | Referenztyp |
-|---|---|---|
-| Die Variable enthält … | den **Wert selbst** | einen **Verweis** auf ein Objekt im Speicher (Heap) |
-| `b = a` kopiert … | den **Wert** – zwei unabhängige Werte | den **Verweis** – beide zeigen auf **dasselbe** Objekt |
-| Beispiele | `int`, `long`, `double`, `decimal`, `bool`, `char` | `string`, Arrays (`int[]`), später Objekte |
+Das Muster kennst du aus dem Pseudocode in Kapitel 2. In Python sieht es fast genauso aus:
 
-!!! warning "Die häufigste Überraschung"
-    `int[] b = a;` erzeugt **kein zweites Array**. Es gibt weiterhin nur eines – mit zwei Namen. Wer eine echte Kopie braucht, muss ein neues Array anlegen und die Werte einzeln übertragen.
+=== "Pseudocode"
 
-### Sonderfall `string`
+    ```text
+    WENN alter >= 18 DANN
+        AUSGABE "Du bist volljährig."
+    SONST
+        AUSGABE "Du bist minderjährig."
+    ENDE WENN
+    ```
 
-Auch `string` ist ein Referenztyp – Texte können schließlich beliebig lang werden. Trotzdem verhält er sich beim Kopieren unauffällig, denn Strings sind **unveränderlich**: Jede „Änderung" erzeugt einen neuen String, der alte bleibt, wie er war.
+=== "Python"
 
-```csharp
-string s = "Hallo";
-string t = s;               // beide zeigen auf denselben Text
-t = t + " Welt";            // erzeugt einen NEUEN Text, t zeigt jetzt darauf
-Console.WriteLine(s);       // Hallo
-Console.WriteLine(t);       // Hallo Welt
+    ```python
+    if alter >= 18:
+        print("Du bist volljährig.")
+    else:
+        print("Du bist minderjährig.")
+    ```
+
+Ist die Bedingung wahr, läuft der Block unter `if`, sonst der Block unter `else` – es wird also immer **genau einer** der beiden ausgeführt. Danach geht das Programm mit der nächsten nicht eingerückten Zeile normal weiter.
+
+### Doppelpunkt und Einrückung
+
+Zwei Dinge fallen auf, wenn du Pseudocode und Python vergleichst: Es gibt kein `DANN` und kein `ENDE WENN`. Python erkennt den Aufbau an zwei Merkmalen:
+
+- Der **Doppelpunkt** am Ende der `if`- und der `else`-Zeile kündigt an: Jetzt folgt ein Block.
+- Die **Einrückung** legt fest, welche Zeilen zum Block gehören: alle, die gleich weit eingerückt sind. Üblich sind **4 Leerzeichen** – VS Code setzt sie automatisch, sobald du nach dem Doppelpunkt ++enter++ drückst.
+
+Der Block endet einfach dort, wo die Einrückung wieder aufhört:
+
+```python
+alter = int(input("Alter: "))
+
+if alter >= 18:
+    print("Du bist volljährig.")        # gehört zum if
+    print("Du darfst wählen.")          # gehört auch zum if
+else:
+    print("Du bist minderjährig.")      # gehört zum else
+
+print("Danke für deine Angabe.")        # nicht eingerückt: läuft immer
 ```
 
-??? info "Exkurs: Stack und Heap genauer"
-    Der Speicher eines Programms hat zwei Bereiche. Der **Stack** (Stapel) ist klein, aufgeräumt und sehr schnell: Hier liegen die lokalen Variablen einer Methode. Endet die Methode, wird ihr Teil des Stapels sofort wieder freigegeben.
+!!! warning "Einrückung ist in Python kein Schmuck"
+    In vielen Sprachen ist Einrückung nur eine Frage der Lesbarkeit – in Python **verändert sie das Programm**. Rückst du die letzte Zeile ein, gehört sie plötzlich zum `else`-Block und erscheint nur noch bei Minderjährigen. Was du siehst, ist also genau das, was Python ausführt.
 
-    Der **Heap** (Haufen) ist groß und flexibel: Hier liegen Objekte, deren Größe erst zur Laufzeit feststeht – Arrays, Texte, später eigene Objekte. Auf dem Stack liegt dann nur der Verweis auf die Stelle im Heap.
+### `if` ohne `else`
 
-    Zeigt kein Verweis mehr auf ein Objekt im Heap, kann niemand es mehr erreichen. Der **Garbage Collector** der CLR (Kapitel 1) räumt solche Objekte von selbst weg – in C# musst du Speicher nie von Hand freigeben.
+Der `else`-Teil ist freiwillig. Soll nur **zusätzlich** etwas passieren, lässt du ihn weg – trifft die Bedingung nicht zu, wird der Block einfach übersprungen:
 
-{{ widget("k4", "referenzkopie") }}
+```python
+bestellwert = 120
+versand = 5
+
+if bestellwert >= 100:
+    versand = 0
+    print("Gratisversand!")
+
+print(f"Versand: {versand} Euro")       # Versand: 0 Euro
+```
+
+Beachte, dass `versand` schon **vor** dem `if` einen Startwert bekommt. Würdest du die Variable erst im Block anlegen, gäbe es sie bei einem Bestellwert von 50 Euro gar nicht – und die letzte Zeile bräche mit `NameError: name 'versand' is not defined` ab. Faustregel: Braucht das Programm eine Variable auf jeden Fall, bekommt sie vor der Verzweigung einen Startwert oder in **jedem** Zweig einen Wert.
 
 ---
 
-## 4.6 Gültigkeitsbereich und Standardwerte
+## 4.3 Mehrere Fälle: `elif`
 
-### Wo eine Variable „lebt"
+Die Welt besteht selten aus nur zwei Möglichkeiten. Eine Wetter-App soll je nach Temperatur einen anderen Hinweis zeigen: Frost, kühl oder mild. Dafür hängst du weitere Bedingungen mit **`elif`** an – kurz für „else if", also „sonst, wenn":
 
-Ein Notizzettel auf deinem Schreibtisch hilft den Kollegen im Nachbarbüro nicht – sie sehen ihn nicht. Ähnlich ist es mit Variablen: Jede ist nur in dem **Block** bekannt, in dem sie deklariert wurde, also zwischen dessen geschweiften Klammern. Dieser Bereich heißt **Gültigkeitsbereich** (englisch *Scope*).
+```python
+temperatur = 8
 
-```csharp
-int aussen = 1;
-{
-    int innen = 2;
-    Console.WriteLine(aussen + innen);   // 3 – von innen sieht man nach außen
-}
-Console.WriteLine(innen);                // Fehler CS0103: innen ist hier nicht bekannt
+if temperatur < 0:
+    hinweis = "Frost – Glättegefahr"
+elif temperatur < 15:
+    hinweis = "kühl – Jacke mitnehmen"
+else:
+    hinweis = "mild"
+
+print(hinweis)      # kühl – Jacke mitnehmen
 ```
 
-Von **innen** sieht man also alles, was weiter **außen** deklariert wurde – umgekehrt nicht. Mit der schließenden Klammer endet das Leben von `innen`. Eine Variable, die in `Main` deklariert ist, gilt bis zum Ende von `Main`; man nennt sie **lokale Variable**.
+Python prüft die Bedingungen **von oben nach unten** und führt den **ersten** Block aus, dessen Bedingung zutrifft. Alle weiteren werden übersprungen – auch wenn ihre Bedingung ebenfalls wahr wäre. Das abschließende `else` fängt alles auf, was vorher nicht gepasst hat. Du darfst beliebig viele `elif` einfügen; `else` steht höchstens einmal und immer am Ende.
 
-Jetzt wirkt das noch wie eine Nebensache. Ab Kapitel 7 bildest du mit `if`, Schleifen und Methoden ständig neue Blöcke – dann entscheidet der Gültigkeitsbereich darüber, **wo** du eine Variable deklarieren musst.
+Deshalb genügt in der zweiten Bedingung `temperatur < 15`. Dass es mindestens 0 Grad sind, steht schon fest – sonst wäre das Programm gar nicht bis hierher gekommen. Geh den Notenrechner mit 73 Punkten Schritt für Schritt durch:
 
-### Standardwerte
+{{ widget("k4", "notenrechner") }}
 
-Aus Abschnitt 4.1 weißt du: Eine lokale Variable hat ohne Zuweisung **keinen** Wert, der Compiler verbietet das Lesen. Anders ist es bei den Plätzen eines Arrays, das du mit einer festen Größe anlegst – sie bekommen automatisch den **Standardwert** ihres Typs:
+### Die Reihenfolge entscheidet
 
-```csharp
-int[] punkte = new int[3];       // ein Array mit 3 Plätzen, noch ohne eigene Werte
-Console.WriteLine(punkte[0]);    // 0
+Weil die erste passende Bedingung gewinnt, kann eine falsche Reihenfolge ganze Zweige unerreichbar machen:
 
-bool[] bestanden = new bool[2];
-Console.WriteLine(bestanden[0]); // False
+```python
+punkte = 95
+
+if punkte >= 60:
+    print("befriedigend")       # wird ausgegeben – 95 >= 60 stimmt ja
+elif punkte >= 90:
+    print("sehr gut")           # wird nie erreicht
 ```
 
-| Typ | Standardwert |
-|---|---|
-| `int`, `long` | `0` |
-| `double`, `float`, `decimal` | `0` |
-| `bool` | `false` (in der Ausgabe `False`) |
-| `string` und andere Referenztypen | `null` – „zeigt auf nichts", siehe Kapitel 5 |
+!!! warning "Vom Speziellen zum Allgemeinen"
+    Sortiere die Bedingungen so, dass der **engste Fall zuerst** kommt: bei „größer als" mit dem größten Grenzwert beginnen, bei „kleiner als" mit dem kleinsten. Python meldet hier keinen Fehler – so etwas findest du nur durch Testen.
 
-Merke dir die Zeile für `string`: Der Standardwert ist **nicht** der leere Text `""`, sondern `null`. Was das bedeutet und warum es Programme zum Absturz bringen kann, ist Thema von Kapitel 5.
+### `elif` oder mehrere `if`?
+
+Eine `elif`-Kette beantwortet **eine** Frage mit mehreren möglichen Antworten – genau ein Block läuft. Mehrere `if` hintereinander sind dagegen **unabhängige** Fragen: Jede wird für sich geprüft, es können mehrere Blöcke laufen oder keiner.
+
+```python
+zahl = 12
+
+if zahl > 0:                    # Frage 1: Vorzeichen
+    print("positiv")
+elif zahl < 0:
+    print("negativ")
+else:
+    print("null")
+
+if zahl % 2 == 0:               # Frage 2, unabhängig von Frage 1
+    print("gerade")
+```
+
+??? info "Exkurs: Feste Werte unterscheiden mit `match`"
+    Vergleichst du **eine** Variable mit einer Reihe fester Werte – etwa die Punkte eines Menüs –, kennt Python seit Version 3.10 eine zweite Schreibweise:
+
+    ```python
+    auswahl = input("Auswahl (1-3): ")
+
+    match auswahl:
+        case "1":
+            print("Neues Spiel")
+        case "2" | "3":             # zwei Werte, ein Block
+            print("Spiel laden")
+        case _:                     # alles andere – wie else
+            print("Ungültige Auswahl")
+    ```
+
+    Das liest sich wie eine Liste und entspricht dem `switch`, das du in M3.2 in C# kennenlernst. Alles, was `match` kann, geht auch mit `if`/`elif` – in diesem Modul bleiben wir deshalb bei `elif`.
+
+---
+
+## 4.4 Bedingungen verknüpfen: `and`, `or`, `not`
+
+Am Einlass eines Konzerts gelten zwei Regeln: mindestens 18 Jahre **und** ein Ticket. Hängt eine Entscheidung von mehreren Dingen ab, verknüpfst du die Einzelbedingungen mit den **logischen Operatoren**. In Python sind das einfach die englischen Wörter:
+
+| Operator | Bedeutung | Wahr, wenn … | Beispiel |
+|---|---|---|---|
+| `and` | und | **beide** Seiten wahr sind | `alter >= 18 and hat_ticket` |
+| `or` | oder | **mindestens eine** Seite wahr ist | `tag == "Sa" or tag == "So"` |
+| `not` | nicht | die Bedingung **falsch** ist | `not hat_ticket` |
+
+```python
+alter = 20
+hat_ticket = False
+
+print(alter >= 18 and hat_ticket)       # False – das Ticket fehlt
+print(alter >= 18 or hat_ticket)        # True – eine Seite reicht
+print(not hat_ticket)                   # True
+```
+
+Eine `bool`-Variable ist bereits eine fertige Bedingung. Schreibe `if hat_ticket:` statt `if hat_ticket == True:` und `if not hat_ticket:` statt `if hat_ticket == False:` – das liest sich wie ein Satz.
+
+Mischst du die Operatoren, gilt eine feste Rangfolge: erst die Vergleiche, dann `not`, dann `and`, zuletzt `or`. Merken musst du dir das nicht – **setze Klammern**, sobald `and` und `or` gemeinsam vorkommen. Dann sieht jeder sofort, was gemeint ist:
+
+```python
+if (land == "AT" or land == "CH") and bestellwert >= 100:
+    print("Gratisversand in die Alpen")
+```
+
+!!! warning "Jede Seite braucht einen vollständigen Vergleich"
+    Im Deutschen sagst du: „Wenn die Antwort j oder J ist." In Python muss auf **beiden** Seiten von `or` eine vollständige Bedingung stehen:
+
+    ```python
+    if antwort == "j" or antwort == "J":      # richtig
+    if antwort == "j" or "J":                 # läuft – ist aber IMMER wahr
+    ```
+
+    Die zweite Zeile fragt: „Ist `antwort` gleich `"j"` – oder ist `"J"` wahr?" Ein nicht leerer Text gilt in Python als wahr, also läuft der Block bei jeder Eingabe. Kein Fehler, keine Warnung.
+
+??? info "Exkurs: Bereiche in einem Zug prüfen"
+    Ob ein Wert **zwischen** zwei Grenzen liegt, schreibst du mit `and`: `alter >= 6 and alter < 18`. Python erlaubt dafür auch die Schreibweise aus dem Mathematikunterricht:
+
+    ```python
+    if 6 <= alter < 18:
+        print("Jugendtarif")
+    ```
+
+    Das bedeutet exakt dasselbe. In den meisten anderen Sprachen – auch in C# – gibt es diese Kurzform nicht.
+
+### Kombinieren oder verschachteln?
+
+Statt zwei Bedingungen mit `and` zu **einer** zusammenzufassen, kannst du auch zwei `if` ineinander **verschachteln**. Der innere Block wird dann einfach eine Stufe weiter eingerückt:
+
+=== "Kombiniert"
+
+    ```python
+    if alter >= 18 and hat_ticket:
+        print("Einlass")
+    else:
+        print("Kein Einlass")
+    ```
+
+=== "Verschachtelt"
+
+    ```python
+    if alter >= 18:
+        if hat_ticket:
+            print("Einlass")
+        else:
+            print("Bitte erst ein Ticket kaufen.")
+    else:
+        print("Einlass erst ab 18.")
+    ```
+
+Die kombinierte Fassung ist kürzer, kann aber nur **eine** Absage formulieren. Die verschachtelte weiß, **woran** es gescheitert ist, und gibt eine passende Meldung aus. Faustregel: kombinieren, wenn dich nur das Gesamtergebnis interessiert – verschachteln, wenn jeder Fall eine eigene Reaktion braucht. Mehr als zwei bis drei Ebenen werden allerdings schnell unlesbar.
+
+Bei der verschachtelten Fassung verrät allein die Einrückung, welches `else` zu welchem `if` gehört: Ein `else` gehört immer zu dem `if`, das **genau gleich weit** eingerückt ist.
+
+{{ widget("k4", "einlass") }}
+
+??? info "Exkurs: Der bedingte Ausdruck"
+    Oft soll eine Verzweigung nur **einen von zwei Werten** auswählen. Dafür gibt es eine Kurzform in einer Zeile: *Wert wenn wahr* `if` *Bedingung* `else` *Wert wenn falsch*.
+
+    ```python
+    alter = 20
+    text = "volljährig" if alter >= 18 else "minderjährig"
+    print(text)                                             # volljährig
+
+    tage = 1
+    print(f"{tage} {'Tag' if tage == 1 else 'Tage'}")       # 1 Tag
+    ```
+
+    Der Ausdruck **liefert einen Wert** – er ersetzt kein `if`, das Anweisungen ausführt. Verwende ihn nur für kurze, eindeutige Fälle; sobald du beim Lesen stockst, ist `if`/`else` die bessere Wahl.
+
+---
+
+## 4.5 Eingaben prüfen
+
+Bisher hast du Eingaben direkt umgewandelt: `int(input("Alter: "))`. Das geht gut, solange alle brav Zahlen eintippen. Gibt jemand `abc` ein oder drückt nur ++enter++, bricht das Programm mit einem `ValueError` ab. Mit einer Verzweigung kannst du die Eingabe **vorher prüfen** – und nur umwandeln, wenn es gefahrlos möglich ist.
+
+Texte bringen dafür eingebaute Helfer mit, die du mit einem Punkt an den Text hängst:
+
+| Aufruf | liefert | Beispiel |
+|---|---|---|
+| `text.isdigit()` | `True`, wenn der Text nur aus Ziffern besteht (und nicht leer ist) | `"42".isdigit()` → `True` · `"abc".isdigit()` → `False` |
+| `text.strip()` | den Text ohne Leerzeichen am Anfang und Ende | `" 42 ".strip()` → `"42"` |
+| `text.lower()` | den Text in Kleinbuchstaben | `"JA".lower()` → `"ja"` |
+| `text.upper()` | den Text in Großbuchstaben | `"de".upper()` → `"DE"` |
+
+Damit entsteht ein Muster, das du ab jetzt in fast jedem Programm brauchst – **erst prüfen, dann umwandeln**:
+
+```python
+eingabe = input("Alter: ").strip()          # Leerzeichen am Rand entfernen
+
+if eingabe.isdigit():
+    alter = int(eingabe)                    # jetzt kann nichts mehr schiefgehen
+    if alter >= 18:
+        print("Du bist volljährig.")
+    else:
+        print("Du bist minderjährig.")
+else:
+    print("Bitte eine ganze Zahl eingeben.")
+```
+
+`isdigit()` ist streng: Ein Minuszeichen, ein Komma oder ein Punkt sind keine Ziffern. `"-5"`, `"3,5"` und der leere Text ergeben alle `False`. Für Alter, Stückzahlen oder Gewichte in ganzen Kilogramm ist das genau richtig – negative Werte wären dort ohnehin ungültig.
+
+Bei Texteingaben nimmst du der Person vor dem Bildschirm das Rätselraten über Groß- und Kleinschreibung ab, indem du die Eingabe **vereinheitlichst**, bevor du vergleichst:
+
+```python
+antwort = input("Weiter (j/n)? ").strip().lower()
+
+if antwort == "j":
+    print("Weiter geht's.")
+elif antwort == "n":
+    print("Abbruch.")
+else:
+    print("Bitte j oder n eingeben.")
+```
+
+Jetzt zählen `j`, `J` und sogar `  J ` als Ja – mit einem einzigen Vergleich.
+
+!!! info "Ausblick"
+    Das Programm meldet den Fehler bisher nur und endet dann. In Kapitel 5 lernst du, die Frage so lange zu **wiederholen**, bis die Eingabe passt. Und in Kapitel 9 kommt ein zweiter Weg hinzu, der auch Kommazahlen und negative Zahlen sauber abfängt.
+
+{{ widget("k4", "eingabe_pruefen") }}
+
+---
+
+## 4.6 Typische Fehler in Verzweigungen
+
+Bei Verzweigungen gibt es zwei Sorten von Fehlern. Die einen bemerkt Python sofort und weigert sich zu starten – lästig, aber harmlos, denn die Meldung zeigt auf die Stelle. Die anderen sind tückisch: Das Programm **läuft**, tut aber nicht, was du wolltest.
+
+### Fehler, die Python meldet
+
+**Fehlender Doppelpunkt.** Der häufigste Tippfehler der ersten Wochen:
+
+```text
+    if alter >= 18
+                  ^
+SyntaxError: expected ':'
+```
+
+**`=` statt `==`.** In einer Bedingung ist eine Zuweisung nicht erlaubt. Python schlägt sogar die Korrektur vor:
+
+```text
+    if alter = 18:
+       ^^^^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
+```
+
+**Fehlende oder schiefe Einrückung.** Nach dem Doppelpunkt **muss** mindestens eine eingerückte Zeile folgen, und alle Zeilen eines Blocks müssen gleich weit eingerückt sein:
+
+```text
+IndentationError: expected an indented block after 'if' statement on line 2
+IndentationError: unexpected indent
+```
+
+Lies bei solchen Meldungen zuerst die **Zeilennummer** und schau dir diese Zeile und die direkt darüber an.
+
+### Fehler, die Python nicht meldet
+
+**1. Eine Zeile steht außerhalb des Blocks.** Die Einrückung fehlt, also läuft die Zeile immer:
+
+```python
+if alter < 18:
+    print("Zu jung.")
+print("Bitte geh nach Hause.")      # läuft auch bei alter = 30
+```
+
+**2. Text mit Zahl verglichen.** Die Eingabe wurde nicht umgewandelt – `==` ergibt dann still `False` (Abschnitt 4.1):
+
+```python
+alter = input("Alter: ")
+if alter == 18:                     # "18" == 18 ist False – der Block läuft nie
+    print("Glückwunsch zur Volljährigkeit!")
+```
+
+**3. Unvollständiges `or`.** `antwort == "j" or "J"` ist immer wahr (Abschnitt 4.4).
+
+**4. Überlappende Bereiche in falscher Reihenfolge.** Der allgemeine Fall steht vor dem speziellen und fängt ihn ab (Abschnitt 4.3).
+
+Gegen die zweite Sorte hilft nur eines: **testen** – und zwar gezielt. Wie das geht, zeigt der nächste Abschnitt.
+
+{{ widget("k4", "typische_fehler") }}
+
+??? info "Exkurs: Was Python alles als „wahr" ansieht"
+    Hinter `if` darf nicht nur ein `bool` stehen. Python bewertet **jeden** Wert als wahr oder falsch: Als falsch gelten `0`, `0.0`, der leere Text `""` und `None` – alles andere ist wahr.
+
+    ```python
+    name = input("Name: ")
+    if name:                        # wahr, sobald mindestens ein Zeichen eingegeben wurde
+        print(f"Hallo {name}!")
+    ```
+
+    Geübte Python-Entwickler nutzen das gern. Für den Anfang gilt: Schreibe lieber aus, was du meinst – `if name != "":` oder `if anzahl > 0:` –, dann überrascht dich die Regel nicht an anderer Stelle (siehe Fehler 3).
+
+---
+
+## 4.7 Verzweigungen testen
+
+Ein Programm ohne Verzweigung hat genau einen Weg – ein Testlauf zeigt, ob er funktioniert. Jede Verzweigung schafft zusätzliche **Pfade**: Der Wetter-Hinweis aus Abschnitt 4.3 hat drei, der Notenrechner vier. Ein einzelner Testlauf prüft davon nur einen.
+
+So leitest du Testfälle systematisch ab – am besten schon aus dem Pseudocode, **bevor** du programmierst:
+
+1. **Jeder Pfad einmal:** ein Testfall pro `if`-, `elif`- und `else`-Block.
+2. **Grenzwerte:** der Grenzwert selbst sowie der Wert direkt **darunter** und **darüber** – dort versteckt sich `>` statt `>=`.
+3. **Ungültige Eingaben:** Text statt Zahl, negative Werte, leere Eingabe.
+
+Beispiel für das Programm aus Abschnitt 4.5 mit `if alter >= 18:`
+
+| Nr. | Eingabe | Warum dieser Fall? | Erwartete Ausgabe | Tatsächlich |
+|---|---|---|---|---|
+| 1 | `30` | Normalfall „wahr" | Du bist volljährig. | |
+| 2 | `17` | direkt unter der Grenze | Du bist minderjährig. | |
+| 3 | `18` | genau die Grenze | Du bist volljährig. | |
+| 4 | `19` | direkt über der Grenze | Du bist volljährig. | |
+| 5 | `abc` | ungültige Eingabe | Bitte eine ganze Zahl eingeben. | |
+| 6 | *(nur Enter)* | leere Eingabe | Bitte eine ganze Zahl eingeben. | |
+
+Trage die **erwartete Ausgabe** ein, **bevor** du das Programm startest. Diese Tabellenform brauchst du in den Praxis-Teilen immer wieder.
+
+Warum sind die Grenzwerte so wichtig? Hätte sich jemand vertippt und `alter > 18` geschrieben, liefen die Testfälle 1, 2, 4, 5 und 6 fehlerfrei durch. Nur Testfall 3 – genau die 18 – deckt den Fehler auf. Die meisten Fehler in Verzweigungen sitzen an solchen Kanten.
+
+{{ widget("k4", "testfaelle") }}
 
 !!! live "Live-Coding"
-    Gemeinsam im Call, der Dozent teilt den Bildschirm:
+    Bei geteiltem Bildschirm bauen wir einen **Mini-Taschenrechner**:
 
-    1. Variablen für einen Artikel anlegen (Bezeichnung, Preis als `decimal`, Bestand, lieferbar) und ausgeben.
-    2. Absichtlich Fehler einbauen: `m`-Suffix weglassen, `'Text'` in einfachen Anführungszeichen – Fehlermeldungen gemeinsam lesen.
-    3. `int b = a;` und `int[] y = x;` nebeneinander schreiben, jeweils die Kopie ändern, beide ausgeben.
-    4. Haltepunkt setzen (++f9++), mit ++f10++ schrittweise ausführen und das Fenster **Lokal** beobachten.
+    1. Zwei ganze Zahlen und ein Rechenzeichen einlesen, mit `if`/`elif` auswerten.
+    2. `else` für unbekannte Rechenzeichen ergänzen und bei `/` die Division durch 0 mit einem verschachtelten `if` abfangen.
+    3. Einen Doppelpunkt löschen und eine Zeile falsch einrücken – die Fehlermeldungen gemeinsam lesen. Testfälle sammeln wir im Chat.
 
 ---
 

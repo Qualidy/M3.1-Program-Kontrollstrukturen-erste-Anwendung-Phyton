@@ -1,331 +1,383 @@
-titel: Fahrtkostenrechner, der nicht abstürzt
+titel: Der Sparplan-Simulator
 dauer: ca. 3 Stunden
 intro: |
-  Eine Fahrgemeinschaft möchte wissen, was eine Fahrt pro Person kostet. Das Programm wird von Menschen bedient, die sich vertippen – am Ende darf es bei **keiner Texteingabe abstürzen**. Du planst zuerst, leitest Testfälle ab und baust das Programm dann in drei Ausbaustufen: erst mit `Parse`, dann robust mit `TryParse`, zuletzt mit optionalen Angaben und `null`. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat.
+  Eine Verbraucherberatung möchte Ratsuchenden zeigen, was regelmäßiges Sparen bewirkt. Dafür baust du ein kleines Programm fürs Terminal: Es zeigt ein Menü, führt die gewählte Berechnung aus und läuft so lange, bis es ausdrücklich beendet wird. Du baust es Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+
+  So soll das Menü aussehen:
+
+  ```text
+  === Sparplan-Simulator ===
+  1 - Sparverlauf Jahr für Jahr
+  2 - Wie lange bis zum Sparziel?
+  0 - Beenden
+  Deine Wahl:
+  ```
+
+  | Menüpunkt | Anforderung |
+  |---|---|
+  | **1 Sparverlauf** | fragt nach jährlicher Einzahlung (1 bis 10000 Euro), Zinssatz (0 bis 15 Prozent) und Laufzeit (1 bis 40 Jahre); gibt für **jedes Jahr** das Guthaben aus, am Ende die Summe der Einzahlungen und der Zinsen |
+  | **2 Sparziel** | fragt nach jährlicher Einzahlung, Zinssatz und Sparziel (1 bis 1000000 Euro); gibt aus, nach **wie vielen Jahren** das Ziel erreicht ist und wie hoch das Guthaben dann ist |
+  | **0 Beenden** | verabschiedet sich und beendet das Programm |
+  | **Immer** | Das Menü erscheint nach jeder Aktion erneut. Jede Zahleneingabe wird abgesichert: Bei ungültiger Eingabe wird erneut gefragt. Eine unbekannte Menüauswahl führt zu einem Hinweis. |
+
+  **Die Rechenregel der Beratung:** Das Konto startet mit 0 Euro. Am Ende jedes Jahres gibt es zuerst **Zinsen auf das bisherige Guthaben** (`guthaben * zinssatz / 100`), danach kommt die **Einzahlung** dazu. Alle Eingaben sind ganze Zahlen.
+
+  **Ausgabe von Geldbeträgen:** Durch die Zinsen entstehen Kommazahlen. Im f-String rundest du die Anzeige mit dem Zusatz `:.2f` auf zwei Nachkommastellen: `print(f"{guthaben:.2f} Euro")` gibt für `3152.5` den Text `3152.50 Euro` aus. Der Wert der Variable bleibt dabei unverändert.
 etappen:
-  - title: Ablauf und Datentypen planen
-    dauer: 25 min
-    question: |
-      Das Programm fragt diese Angaben ab:
-
-      | Eingabe | Beispiel |
-      |---|---|
-      | Name der Fahrerin / des Fahrers | `Samira` |
-      | Strecke in Kilometern (ganze Zahl) | `240` |
-      | Verbrauch in Litern pro 100 km | `6,4` |
-      | Spritpreis pro Liter in Euro | `1,79` |
-      | Anzahl Mitfahrende (optional – leer lassen, wenn niemand mitfährt) | `2` |
-
-      Ausgegeben werden: benötigte Liter, Gesamtkosten und Kosten pro Person (Fahrer plus Mitfahrende).
-
-      Die Formeln: Liter = Kilometer × Verbrauch ÷ 100, Gesamtkosten = Liter × Spritpreis, Kosten pro Person = Gesamtkosten ÷ Personenzahl.
-
-      1. Schreibe den Ablauf als **Pseudocode** nach dem EVA-Prinzip. Noch kein C#.
-      2. Lege für jede Eingabe und jedes Ergebnis **Variablenname und Datentyp** fest und begründe den Typ in einem Halbsatz.
-      3. Markiere im Pseudocode jede Stelle, an der **Text in eine Zahl** umgewandelt werden muss.
-
-      **Fertig, wenn:** Pseudocode und Typentabelle stehen und jede Umwandlungsstelle markiert ist.
-    tip: |
-      Denke bei den Typen an Kapitel 4: Geld gehört in `decimal`, Messwerte in `double`. Und: Welcher Typ kann „keine Angabe" ausdrücken?
-    solution: |
-      ```text
-      AUSGABE "Name: "
-      EINGABE name
-      AUSGABE "Strecke in km: "
-      EINGABE kilometer                  ← Text → ganze Zahl
-      AUSGABE "Verbrauch (l/100 km): "
-      EINGABE verbrauch                  ← Text → Kommazahl
-      AUSGABE "Spritpreis (EUR/l): "
-      EINGABE literpreis                 ← Text → Geldbetrag
-      AUSGABE "Mitfahrende: "
-      EINGABE mitfahrende                ← Text → ganze Zahl oder „keine Angabe"
-      liter ← kilometer * verbrauch / 100
-      gesamt ← liter * literpreis
-      personen ← 1 + mitfahrende
-      proPerson ← gesamt / personen
-      AUSGABE liter, gesamt, proPerson
-      ```
-
-      | Wert | Variable | Typ | Begründung |
-      |---|---|---|---|
-      | Name | `name` | `string` | Text |
-      | Strecke | `kilometer` | `int` | ganze Zahl laut Vorgabe |
-      | Verbrauch | `verbrauch` | `double` | Messwert mit Nachkommastellen |
-      | Spritpreis | `literpreis` | `decimal` | Geld |
-      | Mitfahrende | `mitfahrende` | `int?` | ganze Zahl, darf fehlen |
-      | Liter | `liter` | `double` | ergibt sich aus Messwerten |
-      | Gesamtkosten, Kosten pro Person | `gesamt`, `proPerson` | `decimal` | Geld |
-
-  - title: Testfälle ableiten – vor dem Programmieren
-    dauer: 25 min
-    question: |
-      1. Lege eine Testtabelle an mit den Spalten *Nr. – Eingaben (Name / km / Verbrauch / Preis / Mitfahrende) – erwartetes Ergebnis – tatsächliches Ergebnis*. Die letzte Spalte bleibt vorerst leer.
-      2. Trage mindestens **sechs** Testfälle ein. Pflicht sind: ein Normalfall, `6.4` statt `6,4` beim Verbrauch, Text statt Zahl bei der Strecke, leere Eingabe bei den Mitfahrenden, Text bei den Mitfahrenden, leere Eingabe beim Spritpreis.
-      3. Rechne die erwarteten Ergebnisse **mit dem Taschenrechner** aus. Für Fehleingaben notierst du, wie sich das fertige Programm verhalten soll.
-      4. Prüfe im Parse-Labor (Abschnitt 5.2), was `double.Parse` auf einem deutschen System aus `6.4` macht, und trage das Ergebnis für diesen Testfall ein.
-
-      **Fertig, wenn:** sechs Testfälle mit ausgerechneten erwarteten Ergebnissen in der Tabelle stehen.
-    tip: |
-      Nimm für die Fehlerfälle einfache Zahlen (100 km, 5 Liter, 2 Euro) – dann erkennst du auf einen Blick, ob das Ergebnis stimmt.
-    solution: |
-      | Nr. | Eingaben (Name / km / Verbrauch / Preis / Mitfahrende) | Erwartet |
-      |---|---|---|
-      | 1 | Samira / 240 / 6,4 / 1,79 / 2 | 15,36 Liter; 27,4944 EUR gesamt; 9,1648 EUR pro Person (3 Personen) |
-      | 2 | Samira / 240 / **6.4** / 1,79 / 2 | Verbrauch wird als **64** gelesen → 153,6 Liter; 274,944 EUR; 91,648 EUR pro Person |
-      | 3 | Samira / **viel** / … | Meldung „keine gültige ganze Zahl", keine Rechnung, kein Absturz |
-      | 4 | Tom / 100 / 5 / 2 / (leer) | 5 Liter; 10 EUR gesamt; 10 EUR pro Person (1 Person) |
-      | 5 | Tom / 100 / 5 / 2 / **zwei** | wie Fall 4 – eine ungültige optionale Angabe zählt als „keine" |
-      | 6 | Tom / 100 / 5 / (leer) | Meldung „Spritpreis ungültig", keine Rechnung, kein Absturz |
-
-      Fall 2 ist kein Rechenfehler: Auf einem deutschen System ist der Punkt das Tausendertrennzeichen.
-
-  - title: Erste Version mit Parse
-    dauer: 30 min
-    question: |
-      1. Lege ein Konsolenprojekt `Fahrtkosten` an.
-      2. Setze deinen Pseudocode um – zunächst **ohne** die Mitfahrenden. Wandle die Eingaben mit `int.Parse`, `double.Parse` und `decimal.Parse` um (`decimal.Parse` funktioniert genauso wie die beiden anderen).
-      3. Berechne Liter und Gesamtkosten und gib beide aus. Der Compiler verlangt an einer Stelle einen **Cast** – finde heraus, wo und warum.
-      4. Führe Testfall 1 und Testfall 2 durch und trage die tatsächlichen Ergebnisse ein.
-      5. Führe Testfall 3 durch. Notiere den Namen der Ausnahme und die Zeile, in der das Programm abbricht.
-
-      **Fertig, wenn:** Testfall 1 die erwarteten Werte liefert und du für Testfall 3 die Ausnahme notiert hast.
-    tip: |
-      `double` und `decimal` lassen sich nicht direkt miteinander verrechnen (Abschnitt 5.1). Wandle den `double`-Wert mit `(decimal)` um, bevor du mit dem Preis multiplizierst.
-    solution: |
-      ```csharp
-      namespace Fahrtkosten
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  Console.Write("Name: ");
-                  string? name = Console.ReadLine();
-
-                  Console.Write("Strecke in km: ");
-                  int kilometer = int.Parse(Console.ReadLine());
-
-                  Console.Write("Verbrauch (l/100 km): ");
-                  double verbrauch = double.Parse(Console.ReadLine());
-
-                  Console.Write("Spritpreis (EUR/l): ");
-                  decimal literpreis = decimal.Parse(Console.ReadLine());
-
-                  double liter = kilometer * verbrauch / 100;
-                  decimal gesamt = (decimal)liter * literpreis;
-
-                  Console.WriteLine("Fahrt von " + name);
-                  Console.WriteLine("Benötigt: " + liter + " Liter");
-                  Console.WriteLine("Gesamt:   " + gesamt + " EUR");
-              }
-          }
-      }
-      ```
-
-      - Testfall 1: `15,36 Liter` und `27,4944 EUR`.
-      - Testfall 2: `153,6 Liter` und `274,944 EUR` – das Programm rechnet „richtig" mit der falsch gelesenen 64.
-      - Testfall 3: Das Programm bricht in der Zeile `int kilometer = int.Parse(…)` mit einer **`FormatException`** ab.
-
-      Die grünen Wellenlinien bei `Parse(Console.ReadLine())` sind Warnungen, weil `ReadLine()` auch `null` liefern kann. Sie verschwinden in der nächsten Etappe.
-
-  - title: Robust mit TryParse
+  - title: Ablauf planen und Testfälle ableiten
     dauer: 40 min
     question: |
-      1. Ersetze alle drei `Parse`-Aufrufe durch das `TryParse`-Muster aus Abschnitt 5.3: „wenn die Umwandlung klappt … sonst Meldung".
-      2. Das Programm soll nach der **ersten** ungültigen Angabe eine klare Meldung ausgeben und nicht weiterfragen. Dafür schachtelst du die Muster ineinander: Die nächste Frage steht jeweils im „hat geklappt"-Block.
-      3. Ergänze in den Eingabeaufforderungen ein Beispiel, z. B. `Verbrauch (l/100 km, z. B. 6,4): `.
-      4. Rücke sauber ein (++ctrl+k++, dann ++ctrl+d++) und prüfe, dass zu jedem `if` genau ein `else` mit einer passenden Meldung gehört.
-      5. Führe die Testfälle 1, 3 und 6 durch und trage die Ergebnisse ein.
+      Noch kein VS Code – erst der Plan.
 
-      **Fertig, wenn:** das Programm bei Text oder leerer Eingabe in allen drei Zahlenfeldern eine Meldung zeigt, statt abzustürzen.
+      1. Rechne **von Hand** den Sparverlauf für 1000 Euro Einzahlung, 5 Prozent Zinsen und 3 Jahre aus. Wie hoch sind am Ende Guthaben und Zinsen insgesamt?
+      2. Schreibe **Pseudocode** für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis `0`. Schleifen notierst du als `SOLANGE bedingung … ENDE SOLANGE`, `WIEDERHOLE … BIS bedingung` oder `FÜR i VON 1 BIS n … ENDE FÜR`.
+      3. Lege für jede der folgenden Stellen die **Schleifenart** fest und begründe sie in einem Satz: (a) Menü wiederholen, (b) Eingabe so lange erfragen, bis sie gültig ist, (c) Sparverlauf über die Laufzeit, (d) Jahre zählen bis zum Sparziel.
+      4. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Eingaben · Erwartetes Ergebnis · Art · Tatsächlich · OK?** an und trage mindestens **8 Testfälle** ein: Normalfälle, Grenzwerte (Laufzeit 1, Zinssatz 0, Ziel genau erreicht) und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus – wähle dafür einfache Zahlen.
+
+      **Fertig, wenn:** dein Handergebnis für die drei Jahre feststeht, der Pseudocode das Beenden mit `0` enthält und die Tabelle für jeden Menüpunkt mindestens einen Normalfall und eine Fehleingabe hat.
     tip: |
-      Baue von außen nach innen: erst nur die Strecke mit `if … else`, starten, testen. Dann den Verbrauch **in** den `if`-Block setzen, wieder testen. Das `if` lernst du in Kapitel 7 genau kennen – hier genügt das Muster.
+      Frage dich bei jeder Schleife: Steht die Anzahl der Durchläufe vorher fest (→ `for` mit `range`)? Oder wird wiederholt, solange etwas gilt (→ `while`)? Muss der Rumpf mindestens einmal laufen, mit Abbruch mittendrin (→ `while True` mit `break`)? Bei Zinssatz 0 lässt sich alles im Kopf rechnen – ideal für Grenzwert-Tests.
     solution: |
-      Der Teil nach der Namenseingabe:
+      **Handrechnung:** Jahr 1: 0 Zinsen + 1000 = **1000,00** · Jahr 2: 50 Zinsen + 1000 = **2050,00** · Jahr 3: 102,50 Zinsen + 1000 = **3152,50**. Eingezahlt 3000 Euro, Zinsen 152,50 Euro.
 
-      ```csharp
-      Console.Write("Strecke in km: ");
-      if (int.TryParse(Console.ReadLine(), out int kilometer))
-      {
-          Console.Write("Verbrauch (l/100 km, z. B. 6,4): ");
-          if (double.TryParse(Console.ReadLine(), out double verbrauch))
-          {
-              Console.Write("Spritpreis (EUR/l, z. B. 1,79): ");
-              if (decimal.TryParse(Console.ReadLine(), out decimal literpreis))
-              {
-                  double liter = kilometer * verbrauch / 100;
-                  decimal gesamt = (decimal)liter * literpreis;
+      **Pseudocode der Menüschleife:**
 
-                  Console.WriteLine("Fahrt von " + name);
-                  Console.WriteLine("Benötigt: " + liter + " Liter");
-                  Console.WriteLine("Gesamt:   " + gesamt + " EUR");
-              }
-              else
-              {
-                  Console.WriteLine("Der Spritpreis war keine gültige Zahl.");
-              }
-          }
-          else
-          {
-              Console.WriteLine("Der Verbrauch war keine gültige Zahl.");
-          }
-      }
-      else
-      {
-          Console.WriteLine("Die Strecke war keine gültige ganze Zahl.");
-      }
+      ```text
+      WIEDERHOLE
+          Menü ausgeben
+          EINGABE wahl
+          WENN wahl = "1" DANN
+              Sparverlauf
+          SONST WENN wahl = "2" DANN
+              Sparziel
+          SONST WENN wahl = "0" DANN
+              AUSGABE Verabschiedung
+          SONST
+              AUSGABE "Ungültige Auswahl"
+          ENDE WENN
+      BIS wahl = "0"
       ```
 
-      `TryParse` kommt mit `null` zurecht – deshalb sind die Warnungen aus Etappe 3 verschwunden. Die tiefe Verschachtelung ist unschön; in Kapitel 8 lernst du, wie das Programm stattdessen einfach **noch einmal fragt**.
+      **Schleifenarten:** (a) `while True` mit `break` – das Menü muss mindestens einmal erscheinen, der Ausgang liegt mitten im Rumpf · (b) `while True` mit `break` – erst fragen, dann prüfen · (c) `for` mit `range` – die Laufzeit steht vor der Schleife fest · (d) `while` – niemand weiß vorher, wie viele Jahre nötig sind.
 
-  - title: Optionale Angaben und null
+      **Testfälle:**
+
+      | Nr. | Eingaben | Erwartetes Ergebnis | Art |
+      |---|---|---|---|
+      | 1 | `1`, `1000`, `5`, `3` | `1000.00`, `2050.00`, `3152.50` · eingezahlt 3000, Zinsen 152.50 · Menü erscheint erneut | Normalfall |
+      | 2 | `1`, `1000`, `0`, `1` | eine Zeile: `1000.00` · Zinsen 0.00 | Grenzwert |
+      | 3 | `1`, `0`, `abc`, `200`, `16`, `2`, `41`, `2` | vier Hinweise, dann `200.00`, `404.00` · Zinsen 4.00 | Fehleingabe |
+      | 4 | `2`, `1000`, `5`, `10000` | Ziel nach 9 Jahren, Guthaben 11026.56 | Normalfall |
+      | 5 | `2`, `1000`, `0`, `1000` | Ziel nach 1 Jahr, Guthaben 1000.00 | Grenzwert (Ziel genau erreicht) |
+      | 6 | `2`, `1000`, `0`, `1001` | Ziel nach 2 Jahren, Guthaben 2000.00 | Grenzwert (knapp darüber) |
+      | 7 | `9` | Hinweis „Ungültige Auswahl", Menü erscheint erneut | Fehleingabe |
+      | 8 | `x` | Hinweis „Ungültige Auswahl", Menü erscheint erneut | Fehleingabe |
+      | 9 | `0` | Verabschiedung, Programm endet | Normalfall |
+
+      Den Wert in Testfall 4 musst du nicht von Hand ausrechnen – es genügt eine Abschätzung: Ohne Zinsen wären es 10 Jahre, mit Zinsen muss es etwas schneller gehen.
+  - title: Das Menügerüst
     dauer: 30 min
     question: |
-      1. **Mitfahrende:** Lege `int? mitfahrende = null;` an und frage die Anzahl ab. Nur wenn `TryParse` gelingt, bekommt die Variable einen Wert – hier darfst du den `else`-Teil des Musters einfach weglassen. Berechne daraus die Personenzahl (Fahrer plus Mitfahrende) – mit `??` kommst du sicher an eine Zahl. Setze den `??`-Ausdruck dabei in Klammern: `1 + (mitfahrende ?? 0)`. Ohne Klammern würde C# zuerst addieren und erst danach `??` anwenden.
-      2. Gib die Kosten pro Person und die Personenzahl aus, außerdem mit `HasValue`, ob eine Angabe gemacht wurde.
-      3. **Name:** Ändere die Namenseingabe so, dass `name` den Typ `string` (ohne Fragezeichen) hat und trotzdem keine Warnung entsteht.
-      4. Untersuche: Liefert `Console.ReadLine()` bei einem einfachen ++enter++ den Wert `null` oder den leeren Text `""`? Gib zur Probe `name.Length` (die Anzahl der Zeichen) aus.
-      5. Führe die Testfälle 4 und 5 durch.
+      Jetzt in VS Code: neue Datei `sparplan.py`.
 
-      **Fertig, wenn:** das Programm ohne Warnungen baut und bei leerer Mitfahrer-Angabe mit einer Person rechnet.
+      1. Gib das Menü in einer `while True`-Schleife aus und lies die Wahl mit `input()` ein. Die Wahl bleibt ein **Text** – du vergleichst mit `"1"`, `"2"` und `"0"`. So kann bei der Eingabe `x` nichts abstürzen.
+      2. Verzweige mit `if`/`elif`/`else`: Die Fälle `"1"` und `"2"` geben vorerst nur einen Platzhalter aus (z. B. `Sparverlauf – kommt noch.`), der Fall `"0"` verabschiedet sich und verlässt die Schleife, `else` meldet eine ungültige Auswahl.
+      3. Entferne mit `.strip()` Leerzeichen am Rand der Eingabe.
+      4. Teste: `1`, `9`, `x`, leere Eingabe, `0`.
+
+      **Fertig, wenn:** das Menü nach jeder Eingabe wieder erscheint und nur `0` das Programm beendet.
     tip: |
-      `mitfahrende ?? 0` bedeutet: „der Wert – oder 0, falls keine Angabe". Für den Namen hilft der Kasten zur grünen Wellenlinie in Abschnitt 5.5: `Console.ReadLine() ?? "Unbekannt"`. Die Abfrage der Mitfahrenden gehört in den innersten „hat geklappt"-Block, vor die Berechnung.
+      Das `break` steht im Zweig für `"0"`, **nach** der Verabschiedung. Ein `print()` ohne Argumente am Anfang des Rumpfs setzt eine Leerzeile vor das Menü – das macht mehrere Durchläufe lesbarer.
+    solution: |
+      ```python
+      while True:
+          print()
+          print("=== Sparplan-Simulator ===")
+          print("1 - Sparverlauf Jahr für Jahr")
+          print("2 - Wie lange bis zum Sparziel?")
+          print("0 - Beenden")
+          wahl = input("Deine Wahl: ").strip()
+          if wahl == "1":
+              print("Sparverlauf – kommt noch.")
+          elif wahl == "2":
+              print("Sparziel – kommt noch.")
+          elif wahl == "0":
+              print("Viel Erfolg beim Sparen!")
+              break
+
+          else:
+              print("Ungültige Auswahl – bitte 0, 1 oder 2 eingeben.")
+      ```
+
+      Weil `wahl` ein Text bleibt, ist keine Umwandlung nötig – und damit auch keine Absicherung. Alles, was nicht genau `"0"`, `"1"` oder `"2"` ist, landet im `else`-Zweig.
+  - title: Menüpunkt 1 – der Sparverlauf
+    dauer: 35 min
+    question: |
+      Der erste Platzhalter wird durch echten Code ersetzt.
+
+      1. Frage im Zweig für `"1"` nach **Einzahlung** (1 bis 10000), **Zinssatz** (0 bis 15) und **Laufzeit** (1 bis 40). Sichere jede Eingabe mit dem Muster aus Abschnitt 5.2 ab: `while True`, Prüfung mit `isdigit()` **und** dem erlaubten Bereich, `break` bei Erfolg, sonst ein Hinweis.
+      2. Berechne den Verlauf mit einer `for`-Schleife über die Jahre nach der Rechenregel aus der Einleitung. Gib in jedem Durchlauf eine Zeile aus: `Jahr 2: 2050.00 Euro`.
+      3. Summiere nebenbei die **Zinsen** und gib nach der Schleife aus: `Eingezahlt: 3000 Euro, Zinsen: 152.50 Euro`.
+      4. Führe die Testfälle 1 bis 3 aus deiner Tabelle durch.
+
+      **Fertig, wenn:** die Eingaben `0`, `abc` und `41` an der passenden Stelle abgelehnt werden und dein Handergebnis aus Etappe 1 (3152.50 Euro nach drei Jahren) herauskommt.
+    tip: |
+      Achte auf die Einrückung: Alles in diesem Zweig steht **zwei Ebenen** tief (Menüschleife + `if`), der Rumpf der Eingabeschleifen sogar drei. Die Startwerte `guthaben = 0` und `zinsen_gesamt = 0` gehören **vor** die `for`-Schleife. Berechne die Zinsen des Jahres zuerst in einer eigenen Variable – du brauchst sie zweimal.
+    solution: |
+      Neuer Zweig für `"1"`:
+
+      ```python
+      if wahl == "1":
+          while True:
+              eingabe = input("Jährliche Einzahlung in Euro (1-10000): ").strip()
+              if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 10000:
+                  break
+              print("Bitte eine ganze Zahl von 1 bis 10000 eingeben.")
+          einzahlung = int(eingabe)
+
+          while True:
+              eingabe = input("Zinssatz in Prozent (0-15): ").strip()
+              if eingabe.isdigit() and int(eingabe) <= 15:
+                  break
+              print("Bitte eine ganze Zahl von 0 bis 15 eingeben.")
+          zinssatz = int(eingabe)
+
+          while True:
+              eingabe = input("Laufzeit in Jahren (1-40): ").strip()
+              if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 40:
+                  break
+              print("Bitte eine ganze Zahl von 1 bis 40 eingeben.")
+          jahre = int(eingabe)
+
+          guthaben = 0
+          zinsen_gesamt = 0
+          for jahr in range(1, jahre + 1):
+              zinsen = guthaben * zinssatz / 100
+              guthaben = guthaben + zinsen + einzahlung
+              zinsen_gesamt += zinsen
+              print(f"Jahr {jahr}: {guthaben:.2f} Euro")
+          print(f"Eingezahlt: {einzahlung * jahre} Euro, Zinsen: {zinsen_gesamt:.2f} Euro")
+      ```
+
+      Die Laufzeit soll von 1 bis einschließlich `jahre` zählen – deshalb `range(1, jahre + 1)`. Beim Zinssatz genügt als Bereichsprüfung `<= 15`: Negative Zahlen lässt `isdigit()` ohnehin nicht durch, und die 0 ist erlaubt.
+  - title: Menüpunkt 2 – wie lange bis zum Sparziel?
+    dauer: 30 min
+    question: |
+      Hier steht die Anzahl der Durchläufe **nicht** vorher fest – genau das soll das Programm ja herausfinden.
+
+      1. Frage im Zweig für `"2"` abgesichert nach **Einzahlung**, **Zinssatz** und **Sparziel** (1 bis 1000000).
+      2. Lass das Guthaben in einer `while`-Schleife Jahr für Jahr wachsen, **solange** es kleiner als das Ziel ist, und zähle die Jahre mit.
+      3. Ausgabe: `Ziel erreicht nach 9 Jahr(en): 11026.56 Euro`.
+      4. Überlege **vor** dem ersten Start: Kann diese Schleife endlos laufen? Wodurch ist das ausgeschlossen?
+      5. Probiere alle Menüpunkte nacheinander in **einem** Programmlauf aus.
+
+      **Fertig, wenn:** die Testfälle 4 bis 6 aus deiner Tabelle stimmen – insbesondere „Ziel genau erreicht" (1 Jahr) und „knapp darüber" (2 Jahre).
+    tip: |
+      Die Bedingung lautet `guthaben < ziel` – nicht `<=`: Ist das Ziel genau erreicht, soll Schluss sein. Der Jahreszähler startet bei 0 und wächst in jedem Durchlauf um 1.
     solution: |
       Vollständiges Programm:
 
-      ```csharp
-      namespace Fahrtkosten
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  Console.Write("Name: ");
-                  string name = Console.ReadLine() ?? "Unbekannt";
+      ```python
+      while True:
+          print()
+          print("=== Sparplan-Simulator ===")
+          print("1 - Sparverlauf Jahr für Jahr")
+          print("2 - Wie lange bis zum Sparziel?")
+          print("0 - Beenden")
+          wahl = input("Deine Wahl: ").strip()
+          if wahl == "1":
+              while True:
+                  eingabe = input("Jährliche Einzahlung in Euro (1-10000): ").strip()
+                  if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 10000:
+                      break
+                  print("Bitte eine ganze Zahl von 1 bis 10000 eingeben.")
+              einzahlung = int(eingabe)
 
-                  Console.Write("Strecke in km: ");
-                  if (int.TryParse(Console.ReadLine(), out int kilometer))
-                  {
-                      Console.Write("Verbrauch (l/100 km, z. B. 6,4): ");
-                      if (double.TryParse(Console.ReadLine(), out double verbrauch))
-                      {
-                          Console.Write("Spritpreis (EUR/l, z. B. 1,79): ");
-                          if (decimal.TryParse(Console.ReadLine(), out decimal literpreis))
-                          {
-                              Console.Write("Mitfahrende (leer = keine): ");
-                              int? mitfahrende = null;
-                              if (int.TryParse(Console.ReadLine(), out int anzahl))
-                              {
-                                  mitfahrende = anzahl;
-                              }
+              while True:
+                  eingabe = input("Zinssatz in Prozent (0-15): ").strip()
+                  if eingabe.isdigit() and int(eingabe) <= 15:
+                      break
+                  print("Bitte eine ganze Zahl von 0 bis 15 eingeben.")
+              zinssatz = int(eingabe)
 
-                              double liter = kilometer * verbrauch / 100;
-                              decimal gesamt = (decimal)liter * literpreis;
-                              int personen = 1 + (mitfahrende ?? 0);
-                              decimal proPerson = gesamt / personen;
+              while True:
+                  eingabe = input("Laufzeit in Jahren (1-40): ").strip()
+                  if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 40:
+                      break
+                  print("Bitte eine ganze Zahl von 1 bis 40 eingeben.")
+              jahre = int(eingabe)
 
-                              Console.WriteLine("Fahrt von " + name);
-                              Console.WriteLine("Benötigt:   " + liter + " Liter");
-                              Console.WriteLine("Gesamt:     " + gesamt + " EUR");
-                              Console.WriteLine("Pro Person: " + proPerson + " EUR (" + personen + " Personen)");
-                              Console.WriteLine("Mitfahrende angegeben: " + mitfahrende.HasValue);
-                          }
-                          else
-                          {
-                              Console.WriteLine("Der Spritpreis war keine gültige Zahl.");
-                          }
-                      }
-                      else
-                      {
-                          Console.WriteLine("Der Verbrauch war keine gültige Zahl.");
-                      }
-                  }
-                  else
-                  {
-                      Console.WriteLine("Die Strecke war keine gültige ganze Zahl.");
-                  }
-              }
-          }
-      }
+              guthaben = 0
+              zinsen_gesamt = 0
+              for jahr in range(1, jahre + 1):
+                  zinsen = guthaben * zinssatz / 100
+                  guthaben = guthaben + zinsen + einzahlung
+                  zinsen_gesamt += zinsen
+                  print(f"Jahr {jahr}: {guthaben:.2f} Euro")
+              print(f"Eingezahlt: {einzahlung * jahre} Euro, Zinsen: {zinsen_gesamt:.2f} Euro")
+
+          elif wahl == "2":
+              while True:
+                  eingabe = input("Jährliche Einzahlung in Euro (1-10000): ").strip()
+                  if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 10000:
+                      break
+                  print("Bitte eine ganze Zahl von 1 bis 10000 eingeben.")
+              einzahlung = int(eingabe)
+
+              while True:
+                  eingabe = input("Zinssatz in Prozent (0-15): ").strip()
+                  if eingabe.isdigit() and int(eingabe) <= 15:
+                      break
+                  print("Bitte eine ganze Zahl von 0 bis 15 eingeben.")
+              zinssatz = int(eingabe)
+
+              while True:
+                  eingabe = input("Sparziel in Euro (1-1000000): ").strip()
+                  if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 1000000:
+                      break
+                  print("Bitte eine ganze Zahl von 1 bis 1000000 eingeben.")
+              ziel = int(eingabe)
+
+              guthaben = 0
+              jahre = 0
+              while guthaben < ziel:
+                  guthaben = guthaben + guthaben * zinssatz / 100 + einzahlung
+                  jahre += 1
+              print(f"Ziel erreicht nach {jahre} Jahr(en): {guthaben:.2f} Euro")
+
+          elif wahl == "0":
+              print("Viel Erfolg beim Sparen!")
+              break
+
+          else:
+              print("Ungültige Auswahl – bitte 0, 1 oder 2 eingeben.")
       ```
 
-      Zu 4: Ein einfaches Enter liefert den **leeren Text** `""` – `name.Length` ist dann `0`, und „Unbekannt" erscheint nicht. `null` kommt von `ReadLine()` nur, wenn gar keine Eingabe mehr möglich ist. `null` und `""` sind zwei verschiedene Dinge; einen leeren Namen abzufangen gelingt mit den Verzweigungen aus Kapitel 7.
-
-      Testfälle 4 und 5: jeweils `5 Liter`, `10 EUR` gesamt, `10 EUR` pro Person bei 1 Person; `Mitfahrende angegeben: False`.
-
-  - title: Testprotokoll, Grenzfälle und Abschluss-Check
+      **Zu Schritt 4:** Die Einzahlung ist mindestens 1 Euro, der Zinssatz nie negativ – das Guthaben wächst also in jedem Durchlauf um mindestens 1 Euro, und das Ziel ist auf 1000000 begrenzt. Ohne die Eingabeprüfung wäre das anders: Mit Einzahlung 0 bliebe das Guthaben für immer bei 0. Die abgesicherten Eingaben schützen also auch vor einer Endlosschleife.
+  - title: Testprotokoll ausfüllen und Code selbst prüfen
     dauer: 30 min
     question: |
-      1. **Testen (15 min):** Führe alle sechs Testfälle noch einmal mit dem fertigen Programm durch und fülle die Spalte „tatsächliches Ergebnis" vollständig aus. Vergleiche jede Ausgabe Zeichen für Zeichen mit deiner Erwartung.
-      2. Ergänze zwei Grenzfälle und probiere sie aus: Mitfahrende `-1` und Strecke `0`. Was passiert? Notiere, ob das ein Fehler des Programms ist.
-      3. Beantworte schriftlich: Bei `6.4` rechnet das Programm mit 64. Ist das ein Programmfehler? Nenne zwei Möglichkeiten, die Benutzer davor zu schützen.
-      4. **Abschluss-Check (15 min):** Denke dir drei weitere „gemeine" Eingaben aus, probiere sie aus und trage sie ins Protokoll ein. Hake danach ab:
-         - Bei keiner Texteingabe stürzt das Programm ab.
-         - Jede Meldung sagt, **welche** Eingabe ungültig war.
-         - Das Testprotokoll ist vollständig; jede Abweichung ist erklärt.
-         - Das Programm baut ohne Warnungen.
+      1. Führe **alle** Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein.
+      2. Weicht etwas ab: Behebe den Fehler und führe danach **alle** Testfälle erneut durch.
+      3. Teste gezielt die **Grenzen** jeder Eingabe: Einzahlung 1 und 10000, Zinssatz 0 und 15, Laufzeit 1 und 40 – außerdem die Werte direkt außerhalb (0, 10001, 16, 41).
+      4. **Härtetest:** Probiere an jeder Zahlenabfrage diese Eingaben aus und notiere, was passiert: leere Eingabe (nur ++enter++), `1.5`, `-3` und ` 200 ` mit Leerzeichen davor und dahinter.
+      5. **Selbst-Review:** Geh jede Schleife durch und beantworte schriftlich: Warum genau diese Schleifenart? Wodurch endet sie – droht irgendwo eine Endlosschleife?
+      6. Markiere in deinem Code alle Stellen, die sich **fast wörtlich wiederholen**, und zähle sie.
 
-      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du die wiederholten Blöcke gezählt hast.
+    tip: |
+      Typische Funde: Off-by-one (`range(1, jahre)` – das letzte Jahr fehlt), die Zinsen werden **nach** der Einzahlung berechnet, `guthaben` wird beim zweiten Aufruf eines Menüpunkts nicht wieder auf 0 gesetzt, oder `<=` statt `<` beim Sparziel.
+    solution: |
+      Mit dem Programm aus Etappe 4 liefern alle neun Testfälle das erwartete Ergebnis.
+
+      Ergänzende Grenzwert-Tests:
+
+      | Eingaben | Erwartetes Ergebnis |
+      |---|---|
+      | `1`, `1`, `0`, `1` | `Jahr 1: 1.00 Euro` · eingezahlt 1, Zinsen 0.00 |
+      | `1`, `10000`, `15`, `40` | 40 Zeilen, letzte: `Jahr 40: 17790903.08 Euro` |
+      | `1`, `10001`, `500`, `16`, `3`, `0`, `2` | drei Hinweise, dann zwei Jahreszeilen |
+      | `2`, `500`, `3`, `1` | Ziel nach 1 Jahr, Guthaben 500.00 |
+      | `2`, `1200`, `4`, `20000` | Ziel nach 14 Jahren, Guthaben 21950.29 |
+
+      **Härtetest:** leere Eingabe → Hinweis · `1.5` → Hinweis (der Punkt ist keine Ziffer) · `-3` → Hinweis (das Minuszeichen ist keine Ziffer) · ` 200 ` → wird akzeptiert, weil `.strip()` die Leerzeichen entfernt. Ohne `.strip()` würde `isdigit()` auch diese Eingabe ablehnen.
+
+      **Beobachtung zu Schritt 6:** Der Block „fragen, prüfen, wiederholen" steht **sechsmal** fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du sechs Stellen ändern. Genau dieses Problem lösen in Kapitel 6 die **Funktionen**.
+  - title: Abschluss-Check
+    dauer: 15 min
+    question: |
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
+
+      - Ein kompletter Durchlauf klappt: ein Menüpunkt mit gültigen Eingaben, einer mit Fehleingaben, dann beenden mit `0`.
+      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
+      - Zu jeder Schleife kannst du in einem Satz sagen, warum du diese Schleifenart gewählt hast und wodurch sie endet.
+      - Die Variablennamen sind sprechend, die Einrückung ist einheitlich (4 Leerzeichen pro Ebene).
+      - Du hast notiert, wie oft der Block „fragen, prüfen, wiederholen" in deinem Programm steht.
+
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du als Nächstes verbessern?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
 
       **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
-
-      **Fertig, wenn:** dein Testprotokoll vollständig ist, jede Abweichung zwischen erwartet und tatsächlich erklärt ist und deine Reflexion notiert ist.
     solution: |
-      **Zu 2:**
+      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Wo** würdest du es als Nächstes verbessern?
 
-      - Mitfahrende `-1`: Die Personenzahl wird `0`, die Division `gesamt / personen` löst eine **`DivideByZeroException`** aus – das Programm stürzt ab. `TryParse` prüft nur, ob der Text eine Zahl **ist**, nicht, ob sie **sinnvoll** ist. Das ist eine echte Lücke; schließen lässt sie sich mit einer Bedingung aus Kapitel 7.
-      - Strecke `0`: `0 Liter` und Kosten von 0 Euro – rechnerisch korrekt, fachlich sinnlos, aber kein Absturz.
-
-      **Zu 3:** Das Programm arbeitet korrekt nach den Regeln der deutschen Kultur – für die Benutzer ist das Ergebnis trotzdem falsch. Schutzmöglichkeiten: das Format in der Eingabeaufforderung nennen („z. B. 6,4"), den gelesenen Wert zur Kontrolle wieder ausgeben oder Werte auf Plausibilität prüfen (ein Verbrauch über 30 l/100 km ist unrealistisch).
-
-      **Zu 4:** Lohnende „gemeine" Eingaben sind zum Beispiel nur Leerzeichen, ein Minuszeichen allein oder eine Zahl mit Einheit (`240 km`). `TryParse` lehnt sie alle ab, ohne dass das Programm abstürzt.
-
-      **Merke:** „Stürzt nicht ab" und „rechnet das Richtige" sind zwei verschiedene Qualitätsziele. Für beide brauchst du Testfälle.
-
-  - title: Auf ganze Euro runden
+      Die Zahl aus dem letzten Punkt brauchst du im nächsten Kapitel: Kapitel 6 beginnt genau mit diesem mehrfach vorhandenen Block.
+  - title: Menüpunkt 3 – Zinssätze im Vergleich
     dauer: 20 min
     bonus: true
     question: |
-      Die Fahrgemeinschaft möchte zusätzlich einen glatten Betrag sehen.
+      Eine Schleife **in** einer Schleife (Abschnitt 5.6): Zeige als Tabelle, was aus 1000 Euro jährlicher Einzahlung bei verschiedenen Zinssätzen und Laufzeiten wird.
 
-      1. Gib die Gesamtkosten zusätzlich einmal mit `(int)gesamt` und einmal mit `Convert.ToInt32(gesamt)` aus.
-      2. Sage für diese drei Eingaben **vorher** beide Werte voraus und probiere sie dann aus (Strecke / Verbrauch / Preis):
-         - `240` / `6,4` / `1,79`
-         - `100` / `5` / `2,7`
-         - `100` / `5` / `2,5`
-      3. Erkläre die Unterschiede mit der Vergleichstabelle aus Abschnitt 5.4.
+      1. Ergänze im Menü die Zeile `3 - Zinssätze im Vergleich` und passe den Hinweis im `else`-Zweig an.
+      2. Die äußere Schleife läuft über die Zinssätze 0, 2, 4 und 6 Prozent, die nächste über die Laufzeiten 5, 10, 15 und 20 Jahre. Für jede Kombination berechnet eine **dritte** Schleife das Guthaben.
+      3. Gib jede Zinsstufe als eine Zeile aus. Trenne die Werte mit einem Tabulator: Der Text `"\t"` rückt die nächste Ausgabe an die nächste Spaltenposition. Runde die Beträge mit `:.0f` auf ganze Euro.
+      4. Kontrolliere die Zeile für 0 Prozent im Kopf.
 
-      **Fertig, wenn:** du erklären kannst, warum 13,5 und 12,5 unterschiedlich behandelt werden.
+      **Fertig, wenn:** die Zeile für 0 % die Werte 5000, 10000, 15000 und 20000 zeigt und die Zeile für 6 % mit 36786 endet.
+    tip: |
+      `guthaben = 0` muss für **jede Kombination** neu gesetzt werden – es steht also in der mittleren Schleife, direkt vor der innersten. Mit `end=""` bleibt `print` in der Zeile; ein `print()` nach der mittleren Schleife schließt sie ab. Brauchst du die Schleifenvariable nicht, genügt `range(laufzeit)`.
     solution: |
-      ```csharp
-      Console.WriteLine("Abgeschnitten: " + (int)gesamt + " EUR");
-      Console.WriteLine("Gerundet:      " + Convert.ToInt32(gesamt) + " EUR");
+      ```python
+      elif wahl == "3":
+          print("Zins   5 Jahre  10 Jahre  15 Jahre  20 Jahre")
+          for zinssatz in range(0, 7, 2):
+              print(f"{zinssatz} %", end="")
+              for laufzeit in range(5, 21, 5):
+                  guthaben = 0
+                  for jahr in range(laufzeit):
+                      guthaben = guthaben + guthaben * zinssatz / 100 + 1000
+                  print(f"\t{guthaben:.0f}", end="")
+              print()
       ```
 
-      | Gesamt | `(int)gesamt` | `Convert.ToInt32(gesamt)` |
-      |---|---|---|
-      | 27,4944 | 27 | 27 |
-      | 13,5 | 13 | 14 |
-      | 12,5 | 12 | 12 |
+      ```text
+      Zins   5 Jahre  10 Jahre  15 Jahre  20 Jahre
+      0 %	5000	10000	15000	20000
+      2 %	5204	10950	17293	24297
+      4 %	5416	12006	20024	29778
+      6 %	5637	13181	23276	36786
+      ```
 
-      Der Cast schneidet immer ab. `Convert` rundet – und bei genau ,5 zur **geraden** Zahl (*Banker's Rounding*): 13,5 → 14, aber 12,5 → 12.
-
-  - title: Kontrollausgabe gegen Tippfehler
-    dauer: 15 min
+      Die innerste Zeile wird 4 · (5 + 10 + 15 + 20) = 200-mal ausgeführt. Ob die Spalten sauber untereinanderstehen, hängt von der Tabulatorbreite deines Terminals ab.
+  - title: Menüpunkt 4 – ab welchem Zinssatz verdoppelt sich das Geld?
+    dauer: 20 min
     bonus: true
     question: |
-      1. Gib direkt nach den drei Zahleneingaben eine Kontrollzeile aus, z. B. `Gelesen: 240 km, 6,4 l/100 km, 1,79 EUR/l`. Wandle die Zahlen dafür ausdrücklich mit `ToString()` in Text um.
-      2. Starte mit dem Verbrauch `6.4`. Woran erkennt die Benutzerin jetzt den Fehler?
-      3. Starte mit dem Spritpreis `1.799`. Was zeigt die Kontrollzeile, und warum?
+      Ein **Suchmuster** (Abschnitt 5.5): Gesucht ist der **kleinste** Zinssatz von 0 bis 15 Prozent, bei dem das Guthaben am Ende mindestens **doppelt so hoch** ist wie die Summe der Einzahlungen (1000 Euro pro Jahr).
 
-      **Fertig, wenn:** die Kontrollzeile bei `6.4` den Wert `64` zeigt.
+      1. Ergänze den Menüpunkt `4 - Verdopplung suchen` und frage abgesichert nach der Laufzeit (1 bis 40 Jahre).
+      2. Probiere die Zinssätze der Reihe nach durch. Beim **ersten Treffer** merkst du dir den Zinssatz und brichst die Suche mit `break` ab.
+      3. Behandle den Fall **„kein Treffer"** mit einer eigenen Meldung.
+
+      **Fertig, wenn:** für 20 Jahre `Ab 7 % Zinsen` gemeldet wird, für 40 Jahre `Ab 4 % Zinsen` – und für 5 Jahre die Meldung erscheint, dass das Doppelte nicht erreicht wird.
+    tip: |
+      Lege vor der Suche `gefunden = -1` an – der Wert bedeutet „noch nichts gefunden". Ein echter Zinssatz kann nie -1 sein, deshalb erkennst du nach der Schleife sicher, ob die Suche erfolgreich war. Das `break` steht in der **äußeren** Schleife über die Zinssätze, nicht in der inneren über die Jahre.
     solution: |
-      ```csharp
-      Console.WriteLine("Gelesen: " + kilometer.ToString() + " km, "
-          + verbrauch.ToString() + " l/100 km, "
-          + literpreis.ToString() + " EUR/l");
+      ```python
+      elif wahl == "4":
+          while True:
+              eingabe = input("Laufzeit in Jahren (1-40): ").strip()
+              if eingabe.isdigit() and int(eingabe) >= 1 and int(eingabe) <= 40:
+                  break
+              print("Bitte eine ganze Zahl von 1 bis 40 eingeben.")
+          jahre = int(eingabe)
+
+          gefunden = -1
+          for zinssatz in range(0, 16):
+              guthaben = 0
+              for jahr in range(jahre):
+                  guthaben = guthaben + guthaben * zinssatz / 100 + 1000
+              if guthaben >= 2 * 1000 * jahre:
+                  gefunden = zinssatz
+                  break
+
+          if gefunden == -1:
+              print("Bis 15 % wird das Doppelte der Einzahlungen nicht erreicht.")
+          else:
+              print(f"Ab {gefunden} % Zinsen: {guthaben:.2f} Euro bei {1000 * jahre} Euro Einzahlungen")
       ```
 
-      Zu 2: In der Kontrollzeile steht `64 l/100 km` – der Tippfehler ist sofort sichtbar.
+      Weitere Proben: 10 Jahre → `Ab 15 % Zinsen: 20303.72 Euro bei 10000 Euro Einzahlungen` · 1 Jahr → kein Treffer (im ersten Jahr gibt es noch gar keine Zinsen).
 
-      Zu 3: Die Kontrollzeile zeigt `1799 EUR/l`. Der Punkt gilt auf einem deutschen System als Tausendertrennzeichen und wird beim Einlesen einfach überlesen.
+      Nach dem `break` enthält `guthaben` noch den Wert des Treffers – deshalb kann die Ausgabe ihn direkt verwenden. Die Merkvariable `gefunden` startet bei -1 und nicht bei 0, weil 0 Prozent ein gültiger Zinssatz ist.

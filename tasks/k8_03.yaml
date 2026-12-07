@@ -1,86 +1,94 @@
-title: Messwerte auswerten
+title: Notenliste als CSV auswerten
 difficulty: 3
 question: |
-  Gegeben ist ein Array mit Temperaturmesswerten einer Woche:
+  Lege die Datei `noten.csv` mit diesem Inhalt an (UTF-8):
 
-  ```csharp
-  int[] temperaturen = { 18, 21, 25, 19, 30, 27, 16 };
+  ```text
+  name;fach;punkte
+  Aylin;Mathe;87
+  Ben;Deutsch;64
+  Chris;Mathe;92
+  Dana;Englisch;78
+  Müller; Tom;Mathe;55
+  Ben;Mathe;71
   ```
 
-  Schreibe ein Programm, das **ohne fertige Hilfsmethoden** (kein `Max()`, `Min()`, `Sum()`) Folgendes ermittelt und ausgibt:
+  Schreibe ein Programm mit dem Modul `csv`:
 
-  1. die **höchste** und die **niedrigste** Temperatur
-  2. den **Tag** (1–7), an dem die höchste Temperatur gemessen wurde
-  3. die **Anzahl der Sommertage** (25 Grad oder mehr)
-  4. den **ersten** Tag, an dem es wärmer als 24 Grad war – danach soll nicht weitergesucht werden
+  1. Lies die Datei ein. Zeilen, die **nicht genau drei Spalten** haben, werden übersprungen und gezählt.
+  2. Berechne je **Fach** die Anzahl der Einträge und den **Durchschnitt** der Punkte.
+  3. Schreibe das Ergebnis in `auswertung.csv` mit den Spalten `fach;anzahl;durchschnitt` (Durchschnitt auf eine Nachkommastelle gerundet).
+  4. Hänge an `auswertung.log` eine Zeile mit **Zeitstempel** an: wie viele Zeilen gelesen, wie viele übersprungen wurden.
 
-  Begründe für jede Teilaufgabe kurz, warum du `for` oder `foreach` gewählt hast.
+  Zusatzfrage: Welche Zeile wird übersprungen – und wie müsste sie in der Datei stehen, damit der `csv.reader` sie korrekt liest?
 tip: |
-  Starte Maximum und Minimum mit dem **ersten** Element (`temperaturen[0]`), nicht mit 0. Sobald du die Position brauchst (Teil 2 und 4), ist `for` mit Index die bessere Wahl. Für Teil 4 hilft `break`.
+  Sammle in einem Dictionary je Fach eine **Liste** der Punkte: Ist das Fach noch nicht als Schlüssel vorhanden, lege eine leere Liste an, dann `append`. Den Durchschnitt bekommst du mit `sum(liste) / len(liste)`, gerundet mit `round(wert, 1)`. Denke bei beiden CSV-Dateien an `newline=""` und `delimiter=";"`.
 solution: |
-  ```csharp
-  int[] temperaturen = { 18, 21, 25, 19, 30, 27, 16 };
+  ```python
+  import csv
+  import os
+  from datetime import datetime
 
-  // 1 + 2: Maximum, Minimum und Tag des Maximums – Index nötig, daher for
-  int max = temperaturen[0];
-  int min = temperaturen[0];
-  int tagMax = 1;
+  EINGABE = "noten.csv"
+  AUSGABE = "auswertung.csv"
+  PROTOKOLL = "auswertung.log"
 
-  for (int i = 1; i < temperaturen.Length; i++)
-  {
-      if (temperaturen[i] > max)
-      {
-          max = temperaturen[i];
-          tagMax = i + 1;         // Index 0 ist Tag 1
-      }
-      if (temperaturen[i] < min)
-      {
-          min = temperaturen[i];
-      }
-  }
 
-  Console.WriteLine("Höchste Temperatur: " + max + " Grad an Tag " + tagMax);
-  Console.WriteLine("Niedrigste Temperatur: " + min + " Grad");
+  def protokolliere(text):
+      zeit = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+      with open(PROTOKOLL, "a", encoding="utf-8") as datei:
+          datei.write(f"{zeit} | {text}\n")
 
-  // 3: Sommertage zählen – Position egal, daher foreach
-  int sommertage = 0;
-  foreach (int temperatur in temperaturen)
-  {
-      if (temperatur >= 25)
-      {
-          sommertage++;
-      }
-  }
-  Console.WriteLine("Sommertage: " + sommertage);
 
-  // 4: Erster Tag über 24 Grad – Suche mit break beenden
-  int ersterTag = 0;              // 0 bedeutet: nicht gefunden
-  for (int i = 0; i < temperaturen.Length; i++)
-  {
-      if (temperaturen[i] > 24)
-      {
-          ersterTag = i + 1;
-          break;
-      }
-  }
+  def lies_noten(dateiname):
+      """Gibt ein dict Fach -> Liste der Punkte und die Zahl übersprungener Zeilen zurück."""
+      punkte_je_fach = {}
+      uebersprungen = 0
+      with open(dateiname, encoding="utf-8", newline="") as datei:
+          leser = csv.reader(datei, delimiter=";")
+          next(leser)                                  # Kopfzeile
+          for zeile in leser:
+              if len(zeile) != 3:
+                  uebersprungen += 1
+                  continue
+              fach = zeile[1]
+              if fach not in punkte_je_fach:
+                  punkte_je_fach[fach] = []
+              punkte_je_fach[fach].append(int(zeile[2]))
+      return punkte_je_fach, uebersprungen
 
-  if (ersterTag > 0)
-  {
-      Console.WriteLine("Erster Tag über 24 Grad: Tag " + ersterTag);
-  }
-  else
-  {
-      Console.WriteLine("Kein Tag über 24 Grad.");
-  }
+
+  def schreibe_auswertung(dateiname, punkte_je_fach):
+      with open(dateiname, "w", encoding="utf-8", newline="") as datei:
+          schreiber = csv.writer(datei, delimiter=";")
+          schreiber.writerow(["fach", "anzahl", "durchschnitt"])
+          for fach, punkte in punkte_je_fach.items():
+              durchschnitt = round(sum(punkte) / len(punkte), 1)
+              schreiber.writerow([fach, len(punkte), durchschnitt])
+
+
+  if os.path.exists(EINGABE):
+      punkte_je_fach, uebersprungen = lies_noten(EINGABE)
+      schreibe_auswertung(AUSGABE, punkte_je_fach)
+      gelesen = 0
+      for punkte in punkte_je_fach.values():
+          gelesen += len(punkte)
+      protokolliere(f"{gelesen} Zeilen ausgewertet, {uebersprungen} übersprungen")
+      print(f"Fertig: {AUSGABE} geschrieben.")
+  else:
+      protokolliere(f"FEHLER: {EINGABE} nicht gefunden")
+      print(f"Die Datei {EINGABE} wurde nicht gefunden.")
   ```
 
-  Erwartete Ausgabe:
+  Inhalt von `auswertung.csv`:
 
-  ```
-  Höchste Temperatur: 30 Grad an Tag 5
-  Niedrigste Temperatur: 16 Grad
-  Sommertage: 3
-  Erster Tag über 24 Grad: Tag 3
+  ```text
+  fach;anzahl;durchschnitt
+  Mathe;3;83.3
+  Deutsch;1;64.0
+  Englisch;1;78.0
   ```
 
-  Die erste Schleife darf bei `i = 1` beginnen, weil das Element 0 bereits als Startwert verwendet wird.
+  `lies_noten` gibt zwei Werte zurück – das ist die Kurzform aus dem Exkurs in Kapitel 6. Im Protokoll steht zum Beispiel `2026-03-17 10:12:44 | 5 Zeilen ausgewertet, 1 übersprungen`.
+
+  **Zusatzfrage:** Übersprungen wird `Müller; Tom;Mathe;55` – das Semikolon im Namen erzeugt eine vierte Spalte. Mit Anführungszeichen ist der Wert eindeutig: `"Müller; Tom";Mathe;55`. Genau so schreibt ihn der `csv.writer` auch selbst.

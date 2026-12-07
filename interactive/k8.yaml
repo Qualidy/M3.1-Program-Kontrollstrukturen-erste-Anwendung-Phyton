@@ -1,193 +1,258 @@
-while_trace:
+lesen_trace:
   type: trace
-  title: Countdown mit while
-  intro: Achte darauf, wie oft Zeile 2 ausgeführt wird – die Bedingung wird vor **jedem** Durchlauf geprüft.
+  title: Messwerte aus einer Datei summieren
+  intro: "Die Datei `messwerte.txt` enthält vier Zeilen: `12`, `7`, eine **leere Zeile** und `21`. Achte darauf, was in `zeile` steht – und was `strip()` daraus macht."
   code: |
-    int zahl = 3;
-    while (zahl > 0)
-    {
-        Console.WriteLine(zahl);
-        zahl--;
-    }
-    Console.WriteLine("Start!");
+    summe = 0
+    anzahl = 0
+    with open("messwerte.txt", encoding="utf-8") as datei:
+        for zeile in datei:
+            text = zeile.strip()
+            if text == "":
+                continue
+            summe += int(text)
+            anzahl += 1
+    print(f"{anzahl} Werte, Summe {summe}")
   steps:
     - line: 1
-      set: { zahl: "3" }
-      note: Der Startwert wird einmal vor der Schleife festgelegt.
+      set: { summe: "0" }
+      note: "Das Summiermuster aus Kapitel 5: Startwert 0."
     - line: 2
-      note: "Bedingung prüfen: `3 > 0` ist **true** – der Rumpf wird ausgeführt."
+      set: { anzahl: "0" }
+      note: "Dazu ein Zähler für die gültigen Werte."
+    - line: 3
+      set: { datei: "(geöffnete Datei, Modus r)" }
+      note: "`open` öffnet die Datei zum Lesen. `datei` ist kein Text, sondern ein Dateiobjekt – gelesen wurde noch nichts."
     - line: 4
-      out: "3\n"
+      set: { zeile: '"12\n"' }
+      note: "Die Schleife holt die **erste Zeile**. Der Zeilenumbruch `\\n` gehört zum gelesenen Text."
     - line: 5
-      set: { zahl: "2" }
-      note: "`zahl--` verringert den Wert um 1. Danach geht es zurück zum Schleifenkopf."
-    - line: 2
-      note: "`2 > 0` ist **true** – nächster Durchlauf."
-    - line: 4
-      out: "2\n"
-    - line: 5
-      set: { zahl: "1" }
-    - line: 2
-      note: "`1 > 0` ist **true** – nächster Durchlauf."
-    - line: 4
-      out: "1\n"
-    - line: 5
-      set: { zahl: "0" }
-    - line: 2
-      note: "`0 > 0` ist **false** – die Schleife endet. Die Bedingung wurde viermal geprüft, der Rumpf dreimal ausgeführt."
-    - line: 7
-      out: "Start!\n"
-      note: Das Programm läuft hinter der schließenden Klammer der Schleife weiter.
-
-break_continue_trace:
-  type: trace
-  title: break und continue im Zusammenspiel
-  intro: Welche Zahlen werden ausgegeben? Überlege erst selbst und prüfe dann Schritt für Schritt.
-  code: |
-    for (int i = 1; i <= 6; i++)
-    {
-        if (i == 2)
-        {
-            continue;
-        }
-        if (i == 5)
-        {
-            break;
-        }
-        Console.WriteLine(i);
-    }
-    Console.WriteLine("Fertig");
-  steps:
-    - line: 1
-      set: { i: "1" }
-      note: "Initialisierung `int i = 1`, dann Bedingung: `1 <= 6` ist **true**."
-    - line: 3
-      note: "`1 == 2` ist false – der Block wird übersprungen."
-    - line: 7
-      note: "`1 == 5` ist false."
-    - line: 11
-      out: "1\n"
-    - line: 1
-      set: { i: "2" }
-      note: "Schritt `i++`, dann Bedingung: `2 <= 6` ist **true**."
-    - line: 3
-      note: "`2 == 2` ist **true**."
-    - line: 5
-      note: "`continue`: Der Rest dieses Durchlaufs wird übersprungen – es geht direkt zum Schritt `i++`."
-    - line: 1
-      set: { i: "3" }
-      note: "`3 <= 6` ist **true**. Die 2 wurde nicht ausgegeben."
-    - line: 3
-      note: "`3 == 2` ist false."
-    - line: 7
-      note: "`3 == 5` ist false."
-    - line: 11
-      out: "3\n"
-    - line: 1
-      set: { i: "4" }
-      note: "`4 <= 6` ist **true**."
-    - line: 3
-      note: "`4 == 2` ist false."
-    - line: 7
-      note: "`4 == 5` ist false."
-    - line: 11
-      out: "4\n"
-    - line: 1
-      set: { i: "5" }
-      note: "`5 <= 6` ist **true**."
-    - line: 3
-      note: "`5 == 2` ist false."
-    - line: 7
-      note: "`5 == 5` ist **true**."
+      set: { text: '"12"' }
+      note: "`strip()` entfernt den Zeilenumbruch am Ende."
+    - line: 6
+      note: "`\"12\" == \"\"` ist **False** – die Zeile ist nicht leer, weiter geht es in Zeile 8."
+    - line: 8
+      set: { summe: "12" }
+      note: "`int(\"12\")` macht aus dem Text eine Zahl. Erst jetzt kann gerechnet werden."
     - line: 9
-      note: "`break`: Die Schleife wird sofort komplett verlassen – obwohl `i <= 6` noch gelten würde."
-    - line: 13
-      del: [i]
-      out: "Fertig\n"
-      note: Die Zählvariable `i` existiert nach der Schleife nicht mehr. Die 5 und die 6 wurden nie ausgegeben.
+      set: { anzahl: "1" }
+    - line: 4
+      set: { zeile: '"7\n"' }
+      note: "Zweiter Durchlauf: die nächste Zeile der Datei."
+    - line: 5
+      set: { text: '"7"' }
+    - line: 6
+      note: "Nicht leer – weiter."
+    - line: 8
+      set: { summe: "19" }
+    - line: 9
+      set: { anzahl: "2" }
+    - line: 4
+      set: { zeile: '"\n"' }
+      note: "Dritter Durchlauf: Die Zeile sieht im Editor leer aus – sie besteht aber aus genau einem Zeichen, dem Zeilenumbruch."
+    - line: 5
+      set: { text: '""' }
+      note: "Nach `strip()` bleibt ein leerer String übrig."
+    - line: 6
+      note: "`\"\" == \"\"` ist **True**."
+    - line: 7
+      note: "`continue` springt zum nächsten Durchlauf. Ohne diese Prüfung würde `int(\"\")` in Zeile 8 mit einem `ValueError` abbrechen."
+    - line: 4
+      set: { zeile: '"21\n"' }
+      note: "Vierter Durchlauf: die letzte Zeile."
+    - line: 5
+      set: { text: '"21"' }
+    - line: 6
+      note: "Nicht leer – weiter."
+    - line: 8
+      set: { summe: "40" }
+    - line: 9
+      set: { anzahl: "3" }
+    - line: 4
+      note: "Die Datei ist zu Ende – die Schleife endet. Weil damit auch der `with`-Block verlassen wird, **schließt Python die Datei automatisch**."
+      set: { datei: "(geschlossen)" }
+    - line: 10
+      out: "3 Werte, Summe 40\n"
+      note: "Die Datei ist zu, die gelesenen Daten stecken aber weiter in den Variablen."
 
-schleifen_bughunt:
-  type: bughunt
-  title: Drei Schleifen, drei Fehler
-  prompt: Jede der drei Schleifen enthält genau einen Fehler. Der Code lässt sich kompilieren – die Fehler zeigen sich erst beim Ausführen.
+modi:
+  type: sort
+  title: "Welcher Modus passt: r, w oder a?"
+  prompt: "Ordne jede Aussage dem passenden Modus von `open()` zu."
+  categories: ['"r" – lesen', '"w" – schreiben', '"a" – anhängen']
+  items:
+    - text: "Die Datei muss bereits existieren – sonst gibt es einen `FileNotFoundError`."
+      cat: 0
+      explain: "Nur `\"r\"` verlangt eine vorhandene Datei. `\"w\"` und `\"a\"` legen sie bei Bedarf an."
+    - text: "Vorhandener Inhalt wird schon beim Öffnen gelöscht."
+      cat: 1
+      explain: "`\"w\"` leert die Datei sofort – auch wenn danach nichts geschrieben wird."
+    - text: "Neuer Text landet hinter dem bisherigen Inhalt."
+      cat: 2
+      explain: "*append* heißt anhängen: Das Bestehende bleibt, Neues kommt ans Ende."
+    - text: "Gilt automatisch, wenn du gar keinen Modus angibst."
+      cat: 0
+      explain: "`open(\"datei.txt\", encoding=\"utf-8\")` öffnet zum Lesen."
+    - text: "Passt für ein Protokoll, das über viele Programmläufe wächst."
+      cat: 2
+      explain: "Im Anhängemodus bleiben die Einträge früherer Läufe erhalten."
+    - text: "Passt für einen Bericht, der bei jedem Lauf komplett neu erzeugt wird."
+      cat: 1
+      explain: "Hier ist das Leeren erwünscht: Der alte Bericht soll verschwinden."
+    - text: "Ein Aufruf von `write()` führt hier zu einem Fehler."
+      cat: 0
+      explain: "Eine zum Lesen geöffnete Datei lässt sich nicht beschreiben: `io.UnsupportedOperation: not writable`."
+
+ueberschreiben:
+  type: predict
+  title: "Was steht am Ende in der Datei?"
+  prompt: "Die Datei `notiz.txt` existiert vorher nicht. Was gibt das Programm aus?"
   code: |
-    int i = 0;
-    while (i < 5);
-    {
-        Console.WriteLine(i);
-        i++;
-    }
+    with open("notiz.txt", "w", encoding="utf-8") as datei:
+        datei.write("eins\n")
 
-    int[] werte = { 10, 20, 30 };
-    for (int k = 0; k <= werte.Length; k++)
-    {
-        Console.WriteLine(werte[k]);
-    }
+    with open("notiz.txt", "w", encoding="utf-8") as datei:
+        datei.write("zwei")
 
-    int n = 10;
-    while (n > 0)
-    {
-        Console.WriteLine(n);
-        n++;
-    }
+    with open("notiz.txt", "a", encoding="utf-8") as datei:
+        datei.write("drei\n")
+        datei.write("vier\n")
+
+    with open("notiz.txt", encoding="utf-8") as datei:
+        print(datei.read())
+  answer: |
+    zweidrei
+    vier
+  hint: "Zwei Dinge prüfen: Was macht das zweite `\"w\"` mit dem bisherigen Inhalt? Und wo fehlt ein `\\n`?"
+  explain: "Das zweite Öffnen mit `\"w\"` löscht `eins`. Hinter `zwei` fehlt der Zeilenumbruch, deshalb klebt `drei` direkt daran. Der Modus `\"a\"` hängt an, statt zu löschen. (Ganz genau gibt `print` am Ende noch eine Leerzeile aus – der letzte Zeilenumbruch aus der Datei plus der von `print`.)"
+
+kodierung:
+  type: quiz
+  title: "Umlaute, Bytes und Kodierungen"
+  questions:
+    - q: "Ein Programm zeigt statt `Größe` den Text `GrÃ¶ÃŸe` an. Was ist die wahrscheinlichste Ursache?"
+      options:
+        - "Die Datei ist beschädigt und muss neu erstellt werden"
+        - "Eine UTF-8-Datei wurde mit einer anderen Kodierung (z. B. cp1252) gelesen"
+        - "Python kann grundsätzlich keine Umlaute verarbeiten"
+      correct: 1
+      explain: "In UTF-8 bestehen `ö` und `ß` aus je zwei Bytes. Liest man sie als cp1252, werden daraus je zwei falsche Zeichen. Die Datei selbst ist in Ordnung."
+    - q: "Was passiert, wenn du bei `open()` kein `encoding` angibst?"
+      options:
+        - "Python verwendet immer UTF-8"
+        - "Python verwendet die Standardkodierung des Systems – unter Windows bis Python 3.14 meist cp1252"
+        - "Python fragt beim Start nach der Kodierung"
+        - "Die Datei wird als Binärdatei geöffnet"
+      correct: 1
+      explain: "Genau deshalb kann sich dasselbe Programm auf zwei Rechnern unterschiedlich verhalten. Mit `encoding=\"utf-8\"` ist es überall gleich."
+    - q: "Beim Lesen einer Datei erscheint `UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfc`. Was ist ein sinnvoller nächster Schritt?"
+      options:
+        - "Das `encoding` weglassen und hoffen"
+        - "Prüfen, in welcher Kodierung die Datei gespeichert wurde (z. B. unten rechts in VS Code), und diese beim Lesen angeben"
+        - "Alle Umlaute aus der Datei löschen"
+      correct: 1
+      explain: "Die Meldung sagt: Diese Bytes sind kein gültiges UTF-8. Die Datei stammt vermutlich aus einem Programm, das cp1252 schreibt – dann liest du sie mit `encoding=\"cp1252\"` oder speicherst sie als UTF-8 um."
+
+csv_luecken:
+  type: cloze
+  title: "CSV-Datei von Hand einlesen"
+  prompt: "Die Datei hat die Kopfzeile `name;fach;punkte`. Ergänze die Lücken, sodass die Punkte aller Zeilen summiert werden."
+  code: |
+    summe = 0
+    with open("noten.csv", [[encoding]]="utf-8") as datei:
+        datei.[[readline]]()                 # Kopfzeile überspringen
+        for zeile in datei:
+            teile = zeile.[[strip|rstrip]]().[[split]](";")
+            summe += [[int]](teile[2])
+    print(f"Summe: {summe}")
+  explain: "`readline()` verbraucht die Kopfzeile. `strip()` entfernt den Zeilenumbruch, `split(\";\")` zerlegt die Zeile in eine Liste. Weil aus Dateien immer Text kommt, braucht die Rechnung `int()`."
+
+protokoll_puzzle:
+  type: parsons
+  title: "Einen Protokolleintrag schreiben"
+  prompt: "Bringe die Zeilen in die richtige Reihenfolge. Das Programm soll eine Zeile mit Uhrzeit an `protokoll.log` anhängen und danach eine Bestätigung ausgeben."
+  lines:
+    - 'from datetime import datetime'
+    - 'zeit = datetime.now().strftime("%H:%M:%S")'
+    - 'with open("protokoll.log", "a", encoding="utf-8") as datei:'
+    - '    datei.write(f"{zeit} | Programm gestartet\n")'
+    - 'print("Eintrag geschrieben.")'
+  explain: "Erst importieren, dann den Zeitstempel bilden, dann die Datei im Anhängemodus öffnen. Die eingerückte Zeile gehört in den `with`-Block; das `print` steht wieder ganz links – an dieser Stelle ist die Datei schon geschlossen."
+
+fehlersuche:
+  type: bughunt
+  title: "Drei Fehler beim Schreiben und Lesen finden"
+  prompt: "Das Programm soll drei Namen in eine neue Datei schreiben – jeden in eine eigene Zeile – und sie danach wieder anzeigen. An drei Stellen geht etwas schief. Finde die Zeilen."
+  code: |
+    gaeste = ["Aylin", "Ben", "Chris"]
+    with open("gaeste.txt", "r", encoding="utf-8") as datei:
+        for gast in gaeste:
+            datei.write(gast)
+    print(f"{len(gaeste)} Gäste gespeichert.")
+    with open("gaeste.txt", encoding="utf-8") as datei:
+        for zeile in datei:
+            print("Gast:", zeile.strip())
+    print(datei.read())
   bugs:
     - line: 2
-      explain: Das Semikolon hinter dem Schleifenkopf ist ein leerer Rumpf. Die Schleife wiederholt „nichts“, `i` bleibt 0 – eine Endlosschleife. Der Block darunter wird nie erreicht.
+      explain: "Modus `\"r\"` öffnet zum **Lesen**. Existiert die Datei noch nicht, gibt es einen `FileNotFoundError`; existiert sie, scheitert `write()` mit `not writable`. Zum Schreiben gehört `\"w\"`."
+    - line: 4
+      explain: "`write()` setzt keinen Zeilenumbruch. In der Datei stünde `AylinBenChris` in einer einzigen Zeile. Richtig: `datei.write(gast + \"\\n\")`."
     - line: 9
-      explain: "Off-by-one: Gültige Indizes sind 0, 1 und 2. Mit `<=` wird auch `werte[3]` gelesen – das führt zu einer `IndexOutOfRangeException`. Richtig ist `k < werte.Length`."
-    - line: 18
-      explain: "`n` wird größer statt kleiner – die Bedingung `n > 0` bleibt wahr. Für einen Countdown muss es `n--` heißen."
-  explain: Alle drei Fehler findet der Compiler nicht (beim Semikolon gibt es höchstens eine Warnung). Deshalb lohnt es sich, bei jeder Schleife Start, Ende und Veränderung bewusst zu prüfen.
+      explain: "Diese Zeile steht **außerhalb** des `with`-Blocks – die Datei ist bereits geschlossen. Python meldet `ValueError: I/O operation on closed file.`"
+  explain: "Drei Klassiker: falscher Modus, vergessenes `\\n` und ein Dateizugriff nach dem Ende des `with`-Blocks."
 
 abschlussquiz:
   type: quiz
   title: Kapitel 8 im Überblick
   questions:
-    - q: Wie oft wird „Hallo“ ausgegeben?
-      code: |
-        for (int i = 0; i < 4; i++)
-        {
-            Console.WriteLine("Hallo");
-        }
+    - q: "Was leistet `with open(...) as datei:` gegenüber einem einfachen `datei = open(...)`?"
       options:
-        - 3-mal
-        - 4-mal
-        - 5-mal
+        - "Die Datei wird schneller gelesen"
+        - "Die Datei wird am Ende des Blocks automatisch geschlossen – auch bei einem Fehler"
+        - "Die Datei wird automatisch in UTF-8 umgewandelt"
       correct: 1
-      explain: "`i` nimmt die Werte 0, 1, 2 und 3 an – das sind vier Durchläufe. Bei `i <= 4` wären es fünf."
-    - q: Was unterscheidet `do-while` von `while`?
-      options:
-        - "`do-while` prüft die Bedingung erst nach dem Rumpf und läuft deshalb mindestens einmal"
-        - "`do-while` ist schneller"
-        - "`do-while` kann nicht mit `break` verlassen werden"
-      correct: 0
-      explain: "`while` ist kopfgesteuert (eventuell kein Durchlauf), `do-while` fußgesteuert (mindestens ein Durchlauf)."
-    - q: Was bewirkt `continue` in einer Schleife?
-      options:
-        - Die Schleife wird sofort komplett beendet
-        - Das Programm wird beendet
-        - Der Rest des aktuellen Durchlaufs wird übersprungen, die Schleife läuft mit dem nächsten Durchlauf weiter
-      correct: 2
-      explain: "`continue` überspringt nur den aktuellen Durchlauf. Komplett verlassen wird die Schleife mit `break`."
-    - q: "Ein Array hat 5 Elemente: `int[] a = { 1, 2, 3, 4, 5 };`. Welche Schleifenköpfe durchlaufen es korrekt?"
-      options:
-        - "`for (int i = 0; i < a.Length; i++)`"
-        - "`for (int i = 0; i <= a.Length; i++)`"
-        - "`foreach (int wert in a)`"
-        - "`for (int i = 1; i < a.Length; i++)`"
-      correct: [0, 2]
-      explain: "Gültige Indizes sind 0 bis 4. `<=` greift auf den nicht vorhandenen Index 5 zu, der Start bei 1 lässt das erste Element aus."
-    - q: Was gibt dieses Programm aus?
+      explain: "Der Kontextmanager garantiert das Schließen. Um die Kodierung kümmert er sich nicht – die gibst du mit `encoding` an."
+    - q: "Die Datei `daten.txt` enthält 100 Zeilen. Was steht nach diesem Programm darin?"
       code: |
-        int x = 1;
-        while (x < 20)
-        {
-            x = x * 2;
-        }
-        Console.WriteLine(x);
+        with open("daten.txt", "w", encoding="utf-8") as datei:
+            datei.write("neu\n")
       options:
-        - "16"
-        - "20"
-        - "32"
+        - "101 Zeilen – `neu` wurde angehängt"
+        - "100 Zeilen – die erste wurde durch `neu` ersetzt"
+        - "1 Zeile – nur noch `neu`"
       correct: 2
-      explain: "`x` wird 2, 4, 8, 16 – und weil `16 < 20` noch wahr ist, ein weiteres Mal verdoppelt: 32. Erst dann ist die Bedingung falsch."
+      explain: "`\"w\"` leert die Datei beim Öffnen. Zum Anhängen wäre `\"a\"` richtig gewesen."
+    - q: "In `zahl.txt` steht nur die Zeile `42`. Was gibt das Programm aus?"
+      code: |
+        with open("zahl.txt", encoding="utf-8") as datei:
+            wert = datei.read()
+        print(wert * 2)
+      options:
+        - "84"
+        - "42 und in der nächsten Zeile noch einmal 42"
+        - "Einen TypeError"
+      correct: 1
+      explain: "Aus einer Datei kommt immer `str` – hier `\"42\\n\"`. Ein String mal 2 wird verdoppelt, nicht gerechnet. Für 84 bräuchtest du `int(wert) * 2`."
+    - q: "Wozu dient `newline=\"\"` beim Öffnen einer CSV-Datei für das Modul `csv`?"
+      options:
+        - "Es entfernt leere Zeilen aus der Datei"
+        - "Es überlässt dem Modul `csv` die Zeilenenden – sonst entstehen unter Windows beim Schreiben Leerzeilen"
+        - "Es legt das Semikolon als Trennzeichen fest"
+      correct: 1
+      explain: "Das Trennzeichen legst du mit `delimiter=\";\"` fest. `newline=\"\"` verhindert, dass Zeilenenden doppelt übersetzt werden."
+    - q: "Ein Programm findet `noten.csv` nicht, obwohl die Datei existiert. Was prüfst du zuerst?"
+      options:
+        - "Ob Python neu installiert werden muss"
+        - "Das Arbeitsverzeichnis (`os.getcwd()`) und die genaue Schreibweise des Dateinamens samt Endung"
+        - "Ob die Datei Umlaute enthält"
+      correct: 1
+      explain: "Relative Pfade gelten ab dem Arbeitsverzeichnis. Dazu kommen Tippfehler und versteckte doppelte Endungen wie `noten.csv.txt`."
+    - q: "Welche Aussagen stimmen?"
+      options:
+        - "`write()` hängt automatisch einen Zeilenumbruch an"
+        - "Der `csv.reader` liefert jede Zeile als Liste von Strings"
+        - "Ein Protokoll öffnet man im Modus `\"a\"`, damit ältere Einträge erhalten bleiben"
+        - "`\"C:\\neu\\tabelle.txt\"` ist unter Windows ein unproblematischer Pfad-String"
+      correct: [1, 2]
+      explain: "`write()` schreibt nur, was du übergibst – das `\\n` gehört dazu. Und im normalen String werden `\\n` und `\\t` zu Zeilenumbruch und Tabulator; besser Schrägstriche oder ein roher String `r\"...\"`."

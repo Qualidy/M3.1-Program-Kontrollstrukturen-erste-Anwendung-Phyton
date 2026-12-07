@@ -1,45 +1,54 @@
-title: Maximum – mit Überladung
+title: Fieberthermometer mit robuster Eingabe
 difficulty: 2
 question: |
-  1. Schreibe eine Methode `Maximum(int a, int b)`, die die **größere** der beiden Zahlen zurückgibt.
-  2. Schreibe eine **Überladung** `Maximum(int a, int b, int c)` für drei Zahlen. Nutze dabei die erste Methode, statt die Logik neu zu schreiben.
-  3. Schreibe eine weitere Überladung für zwei `double`-Werte.
-  4. Rufe alle drei Varianten in `Main` auf und gib die Ergebnisse aus.
+  Ein Programm für die Schulsanitäter soll die Körpertemperatur abfragen und einordnen. Bisher stürzt es bei jedem Vertipper ab:
 
-  **Frage:** Woran erkennt der Compiler bei `Maximum(3, 9)`, welche Variante gemeint ist?
-tip: |
-  Das Maximum von drei Zahlen ist das Maximum aus „dem Maximum der ersten beiden" und der dritten Zahl – eine Methode darf eine andere aufrufen.
-solution: |
-  ```csharp
-  static void Main(string[] args)
-  {
-      Console.WriteLine(Maximum(3, 9));          // 9
-      Console.WriteLine(Maximum(4, 12, 7));      // 12
-      Console.WriteLine(Maximum(2.5, 1.5));      // 2,5 (auf deutschem Windows mit Komma)
-  }
-
-  static int Maximum(int a, int b)
-  {
-      if (a > b)
-      {
-          return a;
-      }
-      return b;
-  }
-
-  static int Maximum(int a, int b, int c)
-  {
-      return Maximum(Maximum(a, b), c);
-  }
-
-  static double Maximum(double a, double b)
-  {
-      if (a > b)
-      {
-          return a;
-      }
-      return b;
-  }
+  ```python
+  temperatur = float(input("Körpertemperatur in °C: "))
+  if temperatur >= 38:
+      print(f"{temperatur} °C – Fieber")
+  else:
+      print(f"{temperatur} °C – kein Fieber")
   ```
 
-  **Antwort:** Der Compiler vergleicht **Anzahl und Typen der Argumente** mit den Signaturen. Zwei `int`-Argumente passen exakt auf `Maximum(int, int)`; drei Argumente passen nur auf die zweite Variante; zwei Kommazahlen nur auf die `double`-Variante.
+  1. Schreibe eine Funktion `lies_kommazahl(frage, minimum, maximum)`. Sie fragt **so lange** nach, bis eine Zahl im erlaubten Bereich eingegeben wurde, und gibt diese als `float` zurück.
+  2. Auch die deutsche Schreibweise mit **Komma** (`38,2`) soll funktionieren.
+  3. Unterscheide in den Meldungen zwischen „keine Zahl" und „außerhalb des Bereichs" und nenne in der zweiten Meldung die Grenzen.
+  4. Baue die Funktion ins Programm ein (erlaubter Bereich: 30 bis 45) und fülle ein **Testprotokoll** mit mindestens sechs Fällen aus.
+tip: |
+  Ersetze das Komma **vor** der Umwandlung: `eingabe.replace(",", ".")`. Nur `float(...)` gehört in den `try`-Block – die Bereichsprüfung ist ein ganz normales `if` danach.
+solution: |
+  ```python
+  def lies_kommazahl(frage, minimum, maximum):
+      while True:
+          eingabe = input(frage).strip().replace(",", ".")
+          try:
+              zahl = float(eingabe)
+          except ValueError:
+              print(f"'{eingabe}' ist keine Zahl. Beispiel: 36,6")
+              continue
+          if zahl < minimum or zahl > maximum:
+              print(f"Bitte einen Wert zwischen {minimum} und {maximum} eingeben.")
+              continue
+          return zahl
+
+
+  temperatur = lies_kommazahl("Körpertemperatur in °C: ", 30, 45)
+  if temperatur >= 38:
+      print(f"{temperatur} °C – Fieber")
+  else:
+      print(f"{temperatur} °C – kein Fieber")
+  ```
+
+  | Nr. | Eingabe | Warum | Erwartet |
+  |---|---|---|---|
+  | 1 | `36.6` | Normalfall mit Punkt | `36.6 °C – kein Fieber` |
+  | 2 | `38,2` | Komma-Schreibweise | `38.2 °C – Fieber` |
+  | 3 | `38` | Grenzwert Fieber | `38.0 °C – Fieber` |
+  | 4 | `37,9` | knapp unter der Grenze | `37.9 °C – kein Fieber` |
+  | 5 | `warm` | keine Zahl | Hinweis „keine Zahl", erneute Frage |
+  | 6 | leere Eingabe | keine Zahl | Hinweis „keine Zahl", erneute Frage |
+  | 7 | `20` | unter dem Bereich | Hinweis mit Grenzen, erneute Frage |
+  | 8 | `30` und `45` | Bereichsgrenzen | werden akzeptiert |
+
+  Die Bereichsprüfung steht bewusst **außerhalb** des `try`-Blocks: Dort kann kein `ValueError` entstehen, und der `try`-Block bleibt so klein wie möglich.

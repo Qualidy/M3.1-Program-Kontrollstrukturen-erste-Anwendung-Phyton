@@ -1,61 +1,48 @@
-title: Erste eigene Methoden
+title: Fünf Fehlermeldungen übersetzen
 difficulty: 1
 question: |
-  Schreibe ein Konsolenprogramm mit drei Methoden und rufe jede in `Main` mindestens einmal auf:
+  Jedes der fünf Mini-Programme bricht mit einer Fehlermeldung ab.
 
-  1. `Begruesse(string name)` – gibt `Hallo <name>!` aus (kein Rückgabewert).
-  2. `BerechneRechteckFlaeche(int laenge, int breite)` – gibt die Fläche **zurück**.
-  3. `IstGerade(int zahl)` – gibt `true` zurück, wenn die Zahl gerade ist, sonst `false`.
+  ```python
+  # A
+  print("Ergebnis: " + 42)
+  ```
 
-  Notiere für jede Methode: Welcher Rückgabetyp? Welche Parameter?
+  ```python
+  # B
+  preis = float("19,99")
+  ```
+
+  ```python
+  # C
+  for i in range(3)
+      print(i)
+  ```
+
+  ```python
+  # D
+  tage = ["Mo", "Di", "Mi"]
+  print(tage[3])
+  ```
+
+  ```python
+  # E
+  gesamt = 10
+  print(gesammt)
+  ```
+
+  1. Notiere **vor dem Ausführen** für jedes Programm: Syntax- oder Laufzeitfehler? Welchen Fehlertyp erwartest du?
+  2. Führe die Programme einzeln aus. Schreibe jeweils die **letzte Zeile** der Meldung ab und übersetze sie in einen eigenen deutschen Satz.
+  3. Korrigiere jedes Programm so, dass es fehlerfrei läuft.
 tip: |
-  Gibt die Methode nur etwas aus → `void`. Liefert sie ein Ergebnis → Typ des Ergebnisses und `return`. Gerade Zahlen erkennst du mit dem Modulo-Operator aus Kapitel 6.
+  Die letzte Zeile der Meldung hat immer die Form `Fehlertyp: Beschreibung`. Bei den Laufzeitfehlern steht in der Beschreibung oft genau der Wert, der nicht passt.
 solution: |
-  ```csharp
-  namespace ErsteMethoden
-  {
-      internal class Program
-      {
-          static void Main(string[] args)
-          {
-              Begruesse("Ada");
+  | | Art | Letzte Zeile der Meldung | Bedeutung | Korrektur |
+  |---|---|---|---|---|
+  | A | Laufzeit | `TypeError: can only concatenate str (not "int") to str` | An einen Text kann nur Text angehängt werden, keine Zahl. | `print(f"Ergebnis: {42}")` oder `"Ergebnis: " + str(42)` |
+  | B | Laufzeit | `ValueError: could not convert string to float: '19,99'` | Der Text `19,99` ist keine gültige Kommazahl – Python erwartet einen Punkt. | `float("19.99")` bzw. bei Eingaben vorher `.replace(",", ".")` |
+  | C | Syntax | `SyntaxError: expected ':'` | Am Ende der `for`-Zeile fehlt der Doppelpunkt. | `for i in range(3):` |
+  | D | Laufzeit | `IndexError: list index out of range` | Die Position 3 gibt es nicht – drei Elemente haben die Indizes 0, 1 und 2. | `tage[2]` oder `tage[-1]` |
+  | E | Laufzeit | `NameError: name 'gesammt' is not defined. Did you mean: 'gesamt'?` | Der Name `gesammt` ist unbekannt – ein Tippfehler. | `print(gesamt)` |
 
-              int flaeche = BerechneRechteckFlaeche(4, 5);
-              Console.WriteLine("Fläche: " + flaeche);
-
-              Console.WriteLine("Ist 7 gerade? " + IstGerade(7));
-              Console.WriteLine("Ist 8 gerade? " + IstGerade(8));
-          }
-
-          static void Begruesse(string name)
-          {
-              Console.WriteLine("Hallo " + name + "!");
-          }
-
-          static int BerechneRechteckFlaeche(int laenge, int breite)
-          {
-              return laenge * breite;
-          }
-
-          static bool IstGerade(int zahl)
-          {
-              return zahl % 2 == 0;
-          }
-      }
-  }
-  ```
-
-  Ausgabe:
-
-  ```
-  Hallo Ada!
-  Fläche: 20
-  Ist 7 gerade? False
-  Ist 8 gerade? True
-  ```
-
-  | Methode | Rückgabetyp | Parameter |
-  |---|---|---|
-  | `Begruesse` | `void` | `string name` |
-  | `BerechneRechteckFlaeche` | `int` | `int laenge, int breite` |
-  | `IstGerade` | `bool` | `int zahl` |
+  Nur bei **C** wird gar nichts ausgeführt. Bei allen anderen läuft das Programm bis zur fehlerhaften Zeile – in **D** und **E** wird die erste Zeile also noch ausgeführt.

@@ -1,35 +1,32 @@
-title: Zählen mit for
+title: Wunschliste speichern und anzeigen
 difficulty: 1
 question: |
-  Schreibe ein Konsolenprogramm mit drei `for`-Schleifen:
+  Schreibe ein Programm, das eine Wunschliste in einer Datei festhält:
 
-  1. Gib die Zahlen von **1 bis 10** aus – jede in einer eigenen Zeile.
-  2. Gib die Zahlen von **10 bis 1** rückwärts in **einer** Zeile aus, getrennt durch Leerzeichen. Schließe die Zeile danach mit `Console.WriteLine();` ab – ohne Text in den Klammern gibt das nur den Zeilenumbruch aus.
-  3. Gib alle **geraden** Zahlen von 2 bis 20 aus.
+  1. Frage in einer Schleife **drei Wünsche** ab und schreibe sie in die Datei `wunschliste.txt` – jeden Wunsch in eine **eigene Zeile**.
+  2. Öffne die Datei danach erneut zum Lesen und gib die Wünsche **nummeriert** aus (`1. Fahrrad` …).
+  3. Starte das Programm ein zweites Mal mit anderen Wünschen. Was ist mit den ersten dreien passiert – und warum?
+  4. Ändere **ein Zeichen** im Programm so, dass die Wünsche aus früheren Läufen erhalten bleiben.
 
-  Prüfe vor dem Start im Kopf: Was ist jeweils der erste, was der letzte ausgegebene Wert?
+  Öffne `wunschliste.txt` zwischendurch auch in VS Code und sieh nach, was wirklich drinsteht. Teste mindestens einen Wunsch mit Umlaut.
 tip: |
-  Rückwärts zählen: Startwert 10, Bedingung `i >= 1`, Schritt `i--`. Für die geraden Zahlen kannst du die Schrittweite ändern (`i += 2`) – oder mit `i % 2 == 0` prüfen.
+  `write()` setzt keinen Zeilenumbruch – hänge `"\n"` selbst an. Beim Lesen bringt jede Zeile ihr `\n` wieder mit; `strip()` entfernt es. Für Punkt 4 genügt ein anderer **Modus**.
 solution: |
-  ```csharp
-  // 1. Vorwärts
-  for (int i = 1; i <= 10; i++)
-  {
-      Console.WriteLine(i);
-  }
+  ```python
+  DATEINAME = "wunschliste.txt"
 
-  // 2. Rückwärts in einer Zeile
-  for (int i = 10; i >= 1; i--)
-  {
-      Console.Write(i + " ");
-  }
-  Console.WriteLine();
+  with open(DATEINAME, "w", encoding="utf-8") as datei:
+      for i in range(3):
+          wunsch = input(f"Wunsch {i + 1}: ")
+          datei.write(wunsch + "\n")
 
-  // 3. Gerade Zahlen
-  for (int i = 2; i <= 20; i += 2)
-  {
-      Console.WriteLine(i);
-  }
+  nummer = 1
+  with open(DATEINAME, encoding="utf-8") as datei:
+      for zeile in datei:
+          print(f"{nummer}. {zeile.strip()}")
+          nummer += 1
   ```
 
-  Jede Schleife hat ihr eigenes `i` – die Zählvariable existiert nur innerhalb „ihrer" Schleife.
+  **Zu 3:** Die ersten drei Wünsche sind weg. Der Modus `"w"` leert die Datei schon beim Öffnen.
+
+  **Zu 4:** Aus `"w"` wird `"a"` (anhängen). Nach dem zweiten Lauf stehen sechs Wünsche in der Datei, und die Ausgabe nummeriert von 1 bis 6 – gelesen wird schließlich immer die ganze Datei.

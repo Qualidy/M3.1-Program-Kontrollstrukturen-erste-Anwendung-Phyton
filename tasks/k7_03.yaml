@@ -1,56 +1,64 @@
-title: Taschenrechner mit switch
+title: Wörter zählen
 difficulty: 3
 question: |
-  Schreibe einen Taschenrechner für ganze Zahlen:
+  Schreibe ein Programm, das zählt, wie oft jedes Wort in einem Text vorkommt.
 
-  1. Lies zwei ganze Zahlen und ein Rechenzeichen (`+`, `-`, `*`, `/`, `%`) ein.
-  2. Werte das Rechenzeichen mit **`switch`** aus und gib die vollständige Rechnung aus, z. B. `7 * 6 = 42`.
-  3. Bei `/` und `%` darf **nicht durch 0** geteilt werden – gib stattdessen eine Meldung aus.
-  4. Ein unbekanntes Rechenzeichen führt zur Meldung `Unbekanntes Rechenzeichen.`
-  5. Ist eine der beiden Zahlen keine gültige Ganzzahl, soll das Programm das melden und gar nicht erst rechnen.
+  1. Schreibe eine Funktion `wort_haeufigkeiten(text)`, die ein **Dictionary** zurückgibt: Schlüssel ist das Wort, Wert die Anzahl. Groß- und Kleinschreibung soll keine Rolle spielen, und die Satzzeichen `. , ! ?` am Wortrand zählen nicht zum Wort.
+  2. Schreibe eine Funktion `haeufigstes_wort(anzahl)`, die das Wort mit der höchsten Anzahl zurückgibt – **ohne** `max`. Was soll sie bei einem leeren Dictionary liefern?
+  3. Sichere beide Funktionen mit `assert`-Tests ab. Mindestens dabei: leerer Text, ein einzelnes Wort, ein Text mit Wiederholungen und Satzzeichen.
+  4. Das Hauptprogramm liest einen Text ein und gibt die Wörter **alphabetisch sortiert** mit ihrer Anzahl aus, danach die Zahl der verschiedenen Wörter und das häufigste Wort.
 tip: |
-  `/` und `%` haben dieselbe Schutzprüfung. Du kannst die Prüfung **vor** den `switch` ziehen: `if ((zeichen == "/" || zeichen == "%") && b == 0)`.
+  `text.lower().split()` liefert die Wörter als Liste. `wort.strip(".,!?")` entfernt die genannten Zeichen am Anfang und Ende eines Wortes – übrig bleiben kann dabei auch ein leerer Text, den du nicht mitzählen solltest. Für die sortierte Ausgabe: `for wort in sorted(anzahl):` läuft über die sortierten **Schlüssel**. Das Suchmuster für Teil 2 startet mit `None` als „noch nichts gefunden".
 solution: |
-  ```csharp
-  Console.Write("Erste Zahl: ");
-  bool okA = int.TryParse(Console.ReadLine(), out int a);
-  Console.Write("Rechenzeichen: ");
-  string? zeichen = Console.ReadLine();
-  Console.Write("Zweite Zahl: ");
-  bool okB = int.TryParse(Console.ReadLine(), out int b);
+  ```python
+  def wort_haeufigkeiten(text):
+      """Liefert ein Dictionary: Wort (klein geschrieben) -> Anzahl."""
+      anzahl = {}
+      for wort in text.lower().split():
+          wort = wort.strip(".,!?")
+          if wort != "":
+              anzahl[wort] = anzahl.get(wort, 0) + 1
+      return anzahl
 
-  if (!okA || !okB)
-  {
-      Console.WriteLine("Bitte nur ganze Zahlen eingeben.");
-  }
-  else if ((zeichen == "/" || zeichen == "%") && b == 0)
-  {
-      Console.WriteLine("Division durch 0 ist nicht möglich.");
-  }
-  else
-  {
-      switch (zeichen)
-      {
-          case "+":
-              Console.WriteLine(a + " + " + b + " = " + (a + b));
-              break;
-          case "-":
-              Console.WriteLine(a + " - " + b + " = " + (a - b));
-              break;
-          case "*":
-              Console.WriteLine(a + " * " + b + " = " + (a * b));
-              break;
-          case "/":
-              Console.WriteLine(a + " / " + b + " = " + (a / b));
-              break;
-          case "%":
-              Console.WriteLine(a + " % " + b + " = " + (a % b));
-              break;
-          default:
-              Console.WriteLine("Unbekanntes Rechenzeichen.");
-              break;
-      }
-  }
+
+  def haeufigstes_wort(anzahl):
+      """Liefert das Wort mit der höchsten Anzahl oder None bei leerem Dictionary."""
+      bestes = None
+      for wort, wie_oft in anzahl.items():
+          if bestes is None or wie_oft > anzahl[bestes]:
+              bestes = wort
+      return bestes
+
+
+  assert wort_haeufigkeiten("") == {}
+  assert wort_haeufigkeiten("Hallo") == {"hallo": 1}
+  assert wort_haeufigkeiten("Der Hund, der bellt.") == {"der": 2, "hund": 1, "bellt": 1}
+  assert wort_haeufigkeiten("?!  ...") == {}
+  assert haeufigstes_wort({}) is None
+  assert haeufigstes_wort({"a": 1, "b": 3, "c": 2}) == "b"
+  assert haeufigstes_wort({"x": 2, "y": 2}) == "x"
+
+  text = input("Text: ")
+  anzahl = wort_haeufigkeiten(text)
+
+  if len(anzahl) == 0:
+      print("Der Text enthält keine Wörter.")
+  else:
+      for wort in sorted(anzahl):
+          print(f"{wort}: {anzahl[wort]}")
+      bestes = haeufigstes_wort(anzahl)
+      print(f"{len(anzahl)} verschiedene Wörter, am häufigsten: {bestes} ({anzahl[bestes]}x)")
   ```
 
-  Achte auf die Klammern um `(a + b)`: Ohne sie würde `+` nur Texte verketten (Kapitel 6.1). Bei `7 / 2` erscheint `3` – Ganzzahldivision.
+  Für die Eingabe `Wer A sagt, muss auch B sagen. Wer nicht fragt, bleibt dumm!` endet die Ausgabe mit:
+
+  ```text
+  wer: 2
+  11 verschiedene Wörter, am häufigsten: wer (2x)
+  ```
+
+  Drei Stellen verdienen einen zweiten Blick:
+
+  - **Leerer Text:** `"".split()` ergibt eine leere Liste, die Schleife läuft kein einziges Mal, zurück kommt `{}`. Das Hauptprogramm prüft das, bevor es `anzahl[bestes]` nachschlägt – mit `bestes = None` gäbe es sonst einen `KeyError`.
+  - **Nur Satzzeichen:** Nach `strip` bleibt ein leerer Text übrig. Ohne die Prüfung `wort != ""` stünde ein leerer Schlüssel im Dictionary.
+  - **Gleichstand:** Bei `{"x": 2, "y": 2}` gewinnt das Wort, das zuerst eingetragen wurde, weil nur ein **echt größerer** Wert (`>`) den bisherigen Sieger ablöst. Mit `>=` gewänne das letzte. Welche Regel gilt, sollte im Docstring stehen – und ein Test hält sie fest.

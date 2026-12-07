@@ -1,26 +1,55 @@
-title: Vier Wege, ein Ziel
+title: Primzahlen suchen
 difficulty: 3
 question: |
-  Fülle die Tabelle aus: Was liefert der jeweilige Ausdruck – einen Wert (welchen?), eine Ausnahme (welche?) oder einen Compilerfehler? Gehe von einem **deutschen Windows** aus.
+  Eine **Primzahl** ist eine ganze Zahl ab 2, die nur durch 1 und durch sich selbst teilbar ist (2, 3, 5, 7, 11 …).
 
-  | Ausgangswert | `(int)x` | `int.Parse(x)` | `int.TryParse(x, out int n)` | `Convert.ToInt32(x)` |
-  |---|---|---|---|---|
-  | `double x = 4.5;` | | | | |
-  | `double x = 5.5;` | | | | |
-  | `string x = "17";` | | | | |
-  | `string x = "17,0";` | | | | |
-  | `string? x = null;` | | | | |
+  1. Gib alle Primzahlen von **2 bis 50** in einer Zeile aus und darunter ihre Anzahl.
+  2. Finde die **erste Primzahl, die größer als 1000 ist**. Danach soll nicht weitergesucht werden.
+  3. Begründe für jede Schleife in einem Satz, warum du `for` oder `while` gewählt hast – und wo ein `break` Arbeit spart.
 
-  Formuliere anschließend in **zwei Sätzen** eine Empfehlung, wann man welche Variante nimmt.
+  Verwende keine fertigen Hilfsmittel aus dem Internet – nur Schleifen, Verzweigungen und den Rest-Operator `%`.
 tip: |
-  `Parse` und `TryParse` gibt es nur für Text. Der Cast funktioniert nur zwischen Zahlentypen. Denke bei `Convert` an die Rundungsregel für genau ,5.
+  Ob eine Zahl prim ist, ist eine **Suche**: Gibt es zwischen 2 und `zahl - 1` einen Teiler? Lege vor der inneren Schleife eine Merkvariable `ist_prim = True` an und setze sie auf `False`, sobald `zahl % teiler == 0` gilt – dann genügt ein `break`. Für Teil 2 weißt du nicht, wie weit du zählen musst: Das spricht für `while`.
 solution: |
-  | Ausgangswert | `(int)x` | `int.Parse(x)` | `int.TryParse(x, out int n)` | `Convert.ToInt32(x)` |
-  |---|---|---|---|---|
-  | `double x = 4.5;` | `4` | Compilerfehler | Compilerfehler | `4` (zur geraden Zahl) |
-  | `double x = 5.5;` | `5` | Compilerfehler | Compilerfehler | `6` (zur geraden Zahl) |
-  | `string x = "17";` | Compilerfehler | `17` | `true`, n = 17 | `17` |
-  | `string x = "17,0";` | Compilerfehler | `FormatException` | `false`, n = 0 | `FormatException` |
-  | `string? x = null;` | Compilerfehler | `ArgumentNullException` | `false`, n = 0 | `0` |
+  ```python
+  # Teil 1: alle Primzahlen von 2 bis 50
+  anzahl = 0
+  for zahl in range(2, 51):               # Anzahl der Kandidaten steht fest: for
+      ist_prim = True                     # Annahme: prim, bis ein Teiler auftaucht
+      for teiler in range(2, zahl):
+          if zahl % teiler == 0:
+              ist_prim = False
+              break                       # ein Teiler genügt – Suche beenden
+      if ist_prim:
+          print(zahl, end=" ")
+          anzahl += 1
+  print()
+  print(f"Anzahl: {anzahl}")
 
-  **Empfehlung:** Zwischen Zahlentypen verwendet man den Cast, wenn Abschneiden gewünscht ist, und `Convert`, wenn gerundet werden soll. Text aus Benutzereingaben wandelt man immer mit `TryParse` um; `Parse` und `Convert` nur dann, wenn der Text garantiert gültig ist.
+  # Teil 2: erste Primzahl über 1000
+  kandidat = 1001
+  while True:                             # unbekannt, wie viele Kandidaten nötig sind: while
+      ist_prim = True
+      for teiler in range(2, kandidat):
+          if kandidat % teiler == 0:
+              ist_prim = False
+              break                       # verlässt nur die innere for-Schleife
+      if ist_prim:
+          break                           # verlässt die while-Schleife
+      kandidat += 1
+  print(f"Erste Primzahl über 1000: {kandidat}")
+  ```
+
+  Erwartete Ausgabe:
+
+  ```text
+  2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 
+  Anzahl: 15
+  Erste Primzahl über 1000: 1009
+  ```
+
+  Drei Dinge lohnen einen zweiten Blick:
+
+  - `ist_prim = True` steht **in** der äußeren Schleife – die Merkvariable muss für jede Zahl neu starten. Das ist der gewollte Gegenfall zum Fehler „Startwert im Rumpf".
+  - Für `zahl = 2` ist `range(2, 2)` leer: Die innere Schleife läuft **null-mal**, `ist_prim` bleibt `True`. Genau so soll es sein.
+  - Die beiden `break` in Teil 2 wirken auf verschiedene Schleifen – jedes nur auf die innerste, in der es steht.

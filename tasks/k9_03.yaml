@@ -1,101 +1,87 @@
-title: Aufräumen mit Methoden
+title: Notenliste mit defekten Zeilen einlesen
 difficulty: 3
 question: |
-  Dieses Programm funktioniert, ist aber schwer zu lesen und enthält viel doppelten Code:
+  Eine Lehrkraft exportiert ihre Notenliste als `noten.csv`. Jede Zeile enthält einen Namen und beliebig viele Noten – leider ist der Export nicht immer sauber:
 
-  ```csharp
-  static void Main(string[] args)
-  {
-      int stunden;
-      bool ok1;
-      do
-      {
-          Console.Write("Arbeitsstunden (1-60): ");
-          ok1 = int.TryParse(Console.ReadLine(), out stunden) && stunden >= 1 && stunden <= 60;
-          if (!ok1)
-          {
-              Console.WriteLine("Ungültige Eingabe.");
-          }
-      } while (!ok1);
+  ```text
+  Anna;2;3;1
+  Ben;4;x;2
+  Cara
+  David;5;5;6
 
-      int lohn;
-      bool ok2;
-      do
-      {
-          Console.Write("Stundenlohn in Euro (13-100): ");
-          ok2 = int.TryParse(Console.ReadLine(), out lohn) && lohn >= 13 && lohn <= 100;
-          if (!ok2)
-          {
-              Console.WriteLine("Ungültige Eingabe.");
-          }
-      } while (!ok2);
-
-      int gesamt = stunden * lohn;
-      if (stunden > 40)
-      {
-          gesamt = gesamt + (stunden - 40) * lohn / 4;
-      }
-      Console.WriteLine("Wochenlohn: " + gesamt + " Euro");
-  }
+  Emil;1;2
   ```
 
-  **Aufgabe:** Strukturiere das Programm nach dem EVA-Prinzip um.
+  Schreibe ein Programm, das den **Notendurchschnitt** jeder Person ausgibt und dabei mit allen Problemen zurechtkommt:
 
-  1. Schreibe eine Methode `LiesGanzzahlImBereich(string frage, int min, int max)`, die beide Eingabeblöcke ersetzt.
-  2. Lagere die Berechnung in `BerechneWochenlohn(int stunden, int lohn)` aus.
-  3. Lagere die Ausgabe in eine `void`-Methode aus.
-  4. `Main` soll danach höchstens **fünf Anweisungen** enthalten.
-  5. Überprüfe mit drei Testfällen, dass sich das Verhalten **nicht geändert** hat (darunter der Grenzwert 40 und 41 Stunden).
+  1. Eine Funktion `lies_noten(dateiname)` liefert ein Dictionary `Name → Liste der Noten`.
+  2. **Defekte Zeilen** (keine Noten, Text statt Zahl, Leerzeile) werden mit Zeilennummer und Grund gemeldet und übersprungen – der Rest wird trotzdem ausgewertet.
+  3. Fehlt die Datei, ist sie nicht lesbar oder falsch kodiert, erscheint eine **verständliche Meldung** – kein Traceback. Die Funktion gibt dann `None` zurück.
+  4. Teste auch: Datei umbenennen (fehlt), Datei ganz ohne gültige Zeile.
 tip: |
-  Vergleiche die beiden Eingabeblöcke Zeile für Zeile: Alles, was sich unterscheidet (Frage, Untergrenze, Obergrenze), wird zum Parameter. Die Regel im Programm: Jede Stunde über 40 bringt 25 % Zuschlag.
+  Du brauchst **zwei** `try`-Ebenen: außen um das `with open(...)` für die Dateifehler, innen – in der Schleife – um die Umwandlung einer einzelnen Zeile. Mit `teile[1:]` bekommst du alle Spalten ab der zweiten. Achtung bei „Datei ohne gültige Zeile": Was passiert in deinem Hauptprogramm bei einem leeren Dictionary?
 solution: |
-  ```csharp
-  static void Main(string[] args)
-  {
-      int stunden = LiesGanzzahlImBereich("Arbeitsstunden (1-60): ", 1, 60);
-      int lohn = LiesGanzzahlImBereich("Stundenlohn in Euro (13-100): ", 13, 100);
-      int gesamt = BerechneWochenlohn(stunden, lohn);
-      ZeigeWochenlohn(gesamt);
-  }
+  ```python
+  def lies_noten(dateiname):
+      """Gibt ein dict Name → Liste der Noten zurück. Bei einem Dateifehler: None."""
+      ergebnis = {}
+      try:
+          with open(dateiname, encoding="utf-8") as datei:
+              zeilennummer = 0
+              for zeile in datei:
+                  zeilennummer += 1
+                  teile = zeile.strip().split(";")
+                  name = teile[0]
+                  try:
+                      noten = []
+                      for text in teile[1:]:
+                          noten.append(int(text))
+                  except ValueError as fehler:
+                      print(f"Zeile {zeilennummer} übersprungen ({fehler}): {zeile.strip()}")
+                      continue
+                  if name == "" or len(noten) == 0:
+                      print(f"Zeile {zeilennummer} übersprungen (Name oder Noten fehlen): {zeile.strip()}")
+                      continue
+                  ergebnis[name] = noten
+      except FileNotFoundError:
+          print(f"Die Datei {dateiname} wurde nicht gefunden.")
+          return None
+      except PermissionError:
+          print(f"Keine Leseberechtigung für {dateiname}.")
+          return None
+      except UnicodeDecodeError:
+          print(f"{dateiname} ist nicht als UTF-8 gespeichert.")
+          return None
+      return ergebnis
 
-  // Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde
-  static int LiesGanzzahlImBereich(string frage, int min, int max)
-  {
-      int zahl;
-      bool gueltig;
-      do
-      {
-          Console.Write(frage);
-          gueltig = int.TryParse(Console.ReadLine(), out zahl) && zahl >= min && zahl <= max;
-          if (!gueltig)
-          {
-              Console.WriteLine("Ungültige Eingabe.");
-          }
-      } while (!gueltig);
-      return zahl;
-  }
 
-  // Berechnet den Wochenlohn; Stunden über 40 erhalten 25 % Zuschlag
-  static int BerechneWochenlohn(int stunden, int lohn)
-  {
-      int gesamt = stunden * lohn;
-      if (stunden > 40)
-      {
-          gesamt = gesamt + (stunden - 40) * lohn / 4;
-      }
-      return gesamt;
-  }
+  def main():
+      noten = lies_noten("noten.csv")
+      if noten is None:
+          return
+      for name, werte in noten.items():
+          schnitt = sum(werte) / len(werte)
+          print(f"{name}: {schnitt:.2f}")
+      print(f"{len(noten)} gültige Zeilen ausgewertet.")
 
-  static void ZeigeWochenlohn(int gesamt)
-  {
-      Console.WriteLine("Wochenlohn: " + gesamt + " Euro");
-  }
+
+  main()
   ```
 
-  | Stunden | Lohn | Erwartet | Begründung |
-  |---|---|---|---|
-  | 20 | 20 | 400 Euro | Normalfall ohne Zuschlag |
-  | 40 | 20 | 800 Euro | Grenzwert: noch kein Zuschlag |
-  | 41 | 20 | 825 Euro | 820 + 1 Überstunde × 20 / 4 = 5 Euro Zuschlag |
+  Ausgabe mit der Beispieldatei:
 
-  `BerechneWochenlohn` kommt ohne `Console` aus – du kannst sie direkt mit festen Werten prüfen, z. B. `Console.WriteLine(BerechneWochenlohn(41, 20));`.
+  ```text
+  Zeile 2 übersprungen (invalid literal for int() with base 10: 'x'): Ben;4;x;2
+  Zeile 3 übersprungen (Name oder Noten fehlen): Cara
+  Zeile 5 übersprungen (Name oder Noten fehlen):
+  Anna: 2.00
+  David: 5.33
+  Emil: 1.50
+  3 gültige Zeilen ausgewertet.
+  ```
+
+  Worauf es ankommt:
+
+  - Das **innere** `try` umschließt nur die Umwandlung. Ein Fehler dort kostet eine Zeile, nicht die ganze Datei.
+  - Zeilen ohne Noten lösen **keinen** Fehler aus – `teile[1:]` ist dann einfach leer. Ohne die zusätzliche `if`-Prüfung käme es später bei `sum(werte) / len(werte)` zu einem `ZeroDivisionError`. Nicht jedes Problem zeigt sich dort, wo es entsteht.
+  - Eine Datei ohne gültige Zeile ergibt ein **leeres Dictionary**, nicht `None`: Die Schleife in `main` läuft dann nullmal, die letzte Zeile meldet `0 gültige Zeilen ausgewertet.`

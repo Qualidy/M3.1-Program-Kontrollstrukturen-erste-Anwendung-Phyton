@@ -1,15 +1,16 @@
-# Kapitel 3 – Grundgerüst und Syntax
+# Kapitel 3 – Eingabe, Ausgabe und Variablen
 
 {{ fortschritt(3) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Erklären, wie **Projektmappe**, **Projekt** und **Assembly** zusammenhängen
-- Das **Grundgerüst** eines C#-Programms erläutern: `namespace`, `class`, `Main` und die Rolle von `using`-Direktiven
-- **Groß-/Kleinschreibung**, **Semikolons** und **geschweifte Klammern** korrekt einsetzen
-- Typische **Syntaxfehler** erkennen und mit der Fehlerliste **systematisch beheben**
-- **Bezeichner**, **Schlüsselwörter**, **Literale** und **Kommentare** (`//`, `/* */`) richtig verwenden
+- Werte in **Variablen** speichern, wieder auslesen und überschreiben
+- Die Datentypen **`int`**, **`float`**, **`str`** und **`bool`** unterscheiden und mit `type()` prüfen
+- Ausgaben mit **`print`** und **f-Strings** sauber formatieren
+- Mit **`input`** Eingaben einlesen und mit `int()`, `float()` und `str()` **umwandeln**
+- Mit `+ - * / // % **` rechnen und die **Prioritäten** der Operatoren anwenden
+- Code **lesbar** schreiben: sprechende Namen, sinnvolle Kommentare, klare Gliederung
 </div>
 
 ---
@@ -17,350 +18,478 @@
 ## So gehst du vor
 
 1. Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen **Exkurs**-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.
-2. Öffne parallel dein Projekt aus Kapitel 2 und **probiere die Beispiele aus** – auch die fehlerhaften.
+2. Öffne parallel VS Code und **probiere die Beispiele aus** – auch die fehlerhaften. Kurze Einzeiler testest du am schnellsten in der REPL.
 3. Bearbeite die **Kurzübungen**. Im **Praxis-Teil** arbeitest du danach mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
 
 !!! plenum "Gemeinsamer Einstieg"
-    Um die eine Zeile `Console.WriteLine("Hello, World!");` herum hat Visual Studio etwa zehn weitere Zeilen erzeugt.
-    **Schreib in den Chat:** Welches Wort darin kommt dir bekannt vor, welches wirkt völlig fremd – und wozu könnte es da sein?
+    Unsere Programme aus Kapitel 2 geben immer denselben Text aus – egal, wer davorsitzt.
+    **Schreib in den Chat:** Welche Angaben müsste ein Programm von dir **erfragen** und sich **merken**, um dir eine Pizza-Bestellung auszurechnen?
 
 ---
 
-## 3.1 Vom Projekt zum Grundgerüst
+## 3.1 Variablen: Werten einen Namen geben
 
-In Kapitel 2 hast du auf „Neues Projekt" geklickt und eine Zeile Code geschrieben. Auf der Festplatte liegt danach aber nicht eine Datei, sondern ein ganzer Ordner voller Dateien. Wer weiß, was davon wozu da ist, findet sich in jedem fremden Projekt zurecht – und weiß, was er weitergeben muss und was nicht.
+Ein Programm, das sich nichts merken kann, ist ein besserer Notizzettel. Sobald es rechnen, vergleichen oder auf eine Eingabe reagieren soll, braucht es einen Ort für Zwischenergebnisse. Dieser Ort heißt **Variable**: ein Name, hinter dem ein Wert steckt.
 
-### Projektmappe, Projekt, Assembly
+```python
+artikel = "Kaffeebohnen"
+menge = 3
+einzelpreis = 7.5
 
-Ein Programm besteht in der Praxis selten aus einer einzigen Datei. Visual Studio ordnet deshalb alles in zwei Ebenen: Die **Projektmappe** (englisch *Solution*) ist die Klammer um alles, was zusammengehört. Ein **Projekt** darin ist die Bauanleitung für genau **ein** Programm oder eine Bibliothek.
-
-| Datei / Ordner | Was es ist | Wer es anfasst |
-|---|---|---|
-| `.sln` (in neueren Versionen `.slnx`) | **Projektmappe**: Liste der zugehörigen Projekte | Visual Studio – per Doppelklick öffnest du damit alles |
-| `.csproj` | **Projekt**: Bauanleitung (Ziel-Framework, Einstellungen) | meist Visual Studio |
-| `Program.cs` | **Quellcode** – hier schreibst du | du |
-| `bin` | Ergebnis des Builds: die **Assembly** | der Compiler |
-| `obj` | Zwischendateien des Compilers | der Compiler |
-
-Beim Build entsteht aus allen `.cs`-Dateien eines Projekts die **Assembly** – eine `.dll`- bzw. `.exe`-Datei mit dem IL-Code aus Kapitel 1. Sie liegt im Ordner `bin` (genauer: `bin\Debug\net8.0`). Die Ordner `bin` und `obj` darfst du jederzeit löschen: Der nächste Build erzeugt sie neu.
-
-??? info "Exkurs: Was steht in der .csproj-Datei?"
-    Ein Doppelklick auf das Projekt im Projektmappen-Explorer zeigt die Datei. Sie ist erstaunlich kurz:
-
-    ```xml
-    <Project Sdk="Microsoft.NET.Sdk">
-      <PropertyGroup>
-        <OutputType>Exe</OutputType>
-        <TargetFramework>net8.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-      </PropertyGroup>
-    </Project>
-    ```
-
-    `OutputType` sagt: Es entsteht ein startbares Programm. `TargetFramework` legt die .NET-Version fest. `ImplicitUsings` begegnet dir in Abschnitt 3.2, `Nullable` in Kapitel 5 – es ist für die grüne Wellenlinie bei `Console.ReadLine()` verantwortlich.
-
-### Das Grundgerüst Zeile für Zeile
-
-Der Quellcode selbst ist wie eine Matrjoschka aufgebaut – jede Hülle steckt in der nächstgrößeren:
-
-```csharp
-using System;
-
-namespace ErstesProgramm
-{
-    internal class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hallo Welt!");
-        }
-    }
-}
+print(artikel)              # Kaffeebohnen
+print(menge * einzelpreis)  # 22.5
 ```
 
-- **Zeile 1 – `using`-Direktive:** macht Namen aus dem Namensraum `System` direkt nutzbar (Abschnitt 3.2).
-- **Zeile 3 – `namespace`:** ein „Nachname" für deinen Code, der Namenskonflikte verhindert. Visual Studio nimmt dafür den Projektnamen.
-- **Zeile 5 – `class Program`:** In C# steht jeder Code in einer Klasse. Was Klassen wirklich können, lernst du in der Objektorientierung – vorerst ist `Program` einfach der Behälter für `Main`.
-- **Zeile 7 – `Main`:** der **Einstiegspunkt**. Hier beginnt das Programm – immer, egal wo die Methode in der Datei steht.
-- **Zeile 9 – Anweisung:** Hier steht dein eigentlicher Code.
-- **`{` und `}`** bilden **Blöcke** und zeigen, was wozu gehört.
+Das Gleichheitszeichen ist in Python **kein** „ist gleich" wie in der Mathematik, sondern eine **Zuweisung**. Lies es von rechts nach links: „Nimm den Wert rechts und merke ihn dir unter dem Namen links." Im Pseudocode aus Kapitel 2 stand dafür der Pfeil `←`.
 
-Die Wörter rund um `Main` musst du vorerst nur wiedererkennen. Damit sie nicht wie Zauberformeln wirken:
+Stell dir eine Variable wie ein **Namensschild** vor, das an einem Wert klebt. Du musst sie nicht vorher anmelden: Mit der ersten Zuweisung entsteht sie.
 
-| Wort | Bedeutung in einem Satz |
-|---|---|
-| `internal` | Die Klasse ist nur innerhalb dieses Projekts sichtbar. |
-| `static` | `Main` lässt sich direkt aufrufen, ohne dass vorher ein Objekt erzeugt wird. |
-| `void` | `Main` gibt kein Ergebnis zurück (mehr dazu in Kapitel 9). |
-| `string[] args` | Texte, die man dem Programm beim Start mitgeben könnte – wir nutzen sie nicht. |
+### Überschreiben
 
-!!! info "Und die Kurzform aus Kapitel 1?"
-    Seit C# 9 darf man das Gerüst weglassen (**Top-Level-Statements**); der Compiler ergänzt es unsichtbar. Wir verwenden die klassische Form, weil sie zeigt, was wirklich passiert. Wo Beispiele das Gerüst aus Platzgründen weglassen, gilt: **Der Code steht in `Main`.**
+Eine Variable heißt so, weil ihr Wert sich ändern darf. Eine neue Zuweisung ersetzt den alten Wert – er ist danach weg:
 
-??? info "Exkurs: Top-Level-Statements genauer"
-    Lässt du beim Anlegen das Häkchen „Keine Anweisungen der obersten Ebene verwenden" weg, besteht `Program.cs` nur aus einer Zeile: `Console.WriteLine("Hello, World!");`. Der Compiler baut daraus beim Build selbst eine Klasse mit einer Einstiegsmethode – das Programm ist also dasselbe, du siehst das Gerüst nur nicht.
+```python
+punkte = 10
+punkte = 25
+print(punkte)           # 25
 
-    Zwei Regeln gelten dabei: Nur **eine** Datei im Projekt darf solche losen Anweisungen enthalten, und sie müssen **vor** allen eigenen Klassen stehen. Für kleine Werkzeuge ist die Kurzform praktisch. In größeren Projekten, in älterem Code und in Prüfungsaufgaben triffst du fast immer auf die klassische Form.
-
-{{ widget("k3", "grundgeruest_cloze") }}
-
----
-
-## 3.2 using-Direktiven und Namensräume
-
-Die .NET-Klassenbibliothek enthält Tausende Klassen – und jedes Team schreibt eigene dazu. Früher oder später wollen zwei Leute ihre Klasse `Kunde` oder `Datei` nennen. Wie hält der Compiler die beiden auseinander?
-
-Die Antwort sind **Namensräume**: Klassen werden einsortiert wie Dateien in Ordner. Zwei Dateien dürfen gleich heißen, solange sie in verschiedenen Ordnern liegen. Die Klasse `Console` liegt im Namensraum `System`; ihr vollständiger Name lautet deshalb `System.Console`.
-
-=== "Mit using"
-
-    ```csharp
-    using System;
-
-    Console.WriteLine("Hallo");
-    ```
-
-=== "Ohne using – voll qualifiziert"
-
-    ```csharp
-    System.Console.WriteLine("Hallo");
-    ```
-
-Eine `using`-Direktive ist also nur eine **Abkürzung**: Sie sagt dem Compiler, in welchen Namensräumen er nach einem Namen suchen soll. Sie steht ganz oben in der Datei, vor dem `namespace`. Ein verbreitetes Missverständnis: `using` **lädt, installiert oder kopiert nichts** – es erspart dir nur Schreibarbeit.
-
-Fehlt die passende Direktive, kennt der Compiler den kurzen Namen nicht und meldet **CS0103** („Der Name ‚Console' ist im aktuellen Kontext nicht vorhanden"). Visual Studio bietet dann über die Glühbirne am Zeilenrand an, die fehlende `using`-Zeile einzufügen.
-
-### Implizite usings
-
-Im Code, den Visual Studio für ein neues Projekt erzeugt, fehlt `using System;` – und `Console` funktioniert trotzdem. Der Grund ist die Einstellung **implizite usings**: Neue Projekte binden eine Handvoll häufiger Namensräume, darunter `System`, automatisch in jede Datei ein.
-
-Schreibst du die Zeile trotzdem hin, schadet das nicht; Visual Studio zeigt sie lediglich ausgegraut als überflüssig an. In älteren Projekten und in Prüfungsaufgaben steht `using System;` fast immer da – du solltest die Zeile also lesen und erklären können.
-
----
-
-## 3.3 Die wichtigsten Syntaxregeln
-
-Ein Mensch versteht den Satz „Ich habe gestern Brot gekauft" auch dann, wenn ein Komma fehlt oder ein Wort kleingeschrieben ist. Ein Compiler nicht. **Syntax** ist die Grammatik der Sprache, und der Compiler ist dabei unerbittlich: Ein falsches Zeichen genügt, und das Programm wird nicht erstellt.
-
-Das klingt streng, ist aber ein Vorteil: Weil es nur **eine** gültige Schreibweise gibt, kann der Compiler nie raten, was du gemeint hast – und rät deshalb auch nie falsch.
-
-| Regel | Richtig | Falsch |
-|---|---|---|
-| **Groß-/Kleinschreibung zählt** | `Console.WriteLine("Hi");` | `console.writeline("Hi");` |
-| **Jede Anweisung endet mit `;`** | `int alter = 30;` | `int alter = 30` |
-| **Blöcke stehen in `{ }`**, jede Klammer wird geschlossen | `{ … }` | `{ …` |
-| **Kein `;` nach einem Blockkopf** | `class Program` | `class Program;` |
-| **Text steht in doppelten Anführungszeichen** | `"Hallo"` | `'Hallo'` |
-
-### Groß und klein sind verschiedene Buchstaben
-
-Für C# sind `Main` und `main`, `Console` und `console`, `alter` und `Alter` jeweils **zwei völlig verschiedene Namen**. Das ist die häufigste Fehlerquelle der ersten Wochen. Verlass dich auf die Autovervollständigung: Tippe die ersten Buchstaben und übernimm den Vorschlag mit ++tab++ – dann stimmt die Schreibweise.
-
-### Das Semikolon beendet die Anweisung
-
-Eine **Anweisung** ist ein einzelner Befehl, etwa eine Ausgabe oder eine Berechnung. Ihr Ende markiert nicht der Zeilenumbruch, sondern das Semikolon – so wie der Punkt einen Satz beendet. Deshalb darf eine lange Anweisung über mehrere Zeilen gehen:
-
-```csharp
-Console.WriteLine("Dieser Text ist ziemlich lang, " +
-                  "deshalb geht die Anweisung in der nächsten Zeile weiter.");
+punkte = punkte + 5
+print(punkte)           # 30
 ```
 
-Kein Semikolon steht dagegen hinter Zeilen, die einen **Block eröffnen** – also nach `namespace …`, `class …` oder `static void Main(…)`. Dort folgt direkt die öffnende Klammer.
+Die Zeile `punkte = punkte + 5` wäre in der Mathematik Unsinn. In Python ist sie völlig normal: **Erst** wird die rechte Seite ausgerechnet (25 + 5), **dann** wird das Ergebnis unter dem Namen `punkte` abgelegt.
 
-### Klammern bilden Blöcke
+{{ widget("k3", "variable_leben") }}
 
-Geschweifte Klammern fassen zusammen, was zusammengehört: alle Anweisungen von `Main`, alle Methoden einer Klasse. Zu jeder `{` gehört genau eine `}`. Klickst du in Visual Studio neben eine Klammer, wird ihr Gegenstück hervorgehoben – so findest du schnell heraus, welche fehlt.
+### Erst zuweisen, dann benutzen
 
-### Einrückung ist für Menschen
+Python arbeitet ein Programm von oben nach unten ab. Einen Namen, dem noch nichts zugewiesen wurde, kennt es nicht:
 
-Leerzeichen, Zeilenumbrüche und **Einrückungen** sind dem Compiler egal. Beide Fassungen unten sind für ihn dasselbe Programm:
+```python
+print(rabatt)
+rabatt = 10
+```
 
-=== "Unformatiert"
+```text
+NameError: name 'rabatt' is not defined
+```
 
-    ```csharp
-    static void Main(string[] args){Console.WriteLine("Hallo");
-    Console.WriteLine("Welt");}
-    ```
-
-=== "Formatiert"
-
-    ```csharp
-    static void Main(string[] args)
-    {
-        Console.WriteLine("Hallo");
-        Console.WriteLine("Welt");
-    }
-    ```
-
-Für dich ist der Unterschied gewaltig: Nur in der zweiten Fassung siehst du auf einen Blick, wo `Main` beginnt und endet. Halte dich an die Regel: **nach jeder `{` eine Stufe einrücken, vor der `}` wieder zurück.** Visual Studio räumt mit ++ctrl+k++ gefolgt von ++ctrl+d++ das ganze Dokument für dich auf.
-
-{{ widget("k3", "syntax_bughunt") }}
+Derselbe Fehler erscheint bei **Tippfehlern**. `Rabatt`, `rabat` und `rabatt` sind für Python drei verschiedene Namen – auch Groß- und Kleinschreibung zählt. Ein `NameError` heißt deshalb fast immer: verschrieben oder zu früh benutzt.
 
 ---
 
-## 3.4 Fehler systematisch beheben
+## 3.2 Datentypen: Zahl, Text, Wahrheitswert
 
-Fehler sind beim Programmieren kein Zeichen von Unfähigkeit, sondern Alltag – auch nach zwanzig Berufsjahren. Der Unterschied zwischen Anfängern und Profis liegt nicht in der Zahl der Fehler, sondern darin, wie schnell sie gefunden werden. Und das ist eine Frage der **Methode**, nicht des Talents.
+Mit `3` kannst du rechnen, mit `"drei"` nicht. Jeder Wert hat einen **Datentyp**, und der Typ legt fest, was du mit dem Wert anstellen darfst. Für den Anfang genügen vier:
 
-### Drei Arten von Fehlern
-
-| Fehlerart | Wann fällt sie auf? | Beispiel | Wie findest du sie? |
+| Typ | Bedeutung | Beispiele | Typisch für |
 |---|---|---|---|
-| **Compilerfehler** | beim Build – das Programm startet gar nicht | `Console.WriteLine("Hi")` ohne Semikolon | Fehlerliste |
-| **Laufzeitfehler** | während das Programm läuft – es bricht ab | `int.Parse` bekommt die Eingabe `abc` | Programm ausprobieren, auch mit „dummen" Eingaben |
-| **Logikfehler** | gar nicht von selbst – das Programm läuft, rechnet aber falsch | `flaeche = laenge + breite` statt `*` | nur durch **Testen** mit bekannten Ergebnissen |
+| `int` | ganze Zahl (*integer*) | `42`, `0`, `-7` | Anzahl, Alter, Jahr |
+| `float` | Kommazahl (*floating point*) | `3.14`, `-0.5`, `2.0` | Preis, Messwert, Durchschnitt |
+| `str` | Text (*string*) | `"Hallo"`, `'Ada'`, `"42"` | Name, Adresse, Postleitzahl |
+| `bool` | Wahrheitswert | `True`, `False` | ja/nein, an/aus |
 
-Compilerfehler sind die angenehmsten: Der Compiler zeigt mit dem Finger auf die Stelle. Logikfehler sind die teuersten, weil sie niemand meldet – im Zweifel bemerkt sie erst der Kunde auf der Rechnung.
+Ein paar Regeln zur Schreibweise:
 
-### Die Fehlerliste lesen
+- Kommazahlen schreibst du mit **Punkt**: `7.5`, nicht `7,5`.
+- Text steht in Anführungszeichen. Ob doppelte (`"Hallo"`) oder einfache (`'Hallo'`), ist egal – Hauptsache vorne und hinten gleich. In diesem Kurs nehmen wir doppelte.
+- `True` und `False` beginnen mit einem **Großbuchstaben** und stehen ohne Anführungszeichen.
 
-Bei Compilerfehlern hilft die **Fehlerliste** (falls nicht sichtbar: Menü *Ansicht → Fehlerliste*): Sie nennt Code, Beschreibung, Datei und Zeile. Einträge mit gelbem Dreieck sind nur **Warnungen** – sie verhindern den Build nicht und dürfen vorerst stehen bleiben. Die häufigsten Fehlercodes:
+Welchen Typ ein Wert hat, verrät die Funktion `type()` – am schnellsten in der REPL:
 
-| Code | Meldung (sinngemäß) | Typische Ursache |
+```pycon
+>>> type(42)
+<class 'int'>
+>>> type(7.5)
+<class 'float'>
+>>> type("42")
+<class 'str'>
+>>> type(True)
+<class 'bool'>
+```
+
+Den Typ gibst du nirgends an. Python erkennt ihn **am Wert** – das ist die dynamische Typisierung aus Kapitel 1. Eine Variable darf deshalb sogar nacheinander Werte verschiedener Typen bekommen. Erlaubt ist das, übersichtlich nicht: Gib einer Variable eine Aufgabe und bleib dabei.
+
+!!! warning "Text aus Ziffern ist keine Zahl"
+    Die Anführungszeichen entscheiden. `42` ist eine Zahl, `"42"` ist Text aus den Zeichen 4 und 2. Für den Menschen sieht beides gleich aus, für Python sind es völlig verschiedene Dinge – der häufigste Stolperstein dieses Kapitels (siehe 3.4).
+
+### Nicht alles aus Ziffern ist eine Zahl
+
+Postleitzahlen, Telefonnummern und Kundennummern bestehen aus Ziffern, aber gerechnet wird damit nie. Als `int` würde die Postleitzahl `01067` sogar ihre führende Null verlieren. Faustregel: **Wird damit gerechnet? Dann Zahl – sonst Text.**
+
+### Wahrheitswerte entstehen beim Vergleichen
+
+`True` und `False` schreibst du selten von Hand. Meist sind sie das Ergebnis einer Frage, die Python beantwortet:
+
+```pycon
+>>> alter = 20
+>>> alter >= 18
+True
+>>> alter == 65
+False
+```
+
+Richtig wichtig werden solche Vergleiche in Kapitel 4, wenn Programme Entscheidungen treffen.
+
+{{ widget("k3", "typwahl") }}
+
+---
+
+## 3.3 Ausgabe mit `print`
+
+`print` kennst du seit „Hello World". Jetzt lernst du die Stellschrauben kennen.
+
+### Mehrere Werte, `sep` und `end`
+
+Übergibst du mehrere Werte, setzt `print` zwischen sie je **ein Leerzeichen** und beendet die Zeile mit einem **Zeilenumbruch**. Beides lässt sich ändern:
+
+```python
+tag = 24
+monat = 12
+jahr = 2026
+
+print(tag, monat, jahr)                 # 24 12 2026
+print(tag, monat, jahr, sep=".")        # 24.12.2026
+print("Lade", end=" ... ")
+print("fertig")                         # Lade ... fertig
+```
+
+`sep` (*separator*) ist das Trennzeichen zwischen den Werten, `end` das, was am Schluss angehängt wird. Ein `print()` ganz ohne Inhalt erzeugt eine Leerzeile.
+
+### f-Strings: Werte in Text einsetzen
+
+Meist willst du Werte **mitten in einen Satz** setzen. Dafür gibt es den **f-String**: ein `f` direkt vor dem Anführungszeichen, und alles in geschweiften Klammern wird durch seinen Wert ersetzt.
+
+```python
+name = "Mia"
+alter = 34
+
+print(f"{name} ist {alter} Jahre alt.")              # Mia ist 34 Jahre alt.
+print(f"In zehn Jahren ist {name} {alter + 10}.")    # In zehn Jahren ist Mia 44.
+```
+
+In den Klammern darf ein Variablenname stehen, aber auch eine ganze Rechnung. Der Typ spielt keine Rolle – Zahlen werden automatisch zu Text.
+
+!!! warning "Das vergessene f"
+    Ohne das `f` ist es ein ganz normaler Text. `print("Hallo {name}")` gibt wörtlich `Hallo {name}` aus – ohne Fehlermeldung. Siehst du geschweifte Klammern in deiner Ausgabe, fehlt vorne das `f`.
+
+### Zahlen formatieren
+
+Kommazahlen haben oft mehr Nachkommastellen, als du zeigen willst. Hinter einem Doppelpunkt legst du im f-String das **Format** fest:
+
+```python
+preis = 7.5
+anteil = 2 / 3
+
+print(f"Preis: {preis} Euro")           # Preis: 7.5 Euro
+print(f"Preis: {preis:.2f} Euro")       # Preis: 7.50 Euro
+print(f"Anteil: {anteil:.3f}")          # Anteil: 0.667
+```
+
+`:.2f` bedeutet: als Kommazahl mit **zwei Nachkommastellen** anzeigen – gerundet. Die Variable selbst bleibt unverändert – nur die Anzeige wird gekürzt.
+
+??? info "Exkurs: Anführungszeichen und Zeilenumbrüche im Text"
+    Soll ein Text selbst Anführungszeichen enthalten, nimm außen die andere Sorte: `'Sie sagte "Hallo".'`. Oder du stellst einen umgekehrten Schrägstrich davor: `"Sie sagte \"Hallo\"."`.
+
+    Der Schrägstrich leitet auch **Sonderzeichen** ein: `\n` ist ein Zeilenumbruch, `\t` ein Tabulator. `print("Zeile 1\nZeile 2")` gibt zwei Zeilen aus.
+
+??? info "Exkurs: Spalten ausrichten"
+    Hinter dem Doppelpunkt kann auch eine **Breite** stehen. `{artikel:<12}` füllt linksbündig auf 12 Zeichen auf, `{preis:>8.2f}` setzt die Zahl rechtsbündig in 8 Zeichen. So entstehen saubere Tabellen:
+
+    ```python
+    print(f"{'Kaffee':<12}{7.5:>8.2f}")
+    print(f"{'Tee':<12}{12.25:>8.2f}")
+    ```
+
+    ```text
+    Kaffee          7.50
+    Tee            12.25
+    ```
+
+{{ widget("k3", "print_ausgabe") }}
+
+---
+
+## 3.4 Eingabe mit `input` – und die Typumwandlung
+
+Bisher standen alle Werte fest im Quelltext. Mit **`input`** fragt das Programm den Menschen an der Tastatur:
+
+```python
+name = input("Wie heißt du? ")
+print(f"Hallo {name}!")
+```
+
+`input` zeigt den Text in den Klammern an, **wartet**, bis jemand etwas eintippt und ++enter++ drückt, und liefert das Eingetippte zurück. Du speicherst es in einer Variable. Das Leerzeichen am Ende der Frage sorgt dafür, dass die Eingabe nicht direkt am Fragezeichen klebt.
+
+### `input` liefert immer Text
+
+Jetzt kommt die wichtigste Regel dieses Kapitels: **`input` liefert immer einen `str`** – auch wenn jemand Ziffern eintippt.
+
+```python
+alter = input("Wie alt bist du? ")      # Eingabe: 34
+print(alter + 1)
+```
+
+```text
+TypeError: can only concatenate str (not "int") to str
+```
+
+In `alter` steht nicht die Zahl `34`, sondern der Text `"34"`. Text und Zahl lassen sich nicht addieren. Noch tückischer ist es, wenn **kein** Fehler kommt:
+
+```python
+a = input("Erste Zahl: ")       # Eingabe: 3
+b = input("Zweite Zahl: ")      # Eingabe: 4
+print(a + b)                    # 34
+```
+
+Bei zwei Texten bedeutet `+` **aneinanderhängen**. Aus `"3"` und `"4"` wird `"34"`.
+
+### Umwandeln mit `int()`, `float()` und `str()`
+
+Die Lösung ist die **Typumwandlung**: Du machst aus dem Text ausdrücklich eine Zahl.
+
+| Funktion | macht aus … | Beispiel | Ergebnis |
+|---|---|---|---|
+| `int()` | Text oder Kommazahl eine ganze Zahl | `int("34")` | `34` |
+| `float()` | Text oder ganzer Zahl eine Kommazahl | `float("7.5")` | `7.5` |
+| `str()` | einer Zahl einen Text | `str(34)` | `"34"` |
+
+```python
+alter = int(input("Wie alt bist du? "))         # Eingabe: 34
+print(alter + 1)                                # 35
+
+preis = float(input("Preis in Euro: "))         # Eingabe: 7.5
+print(preis * 2)                                # 15.0
+```
+
+Die Zeile liest sich von **innen nach außen**: Erst liefert `input` den Text, dann macht `int` eine Zahl daraus, dann wird sie zugewiesen. Geh den Ablauf einmal Schritt für Schritt durch:
+
+{{ widget("k3", "eingabe_trace") }}
+
+### Wenn die Umwandlung scheitert
+
+Aus `"34"` kann Python eine Zahl machen, aus `"vierunddreißig"` nicht. Dann bricht das Programm mit einem **`ValueError`** ab:
+
+```pycon
+>>> int("abc")
+ValueError: invalid literal for int() with base 10: 'abc'
+>>> int("3.5")
+ValueError: invalid literal for int() with base 10: '3.5'
+>>> float("3,5")
+ValueError: could not convert string to float: '3,5'
+```
+
+Die Meldung nennt in Anführungszeichen genau den Text, an dem Python gescheitert ist – lies sie bis zum Ende. Drei Fälle begegnen dir ständig:
+
+- **Buchstaben statt Ziffern** – der Mensch hat sich vertippt.
+- **`int()` mit Kommazahl:** `int("3.5")` scheitert. Geht es um Kommazahlen, nimm `float()`.
+- **Komma statt Punkt:** `float()` versteht nur den Punkt. Wer `3,5` eintippt, bekommt einen Fehler.
+
+Leerzeichen vor und hinter der Zahl sind dagegen harmlos: `int(" 42 ")` ergibt `42`.
+
+Abfangen kannst du solche Fehler noch nicht – das lernst du in Kapitel 4 (vorher prüfen) und Kapitel 9 (Fehler behandeln). Bis dahin gilt: Schreibe in die Frage, was du erwartest, zum Beispiel `"Preis in Euro (mit Punkt, z. B. 7.5): "`.
+
+{{ lab("parse", "Umwandlungs-Labor: Was passiert mit dieser Eingabe?") }}
+
+??? info "Exkurs: `int()` schneidet ab, `round()` rundet"
+    Wendest du `int()` auf eine **Kommazahl** an (nicht auf Text), werden die Nachkommastellen einfach abgeschnitten: `int(3.99)` ergibt `3`. Richtig runden kann `round()`: `round(3.99)` ergibt `4`, `round(3.14159, 2)` ergibt `3.14`.
+
+    Brauchst du nur eine gerundete **Anzeige**, ist `:.2f` im f-String die bessere Wahl – dann rechnest du mit dem genauen Wert weiter.
+
+{{ widget("k3", "eingabe_fehler") }}
+
+---
+
+## 3.5 Rechnen mit Python
+
+Die Grundrechenarten kennst du aus der REPL. Python hat sieben Rechenoperatoren – drei davon lohnen einen zweiten Blick:
+
+| Operator | Bedeutung | Beispiel | Ergebnis |
+|---|---|---|---|
+| `+` | Addition | `7 + 2` | `9` |
+| `-` | Subtraktion | `7 - 2` | `5` |
+| `*` | Multiplikation | `7 * 2` | `14` |
+| `/` | Division | `7 / 2` | `3.5` |
+| `//` | Ganzzahldivision | `7 // 2` | `3` |
+| `%` | Rest der Division (Modulo) | `7 % 2` | `1` |
+| `**` | Potenz | `7 ** 2` | `49` |
+
+### `/`, `//` und `%`
+
+Die normale Division `/` liefert **immer** einen `float` – auch wenn sie aufgeht: `6 / 2` ergibt `3.0`, nicht `3`.
+
+Die **Ganzzahldivision** `//` beantwortet die Frage „Wie oft passt es ganz hinein?", **Modulo** `%` die Frage „Was bleibt übrig?". Die beiden gehören zusammen wie beim schriftlichen Teilen in der Grundschule: 7 geteilt durch 2 ist 3 Rest 1.
+
+```python
+minuten_gesamt = 135
+
+stunden = minuten_gesamt // 60      # 2
+minuten = minuten_gesamt % 60       # 15
+
+print(f"{minuten_gesamt} Minuten sind {stunden} h und {minuten} min.")
+```
+
+Typische Einsätze: Minuten in Stunden umrechnen, Eier auf Zehnerkartons verteilen, Wechselgeld in Münzen zerlegen. Mit `zahl % 2` erkennst du außerdem gerade Zahlen – der Rest ist dann `0`.
+
+Durch null teilen darf auch Python nicht: `5 / 0` bricht mit einem `ZeroDivisionError` ab.
+
+### Typen beim Rechnen
+
+Rechnest du mit zwei `int`, bleibt das Ergebnis ein `int` (Ausnahme: `/`). Sobald ein `float` beteiligt ist, wird das Ergebnis ein `float`: `3 * 2.5` ergibt `7.5`, `2 + 1.0` ergibt `3.0`.
+
+Auch mit Text „rechnet" Python ein wenig: `+` hängt zwei Texte aneinander, `*` wiederholt einen Text.
+
+```python
+print("Guten " + "Morgen")      # Guten Morgen
+print("=" * 20)                 # ====================
+```
+
+Das zweite ist praktisch für Trennlinien. Text **plus Zahl** geht dagegen nicht – das war der `TypeError` aus Abschnitt 3.4.
+
+### Prioritäten: Wer rechnet zuerst?
+
+Python hält sich an die Regeln aus der Schule und ergänzt sie um die Potenz:
+
+1. **Klammern** `( )`
+2. **Potenz** `**`
+3. **Punktrechnung** `*`, `/`, `//`, `%`
+4. **Strichrechnung** `+`, `-`
+
+Bei gleichem Rang wird von links nach rechts gerechnet.
+
+```python
+print(2 + 3 * 4)        # 14 – erst 3 * 4
+print((2 + 3) * 4)      # 20 – Klammer zuerst
+print(10 - 4 - 3)       # 3  – von links nach rechts
+print(2 * 3 ** 2)       # 18 – erst die Potenz
+```
+
+Bist du unsicher, setze Klammern. Sie kosten nichts und zeigen jedem Leser, was du meinst. Im Labor siehst du jeden Rechenschritt einzeln:
+
+{{ lab("expr", "Ausdrucks-Labor: In welcher Reihenfolge rechnet Python?") }}
+
+### Kurzschreibweise `+=`
+
+Einen Wert um etwas zu erhöhen, kommt so oft vor, dass es eine Abkürzung gibt. `summe += 5` bedeutet dasselbe wie `summe = summe + 5`. Entsprechend funktionieren `-=`, `*=` und `/=`.
+
+```python
+kontostand = 100
+kontostand += 50        # 150
+kontostand -= 30        # 120
+```
+
+??? info "Exkurs: Warum ist 0.1 + 0.2 nicht 0.3?"
+    Probier es in der REPL: `0.1 + 0.2` ergibt `0.30000000000000004`. Das ist kein Python-Fehler. Computer speichern Kommazahlen im **Zweiersystem**, und dort lässt sich 0,1 so wenig exakt darstellen wie ein Drittel im Zehnersystem (0,333…). Es bleibt eine winzige Abweichung.
+
+    Für Messwerte ist das unkritisch. Bei der Ausgabe hilft `:.2f`. Wer mit Geld ganz exakt rechnen muss, rechnet in **Cent** als `int` – oder nutzt später das Modul `decimal`.
+
+---
+
+## 3.6 Lesbarer Code
+
+Python ist es gleich, ob deine Variable `x7` oder `gesamtpreis` heißt. Der Mensch, der das Programm in drei Monaten ändern soll, sieht das anders – und dieser Mensch bist oft du selbst. Code wird viel häufiger **gelesen** als geschrieben.
+
+### Sprechende Namen
+
+Ein guter Name sagt, **was** in der Variable steckt. Vergleiche:
+
+=== "Schwer lesbar"
+
+    ```python
+    a = 4
+    b = 250
+    c = a * b
+    print(c)
+    ```
+
+=== "Gut lesbar"
+
+    ```python
+    stueckzahl = 4
+    einzelpreis = 250
+    gesamtpreis = stueckzahl * einzelpreis
+    print(gesamtpreis)
+    ```
+
+Beide Fassungen rechnen dasselbe. Nur bei der zweiten erkennst du ohne Nachfragen, **was** gerechnet wird.
+
+Für Namen gelten feste Regeln und zusätzlich Gewohnheiten, an die sich fast alle halten:
+
+| | Regel | Beispiel |
 |---|---|---|
-| `CS1002` | `; erwartet` | Semikolon vergessen |
-| `CS1513` | `} erwartet` | Schließende Klammer fehlt |
-| `CS0103` | Der Name „x" ist im aktuellen Kontext nicht vorhanden | Tippfehler, Groß-/Kleinschreibung, Variable nie deklariert |
-| `CS1061`, `CS0117` | „Typ" enthält keine Definition für „x" | Tippfehler hinter dem Punkt, z. B. `name.Lenght` oder `Console.Writeline` |
-| `CS0029` | Typ „string" kann nicht implizit in „int" konvertiert werden | Text in eine Zahl-Variable geschrieben |
-| `CS0165` | Verwendung der nicht zugewiesenen lokalen Variablen „x" | Variable ohne Wert benutzt |
-| `CS1012` | Zu viele Zeichen im Zeichenliteral | Text in einfachen statt doppelten Anführungszeichen |
-| `CS5001` | Das Programm enthält keine als Einstiegspunkt geeignete „Main"-Methode | `Main` falsch geschrieben, z. B. `main` – die Meldung hat **keine** Zeilenangabe |
+| **Pflicht** | nur Buchstaben, Ziffern und Unterstrich; nicht mit einer Ziffer beginnen | `preis2` ja, `2preis` nein |
+| **Pflicht** | keine Leerzeichen, keine Bindestriche | `preis_netto`, nicht `preis-netto` |
+| **Pflicht** | keine Schlüsselwörter wie `if`, `for`, `class` | `klasse` statt `class` |
+| **Konvention** | Kleinbuchstaben, Wörter mit Unterstrich getrennt (**snake_case**) | `preis_pro_stueck` |
+| **Konvention** | feste Werte in Großbuchstaben | `MWST_SATZ = 0.19` |
+| **Konvention** | keine Umlaute und kein ß | `groesse`, `strasse` |
 
-Den Code musst du nicht auswendig kennen. Er ist aber der beste Suchbegriff: Wer `CS0103` in eine Suchmaschine tippt, landet direkt bei der Erklärung von Microsoft.
+!!! warning "Eingebaute Namen nicht überschreiben"
+    `print`, `input`, `int`, `str` oder `type` sind keine Schlüsselwörter – Python lässt zu, dass du ihnen etwas zuweist. Nach `print = 5` funktioniert in deinem Programm aber kein `print(...)` mehr. Nenne eine Variable deshalb nie wie eine eingebaute Funktion.
 
-### Vorgehen in fünf Schritten
+### Kommentare
 
-1. **Den obersten Fehler zuerst** – ein einziger Fehler erzeugt oft viele Folgefehler.
-2. Meldung **vollständig lesen**, per Doppelklick zur Stelle springen.
-3. Steht dort nichts Auffälliges, **eine Zeile darüber** schauen: Ein fehlendes Semikolon bemerkt der Compiler oft erst in der Folgezeile.
-4. **Genau einen Fehler beheben**, neu erstellen (++ctrl+shift+b++), wiederholen.
-5. Ist die Liste leer: **testen**, ob das Programm auch das Richtige tut.
+Alles hinter einem `#` ignoriert Python bis zum Zeilenende. Kommentare sind Notizen für Menschen. Ein guter Kommentar erklärt das **Warum** oder liefert etwas, das man dem Code nicht ansieht – eine Einheit, eine Quelle, eine Annahme:
 
-Warum nur ein Fehler pro Durchgang? Weil der Compiler nach dem ersten Fehler den Faden verlieren kann. Fehlt eine schließende Klammer, hält er alles Folgende für falsch – und meldet zwanzig Fehler, von denen neunzehn mit der einen Klammer verschwinden.
+```python
+# Schlecht: wiederholt nur den Code
+preis = preis * 1.19    # preis mal 1.19
+
+# Gut: erklärt, was man nicht sieht
+MWST_FAKTOR = 1.19      # 19 % Mehrwertsteuer, Stand 2026
+bruttopreis = nettopreis * MWST_FAKTOR
+```
+
+Wenn du einen Kommentar brauchst, um zu erklären, was `x` ist, dann benenne lieber `x` um.
+
+### Luft und Ordnung
+
+Der offizielle Stil-Leitfaden für Python heißt **PEP 8**. Die wichtigsten Punkte für den Anfang:
+
+- **Leerzeichen** um `=` und um Rechenzeichen: `summe = a + b`, nicht `summe=a+b`.
+- **Eine Anweisung pro Zeile.**
+- **Leerzeilen** trennen Sinnabschnitte – zum Beispiel Eingabe, Verarbeitung, Ausgabe.
+- **Keine Leerzeichen am Zeilenanfang.** Einrückung hat in Python eine Bedeutung (ab Kapitel 4); eine zufällig eingerückte Zeile führt zu einem `IndentationError`.
+
+### Ein ganzes Programm
+
+So sieht es aus, wenn alles zusammenkommt. Die drei Blöcke entsprechen dem EVA-Prinzip aus Kapitel 2:
+
+```python
+# Tankrechner: Was kostet eine Fahrt?
+
+PREIS_PRO_LITER = 1.75          # Euro, Annahme für die Kalkulation
+
+# Eingabe
+strecke_km = int(input("Strecke in km: "))
+verbrauch = float(input("Verbrauch in Litern pro 100 km: "))
+
+# Verarbeitung
+liter = strecke_km / 100 * verbrauch
+kosten = liter * PREIS_PRO_LITER
+
+# Ausgabe
+print()
+print(f"Benötigter Kraftstoff: {liter:.1f} Liter")
+print(f"Kosten der Fahrt:      {kosten:.2f} Euro")
+```
+
+```text
+Strecke in km: 250
+Verbrauch in Litern pro 100 km: 6.4
+
+Benötigter Kraftstoff: 16.0 Liter
+Kosten der Fahrt:      28.00 Euro
+```
+
+{{ widget("k3", "namen_check") }}
 
 !!! live "Live-Coding"
-    Ich teile meinen Bildschirm, ihr sagt im Chat voraus, was der Compiler meldet:
+    Bei geteiltem Bildschirm bauen wir einen **Trinkgeldrechner**:
 
-    1. Semikolon löschen → Build → Welcher Code, welche Zeile?
-    2. `Console` kleinschreiben → Build → Meldung vergleichen
-    3. Die letzte `}` löschen → Wo meldet der Compiler den Fehler?
-    4. Drei Fehler gleichzeitig einbauen und nach dem Vorgehen oben beheben
-
-{{ widget("k3", "programm_bughunt") }}
-
----
-
-## 3.5 Bezeichner und Schlüsselwörter
-
-In der Zeile `int alter = 30; // Jahre` stecken alle vier Grundbausteine der Sprache: das Schlüsselwort `int`, der Bezeichner `alter`, das Literal `30` und ein Kommentar. Die ersten beiden sind **Wörter** – der Unterschied: Das eine gehört der Sprache, das andere denkst du dir aus.
-
-### Schlüsselwörter gehören der Sprache
-
-Ein **Schlüsselwort** hat in C# eine feste Bedeutung: `int`, `class`, `static`, `void`, `namespace`, `using`, `true`. Es gibt knapp 80 davon, und sie sind **reserviert** – du darfst sie nicht als eigenen Namen verwenden. Visual Studio färbt sie blau, daran erkennst du sie sofort.
-
-### Bezeichner vergibst du
-
-Ein **Bezeichner** (englisch *Identifier*) ist ein Name, den jemand vergeben hat: für eine Variable, eine Methode, eine Klasse, einen Namensraum. `alter` hast du dir ausgedacht, `Main` und `WriteLine` haben andere festgelegt – Bezeichner sind es alle drei. Der Compiler verlangt:
-
-- erlaubt sind **Buchstaben, Ziffern und der Unterstrich** `_`
-- das erste Zeichen darf **keine Ziffer** sein
-- **keine** Leerzeichen, Bindestriche oder Sonderzeichen
-- **kein** Schlüsselwort
-
-| Bezeichner | Gültig? | Begründung |
-|---|---|---|
-| `anzahlKunden` | ja | nur Buchstaben |
-| `spieler2` | ja | Ziffer steht nicht am Anfang |
-| `_summe` | ja | der Unterstrich zählt wie ein Buchstabe |
-| `2fach` | **nein** | beginnt mit einer Ziffer |
-| `gesamt preis` | **nein** | enthält ein Leerzeichen |
-| `e-mail` | **nein** | der Bindestrich wäre ein Minus |
-| `class` | **nein** | Schlüsselwort |
-
-### Konventionen: Was der Compiler nicht prüft
-
-Für Bezeichner gelten zusätzlich **Konventionen**, die der Compiler nicht prüft, dein Team aber schon: lokale Variablen in **camelCase** (`gesamtPreis`), Klassen, Methoden und Namensräume in **PascalCase** (`Program`, `WriteLine`, `ErstesProgramm`) – und immer **sprechende Namen**: `anzahlKunden` statt `a`.
-
-Der Nutzen zeigt sich beim Lesen: Siehst du `WriteLine`, weißt du am großen Anfangsbuchstaben, dass es eine Methode ist. Siehst du `gesamtPreis`, ist es eine Variable. Einheitliche Schreibweisen sind wie eine gemeinsame Handschrift im Team.
-
-??? info "Exkurs: Schlüsselwörter, die nur manchmal welche sind"
-    Neben den reservierten Schlüsselwörtern kennt C# **kontextuelle Schlüsselwörter** wie `var`, `value` oder `async`. Sie haben nur an bestimmten Stellen eine Sonderbedeutung und dürfen sonst als Name dienen. So konnte Microsoft die Sprache erweitern, ohne dass alter Code mit einer Variable namens `value` plötzlich nicht mehr kompilierte.
-
-    Und wer unbedingt ein reserviertes Wort als Namen braucht, stellt ein `@` davor: `@class` ist ein gültiger Bezeichner. Das braucht man fast nie – aber es erklärt, warum dir das Zeichen in fremdem Code begegnen kann.
-
----
-
-## 3.6 Literale
-
-Ein Programm braucht feste Werte: die 19 der Mehrwertsteuer, den Text einer Frage, ein Ja oder Nein. Ein solcher Wert, der **direkt im Code steht**, heißt **Literal**. An seiner Schreibweise erkennt der Compiler, um welche Art von Wert es sich handelt:
-
-```csharp
-Console.WriteLine(42);          // ganze Zahl
-Console.WriteLine(3.14);        // Kommazahl – im Code mit Punkt
-Console.WriteLine("Hallo");     // Text (string) – doppelte Anführungszeichen
-Console.WriteLine('A');         // genau ein Zeichen (char) – einfache Anführungszeichen
-Console.WriteLine(true);        // Wahrheitswert – Ausgabe: True
-```
-
-| Art | Schreibweise | Typische Fehler |
-|---|---|---|
-| Ganze Zahl | `42`, `-7`, `0` | Tausenderpunkte: `1.000` ist für C# die Kommazahl Eins |
-| Kommazahl | `3.14`, `0.5` | Komma statt Punkt: `3,14` versteht der Compiler nicht als Zahl |
-| Text | `"Hallo"`, `""` (leer) | einfache statt doppelte Anführungszeichen (CS1012) |
-| Zeichen | `'A'`, `'7'`, `' '` | mehr als ein Zeichen zwischen den Strichen |
-| Wahrheitswert | `true`, `false` | Großschreibung: `True` kennt C# nicht |
-
-Manche Zeichen lassen sich in einem Text nicht einfach hinschreiben – etwa ein Anführungszeichen, denn das würde den Text beenden. Dafür gibt es **Escape-Sequenzen**, die mit einem umgekehrten Schrägstrich beginnen:
-
-```csharp
-Console.WriteLine("Sie sagte: \"Hallo\"");   // Sie sagte: "Hallo"
-Console.WriteLine("Zeile 1\nZeile 2");       // \n = Zeilenumbruch → zwei Zeilen
-Console.WriteLine("Name:\tAda");             // \t = Tabulator → Lücke bis zur nächsten Spalte
-Console.WriteLine("C:\\Projekte");           // \\ = ein einzelner Schrägstrich: C:\Projekte
-```
-
-!!! warning "Zahl oder Text?"
-    `42` ist eine Zahl, mit der du rechnen kannst. `"42"` ist ein Text aus den Zeichen 4 und 2. `42 + 1` ergibt `43`, `"42" + 1` ergibt den Text `421`. Diese Unterscheidung wird in Kapitel 4 und 5 wichtig.
-
----
-
-## 3.7 Kommentare
-
-Code sagt dem Computer, **was** er tun soll. Warum er es tun soll, steht nirgends – es sei denn, jemand schreibt es dazu. Genau dafür sind **Kommentare** da: Notizen für Menschen, die der Compiler vollständig ignoriert.
-
-```csharp
-// Ein Zeilenkommentar reicht bis zum Ende der Zeile.
-int alter = 30;   // Er darf auch hinter einer Anweisung stehen.
-
-/* Ein Blockkommentar beginnt mit Schrägstrich-Stern
-   und reicht über beliebig viele Zeilen
-   bis zum Stern-Schrägstrich. */
-```
-
-### Gute und überflüssige Kommentare
-
-Ein Kommentar, der nur wiederholt, was im Code ohnehin steht, kostet Lesezeit und veraltet schnell. Gute Kommentare erklären das **Warum** – also das, was man dem Code nicht ansieht:
-
-| Überflüssig | Hilfreich |
-|---|---|
-| `// setzt alter auf 18` | `// gesetzliches Mindestalter für den Tarif` |
-| `// gibt Text aus` | `// Leerzeile, damit die Tabelle lesbar bleibt` |
-| `// Variable für den Preis` | `// Preis in Cent, um Rundungsfehler zu vermeiden` |
-
-Die beste Dokumentation sind ohnehin **sprechende Namen**: `mindestalter` braucht keinen Kommentar, `m` schon. Und ein **falscher** Kommentar ist schlimmer als gar keiner – wer Code ändert, muss den Kommentar daneben mitändern.
-
-### Code vorübergehend abschalten
-
-Mit `//` lässt sich eine Zeile auch stilllegen, ohne sie zu löschen („auskommentieren") – nützlich bei der Fehlersuche. Markiere die Zeilen und drücke ++ctrl+k++ gefolgt von ++ctrl+c++; mit ++ctrl+k++ gefolgt von ++ctrl+u++ machst du es rückgängig. Auskommentierter Code sollte aber nicht auf Dauer im Programm bleiben.
-
-??? info "Exkurs: Dokumentationskommentare mit ///"
-    Tippst du über einer Methode drei Schrägstriche, erzeugt Visual Studio ein Gerüst wie `/// <summary> … </summary>`. Das ist ein **Dokumentationskommentar**: Sein Text erscheint später als Tooltip, wenn jemand die Methode verwendet.
-
-    Genau daher stammen die Erklärungen, die du siehst, wenn du mit der Maus über `WriteLine` fährst – die Entwickler von .NET haben sie so in den Code geschrieben. Ab Kapitel 9 kannst du deine eigenen Methoden auf dieselbe Weise beschreiben.
-
-{{ widget("k3", "kommentar_predict") }}
+    1. Rechnungsbetrag und Trinkgeld in Prozent einlesen – zuerst **ohne** Umwandlung. Die Fehlermeldung lesen wir gemeinsam.
+    2. `float()` ergänzen, Trinkgeld und Gesamtbetrag berechnen, mit `:.2f` ausgeben.
+    3. Den Betrag auf mehrere Personen aufteilen. Welche Eingaben bringen das Programm zum Absturz? Sammelt sie im Chat.
 
 ---
 

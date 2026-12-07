@@ -1,238 +1,271 @@
-titel: Renovierungsrechner
-dauer: ca. 2,75 Stunden
+titel: Kassenbon für das Hofcafé
+dauer: ca. 3 Stunden
 intro: |
-  Ein Malerbetrieb möchte am Telefon schnell sagen können, was das Streichen eines Raums kostet. Du entwickelst dafür ein Konsolenprogramm: Es fragt die Maße des Raums und den Preis pro Quadratmeter ab und gibt Wandfläche und Kosten aus.
+  Das Hofcafé Linde schreibt seine Rechnungen bisher von Hand auf einen Block. Die Inhaberin wünscht sich ein Programm, das einen sauberen Kassenbon ausgibt. Auf der Karte stehen vorerst nur drei Dinge: **Cappuccino (3 Euro)**, **Apfelkuchen (4 Euro)** und **Wasser (2 Euro)** – alle Preise in ganzen Euro.
 
-  Du gehst dabei genau den Weg aus diesem Kapitel: **erst Pseudocode, dann Testfälle, dann C#**. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, Testprotokoll und ein laufendes Programm vor. Alle Maße sind **ganze Meter**, alle Preise **ganze Euro**.
+  Du gehst genau den Weg aus diesem Kapitel: **erst der Plan in Pseudocode, dann Testfälle, dann Python**. Weil du Eingaben erst in Kapitel 3 lernst, setzt dein Programm heute **einen festen Testfall** um – der Plan beschreibt aber schon das fertige Programm. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **Testprotokoll** und ein **laufendes Skript** vor.
 etappen:
   - title: Planen mit EVA und Pseudocode
     dauer: 30 min
     question: |
-      Noch **kein** Visual Studio – nur Papier oder ein Textdokument.
+      Noch **kein** VS Code – nur Papier oder ein Textdokument.
 
-      1. Beantworte die drei EVA-Fragen in je einem Satz: Was wird eingegeben? Was wird berechnet? Was wird ausgegeben?
-      2. Das Programm soll abfragen: **Name des Raums**, **Länge**, **Breite**, **Höhe** und **Preis pro m²**.
-      3. Berechnet wird in drei Schritten: der **Umfang** des Raums (`2 * (laenge + breite)`), daraus die **Wandfläche** aller vier Wände (Umfang mal Höhe – ohne Decke; Fenster und Türen ignorieren wir) und daraus die **Kosten** (Wandfläche mal Preis pro m²).
-      4. Schreibe den vollständigen Ablauf als **Pseudocode** nach den Regeln aus Abschnitt 2.1.
+      1. Zerlege die Aufgabe „Kassenbon erstellen" in einzelne Schritte, so wie in Abschnitt 2.1: Was muss nacheinander passieren, damit am Ende die Summe auf dem Bon steht?
+      2. Beantworte die drei EVA-Fragen in je einem Satz: Was wird eingegeben? Was wird berechnet? Was wird ausgegeben?
+      3. Das fertige Programm soll abfragen, **wie viele** Cappuccino, Apfelkuchen und Wasser bestellt wurden. Es berechnet für jede Position den **Positionspreis** (Anzahl mal Einzelpreis) und daraus die **Summe**. Ausgegeben werden die drei Positionen und die Summe.
+      4. Schreibe den vollständigen Ablauf als **Pseudocode** nach den Regeln aus Abschnitt 2.2.
 
-      **Fertig, wenn:** dein Pseudocode jede Eingabe, jede Berechnung und jede Ausgabe als eigene Zeile enthält – und kein einziges C#-Wort.
+      **Fertig, wenn:** dein Pseudocode jede Eingabe, jede Berechnung und jede Ausgabe als eigene Zeile enthält – und kein einziges Python-Wort.
     tip: |
-      Warum Umfang mal Höhe? Zwei Wände sind `laenge * hoehe` groß, zwei `breite * hoehe` – zusammen `2 * (laenge + breite) * hoehe`. Als Vorlage für Aufbau und Schreibweise dient der Pseudocode in Abschnitt 2.2.
+      Gib jedem Zwischenergebnis einen sprechenden Namen, z. B. `preis_cappuccino`, `preis_kuchen`, `preis_wasser`. Als Vorlage für Aufbau und Schreibweise dient der Pseudocode in Abschnitt 2.3.
     solution: |
-      **EVA:** Eingegeben werden Raumname, Länge, Breite, Höhe und Preis pro m². Berechnet werden Wandfläche und Kosten. Ausgegeben werden Raumname, Wandfläche und Kosten.
+      **EVA:** Eingegeben werden die drei Stückzahlen. Berechnet werden drei Positionspreise und die Summe. Ausgegeben werden die Positionen und die Summe.
 
       ```text
-      AUSGABE "Für welchen Raum? "
-      EINGABE raum
-      AUSGABE "Länge in m: "
-      EINGABE laenge
-      AUSGABE "Breite in m: "
-      EINGABE breite
-      AUSGABE "Höhe in m: "
-      EINGABE hoehe
-      AUSGABE "Preis pro m² in Euro: "
-      EINGABE preisProQm
-      umfang ← 2 * (laenge + breite)
-      wandflaeche ← umfang * hoehe
-      kosten ← wandflaeche * preisProQm
-      AUSGABE "Raum: ", raum
-      AUSGABE "Wandfläche: ", wandflaeche, " m²"
-      AUSGABE "Kosten: ", kosten, " Euro"
+      AUSGABE "Anzahl Cappuccino: "
+      EINGABE anzahl_cappuccino
+      AUSGABE "Anzahl Apfelkuchen: "
+      EINGABE anzahl_kuchen
+      AUSGABE "Anzahl Wasser: "
+      EINGABE anzahl_wasser
+      preis_cappuccino ← anzahl_cappuccino * 3
+      preis_kuchen ← anzahl_kuchen * 4
+      preis_wasser ← anzahl_wasser * 2
+      summe ← preis_cappuccino + preis_kuchen + preis_wasser
+      AUSGABE anzahl_cappuccino, " x Cappuccino ", preis_cappuccino, " Euro"
+      AUSGABE anzahl_kuchen, " x Apfelkuchen ", preis_kuchen, " Euro"
+      AUSGABE anzahl_wasser, " x Wasser ", preis_wasser, " Euro"
+      AUSGABE "Summe: ", summe, " Euro"
       ```
   - title: Testfälle ableiten
-    dauer: 20 min
+    dauer: 25 min
     question: |
       Leite aus deinem Pseudocode Testfälle ab – **bevor** du programmierst.
 
-      1. Lege eine Tabelle an: Nr., Raum, Länge, Breite, Höhe, Preis, **erwartete Wandfläche**, **erwartete Kosten**, Warum dieser Test?, tatsächliches Ergebnis (bleibt noch leer).
-      2. Trage mindestens **fünf Testfälle** ein: einen Normalfall, den kleinsten sinnvollen Raum, zwei Grenzfälle (z. B. Höhe 0, Preis 0) und eine Fehleingabe (Text statt Zahl).
+      1. Lege eine Tabelle an: Nr., Cappuccino, Apfelkuchen, Wasser, **erwartete Positionspreise**, **erwartete Summe**, Warum dieser Test?, tatsächliches Ergebnis (bleibt noch leer).
+      2. Trage mindestens **fünf Testfälle** ein. **Testfall 1** ist vorgegeben: 2 Cappuccino, 1 Apfelkuchen, 3 Wasser. Ergänze die kleinste sinnvolle Bestellung, zwei Grenzfälle (z. B. eine Position mit 0, alle mit 0) und eine Fehleingabe (Text statt Zahl).
       3. Rechne die erwarteten Werte **von Hand** aus.
+      4. Notiere **eine Frage an die Inhaberin**, die sich aus den Grenzfällen ergibt.
 
       **Fertig, wenn:** fünf Testfälle mit handgerechneten Erwartungswerten in der Tabelle stehen.
     tip: |
-      Wähle für den Normalfall Zahlen, die du gut im Kopf rechnen kannst. Bei der Fehleingabe darfst du als Erwartung schreiben: „im Pseudocode nicht geregelt".
+      Bei der Fehleingabe darfst du als Erwartung schreiben: „im Pseudocode nicht geregelt". Eine gute Frage beginnt oft mit „Soll … überhaupt …?".
     solution: |
-      | Nr. | Raum | Länge | Breite | Höhe | Preis | Wandfläche | Kosten | Warum? |
-      |---|---|---|---|---|---|---|---|---|
-      | 1 | Wohnzimmer | 5 | 4 | 3 | 6 | 54 m² | 324 Euro | Normalfall |
-      | 2 | Kammer | 1 | 1 | 1 | 1 | 4 m² | 4 Euro | kleinster sinnvoller Raum |
-      | 3 | Keller | 4 | 3 | 0 | 6 | 0 m² | 0 Euro | Grenzfall: Höhe 0 |
-      | 4 | Flur | 4 | 3 | 2 | 0 | 28 m² | 0 Euro | Grenzfall: Preis 0 |
-      | 5 | Bad | abc | – | – | – | *nicht geregelt* | *nicht geregelt* | Fehleingabe |
+      | Nr. | Cappuccino | Apfelkuchen | Wasser | Positionspreise | Summe | Warum? |
+      |---|---|---|---|---|---|---|
+      | 1 | 2 | 1 | 3 | 6 / 4 / 6 | 16 Euro | Normalfall |
+      | 2 | 1 | 0 | 0 | 3 / 0 / 0 | 3 Euro | kleinste sinnvolle Bestellung |
+      | 3 | 0 | 2 | 1 | 0 / 8 / 2 | 10 Euro | Grenzfall: eine Position ist 0 |
+      | 4 | 0 | 0 | 0 | 0 / 0 / 0 | 0 Euro | Grenzfall: leere Bestellung |
+      | 5 | zwei | – | – | *nicht geregelt* | *nicht geregelt* | Fehleingabe |
 
-      Rechnung zu Test 1: Umfang 2 · (5 + 4) = 18, Wandfläche 18 · 3 = 54, Kosten 54 · 6 = 324.
-  - title: Projekt anlegen und Eingaben programmieren
-    dauer: 35 min
+      **Mögliche Fragen:** Soll eine Position mit Anzahl 0 überhaupt auf dem Bon erscheinen? Soll für eine leere Bestellung ein Bon gedruckt werden?
+  - title: Werkzeuge prüfen und in der REPL nachrechnen
+    dauer: 25 min
     question: |
-      Jetzt in Visual Studio.
+      Jetzt an den Rechner.
 
-      1. Lege ein neues Projekt **Konsolen-App (C#)** mit dem Namen `Renovierungsrechner` an. Setze das Häkchen bei **„Keine Anweisungen der obersten Ebene verwenden"**.
-      2. Starte das unveränderte Projekt einmal mit ++ctrl+f5++, um zu prüfen, dass alles funktioniert.
-      3. Ersetze die Zeile mit `Hello, World!` durch eine Überschrift, z. B. `=== Renovierungsrechner ===`.
-      4. Übersetze den **Eingabeteil** deines Pseudocodes Zeile für Zeile in C#: Raumname als `string`, die vier Zahlen als `int`.
-      5. Gib zur Kontrolle vorläufig alle fünf eingelesenen Werte wieder aus.
+      1. Öffne ein Terminal und prüfe mit `python --version`, ob Python installiert ist (macOS/Linux: `python3 --version`). Notiere die Versionsnummer.
+      2. Starte die **REPL** mit `python`. Rechne für die Testfälle 1 bis 4 die Positionspreise und die Summe nach und vergleiche mit deiner Handrechnung.
+      3. Probiere in der REPL aus und notiere jeweils, was passiert: `print("Summe:", 16)` · `"Summe"` (ohne print) · `Summe` (ohne Anführungszeichen) · `16 / 4`.
+      4. Verlasse die REPL mit `exit()`.
 
-      **Fertig, wenn:** das Programm alle fünf Fragen stellt und die eingegebenen Werte unverändert wieder anzeigt.
+      **Fertig, wenn:** alle Erwartungswerte bestätigt (oder korrigiert) sind und deine vier Beobachtungen aus Schritt 3 notiert sind.
     tip: |
-      Starte nach **jeder** neuen Frage einmal das Programm – so findest du Tippfehler sofort. Die grüne Wellenlinie unter `Console.ReadLine()` ist nur eine Warnung.
+      Die Summe von Testfall 1 kannst du in einer Zeile rechnen: `2 * 3 + 1 * 4 + 3 * 2`. Python beachtet Punkt vor Strich.
     solution: |
-      Stand nach dieser Etappe (Inhalt von `Main`):
-
-      ```csharp
-      Console.WriteLine("=== Renovierungsrechner ===");
-      Console.Write("Für welchen Raum? ");
-      string raum = Console.ReadLine();
-      Console.Write("Länge in m: ");
-      int laenge = int.Parse(Console.ReadLine());
-      Console.Write("Breite in m: ");
-      int breite = int.Parse(Console.ReadLine());
-      Console.Write("Höhe in m: ");
-      int hoehe = int.Parse(Console.ReadLine());
-      Console.Write("Preis pro m² in Euro: ");
-      int preisProQm = int.Parse(Console.ReadLine());
-
-      // Kontrollausgabe – wird in Etappe 4 ersetzt
-      Console.WriteLine($"{raum}: {laenge} x {breite} x {hoehe} m, {preisProQm} Euro pro m²");
+      ```pycon
+      >>> 2 * 3 + 1 * 4 + 3 * 2
+      16
+      >>> 0 * 3 + 2 * 4 + 1 * 2
+      10
       ```
-  - title: Verarbeitung und Ausgabe
-    dauer: 35 min
-    question: |
-      1. Entferne die Kontrollausgabe aus Etappe 3.
-      2. Übersetze die drei **Berechnungszeilen** deines Pseudocodes (Umfang, Wandfläche, Kosten) in C#. Lege für jedes Zwischenergebnis eine eigene `int`-Variable an.
-      3. Gib nach einer Leerzeile das Ergebnis in drei Zeilen aus: Raum, Wandfläche, Kosten. Verwende **String-Interpolation**.
-      4. Vergleiche dein Programm Zeile für Zeile mit dem Pseudocode: Stimmen Reihenfolge und Namen überein?
 
-      **Fertig, wenn:** das Programm für Wohnzimmer, 5, 4, 3 und 6 die Wandfläche 54 m² und Kosten von 324 Euro ausgibt.
-    tip: |
-      Leerzeile und Klammern in Berechnungen: siehe Abschnitte 2.4 und 2.2. Starte nach jeder neuen Zeile einmal das Programm.
-    solution: |
-      Vollständiges Programm:
+      **Beobachtungen zu Schritt 3:**
 
-      ```csharp
-      namespace Renovierungsrechner
-      {
-          internal class Program
-          {
-              static void Main(string[] args)
-              {
-                  // Eingabe
-                  Console.WriteLine("=== Renovierungsrechner ===");
-                  Console.Write("Für welchen Raum? ");
-                  string raum = Console.ReadLine();
-                  Console.Write("Länge in m: ");
-                  int laenge = int.Parse(Console.ReadLine());
-                  Console.Write("Breite in m: ");
-                  int breite = int.Parse(Console.ReadLine());
-                  Console.Write("Höhe in m: ");
-                  int hoehe = int.Parse(Console.ReadLine());
-                  Console.Write("Preis pro m² in Euro: ");
-                  int preisProQm = int.Parse(Console.ReadLine());
-
-                  // Verarbeitung
-                  int umfang = 2 * (laenge + breite);
-                  int wandflaeche = umfang * hoehe;
-                  int kosten = wandflaeche * preisProQm;
-
-                  // Ausgabe
-                  Console.WriteLine();
-                  Console.WriteLine($"Raum: {raum}");
-                  Console.WriteLine($"Wandfläche: {wandflaeche} m²");
-                  Console.WriteLine($"Kosten: {kosten} Euro");
-              }
-          }
-      }
-      ```
-  - title: Testen und selbst gegenlesen
+      | Eingabe | Ergebnis | Erklärung |
+      |---|---|---|
+      | `print("Summe:", 16)` | `Summe: 16` | zwei Argumente, automatisch ein Leerzeichen dazwischen |
+      | `"Summe"` | `'Summe'` | Die REPL zeigt den Wert auch ohne `print` – bei Text mit Anführungszeichen |
+      | `Summe` | `NameError: name 'Summe' is not defined` | Ohne Anführungszeichen sucht Python einen Namen `Summe` |
+      | `16 / 4` | `4.0` | `/` liefert immer eine Dezimalzahl |
+  - title: "Das erste Skript: der Bon-Kopf"
     dauer: 30 min
     question: |
-      1. Führe **alle** Testfälle aus Etappe 2 durch und trage das tatsächliche Ergebnis in die Tabelle ein.
-      2. Weicht etwas ab? Entscheide: Liegt der Fehler im **Programm** oder in deiner **Handrechnung**? Korrigiere und teste **erneut**.
-      3. Führe den Fehleingabe-Test durch (Start mit ++ctrl+f5++, die Meldung erscheint in der Konsole). Notiere, was genau passiert und welches Wort in der Meldung auf die Ursache hinweist.
-      4. Lege Pseudocode und C#-Code nebeneinander und hake ab: Findest du **jede** Pseudocode-Zeile im Code wieder – in derselben Reihenfolge? Heißen die Variablen in beiden Fassungen gleich, und sind die Namen sprechend?
+      1. Lege einen Ordner `hofcafe` an und öffne ihn in VS Code (**Datei → Ordner öffnen**).
+      2. Erstelle die Datei `kassenbon.py`. Schreibe in die erste Zeile einen Kommentar, was das Programm tut.
+      3. Gib mit `print` den **Kopf des Bons** aus: eine Trennlinie aus 30 Gleichheitszeichen, den Namen `Hofcafé Linde`, die Adresse `Dorfstraße 7, Leipzig`, noch eine Trennlinie und eine Leerzeile. Name und Adresse sollen ungefähr mittig unter der Linie stehen.
+      4. Gib ganz am Ende des Bons – nach einer Leerzeile – `Vielen Dank für deinen Besuch!` aus.
+      5. Speichere und starte das Programm im Terminal mit `python kassenbon.py`. Ändere eine Kleinigkeit, speichere, starte erneut – bis der Kreislauf sitzt.
 
-      **Fertig, wenn:** das Testprotokoll vollständig ausgefüllt ist und jede Pseudocode-Zeile im Code abgehakt ist.
+      **Fertig, wenn:** Kopf und Dankeszeile fehlerfrei im Terminal erscheinen und du das Programm mindestens dreimal neu gestartet hast.
     tip: |
-      Das Programm soll bei der Fehleingabe heute noch abstürzen – das ist kein Fehler deiner Lösung, sondern eine Lücke im Ablauf. Wie man sie schließt, lernst du in Kapitel 5.
+      Zum „Zentrieren" schreibst du einfach Leerzeichen **in den Text**: `print("        Hofcafé Linde")`. Leerzeichen **vor** `print` sind dagegen ein Fehler. Mit der Pfeiltaste ++arrow-up++ holst du im Terminal den letzten Befehl zurück.
     solution: |
-      Die Testfälle 1–4 liefern genau die erwarteten Werte aus Etappe 2 (54/324, 4/4, 0/0, 28/0).
+      ```python
+      # Kassenbon für das Hofcafé Linde
 
-      Bei Testfall 5 bricht das Programm bei der Eingabe `abc` mit einer **`FormatException`** ab: `int.Parse` kann den Text nicht in eine Zahl umwandeln. Dasselbe passiert bei `3,5` – das Programm erwartet ganze Zahlen. Das ist ein **Laufzeitfehler**: Der Build war fehlerfrei, das Problem tritt erst während der Ausführung auf.
+      print("==============================")
+      print("        Hofcafé Linde")
+      print("     Dorfstraße 7, Leipzig")
+      print("==============================")
+      print()
+      print()
+      print("Vielen Dank für deinen Besuch!")
+      ```
 
-      Ins Protokoll gehört: „Fehleingabe führt zum Abbruch – im Pseudocode nicht geregelt, offener Punkt."
-  - title: Abschluss-Check
-    dauer: 15 min
+      Zwischen den beiden `print()` stehen in der nächsten Etappe die Positionen.
+  - title: Positionen und Summe für Testfall 1
+    dauer: 35 min
     question: |
-      Prüfe dein Ergebnis anhand dieser Checkliste:
+      Jetzt kommt die Verarbeitung dazu – für den festen **Testfall 1** (2 Cappuccino, 1 Apfelkuchen, 3 Wasser).
 
-      - Der Pseudocode enthält kein einziges C#-Wort.
-      - Jede Pseudocode-Zeile hat genau eine passende C#-Zeile.
-      - Das Programm lässt sich ohne Fehler erstellen und mit ++ctrl+f5++ starten.
-      - Alle Testfälle sind durchgeführt, die Ergebnisse stehen im Protokoll.
-      - Der offene Punkt „Fehleingabe" ist im Protokoll festgehalten.
+      1. Ergänze den Kommentar in Zeile 1 um den Testfall, den das Skript umsetzt.
+      2. Gib zwischen Kopf und Dankeszeile die drei **Positionen** aus, z. B. `2 x Cappuccino   6 Euro`. Den Positionspreis soll **Python ausrechnen** – im Code steht `2 * 3`, nicht `6`.
+      3. Gib darunter eine Trennlinie aus Bindestrichen und die **Summe** aus. Auch sie wird berechnet.
+      4. Starte das Programm und vergleiche die Ausgabe mit den Erwartungswerten aus Etappe 2. Trage das Ergebnis ins Testprotokoll ein.
+      5. Lege den Pseudocode aus Etappe 1 daneben: Markiere, welche Zeilen dein Skript schon umsetzt und welche noch fehlen.
 
-      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Was war schwierig? Welcher Fehler ist dir unterwegs passiert, und wie hast du ihn gefunden?
+      **Fertig, wenn:** der Bon für Testfall 1 die Positionspreise 6, 4 und 6 sowie die Summe 16 Euro zeigt – und keine dieser Zahlen als fertiges Ergebnis im Code steht.
+    tip: |
+      Jede Position ist ein `print` mit drei Argumenten: Text, Rechnung, Text. Damit die Preise untereinander stehen, füllst du den ersten Text mit Leerzeichen auf gleiche Länge auf.
+    solution: |
+      ```python
+      # Kassenbon für das Hofcafé Linde
+      # Testfall 1: 2 Cappuccino, 1 Apfelkuchen, 3 Wasser
 
-      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion unter dem Testprotokoll steht.
+      print("==============================")
+      print("        Hofcafé Linde")
+      print("     Dorfstraße 7, Leipzig")
+      print("==============================")
+      print()
+      print("2 x Cappuccino  ", 2 * 3, "Euro")
+      print("1 x Apfelkuchen ", 1 * 4, "Euro")
+      print("3 x Wasser      ", 3 * 2, "Euro")
+      print("------------------------------")
+      print("Summe:          ", 2 * 3 + 1 * 4 + 3 * 2, "Euro")
+      print()
+      print("Vielen Dank für deinen Besuch!")
+      ```
+
+      ```text
+      ==============================
+              Hofcafé Linde
+           Dorfstraße 7, Leipzig
+      ==============================
+
+      2 x Cappuccino   6 Euro
+      1 x Apfelkuchen  4 Euro
+      3 x Wasser       6 Euro
+      ------------------------------
+      Summe:           16 Euro
+
+      Vielen Dank für deinen Besuch!
+      ```
+
+      **Abgleich mit dem Pseudocode:** Umgesetzt sind die Berechnungen und die Ausgaben. Es fehlen die sechs Zeilen mit `AUSGABE "Anzahl …"` und `EINGABE` – die Stückzahlen stehen fest im Code. Außerdem haben die Zwischenergebnisse noch keine Namen, deshalb steht jede Rechnung doppelt da. Beides löst Kapitel 3.
+  - title: Fehler provozieren, lesen und Abschluss-Check
+    dauer: 30 min
+    question: |
+      Wer Fehlermeldungen schon einmal absichtlich gesehen hat, erschrickt später nicht.
+
+      1. Speichere eine Kopie deines Skripts als `kassenbon_fehler.py`. Baue dort **nacheinander** diese Fehler ein – immer nur einen, dann starten, Meldung notieren, wieder reparieren:
+          - ein schließendes Anführungszeichen löschen
+          - eine schließende Klammer löschen
+          - `print` als `Print` schreiben
+          - die Anführungszeichen um `Hofcafé Linde` weglassen
+          - vor ein `print` zwei Leerzeichen setzen
+          - in der Summenzeile ein `+` durch ein `-` ersetzen
+      2. Notiere zu jedem Fehler: letzte Zeile der Meldung, genannte Zeilennummer – und ob vom Bon noch **etwas** ausgegeben wurde.
+      3. Einer der sechs Fehler erzeugt **keine** Meldung. Welcher – und woran würdest du ihn trotzdem bemerken?
+      4. Prüfe dein Hauptskript anhand der Checkliste: Der Pseudocode enthält kein Python-Wort · das Skript startet ohne Fehlermeldung · Testfall 1 ist im Protokoll bestätigt · im Protokoll steht, welche Pseudocode-Zeilen noch nicht umgesetzt sind.
+      5. Schreibe **2–3 Sätze**: Was lief gut? Was war schwierig? Welcher Fehler ist dir unterwegs unabsichtlich passiert, und wie hast du ihn gefunden?
+
+      **Fertig, wenn:** zu allen sechs Fehlern eine Notiz vorliegt, die Checkliste abgehakt ist und deine Reflexion unter dem Testprotokoll steht.
 
       **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+    tip: |
+      Lies Fehlermeldungen von **unten**: Die letzte Zeile nennt Fehlerart und Beschreibung, darüber stehen Datei und Zeilennummer.
     solution: |
-      Wenn ein Punkt der Checkliste nicht erfüllt ist: zurück in die passende Etappe, korrigieren und die betroffenen Testfälle **erneut** durchführen. Eine gute Reflexion nennt einen konkreten Fehler („Semikolon vergessen, in der Fehlerliste gefunden") statt allgemeiner Aussagen.
-  - title: Decke mitstreichen
+      | Eingebauter Fehler | Letzte Zeile der Meldung | Wurde etwas ausgegeben? |
+      |---|---|---|
+      | Anführungszeichen fehlt | `SyntaxError: unterminated string literal` | nein |
+      | Klammer fehlt | `SyntaxError: '(' was never closed` | nein |
+      | `Print` | `NameError: name 'Print' is not defined` | ja – alles **bis** zur fehlerhaften Zeile |
+      | Anführungszeichen um den Namen fehlen | `SyntaxError: invalid syntax` | nein |
+      | Leerzeichen vor `print` | `IndentationError: unexpected indent` | nein |
+      | `-` statt `+` | *keine Meldung* | ja – der ganze Bon, aber mit falscher Summe |
+
+      **Zwei Erkenntnisse:** Bei Syntax- und Einrückungsfehlern startet das Programm gar nicht. Ein `NameError` tritt erst auf, wenn die Zeile **ausgeführt** wird – alles davor ist dann schon ausgegeben.
+
+      Der Rechenfehler ist ein **Logikfehler**: Für Python ist `2 * 3 - 1 * 4 + 3 * 2` eine gültige Rechnung. Du bemerkst ihn nur, weil die erwartete Summe (16 Euro) aus Etappe 2 nicht mit der Ausgabe (8 Euro) übereinstimmt – genau dafür gibt es das Testprotokoll.
+
+      Eine gute Reflexion nennt einen konkreten Fehler („Klammer vergessen, über die Zeilennummer in der Meldung gefunden") statt allgemeiner Aussagen.
+  - title: Trinkgeld und geteilte Rechnung
     dauer: 20 min
     bonus: true
     question: |
-      Der Malerbetrieb möchte auch die Decke anbieten.
+      Am Tisch sitzen vier Personen, die die Rechnung teilen und 10 Prozent Trinkgeld geben möchten.
 
-      1. Ergänze **zuerst den Pseudocode**: Deckenfläche und Gesamtfläche (Wände + Decke).
-      2. Ergänze zwei Testfälle mit handgerechneten Werten.
-      3. Setze die Änderung in C# um: Die Ausgabe zeigt jetzt Wandfläche, Deckenfläche, Gesamtfläche und Kosten für die Gesamtfläche.
+      1. Ergänze **zuerst den Pseudocode**: Trinkgeld (10 Prozent der Summe), Gesamtbetrag (Summe plus Trinkgeld) und Betrag pro Person (Gesamtbetrag geteilt durch 4).
+      2. Rechne die drei Werte für Testfall 1 **von Hand** aus und trage sie ins Testprotokoll ein.
+      3. Ergänze drei Ausgabezeilen im Skript. Prüfe gegen deine Handrechnung.
+      4. Was fällt dir an der Schreibweise der Zahlen auf? Notiere deine Beobachtung.
 
-      **Fertig, wenn:** das Programm für Wohnzimmer, 5, 4, 3 und 6 eine Gesamtfläche von 74 m² und Kosten von 444 Euro ausgibt.
+      **Fertig, wenn:** dein Bon 1.6 Euro Trinkgeld, 17.6 Euro Gesamtbetrag und 4.4 Euro pro Person zeigt und deine Beobachtung im Protokoll steht.
+    tip: |
+      10 Prozent von einem Betrag: `betrag * 10 / 100`. Denke an die Klammern, wenn erst addiert und dann geteilt werden soll.
     solution: |
-      Geänderte Verarbeitung und Ausgabe:
+      Ergänzung im Pseudocode:
 
-      ```csharp
-      int umfang = 2 * (laenge + breite);
-      int wandflaeche = umfang * hoehe;
-      int deckenflaeche = laenge * breite;
-      int gesamtflaeche = wandflaeche + deckenflaeche;
-      int kosten = gesamtflaeche * preisProQm;
-
-      Console.WriteLine();
-      Console.WriteLine($"Raum: {raum}");
-      Console.WriteLine($"Wandfläche: {wandflaeche} m²");
-      Console.WriteLine($"Deckenfläche: {deckenflaeche} m²");
-      Console.WriteLine($"Gesamtfläche: {gesamtflaeche} m²");
-      Console.WriteLine($"Kosten: {kosten} Euro");
+      ```text
+      trinkgeld ← summe * 10 / 100
+      gesamt ← summe + trinkgeld
+      pro_person ← gesamt / 4
       ```
 
-      Rechnung: Wände 54 m², Decke 5 · 4 = 20 m², gesamt 74 m², Kosten 74 · 6 = 444 Euro.
-  - title: Ein Angebot wie vom Profi
+      Handrechnung: 10 % von 16 sind 1,60 Euro, zusammen 17,60 Euro, geteilt durch vier 4,40 Euro.
+
+      ```python
+      print("Trinkgeld 10 %: ", 16 * 10 / 100, "Euro")
+      print("Gesamt:         ", 16 + 16 * 10 / 100, "Euro")
+      print("Pro Person (4): ", (16 + 16 * 10 / 100) / 4, "Euro")
+      ```
+
+      ```text
+      Trinkgeld 10 %:  1.6 Euro
+      Gesamt:          17.6 Euro
+      Pro Person (4):  4.4 Euro
+      ```
+
+      **Beobachtung:** Python schreibt Dezimalzahlen mit **Punkt** und zeigt nur so viele Nachkommastellen wie nötig – `1.6` statt `1,60`. Für einen echten Bon ist das unschön; wie du Zahlen auf zwei Nachkommastellen formatierst, lernst du in Kapitel 3. Hier steht die fertige Summe `16` im Code, damit die Zeilen lesbar bleiben – mit Variablen wird auch das sauberer.
+  - title: "Vorschau: Der Bon fragt nach"
     dauer: 20 min
     bonus: true
     question: |
-      Gestalte die Ausgabe als kleines Angebot:
+      Ein Blick voraus auf Kapitel 3: Mit dem Muster aus Abschnitt 2.3 kann dein Programm schon heute eine Eingabe entgegennehmen.
 
-      1. Frage zu Beginn zusätzlich den **Namen des Kunden** ab.
-      2. Gib das Ergebnis mit einer Überschrift, Trennlinien aus Bindestrichen und einer Anrede aus, z. B. „Angebot für Frau Demir".
-      3. Ergänze eine Zeile mit den Kosten **pro Wand** für den Fall, dass alle vier Wände gleich teuer wären (Kosten geteilt durch 4, in C# mit `/`). Teste auch mit Werten, bei denen die Kosten 30 Euro betragen – was fällt dir auf, wenn die Kosten nicht durch 4 teilbar sind? Notiere deine Beobachtung.
+      1. Lege die Datei `bon_eingabe.py` an und übertrage das Muster `name = int(input("Frage"))` auf die Cappuccino-Position: Das Programm fragt nach der **Anzahl Cappuccino**, berechnet den Positionspreis und gibt die Position aus.
+      2. Teste mit den Eingaben `2`, `0` und `zwei`.
+      3. Notiere bei der dritten Eingabe die letzte Zeile der Fehlermeldung. Welches Wort darin weist auf die Ursache hin?
+      4. Welchem Testfall aus Etappe 2 entspricht das – und was stand dort als Erwartung?
 
-      **Fertig, wenn:** das Angebot sauber formatiert ist und deine Beobachtung zu Schritt 3 im Protokoll steht.
+      **Fertig, wenn:** das Programm für `2` die Zeile `2 x Cappuccino 6 Euro` ausgibt und deine Notiz zur Fehleingabe im Protokoll steht.
+    tip: |
+      Du brauchst drei Zeilen: eine für die Eingabe, eine für die Berechnung (`preis_cappuccino = anzahl_cappuccino * 3`) und eine für die Ausgabe. Die Namen übernimmst du aus deinem Pseudocode.
     solution: |
-      ```csharp
-      Console.Write("Name des Kunden: ");
-      string kunde = Console.ReadLine();
-      // … Eingaben und Berechnungen wie bisher …
-
-      Console.WriteLine();
-      Console.WriteLine("------------------------------");
-      Console.WriteLine($"Angebot für {kunde}");
-      Console.WriteLine("------------------------------");
-      Console.WriteLine($"Raum: {raum}");
-      Console.WriteLine($"Wandfläche: {wandflaeche} m²");
-      Console.WriteLine($"Kosten: {kosten} Euro");
-      Console.WriteLine($"Pro Wand: {kosten / 4} Euro");
-      Console.WriteLine("------------------------------");
+      ```python
+      anzahl_cappuccino = int(input("Anzahl Cappuccino: "))
+      preis_cappuccino = anzahl_cappuccino * 3
+      print(anzahl_cappuccino, "x Cappuccino", preis_cappuccino, "Euro")
       ```
 
-      Beobachtung: Bei Kosten von 30 Euro zeigt das Programm 7 Euro pro Wand statt 7,50 – beim Teilen zweier ganzer Zahlen fallen die Nachkommastellen weg. Warum das so ist, klärt Kapitel 6.
+      Mit `2` erscheint `2 x Cappuccino 6 Euro`, mit `0` die Zeile `0 x Cappuccino 0 Euro`.
+
+      Bei `zwei` bricht das Programm ab:
+
+      ```text
+      ValueError: invalid literal for int() with base 10: 'zwei'
+      ```
+
+      `int(…)` kann den Text `zwei` nicht in eine ganze Zahl umwandeln – darauf weisen `int()` und der zitierte Text `'zwei'` hin. Das ist Testfall 5: Im Pseudocode war die Fehleingabe „nicht geregelt", und genau diese Lücke zeigt sich jetzt als Absturz. Ins Protokoll gehört: „Fehleingabe führt zum Abbruch – offener Punkt." Wie man solche Eingaben vorher prüft, lernst du in Kapitel 4, wie man den Fehler abfängt, in Kapitel 9.
