@@ -1,0 +1,2451 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel2/">
+      
+      
+        <link rel="next" href="../kapitel4/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 3 – Eingabe, Ausgabe und Variablen - M3.1 Program: Kontrollstrukturen, erste Anwendung Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-3-eingabe-ausgabe-und-variablen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-header__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 3 – Eingabe, Ausgabe und Variablen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und Python
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Algorithmus zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Eingabe, Ausgabe und Variablen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Funktionen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Listen und Dictionaries
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Dateien lesen und schreiben
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Fehler finden und beheben
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-nav__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Algorithmus zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Eingabe, Ausgabe und Variablen
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Eingabe, Ausgabe und Variablen
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-variablen-werten-einen-namen-geben" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Variablen: Werten einen Namen geben
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Variablen: Werten einen Namen geben">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uberschreiben" class="md-nav__link">
+    <span class="md-ellipsis">
+      Überschreiben
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erst-zuweisen-dann-benutzen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Erst zuweisen, dann benutzen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-datentypen-zahl-text-wahrheitswert" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Datentypen: Zahl, Text, Wahrheitswert
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 Datentypen: Zahl, Text, Wahrheitswert">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nicht-alles-aus-ziffern-ist-eine-zahl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nicht alles aus Ziffern ist eine Zahl
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wahrheitswerte-entstehen-beim-vergleichen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wahrheitswerte entstehen beim Vergleichen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-ausgabe-mit-print" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Ausgabe mit print
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Ausgabe mit print">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mehrere-werte-sep-und-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mehrere Werte, sep und end
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-strings-werte-in-text-einsetzen" class="md-nav__link">
+    <span class="md-ellipsis">
+      f-Strings: Werte in Text einsetzen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zahlen-formatieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zahlen formatieren
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-eingabe-mit-input-und-die-typumwandlung" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Eingabe mit input – und die Typumwandlung
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4 Eingabe mit input – und die Typumwandlung">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input-liefert-immer-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      input liefert immer Text
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#umwandeln-mit-int-float-und-str" class="md-nav__link">
+    <span class="md-ellipsis">
+      Umwandeln mit int(), float() und str()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wenn-die-umwandlung-scheitert" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wenn die Umwandlung scheitert
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-rechnen-mit-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Rechnen mit Python
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Rechnen mit Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#und" class="md-nav__link">
+    <span class="md-ellipsis">
+      /, // und %
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typen-beim-rechnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Typen beim Rechnen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prioritaten-wer-rechnet-zuerst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prioritäten: Wer rechnet zuerst?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kurzschreibweise" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzschreibweise +=
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-lesbarer-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Lesbarer Code
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6 Lesbarer Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sprechende-namen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sprechende Namen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kommentare" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kommentare
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#luft-und-ordnung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Luft und Ordnung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ein-ganzes-programm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ein ganzes Programm
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Funktionen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Listen und Dictionaries
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Dateien lesen und schreiben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Fehler finden und beheben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-3-eingabe-ausgabe-und-variablen">Kapitel 3 – Eingabe, Ausgabe und Variablen<a class="headerlink" href="#kapitel-3-eingabe-ausgabe-und-variablen" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Werte in <strong>Variablen</strong> speichern, wieder auslesen und überschreiben</li>
+<li>Die Datentypen <strong><code>int</code></strong>, <strong><code>float</code></strong>, <strong><code>str</code></strong> und <strong><code>bool</code></strong> unterscheiden und mit <code>type()</code> prüfen</li>
+<li>Ausgaben mit <strong><code>print</code></strong> und <strong>f-Strings</strong> sauber formatieren</li>
+<li>Mit <strong><code>input</code></strong> Eingaben einlesen und mit <code>int()</code>, <code>float()</code> und <code>str()</code> <strong>umwandeln</strong></li>
+<li>Mit <code>+ - * / // % **</code> rechnen und die <strong>Prioritäten</strong> der Operatoren anwenden</li>
+<li>Code <strong>lesbar</strong> schreiben: sprechende Namen, sinnvolle Kommentare, klare Gliederung</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Öffne parallel VS Code und <strong>probiere die Beispiele aus</strong> – auch die fehlerhaften. Kurze Einzeiler testest du am schnellsten in der REPL.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong>. Im <strong>Praxis-Teil</strong> arbeitest du danach mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Unsere Programme aus Kapitel 2 geben immer denselben Text aus – egal, wer davorsitzt.
+<strong>Schreib in den Chat:</strong> Welche Angaben müsste ein Programm von dir <strong>erfragen</strong> und sich <strong>merken</strong>, um dir eine Pizza-Bestellung auszurechnen?</p>
+</div>
+<hr />
+<h2 id="31-variablen-werten-einen-namen-geben">3.1 Variablen: Werten einen Namen geben<a class="headerlink" href="#31-variablen-werten-einen-namen-geben" title="Permanent link">&para;</a></h2>
+<p>Ein Programm, das sich nichts merken kann, ist ein besserer Notizzettel. Sobald es rechnen, vergleichen oder auf eine Eingabe reagieren soll, braucht es einen Ort für Zwischenergebnisse. Dieser Ort heißt <strong>Variable</strong>: ein Name, hinter dem ein Wert steckt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">artikel</span> <span class="o">=</span> <span class="s2">&quot;Kaffeebohnen&quot;</span>
+<span class="n">menge</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">einzelpreis</span> <span class="o">=</span> <span class="mf">7.5</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">artikel</span><span class="p">)</span>              <span class="c1"># Kaffeebohnen</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">menge</span> <span class="o">*</span> <span class="n">einzelpreis</span><span class="p">)</span>  <span class="c1"># 22.5</span>
+</code></pre></div></td></tr></table></div>
+<p>Das Gleichheitszeichen ist in Python <strong>kein</strong> „ist gleich" wie in der Mathematik, sondern eine <strong>Zuweisung</strong>. Lies es von rechts nach links: „Nimm den Wert rechts und merke ihn dir unter dem Namen links." Im Pseudocode aus Kapitel 2 stand dafür der Pfeil <code>←</code>.</p>
+<p>Stell dir eine Variable wie ein <strong>Namensschild</strong> vor, das an einem Wert klebt. Du musst sie nicht vorher anmelden: Mit der ersten Zuweisung entsteht sie.</p>
+<h3 id="uberschreiben">Überschreiben<a class="headerlink" href="#uberschreiben" title="Permanent link">&para;</a></h3>
+<p>Eine Variable heißt so, weil ihr Wert sich ändern darf. Eine neue Zuweisung ersetzt den alten Wert – er ist danach weg:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">punkte</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">punkte</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">punkte</span><span class="p">)</span>           <span class="c1"># 25</span>
+
+<span class="n">punkte</span> <span class="o">=</span> <span class="n">punkte</span> <span class="o">+</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">punkte</span><span class="p">)</span>           <span class="c1"># 30</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Zeile <code>punkte = punkte + 5</code> wäre in der Mathematik Unsinn. In Python ist sie völlig normal: <strong>Erst</strong> wird die rechte Seite ausgerechnet (25 + 5), <strong>dann</strong> wird das Ergebnis unter dem Namen <code>punkte</code> abgelegt.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Tracer: Das Leben einer Variable&quot;, &quot;intro&quot;: &quot;Beobachte, wie `punkte` entsteht, überschrieben wird und wie die rechte Seite einer Zuweisung **zuerst** ausgerechnet wird.&quot;, &quot;code&quot;: &quot;punkte = 10\nbonus = 5\npunkte = punkte + bonus\nbonus = 0\nprint(punkte)\nprint(bonus)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;punkte&quot;: &quot;10&quot;}, &quot;note&quot;: &quot;**Zuweisung:** Die Variable `punkte` entsteht in diesem Moment und bekommt den Wert 10.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;bonus&quot;: &quot;5&quot;}, &quot;note&quot;: &quot;Eine zweite Variable. Beide existieren unabhängig voneinander.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;punkte&quot;: &quot;15&quot;}, &quot;note&quot;: &quot;Erst wird die rechte Seite berechnet: 10 + 5 = 15. Dann wird das Ergebnis unter `punkte` abgelegt. Der alte Wert 10 ist weg.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;bonus&quot;: &quot;0&quot;}, &quot;note&quot;: &quot;`bonus` wird überschrieben. `punkte` bleibt 15 – dort steht das **Ergebnis** der Rechnung von eben, keine Verbindung zu `bonus`.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;15\n&quot;, &quot;note&quot;: &quot;Ausgegeben wird der aktuelle Wert von `punkte`.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;0\n&quot;, &quot;note&quot;: &quot;Und der aktuelle Wert von `bonus`.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="erst-zuweisen-dann-benutzen">Erst zuweisen, dann benutzen<a class="headerlink" href="#erst-zuweisen-dann-benutzen" title="Permanent link">&para;</a></h3>
+<p>Python arbeitet ein Programm von oben nach unten ab. Einen Namen, dem noch nichts zugewiesen wurde, kennt es nicht:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">rabatt</span><span class="p">)</span>
+<span class="n">rabatt</span> <span class="o">=</span> <span class="mi">10</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>NameError: name &#39;rabatt&#39; is not defined
+</code></pre></div></td></tr></table></div>
+<p>Derselbe Fehler erscheint bei <strong>Tippfehlern</strong>. <code>Rabatt</code>, <code>rabat</code> und <code>rabatt</code> sind für Python drei verschiedene Namen – auch Groß- und Kleinschreibung zählt. Ein <code>NameError</code> heißt deshalb fast immer: verschrieben oder zu früh benutzt.</p>
+<hr />
+<h2 id="32-datentypen-zahl-text-wahrheitswert">3.2 Datentypen: Zahl, Text, Wahrheitswert<a class="headerlink" href="#32-datentypen-zahl-text-wahrheitswert" title="Permanent link">&para;</a></h2>
+<p>Mit <code>3</code> kannst du rechnen, mit <code>"drei"</code> nicht. Jeder Wert hat einen <strong>Datentyp</strong>, und der Typ legt fest, was du mit dem Wert anstellen darfst. Für den Anfang genügen vier:</p>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Bedeutung</th>
+<th>Beispiele</th>
+<th>Typisch für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>ganze Zahl (<em>integer</em>)</td>
+<td><code>42</code>, <code>0</code>, <code>-7</code></td>
+<td>Anzahl, Alter, Jahr</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Kommazahl (<em>floating point</em>)</td>
+<td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td>
+<td>Preis, Messwert, Durchschnitt</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>Text (<em>string</em>)</td>
+<td><code>"Hallo"</code>, <code>'Ada'</code>, <code>"42"</code></td>
+<td>Name, Adresse, Postleitzahl</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>Wahrheitswert</td>
+<td><code>True</code>, <code>False</code></td>
+<td>ja/nein, an/aus</td>
+</tr>
+</tbody>
+</table>
+<p>Ein paar Regeln zur Schreibweise:</p>
+<ul>
+<li>Kommazahlen schreibst du mit <strong>Punkt</strong>: <code>7.5</code>, nicht <code>7,5</code>.</li>
+<li>Text steht in Anführungszeichen. Ob doppelte (<code>"Hallo"</code>) oder einfache (<code>'Hallo'</code>), ist egal – Hauptsache vorne und hinten gleich. In diesem Kurs nehmen wir doppelte.</li>
+<li><code>True</code> und <code>False</code> beginnen mit einem <strong>Großbuchstaben</strong> und stehen ohne Anführungszeichen.</li>
+</ul>
+<p>Welchen Typ ein Wert hat, verrät die Funktion <code>type()</code> – am schnellsten in der REPL:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="go">&lt;class &#39;int&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mf">7.5</span><span class="p">)</span>
+<span class="go">&lt;class &#39;float&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="s2">&quot;42&quot;</span><span class="p">)</span>
+<span class="go">&lt;class &#39;str&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">&lt;class &#39;bool&#39;&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>Den Typ gibst du nirgends an. Python erkennt ihn <strong>am Wert</strong> – das ist die dynamische Typisierung aus Kapitel 1. Eine Variable darf deshalb sogar nacheinander Werte verschiedener Typen bekommen. Erlaubt ist das, übersichtlich nicht: Gib einer Variable eine Aufgabe und bleib dabei.</p>
+<div class="admonition warning">
+<p class="admonition-title">Text aus Ziffern ist keine Zahl</p>
+<p>Die Anführungszeichen entscheiden. <code>42</code> ist eine Zahl, <code>"42"</code> ist Text aus den Zeichen 4 und 2. Für den Menschen sieht beides gleich aus, für Python sind es völlig verschiedene Dinge – der häufigste Stolperstein dieses Kapitels (siehe 3.4).</p>
+</div>
+<h3 id="nicht-alles-aus-ziffern-ist-eine-zahl">Nicht alles aus Ziffern ist eine Zahl<a class="headerlink" href="#nicht-alles-aus-ziffern-ist-eine-zahl" title="Permanent link">&para;</a></h3>
+<p>Postleitzahlen, Telefonnummern und Kundennummern bestehen aus Ziffern, aber gerechnet wird damit nie. Als <code>int</code> würde die Postleitzahl <code>01067</code> sogar ihre führende Null verlieren. Faustregel: <strong>Wird damit gerechnet? Dann Zahl – sonst Text.</strong></p>
+<h3 id="wahrheitswerte-entstehen-beim-vergleichen">Wahrheitswerte entstehen beim Vergleichen<a class="headerlink" href="#wahrheitswerte-entstehen-beim-vergleichen" title="Permanent link">&para;</a></h3>
+<p><code>True</code> und <code>False</code> schreibst du selten von Hand. Meist sind sie das Ergebnis einer Frage, die Python beantwortet:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">alter</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alter</span> <span class="o">==</span> <span class="mi">65</span>
+<span class="go">False</span>
+</code></pre></div></td></tr></table></div>
+<p>Richtig wichtig werden solche Vergleiche in Kapitel 4, wenn Programme Entscheidungen treffen.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Welcher Datentyp passt?&quot;, &quot;prompt&quot;: &quot;Wähle für jede Information den am besten geeigneten Typ.&quot;, &quot;categories&quot;: [&quot;int&quot;, &quot;float&quot;, &quot;str&quot;, &quot;bool&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Alter einer Person in Jahren&quot;, &quot;cat&quot;: &quot;int&quot;}, {&quot;text&quot;: &quot;Preis eines Artikels in Euro (z. B. 7,50)&quot;, &quot;cat&quot;: &quot;float&quot;}, {&quot;text&quot;: &quot;Nachname einer Kundin&quot;, &quot;cat&quot;: &quot;str&quot;}, {&quot;text&quot;: &quot;Postleitzahl (z. B. 01067)&quot;, &quot;cat&quot;: &quot;str&quot;, &quot;explain&quot;: &quot;Mit Postleitzahlen rechnet man nicht, und die führende Null muss erhalten bleiben.&quot;}, {&quot;text&quot;: &quot;Ist der Newsletter abonniert?&quot;, &quot;cat&quot;: &quot;bool&quot;}, {&quot;text&quot;: &quot;Außentemperatur in Grad Celsius (z. B. −3,5)&quot;, &quot;cat&quot;: &quot;float&quot;}, {&quot;text&quot;: &quot;Anzahl der Artikel im Warenkorb&quot;, &quot;cat&quot;: &quot;int&quot;}, {&quot;text&quot;: &quot;Telefonnummer&quot;, &quot;cat&quot;: &quot;str&quot;, &quot;explain&quot;: &quot;Enthält oft `+`, Leerzeichen oder führende Nullen – und gerechnet wird damit nie.&quot;}, {&quot;text&quot;: &quot;Das, was `input()` zurückliefert&quot;, &quot;cat&quot;: &quot;str&quot;, &quot;explain&quot;: &quot;`input` liefert **immer** Text – auch wenn Ziffern eingetippt werden (Abschnitt 3.4).&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="33-ausgabe-mit-print">3.3 Ausgabe mit <code>print</code><a class="headerlink" href="#33-ausgabe-mit-print" title="Permanent link">&para;</a></h2>
+<p><code>print</code> kennst du seit „Hello World". Jetzt lernst du die Stellschrauben kennen.</p>
+<h3 id="mehrere-werte-sep-und-end">Mehrere Werte, <code>sep</code> und <code>end</code><a class="headerlink" href="#mehrere-werte-sep-und-end" title="Permanent link">&para;</a></h3>
+<p>Übergibst du mehrere Werte, setzt <code>print</code> zwischen sie je <strong>ein Leerzeichen</strong> und beendet die Zeile mit einem <strong>Zeilenumbruch</strong>. Beides lässt sich ändern:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">tag</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="n">monat</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">jahr</span> <span class="o">=</span> <span class="mi">2026</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">monat</span><span class="p">,</span> <span class="n">jahr</span><span class="p">)</span>                 <span class="c1"># 24 12 2026</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">monat</span><span class="p">,</span> <span class="n">jahr</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>        <span class="c1"># 24.12.2026</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Lade&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; ... &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;fertig&quot;</span><span class="p">)</span>                         <span class="c1"># Lade ... fertig</span>
+</code></pre></div></td></tr></table></div>
+<p><code>sep</code> (<em>separator</em>) ist das Trennzeichen zwischen den Werten, <code>end</code> das, was am Schluss angehängt wird. Ein <code>print()</code> ganz ohne Inhalt erzeugt eine Leerzeile.</p>
+<h3 id="f-strings-werte-in-text-einsetzen">f-Strings: Werte in Text einsetzen<a class="headerlink" href="#f-strings-werte-in-text-einsetzen" title="Permanent link">&para;</a></h3>
+<p>Meist willst du Werte <strong>mitten in einen Satz</strong> setzen. Dafür gibt es den <strong>f-String</strong>: ein <code>f</code> direkt vor dem Anführungszeichen, und alles in geschweiften Klammern wird durch seinen Wert ersetzt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Mia&quot;</span>
+<span class="n">alter</span> <span class="o">=</span> <span class="mi">34</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> ist </span><span class="si">{</span><span class="n">alter</span><span class="si">}</span><span class="s2"> Jahre alt.&quot;</span><span class="p">)</span>              <span class="c1"># Mia ist 34 Jahre alt.</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;In zehn Jahren ist </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>    <span class="c1"># In zehn Jahren ist Mia 44.</span>
+</code></pre></div></td></tr></table></div>
+<p>In den Klammern darf ein Variablenname stehen, aber auch eine ganze Rechnung. Der Typ spielt keine Rolle – Zahlen werden automatisch zu Text.</p>
+<div class="admonition warning">
+<p class="admonition-title">Das vergessene f</p>
+<p>Ohne das <code>f</code> ist es ein ganz normaler Text. <code>print("Hallo {name}")</code> gibt wörtlich <code>Hallo {name}</code> aus – ohne Fehlermeldung. Siehst du geschweifte Klammern in deiner Ausgabe, fehlt vorne das <code>f</code>.</p>
+</div>
+<h3 id="zahlen-formatieren">Zahlen formatieren<a class="headerlink" href="#zahlen-formatieren" title="Permanent link">&para;</a></h3>
+<p>Kommazahlen haben oft mehr Nachkommastellen, als du zeigen willst. Hinter einem Doppelpunkt legst du im f-String das <strong>Format</strong> fest:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">preis</span> <span class="o">=</span> <span class="mf">7.5</span>
+<span class="n">anteil</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Preis: </span><span class="si">{</span><span class="n">preis</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>           <span class="c1"># Preis: 7.5 Euro</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Preis: </span><span class="si">{</span><span class="n">preis</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>       <span class="c1"># Preis: 7.50 Euro</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Anteil: </span><span class="si">{</span><span class="n">anteil</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>          <span class="c1"># Anteil: 0.667</span>
+</code></pre></div></td></tr></table></div>
+<p><code>:.2f</code> bedeutet: als Kommazahl mit <strong>zwei Nachkommastellen</strong> anzeigen – gerundet. Die Variable selbst bleibt unverändert – nur die Anzeige wird gekürzt.</p>
+<details class="info">
+<summary>Exkurs: Anführungszeichen und Zeilenumbrüche im Text</summary>
+<p>Soll ein Text selbst Anführungszeichen enthalten, nimm außen die andere Sorte: <code>'Sie sagte "Hallo".'</code>. Oder du stellst einen umgekehrten Schrägstrich davor: <code>"Sie sagte \"Hallo\"."</code>.</p>
+<p>Der Schrägstrich leitet auch <strong>Sonderzeichen</strong> ein: <code>\n</code> ist ein Zeilenumbruch, <code>\t</code> ein Tabulator. <code>print("Zeile 1\nZeile 2")</code> gibt zwei Zeilen aus.</p>
+</details>
+<details class="info">
+<summary>Exkurs: Spalten ausrichten</summary>
+<p>Hinter dem Doppelpunkt kann auch eine <strong>Breite</strong> stehen. <code>{artikel:&lt;12}</code> füllt linksbündig auf 12 Zeichen auf, <code>{preis:&gt;8.2f}</code> setzt die Zahl rechtsbündig in 8 Zeichen. So entstehen saubere Tabellen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Kaffee&#39;</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="mf">7.5</span><span class="si">:</span><span class="s2">&gt;8.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Tee&#39;</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="mf">12.25</span><span class="si">:</span><span class="s2">&gt;8.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Kaffee          7.50
+Tee            12.25
+</code></pre></div></td></tr></table></div>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Was gibt dieses Programm aus?&quot;, &quot;code&quot;: &quot;stunde = 9\nminute = 30\nprint(stunde, minute, sep=\&quot;:\&quot;)\nprint(\&quot;Start\&quot;, end=\&quot; -&gt; \&quot;)\nprint(\&quot;Ziel\&quot;)\nprint(f\&quot;{stunde + 1} Uhr\&quot;)\nprint(\&quot;{minute} Minuten\&quot;)\n&quot;, &quot;answer&quot;: &quot;9:30\nStart -&gt; Ziel\n10 Uhr\n{minute} Minuten\n&quot;, &quot;hint&quot;: &quot;Achte in den letzten beiden Zeilen genau darauf, was **vor** dem Anführungszeichen steht.&quot;, &quot;explain&quot;: &quot;`sep` ersetzt das Leerzeichen zwischen den Werten, `end` den Zeilenumbruch – deshalb landet `Ziel` in derselben Zeile. In der letzten Zeile fehlt das `f`: Ohne f-String bleiben die geschweiften Klammern wörtlich stehen.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="34-eingabe-mit-input-und-die-typumwandlung">3.4 Eingabe mit <code>input</code> – und die Typumwandlung<a class="headerlink" href="#34-eingabe-mit-input-und-die-typumwandlung" title="Permanent link">&para;</a></h2>
+<p>Bisher standen alle Werte fest im Quelltext. Mit <strong><code>input</code></strong> fragt das Programm den Menschen an der Tastatur:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie heißt du? &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hallo </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><code>input</code> zeigt den Text in den Klammern an, <strong>wartet</strong>, bis jemand etwas eintippt und <span class="keys"><kbd class="key-enter">Enter</kbd></span> drückt, und liefert das Eingetippte zurück. Du speicherst es in einer Variable. Das Leerzeichen am Ende der Frage sorgt dafür, dass die Eingabe nicht direkt am Fragezeichen klebt.</p>
+<h3 id="input-liefert-immer-text"><code>input</code> liefert immer Text<a class="headerlink" href="#input-liefert-immer-text" title="Permanent link">&para;</a></h3>
+<p>Jetzt kommt die wichtigste Regel dieses Kapitels: <strong><code>input</code> liefert immer einen <code>str</code></strong> – auch wenn jemand Ziffern eintippt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie alt bist du? &quot;</span><span class="p">)</span>      <span class="c1"># Eingabe: 34</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">alter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>TypeError: can only concatenate str (not &quot;int&quot;) to str
+</code></pre></div></td></tr></table></div>
+<p>In <code>alter</code> steht nicht die Zahl <code>34</code>, sondern der Text <code>"34"</code>. Text und Zahl lassen sich nicht addieren. Noch tückischer ist es, wenn <strong>kein</strong> Fehler kommt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">a</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Erste Zahl: &quot;</span><span class="p">)</span>       <span class="c1"># Eingabe: 3</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zweite Zahl: &quot;</span><span class="p">)</span>      <span class="c1"># Eingabe: 4</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>                    <span class="c1"># 34</span>
+</code></pre></div></td></tr></table></div>
+<p>Bei zwei Texten bedeutet <code>+</code> <strong>aneinanderhängen</strong>. Aus <code>"3"</code> und <code>"4"</code> wird <code>"34"</code>.</p>
+<h3 id="umwandeln-mit-int-float-und-str">Umwandeln mit <code>int()</code>, <code>float()</code> und <code>str()</code><a class="headerlink" href="#umwandeln-mit-int-float-und-str" title="Permanent link">&para;</a></h3>
+<p>Die Lösung ist die <strong>Typumwandlung</strong>: Du machst aus dem Text ausdrücklich eine Zahl.</p>
+<table>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>macht aus …</th>
+<th>Beispiel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int()</code></td>
+<td>Text oder Kommazahl eine ganze Zahl</td>
+<td><code>int("34")</code></td>
+<td><code>34</code></td>
+</tr>
+<tr>
+<td><code>float()</code></td>
+<td>Text oder ganzer Zahl eine Kommazahl</td>
+<td><code>float("7.5")</code></td>
+<td><code>7.5</code></td>
+</tr>
+<tr>
+<td><code>str()</code></td>
+<td>einer Zahl einen Text</td>
+<td><code>str(34)</code></td>
+<td><code>"34"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie alt bist du? &quot;</span><span class="p">))</span>         <span class="c1"># Eingabe: 34</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">alter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>                                <span class="c1"># 35</span>
+
+<span class="n">preis</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Preis in Euro: &quot;</span><span class="p">))</span>         <span class="c1"># Eingabe: 7.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">preis</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>                                <span class="c1"># 15.0</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Zeile liest sich von <strong>innen nach außen</strong>: Erst liefert <code>input</code> den Text, dann macht <code>int</code> eine Zahl daraus, dann wird sie zugewiesen. Geh den Ablauf einmal Schritt für Schritt durch:</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Tracer: Von der Tastatur zur Zahl&quot;, &quot;intro&quot;: &quot;Eingetippt werden `Mia` und `34`. Achte auf die **Anführungszeichen** bei den Werten: Sie zeigen, ob es Text oder eine Zahl ist.&quot;, &quot;code&quot;: &quot;name = input(\&quot;Wie heißt du? \&quot;)\nalter_text = input(\&quot;Wie alt bist du? \&quot;)\nalter = int(alter_text)\nnaechstes_jahr = alter + 1\nprint(f\&quot;{name} wird {naechstes_jahr}.\&quot;)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;name&quot;: &quot;\&quot;Mia\&quot;&quot;}, &quot;out&quot;: &quot;Wie heißt du? Mia\n&quot;, &quot;note&quot;: &quot;`input` zeigt die Frage an, wartet auf die Eingabe und liefert sie als Text zurück.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;alter_text&quot;: &quot;\&quot;34\&quot;&quot;}, &quot;out&quot;: &quot;Wie alt bist du? 34\n&quot;, &quot;note&quot;: &quot;Auch hier kommt **Text** zurück: `\&quot;34\&quot;` mit Anführungszeichen. Rechnen könntest du damit noch nicht.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;alter&quot;: &quot;34&quot;}, &quot;note&quot;: &quot;`int()` macht aus dem Text die Zahl 34 – ohne Anführungszeichen. `alter_text` bleibt unverändert Text.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;naechstes_jahr&quot;: &quot;35&quot;}, &quot;note&quot;: &quot;Mit der Zahl lässt sich rechnen: 34 + 1 = 35.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;Mia wird 35.\n&quot;, &quot;note&quot;: &quot;Der f-String setzt die Werte in den Text ein. Die Zahl wird dabei automatisch zu Text.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="wenn-die-umwandlung-scheitert">Wenn die Umwandlung scheitert<a class="headerlink" href="#wenn-die-umwandlung-scheitert" title="Permanent link">&para;</a></h3>
+<p>Aus <code>"34"</code> kann Python eine Zahl machen, aus <code>"vierunddreißig"</code> nicht. Dann bricht das Programm mit einem <strong><code>ValueError</code></strong> ab:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="s2">&quot;abc&quot;</span><span class="p">)</span>
+<span class="go">ValueError: invalid literal for int() with base 10: &#39;abc&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="s2">&quot;3.5&quot;</span><span class="p">)</span>
+<span class="go">ValueError: invalid literal for int() with base 10: &#39;3.5&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;3,5&quot;</span><span class="p">)</span>
+<span class="go">ValueError: could not convert string to float: &#39;3,5&#39;</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Meldung nennt in Anführungszeichen genau den Text, an dem Python gescheitert ist – lies sie bis zum Ende. Drei Fälle begegnen dir ständig:</p>
+<ul>
+<li><strong>Buchstaben statt Ziffern</strong> – der Mensch hat sich vertippt.</li>
+<li><strong><code>int()</code> mit Kommazahl:</strong> <code>int("3.5")</code> scheitert. Geht es um Kommazahlen, nimm <code>float()</code>.</li>
+<li><strong>Komma statt Punkt:</strong> <code>float()</code> versteht nur den Punkt. Wer <code>3,5</code> eintippt, bekommt einen Fehler.</li>
+</ul>
+<p>Leerzeichen vor und hinter der Zahl sind dagegen harmlos: <code>int(" 42 ")</code> ergibt <code>42</code>.</p>
+<p>Abfangen kannst du solche Fehler noch nicht – das lernst du in Kapitel 4 (vorher prüfen) und Kapitel 9 (Fehler behandeln). Bis dahin gilt: Schreibe in die Frage, was du erwartest, zum Beispiel <code>"Preis in Euro (mit Punkt, z. B. 7.5): "</code>.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;parse&quot;, &quot;title&quot;: &quot;Umwandlungs-Labor: Was passiert mit dieser Eingabe?&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<details class="info">
+<summary>Exkurs: <code>int()</code> schneidet ab, <code>round()</code> rundet</summary>
+<p>Wendest du <code>int()</code> auf eine <strong>Kommazahl</strong> an (nicht auf Text), werden die Nachkommastellen einfach abgeschnitten: <code>int(3.99)</code> ergibt <code>3</code>. Richtig runden kann <code>round()</code>: <code>round(3.99)</code> ergibt <code>4</code>, <code>round(3.14159, 2)</code> ergibt <code>3.14</code>.</p>
+<p>Brauchst du nur eine gerundete <strong>Anzeige</strong>, ist <code>:.2f</code> im f-String die bessere Wahl – dann rechnest du mit dem genauen Wert weiter.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Drei Fehler rund um Eingabe und Ausgabe finden&quot;, &quot;prompt&quot;: &quot;Dieses Programm soll den Gesamtpreis einer Bestellung ausgeben. Drei Zeilen sind fehlerhaft – klicke sie an.&quot;, &quot;code&quot;: &quot;artikel = input(\&quot;Artikel: \&quot;)\nmenge = input(\&quot;Menge: \&quot;)\npreis = int(input(\&quot;Einzelpreis in Euro, z. B. 2.5: \&quot;))\ngesamt = menge * preis\nprint()\nprint(\&quot;Summe für {artikel}: {gesamt} Euro\&quot;)\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 2, &quot;explain&quot;: &quot;Die Umwandlung fehlt: `menge` ist Text. `\&quot;3\&quot; * 2` ergibt dann `\&quot;33\&quot;` – der Text wird wiederholt, statt dass gerechnet wird. Richtig: `int(input(\&quot;Menge: \&quot;))`.&quot;}, {&quot;line&quot;: 3, &quot;explain&quot;: &quot;Die Frage lädt zu Kommazahlen ein, aber `int(\&quot;2.5\&quot;)` scheitert mit einem `ValueError`. Für Preise gehört hier `float(...)` hin.&quot;}, {&quot;line&quot;: 6, &quot;explain&quot;: &quot;Das `f` vor dem Anführungszeichen fehlt. Ausgegeben würde wörtlich `{artikel}` und `{gesamt}`.&quot;}], &quot;explain&quot;: &quot;Nur der Fehler in Zeile 3 führt zu einer Fehlermeldung. Die beiden anderen lässt Python kommentarlos durchgehen – du findest sie nur, indem du die Ausgabe prüfst.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="35-rechnen-mit-python">3.5 Rechnen mit Python<a class="headerlink" href="#35-rechnen-mit-python" title="Permanent link">&para;</a></h2>
+<p>Die Grundrechenarten kennst du aus der REPL. Python hat sieben Rechenoperatoren – drei davon lohnen einen zweiten Blick:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td><code>7 + 2</code></td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraktion</td>
+<td><code>7 - 2</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplikation</td>
+<td><code>7 * 2</code></td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Division</td>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Ganzzahldivision</td>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Rest der Division (Modulo)</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Potenz</td>
+<td><code>7 ** 2</code></td>
+<td><code>49</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="und"><code>/</code>, <code>//</code> und <code>%</code><a class="headerlink" href="#und" title="Permanent link">&para;</a></h3>
+<p>Die normale Division <code>/</code> liefert <strong>immer</strong> einen <code>float</code> – auch wenn sie aufgeht: <code>6 / 2</code> ergibt <code>3.0</code>, nicht <code>3</code>.</p>
+<p>Die <strong>Ganzzahldivision</strong> <code>//</code> beantwortet die Frage „Wie oft passt es ganz hinein?", <strong>Modulo</strong> <code>%</code> die Frage „Was bleibt übrig?". Die beiden gehören zusammen wie beim schriftlichen Teilen in der Grundschule: 7 geteilt durch 2 ist 3 Rest 1.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">minuten_gesamt</span> <span class="o">=</span> <span class="mi">135</span>
+
+<span class="n">stunden</span> <span class="o">=</span> <span class="n">minuten_gesamt</span> <span class="o">//</span> <span class="mi">60</span>      <span class="c1"># 2</span>
+<span class="n">minuten</span> <span class="o">=</span> <span class="n">minuten_gesamt</span> <span class="o">%</span> <span class="mi">60</span>       <span class="c1"># 15</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">minuten_gesamt</span><span class="si">}</span><span class="s2"> Minuten sind </span><span class="si">{</span><span class="n">stunden</span><span class="si">}</span><span class="s2"> h und </span><span class="si">{</span><span class="n">minuten</span><span class="si">}</span><span class="s2"> min.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Typische Einsätze: Minuten in Stunden umrechnen, Eier auf Zehnerkartons verteilen, Wechselgeld in Münzen zerlegen. Mit <code>zahl % 2</code> erkennst du außerdem gerade Zahlen – der Rest ist dann <code>0</code>.</p>
+<p>Durch null teilen darf auch Python nicht: <code>5 / 0</code> bricht mit einem <code>ZeroDivisionError</code> ab.</p>
+<h3 id="typen-beim-rechnen">Typen beim Rechnen<a class="headerlink" href="#typen-beim-rechnen" title="Permanent link">&para;</a></h3>
+<p>Rechnest du mit zwei <code>int</code>, bleibt das Ergebnis ein <code>int</code> (Ausnahme: <code>/</code>). Sobald ein <code>float</code> beteiligt ist, wird das Ergebnis ein <code>float</code>: <code>3 * 2.5</code> ergibt <code>7.5</code>, <code>2 + 1.0</code> ergibt <code>3.0</code>.</p>
+<p>Auch mit Text „rechnet" Python ein wenig: <code>+</code> hängt zwei Texte aneinander, <code>*</code> wiederholt einen Text.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Guten &quot;</span> <span class="o">+</span> <span class="s2">&quot;Morgen&quot;</span><span class="p">)</span>      <span class="c1"># Guten Morgen</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>                 <span class="c1"># ====================</span>
+</code></pre></div></td></tr></table></div>
+<p>Das zweite ist praktisch für Trennlinien. Text <strong>plus Zahl</strong> geht dagegen nicht – das war der <code>TypeError</code> aus Abschnitt 3.4.</p>
+<h3 id="prioritaten-wer-rechnet-zuerst">Prioritäten: Wer rechnet zuerst?<a class="headerlink" href="#prioritaten-wer-rechnet-zuerst" title="Permanent link">&para;</a></h3>
+<p>Python hält sich an die Regeln aus der Schule und ergänzt sie um die Potenz:</p>
+<ol>
+<li><strong>Klammern</strong> <code>( )</code></li>
+<li><strong>Potenz</strong> <code>**</code></li>
+<li><strong>Punktrechnung</strong> <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></li>
+<li><strong>Strichrechnung</strong> <code>+</code>, <code>-</code></li>
+</ol>
+<p>Bei gleichem Rang wird von links nach rechts gerechnet.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span>        <span class="c1"># 14 – erst 3 * 4</span>
+<span class="nb">print</span><span class="p">((</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span>      <span class="c1"># 20 – Klammer zuerst</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span>       <span class="c1"># 3  – von links nach rechts</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>       <span class="c1"># 18 – erst die Potenz</span>
+</code></pre></div></td></tr></table></div>
+<p>Bist du unsicher, setze Klammern. Sie kosten nichts und zeigen jedem Leser, was du meinst. Im Labor siehst du jeden Rechenschritt einzeln:</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;expr&quot;, &quot;title&quot;: &quot;Ausdrucks-Labor: In welcher Reihenfolge rechnet Python?&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="kurzschreibweise">Kurzschreibweise <code>+=</code><a class="headerlink" href="#kurzschreibweise" title="Permanent link">&para;</a></h3>
+<p>Einen Wert um etwas zu erhöhen, kommt so oft vor, dass es eine Abkürzung gibt. <code>summe += 5</code> bedeutet dasselbe wie <code>summe = summe + 5</code>. Entsprechend funktionieren <code>-=</code>, <code>*=</code> und <code>/=</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">kontostand</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">kontostand</span> <span class="o">+=</span> <span class="mi">50</span>        <span class="c1"># 150</span>
+<span class="n">kontostand</span> <span class="o">-=</span> <span class="mi">30</span>        <span class="c1"># 120</span>
+</code></pre></div></td></tr></table></div>
+<details class="info">
+<summary>Exkurs: Warum ist 0.1 + 0.2 nicht 0.3?</summary>
+<p>Probier es in der REPL: <code>0.1 + 0.2</code> ergibt <code>0.30000000000000004</code>. Das ist kein Python-Fehler. Computer speichern Kommazahlen im <strong>Zweiersystem</strong>, und dort lässt sich 0,1 so wenig exakt darstellen wie ein Drittel im Zehnersystem (0,333…). Es bleibt eine winzige Abweichung.</p>
+<p>Für Messwerte ist das unkritisch. Bei der Ausgabe hilft <code>:.2f</code>. Wer mit Geld ganz exakt rechnen muss, rechnet in <strong>Cent</strong> als <code>int</code> – oder nutzt später das Modul <code>decimal</code>.</p>
+</details>
+<hr />
+<h2 id="36-lesbarer-code">3.6 Lesbarer Code<a class="headerlink" href="#36-lesbarer-code" title="Permanent link">&para;</a></h2>
+<p>Python ist es gleich, ob deine Variable <code>x7</code> oder <code>gesamtpreis</code> heißt. Der Mensch, der das Programm in drei Monaten ändern soll, sieht das anders – und dieser Mensch bist oft du selbst. Code wird viel häufiger <strong>gelesen</strong> als geschrieben.</p>
+<h3 id="sprechende-namen">Sprechende Namen<a class="headerlink" href="#sprechende-namen" title="Permanent link">&para;</a></h3>
+<p>Ein guter Name sagt, <strong>was</strong> in der Variable steckt. Vergleiche:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Schwer lesbar</label><label for="__tabbed_1_2">Gut lesbar</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">a</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">250</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">stueckzahl</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">einzelpreis</span> <span class="o">=</span> <span class="mi">250</span>
+<span class="n">gesamtpreis</span> <span class="o">=</span> <span class="n">stueckzahl</span> <span class="o">*</span> <span class="n">einzelpreis</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gesamtpreis</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Beide Fassungen rechnen dasselbe. Nur bei der zweiten erkennst du ohne Nachfragen, <strong>was</strong> gerechnet wird.</p>
+<p>Für Namen gelten feste Regeln und zusätzlich Gewohnheiten, an die sich fast alle halten:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Regel</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pflicht</strong></td>
+<td>nur Buchstaben, Ziffern und Unterstrich; nicht mit einer Ziffer beginnen</td>
+<td><code>preis2</code> ja, <code>2preis</code> nein</td>
+</tr>
+<tr>
+<td><strong>Pflicht</strong></td>
+<td>keine Leerzeichen, keine Bindestriche</td>
+<td><code>preis_netto</code>, nicht <code>preis-netto</code></td>
+</tr>
+<tr>
+<td><strong>Pflicht</strong></td>
+<td>keine Schlüsselwörter wie <code>if</code>, <code>for</code>, <code>class</code></td>
+<td><code>klasse</code> statt <code>class</code></td>
+</tr>
+<tr>
+<td><strong>Konvention</strong></td>
+<td>Kleinbuchstaben, Wörter mit Unterstrich getrennt (<strong>snake_case</strong>)</td>
+<td><code>preis_pro_stueck</code></td>
+</tr>
+<tr>
+<td><strong>Konvention</strong></td>
+<td>feste Werte in Großbuchstaben</td>
+<td><code>MWST_SATZ = 0.19</code></td>
+</tr>
+<tr>
+<td><strong>Konvention</strong></td>
+<td>keine Umlaute und kein ß</td>
+<td><code>groesse</code>, <code>strasse</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Eingebaute Namen nicht überschreiben</p>
+<p><code>print</code>, <code>input</code>, <code>int</code>, <code>str</code> oder <code>type</code> sind keine Schlüsselwörter – Python lässt zu, dass du ihnen etwas zuweist. Nach <code>print = 5</code> funktioniert in deinem Programm aber kein <code>print(...)</code> mehr. Nenne eine Variable deshalb nie wie eine eingebaute Funktion.</p>
+</div>
+<h3 id="kommentare">Kommentare<a class="headerlink" href="#kommentare" title="Permanent link">&para;</a></h3>
+<p>Alles hinter einem <code>#</code> ignoriert Python bis zum Zeilenende. Kommentare sind Notizen für Menschen. Ein guter Kommentar erklärt das <strong>Warum</strong> oder liefert etwas, das man dem Code nicht ansieht – eine Einheit, eine Quelle, eine Annahme:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Schlecht: wiederholt nur den Code</span>
+<span class="n">preis</span> <span class="o">=</span> <span class="n">preis</span> <span class="o">*</span> <span class="mf">1.19</span>    <span class="c1"># preis mal 1.19</span>
+
+<span class="c1"># Gut: erklärt, was man nicht sieht</span>
+<span class="n">MWST_FAKTOR</span> <span class="o">=</span> <span class="mf">1.19</span>      <span class="c1"># 19 % Mehrwertsteuer, Stand 2026</span>
+<span class="n">bruttopreis</span> <span class="o">=</span> <span class="n">nettopreis</span> <span class="o">*</span> <span class="n">MWST_FAKTOR</span>
+</code></pre></div></td></tr></table></div>
+<p>Wenn du einen Kommentar brauchst, um zu erklären, was <code>x</code> ist, dann benenne lieber <code>x</code> um.</p>
+<h3 id="luft-und-ordnung">Luft und Ordnung<a class="headerlink" href="#luft-und-ordnung" title="Permanent link">&para;</a></h3>
+<p>Der offizielle Stil-Leitfaden für Python heißt <strong>PEP 8</strong>. Die wichtigsten Punkte für den Anfang:</p>
+<ul>
+<li><strong>Leerzeichen</strong> um <code>=</code> und um Rechenzeichen: <code>summe = a + b</code>, nicht <code>summe=a+b</code>.</li>
+<li><strong>Eine Anweisung pro Zeile.</strong></li>
+<li><strong>Leerzeilen</strong> trennen Sinnabschnitte – zum Beispiel Eingabe, Verarbeitung, Ausgabe.</li>
+<li><strong>Keine Leerzeichen am Zeilenanfang.</strong> Einrückung hat in Python eine Bedeutung (ab Kapitel 4); eine zufällig eingerückte Zeile führt zu einem <code>IndentationError</code>.</li>
+</ul>
+<h3 id="ein-ganzes-programm">Ein ganzes Programm<a class="headerlink" href="#ein-ganzes-programm" title="Permanent link">&para;</a></h3>
+<p>So sieht es aus, wenn alles zusammenkommt. Die drei Blöcke entsprechen dem EVA-Prinzip aus Kapitel 2:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Tankrechner: Was kostet eine Fahrt?</span>
+
+<span class="n">PREIS_PRO_LITER</span> <span class="o">=</span> <span class="mf">1.75</span>          <span class="c1"># Euro, Annahme für die Kalkulation</span>
+
+<span class="c1"># Eingabe</span>
+<span class="n">strecke_km</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Strecke in km: &quot;</span><span class="p">))</span>
+<span class="n">verbrauch</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Verbrauch in Litern pro 100 km: &quot;</span><span class="p">))</span>
+
+<span class="c1"># Verarbeitung</span>
+<span class="n">liter</span> <span class="o">=</span> <span class="n">strecke_km</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">verbrauch</span>
+<span class="n">kosten</span> <span class="o">=</span> <span class="n">liter</span> <span class="o">*</span> <span class="n">PREIS_PRO_LITER</span>
+
+<span class="c1"># Ausgabe</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Benötigter Kraftstoff: </span><span class="si">{</span><span class="n">liter</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> Liter&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Kosten der Fahrt:      </span><span class="si">{</span><span class="n">kosten</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>Strecke in km: 250
+Verbrauch in Litern pro 100 km: 6.4
+
+Benötigter Kraftstoff: 16.0 Liter
+Kosten der Fahrt:      28.00 Euro
+</code></pre></div></td></tr></table></div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Bezeichner bewerten: gut, schlecht oder verboten?&quot;, &quot;prompt&quot;: &quot;Ordne jeden Variablennamen ein.&quot;, &quot;categories&quot;: [&quot;guter Name&quot;, &quot;erlaubt, aber schlecht&quot;, &quot;Fehler&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;preis_netto&quot;, &quot;cat&quot;: 0}, {&quot;text&quot;: &quot;x2&quot;, &quot;cat&quot;: 1, &quot;explain&quot;: &quot;Technisch in Ordnung – aber niemand weiß, was drinsteckt.&quot;}, {&quot;text&quot;: &quot;2_preis&quot;, &quot;cat&quot;: 2, &quot;explain&quot;: &quot;Ein Name darf nicht mit einer Ziffer beginnen.&quot;}, {&quot;text&quot;: &quot;preis-netto&quot;, &quot;cat&quot;: 2, &quot;explain&quot;: &quot;Der Bindestrich ist das Minuszeichen: Python liest `preis` minus `netto`.&quot;}, {&quot;text&quot;: &quot;anzahl_teilnehmer&quot;, &quot;cat&quot;: 0}, {&quot;text&quot;: &quot;PreisNetto&quot;, &quot;cat&quot;: 1, &quot;explain&quot;: &quot;Funktioniert, widerspricht aber der Python-Konvention snake_case: `preis_netto`.&quot;}, {&quot;text&quot;: &quot;class&quot;, &quot;cat&quot;: 2, &quot;explain&quot;: &quot;`class` ist ein Schlüsselwort und als Name gesperrt.&quot;}, {&quot;text&quot;: &quot;print&quot;, &quot;cat&quot;: 1, &quot;explain&quot;: &quot;Python erlaubt es – danach ist die Funktion `print` in deinem Programm aber überschrieben.&quot;}, {&quot;text&quot;: &quot;MWST_SATZ&quot;, &quot;cat&quot;: 0, &quot;explain&quot;: &quot;Großbuchstaben signalisieren: ein fester Wert, der sich im Programm nicht ändert.&quot;}, {&quot;text&quot;: &quot;größe&quot;, &quot;cat&quot;: 1, &quot;explain&quot;: &quot;Python 3 akzeptiert Umlaute. Üblich ist trotzdem `groesse` – das lässt sich auf jeder Tastatur tippen.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Bei geteiltem Bildschirm bauen wir einen <strong>Trinkgeldrechner</strong>:</p>
+<ol>
+<li>Rechnungsbetrag und Trinkgeld in Prozent einlesen – zuerst <strong>ohne</strong> Umwandlung. Die Fehlermeldung lesen wir gemeinsam.</li>
+<li><code>float()</code> ergänzen, Trinkgeld und Gesamtbetrag berechnen, mit <code>:.2f</code> ausgeben.</li>
+<li>Den Betrag auf mehrere Personen aufteilen. Welche Eingaben bringen das Programm zum Absturz? Sammelt sie im Chat.</li>
+</ol>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Steckbrief mit Variablen</summary>
+<p>Schreibe ein Programm <code>steckbrief.py</code>, das <strong>ohne Eingabe</strong> auskommt:</p>
+<ol>
+<li>Lege vier Variablen an: einen Vornamen (<code>str</code>), ein Alter (<code>int</code>), eine Körpergröße in Metern (<code>float</code>) und ob die Person einen Führerschein hat (<code>bool</code>).</li>
+<li>Gib die vier Werte mit <strong>f-Strings</strong> als Steckbrief aus – die Größe mit genau <strong>zwei Nachkommastellen</strong>.</li>
+<li>Gib in einer weiteren Zeile aus, wie alt die Person in <strong>10 Jahren</strong> ist. Rechne dafür direkt im f-String.</li>
+<li>Lass dir zum Schluss mit <code>type()</code> den Typ jeder Variable anzeigen und vergleiche mit deiner Erwartung.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Kommazahlen schreibst du mit Punkt (<code>1.8</code>). Das Format für zwei Nachkommastellen steht in Abschnitt 3.3: <code>{groesse:.2f}</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">vorname</span> <span class="o">=</span> <span class="s2">&quot;Jonas&quot;</span>
+<span class="n">alter</span> <span class="o">=</span> <span class="mi">29</span>
+<span class="n">groesse</span> <span class="o">=</span> <span class="mf">1.8</span>
+<span class="n">hat_fuehrerschein</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Name:          </span><span class="si">{</span><span class="n">vorname</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Alter:         </span><span class="si">{</span><span class="n">alter</span><span class="si">}</span><span class="s2"> Jahre&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Größe:         </span><span class="si">{</span><span class="n">groesse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Führerschein:  </span><span class="si">{</span><span class="n">hat_fuehrerschein</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;In 10 Jahren ist </span><span class="si">{</span><span class="n">vorname</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="si">}</span><span class="s2"> Jahre alt.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">vorname</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">alter</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">groesse</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">hat_fuehrerschein</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>Name:          Jonas
+Alter:         29 Jahre
+Größe:         1.80 m
+Führerschein:  True
+In 10 Jahren ist Jonas 39 Jahre alt.
+&lt;class &#39;str&#39;&gt; &lt;class &#39;int&#39;&gt; &lt;class &#39;float&#39;&gt; &lt;class &#39;bool&#39;&gt;
+</code></pre></div></td></tr></table></div>
+<p>Die Typen hat Python allein am Wert erkannt: Anführungszeichen → <code>str</code>, Zahl ohne Punkt → <code>int</code>, Zahl mit Punkt → <code>float</code>, <code>True</code>/<code>False</code> → <code>bool</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Sekunden umrechnen</summary>
+<p>Eine Stoppuhr liefert nur Sekunden. Schreibe ein Programm, das eine Dauer in <strong>Sekunden</strong> einliest und sie als <strong>Stunden, Minuten und Sekunden</strong> ausgibt.</p>
+<p>Beispiel:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Dauer in Sekunden: 3725
+3725 Sekunden sind 1 h, 2 min und 5 s.
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Schreibe den Ablauf zuerst als <strong>Pseudocode</strong> (drei Zeilen Verarbeitung genügen).</li>
+<li>Setze ihn in Python um. Verwende nur <code>//</code> und <code>%</code> – keine Kommazahlen.</li>
+<li>Lege <strong>vor</strong> dem Start eine Testtabelle mit vier Eingaben an und rechne die erwarteten Ausgaben von Hand aus: <code>3725</code>, <code>59</code>, <code>3600</code> und <code>0</code>.</li>
+<li>Was passiert bei den Eingaben <code>90.5</code> und <code>zwei</code>? Notiere den Namen des Fehlers und die Ursache.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Eine Stunde hat 3600 Sekunden. <code>gesamt // 3600</code> liefert die vollen Stunden, <code>gesamt % 3600</code> den Rest, der übrig bleibt. Mit diesem Rest machst du für die Minuten genauso weiter.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>EINGABE gesamt
+stunden ← gesamt GANZZAHLIG GETEILT DURCH 3600
+rest ← REST VON gesamt GETEILT DURCH 3600
+minuten ← rest GANZZAHLIG GETEILT DURCH 60
+sekunden ← REST VON rest GETEILT DURCH 60
+AUSGABE stunden, minuten, sekunden
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">gesamt</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Dauer in Sekunden: &quot;</span><span class="p">))</span>
+
+<span class="n">stunden</span> <span class="o">=</span> <span class="n">gesamt</span> <span class="o">//</span> <span class="mi">3600</span>
+<span class="n">rest</span> <span class="o">=</span> <span class="n">gesamt</span> <span class="o">%</span> <span class="mi">3600</span>
+<span class="n">minuten</span> <span class="o">=</span> <span class="n">rest</span> <span class="o">//</span> <span class="mi">60</span>
+<span class="n">sekunden</span> <span class="o">=</span> <span class="n">rest</span> <span class="o">%</span> <span class="mi">60</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">gesamt</span><span class="si">}</span><span class="s2"> Sekunden sind </span><span class="si">{</span><span class="n">stunden</span><span class="si">}</span><span class="s2"> h, </span><span class="si">{</span><span class="n">minuten</span><span class="si">}</span><span class="s2"> min und </span><span class="si">{</span><span class="n">sekunden</span><span class="si">}</span><span class="s2"> s.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Warum</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3725</code></td>
+<td>Normalfall</td>
+<td>1 h, 2 min und 5 s</td>
+</tr>
+<tr>
+<td><code>59</code></td>
+<td>knapp unter einer Minute</td>
+<td>0 h, 0 min und 59 s</td>
+</tr>
+<tr>
+<td><code>3600</code></td>
+<td>genau eine Stunde</td>
+<td>1 h, 0 min und 0 s</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>kleinster Wert</td>
+<td>0 h, 0 min und 0 s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fehleingaben:</strong> Sowohl <code>90.5</code> als auch <code>zwei</code> beenden das Programm mit einem <code>ValueError</code> (<code>invalid literal for int() with base 10: '90.5'</code>). <code>int()</code> kann aus Text nur ganze Zahlen machen – eine Kommazahl oder ein Wort gehört nicht dazu. Abfangen lernst du das in den Kapiteln 4 und 9.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Lesbaren Code daraus machen</summary>
+<p>Dieses Programm startet ohne Fehlermeldung – aber niemand möchte es warten, und es rechnet falsch:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># programm</span>
+<span class="n">a</span><span class="o">=</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Anzahl Monitore: &quot;</span><span class="p">)</span>
+<span class="n">b</span><span class="o">=</span><span class="mi">250</span> <span class="c1"># b</span>
+<span class="n">c</span><span class="o">=</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Rabatt in Prozent: &quot;</span><span class="p">)</span>
+<span class="n">d</span><span class="o">=</span><span class="n">a</span><span class="o">*</span><span class="n">b</span> <span class="c1"># d ist a mal b</span>
+<span class="n">e</span><span class="o">=</span><span class="n">d</span><span class="o">-</span><span class="n">c</span><span class="o">/</span><span class="mi">100</span><span class="o">*</span><span class="n">d</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Summe: </span><span class="si">{e}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Kontext: Ein Kunde bestellt Monitore zu je 250 Euro und bekommt einen Rabatt in Prozent.</p>
+<ol>
+<li>Starte das Programm mit den Eingaben <code>4</code> und <code>10</code>. Lies die Fehlermeldung: In welcher Zeile bricht es ab – und warum <strong>erst dort</strong>?</li>
+<li>Behebe die Fehler, sodass für <code>4</code> und <code>10</code> der Endpreis <code>900.00 Euro</code> ausgegeben wird. Es sind <strong>drei</strong> Stellen.</li>
+<li>Ersetze <code>a</code> bis <code>e</code> durch <strong>sprechende Namen</strong> in snake_case. Der feste Stückpreis bekommt einen Namen in Großbuchstaben.</li>
+<li>Entferne <strong>überflüssige</strong> Kommentare, ergänze <strong>einen hilfreichen</strong> und gliedere das Programm mit Leerzeilen nach EVA.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Überlege für jede Variable, welchen <strong>Typ</strong> sie nach der Zuweisung hat. <code>"4" * 250</code> ist erlaubt – nur kommt dabei etwas ganz anderes heraus als 1000. Lass dir Zwischenergebnisse mit <code>print(d)</code> anzeigen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Zu 1:</strong> Das Programm bricht in der Zeile <code>e=d-c/100*d</code> ab: <code>TypeError: unsupported operand type(s) for /: 'str' and 'int'</code>. Die Zeile davor läuft noch durch, weil Text mal Zahl erlaubt ist: <code>"4" * 250</code> wiederholt den Text 250-mal. Erst <code>c/100</code> – Text geteilt durch Zahl – kann Python nicht ausführen. Die <strong>Ursache</strong> liegt also weiter oben als die Fehlerzeile.</p>
+<p><strong>Zu 2:</strong> Die drei Fehler: Bei beiden <code>input</code>-Aufrufen fehlt die Umwandlung, und vor dem Ausgabetext fehlt das <code>f</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">STUECKPREIS</span> <span class="o">=</span> <span class="mi">250</span>       <span class="c1"># Euro pro Monitor, netto</span>
+
+<span class="c1"># Eingabe</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Anzahl Monitore: &quot;</span><span class="p">))</span>
+<span class="n">rabatt_prozent</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Rabatt in Prozent: &quot;</span><span class="p">))</span>
+
+<span class="c1"># Verarbeitung</span>
+<span class="n">listenpreis</span> <span class="o">=</span> <span class="n">anzahl</span> <span class="o">*</span> <span class="n">STUECKPREIS</span>
+<span class="n">rabatt</span> <span class="o">=</span> <span class="n">listenpreis</span> <span class="o">*</span> <span class="n">rabatt_prozent</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="n">endpreis</span> <span class="o">=</span> <span class="n">listenpreis</span> <span class="o">-</span> <span class="n">rabatt</span>
+
+<span class="c1"># Ausgabe</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Endpreis: </span><span class="si">{</span><span class="n">endpreis</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Namen:</strong> <code>anzahl</code>, <code>rabatt_prozent</code>, <code>listenpreis</code>, <code>rabatt</code>, <code>endpreis</code> sagen, was drinsteckt; <code>STUECKPREIS</code> ist als fester Wert erkennbar.</li>
+<li><strong>Kommentare:</strong> <code># programm</code>, <code># b</code> und <code># d ist a mal b</code> wiederholen nur den Code. Hilfreich ist, was man dem Code <strong>nicht</strong> ansieht – hier Einheit und netto.</li>
+<li><strong>Zwischenschritt:</strong> Der Rabatt bekommt eine eigene Zeile. Das ist leichter zu lesen und zu prüfen als die Formel in einem Stück.</li>
+<li><strong>Ausgabetext:</strong> „Summe" passte nicht – ausgegeben wird der Endpreis nach Rabatt. Solche inhaltlichen Fehler findet Python nie.</li>
+</ul>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Reisekostenrechner</strong> · ca. 3 Stunden</p>
+<p>Die Buchhaltung eines kleinen IT-Dienstleisters rechnet Dienstreisen bisher mit dem Taschenrechner ab. Du entwickelst dafür ein Konsolenprogramm: Es fragt die Eckdaten einer Reise mit dem eigenen Auto ab und gibt eine fertige <strong>Reisekostenabrechnung</strong> aus.</p>
+<p>Du gehst den Weg, den du aus Kapitel 2 kennst: <strong>erst Pseudocode, dann Testfälle, dann Python</strong>. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, ein ausgefülltes Testprotokoll und ein lauffähiges, gut lesbares Programm vor.</p>
+<p>Die Buchhaltung liefert diese Regeln:</p>
+<table>
+<thead>
+<tr>
+<th>Posten</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fahrtkosten</td>
+<td>0,30 Euro pro gefahrenem Kilometer – abgerechnet werden <strong>Hin- und Rückfahrt</strong></td>
+</tr>
+<tr>
+<td>Verpflegung</td>
+<td>pauschal 28 Euro pro Reisetag</td>
+</tr>
+<tr>
+<td>Übernachtung</td>
+<td>Hotelpreis pro Nacht mal Anzahl der Nächte; eine Reise hat immer <strong>eine Nacht weniger als Tage</strong></td>
+</tr>
+<tr>
+<td>Fahrzeit</td>
+<td>zur Information: Dauer <strong>einer</strong> Strecke bei durchschnittlich 80 km/h, in Stunden und Minuten</td>
+</tr>
+</tbody>
+</table>
+<p>Entfernung und Reisetage sind <strong>ganze Zahlen</strong>, der Hotelpreis darf <strong>Nachkommastellen</strong> haben.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Planen mit EVA und Pseudocode · 30 min</summary>
+<p>Noch <strong>kein</strong> VS Code – nur Papier oder ein Textdokument.</p>
+<ol>
+<li>Beantworte die drei EVA-Fragen in je einem Satz: Was wird eingegeben? Was wird berechnet? Was wird ausgegeben?</li>
+<li>Das Programm soll abfragen: <strong>Name</strong> der reisenden Person, <strong>Reiseziel</strong>, <strong>einfache Entfernung</strong> in km, <strong>Anzahl der Reisetage</strong> und <strong>Hotelpreis pro Nacht</strong>.</li>
+<li>Rechne dieses Beispiel <strong>von Hand</strong> durch: Reise nach Hamburg, 470 km einfache Entfernung, 3 Reisetage, Hotel 89,50 Euro pro Nacht. Notiere jeden Zwischenwert – auch die Fahrzeit.</li>
+<li>Schreibe den vollständigen Ablauf als <strong>Pseudocode</strong>. Jeder Zwischenwert aus deiner Handrechnung bekommt eine eigene Zeile und einen sprechenden Namen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Pseudocode jede Eingabe, jede Berechnung und jede Ausgabe als eigene Zeile enthält und deine Handrechnung auf 545,00 Euro Gesamtkosten kommt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Für die Fahrzeit rechnest du am besten erst in <strong>Minuten</strong>: Entfernung mal 60, ganzzahlig geteilt durch 80. Daraus werden mit „ganzzahlig geteilt durch 60" die Stunden und mit „Rest" die Minuten – genau wie im Beispiel aus Abschnitt 3.5.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>EVA:</strong> Eingegeben werden Name, Reiseziel, einfache Entfernung, Reisetage und Hotelpreis. Berechnet werden Fahrtkosten, Verpflegung, Hotelkosten, Gesamtkosten und die Fahrzeit. Ausgegeben wird eine Abrechnung mit allen Posten.</p>
+<p><strong>Handrechnung:</strong> gefahrene Kilometer 2 · 470 = 940 · Fahrtkosten 940 · 0,30 = <strong>282,00 Euro</strong> · Verpflegung 3 · 28 = <strong>84 Euro</strong> · Nächte 3 − 1 = 2 · Hotelkosten 2 · 89,50 = <strong>179,00 Euro</strong> · Gesamt 282 + 84 + 179 = <strong>545,00 Euro</strong> · Fahrzeit 470 · 60 : 80 = 352 Minuten (Rest verfällt) = <strong>5 h 52 min</strong>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>EINGABE name, ziel
+EINGABE entfernung_km, reisetage, hotelpreis
+
+gefahrene_km ← entfernung_km * 2
+fahrtkosten ← gefahrene_km * 0,30
+verpflegung ← reisetage * 28
+naechte ← reisetage - 1
+hotelkosten ← naechte * hotelpreis
+gesamt ← fahrtkosten + verpflegung + hotelkosten
+
+fahrzeit_min ← entfernung_km * 60 GANZZAHLIG GETEILT DURCH 80
+stunden ← fahrzeit_min GANZZAHLIG GETEILT DURCH 60
+minuten ← REST VON fahrzeit_min GETEILT DURCH 60
+
+AUSGABE name, ziel, reisetage, naechte
+AUSGABE stunden, minuten
+AUSGABE fahrtkosten, verpflegung, hotelkosten, gesamt
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Testfälle ableiten · 20 min</summary>
+<p>Leite aus deinem Pseudocode Testfälle ab – <strong>bevor</strong> du programmierst.</p>
+<ol>
+<li>Lege eine Tabelle an: Nr., Entfernung, Tage, Hotelpreis, <strong>erwartete Fahrtkosten</strong>, <strong>erwartete Gesamtkosten</strong>, <strong>erwartete Fahrzeit</strong>, Warum dieser Test?, tatsächliches Ergebnis (bleibt noch leer).</li>
+<li>Trage mindestens <strong>fünf Testfälle</strong> ein: den Normalfall aus Etappe 1, eine Tagesreise ohne Übernachtung, einen Fall mit glatten Zahlen, einen Grenzfall (z. B. 0 km) und eine Fehleingabe (Text statt Zahl).</li>
+<li>Rechne alle erwarteten Werte <strong>von Hand</strong> aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> fünf Testfälle mit handgerechneten Erwartungswerten in der Tabelle stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Bei einer Tagesreise ist die Zahl der Nächte 0 – der Hotelpreis spielt dann keine Rolle, du kannst <code>0</code> eingeben. Bei der Fehleingabe darfst du als Erwartung schreiben: „im Pseudocode nicht geregelt".</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Entfernung</th>
+<th>Tage</th>
+<th>Hotel</th>
+<th>Fahrtkosten</th>
+<th>Gesamt</th>
+<th>Fahrzeit</th>
+<th>Warum?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>470</td>
+<td>3</td>
+<td>89.5</td>
+<td>282,00</td>
+<td>545,00</td>
+<td>5 h 52 min</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>2</td>
+<td>40</td>
+<td>1</td>
+<td>0</td>
+<td>24,00</td>
+<td>52,00</td>
+<td>0 h 30 min</td>
+<td>Tagesreise, 0 Nächte</td>
+</tr>
+<tr>
+<td>3</td>
+<td>80</td>
+<td>2</td>
+<td>100</td>
+<td>48,00</td>
+<td>204,00</td>
+<td>1 h 0 min</td>
+<td>glatte Zahlen, genau 1 Stunde</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0,00</td>
+<td>28,00</td>
+<td>0 h 0 min</td>
+<td>Grenzfall: 0 km</td>
+</tr>
+<tr>
+<td>5</td>
+<td>weit</td>
+<td>–</td>
+<td>–</td>
+<td><em>nicht geregelt</em></td>
+<td><em>nicht geregelt</em></td>
+<td>–</td>
+<td>Fehleingabe</td>
+</tr>
+</tbody>
+</table>
+<p>Rechnung zu Test 3: 160 km · 0,30 = 48 · Verpflegung 2 · 28 = 56 · eine Nacht zu 100 · Gesamt 48 + 56 + 100 = 204 · Fahrzeit 80 · 60 : 80 = 60 Minuten.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Eingaben einlesen und kontrollieren · 30 min</summary>
+<p>Jetzt in VS Code.</p>
+<ol>
+<li>Lege eine neue Datei <code>reisekosten.py</code> an. Beginne mit einem Kommentar, der in einem Satz sagt, was das Programm tut, und gib eine Überschrift aus, z. B. <code>=== Reisekostenrechner ===</code>.</li>
+<li>Übersetze den <strong>Eingabeteil</strong> deines Pseudocodes in Python. Überlege für jede der fünf Eingaben: Bleibt sie Text, wird sie <code>int</code> oder <code>float</code>?</li>
+<li>Schreibe in die Frage nach dem Hotelpreis, in welcher Form die Zahl erwartet wird.</li>
+<li>Gib zur Kontrolle vorläufig alle fünf Werte <strong>und ihre Typen</strong> aus (<code>type()</code>).</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm alle fünf Fragen stellt und die Kontrollausgabe zweimal <code>str</code>, zweimal <code>int</code> und einmal <code>float</code> zeigt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Starte das Programm nach <strong>jeder</strong> neuen Eingabezeile – so findest du Tippfehler sofort. Die Umwandlung legst du direkt um das <code>input</code> herum: <code>int(input("..."))</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Reisekostenrechner: Abrechnung einer Dienstreise mit dem eigenen Auto</span>
+
+<span class="c1"># Eingabe</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Reisekostenrechner ===&quot;</span><span class="p">)</span>
+<span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Name: &quot;</span><span class="p">)</span>
+<span class="n">ziel</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Reiseziel: &quot;</span><span class="p">)</span>
+<span class="n">entfernung_km</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Einfache Entfernung in km: &quot;</span><span class="p">))</span>
+<span class="n">reisetage</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Anzahl Reisetage: &quot;</span><span class="p">))</span>
+<span class="n">hotelpreis</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Hotelpreis pro Nacht in Euro (mit Punkt, z. B. 89.5): &quot;</span><span class="p">))</span>
+
+<span class="c1"># Kontrollausgabe – wird in Etappe 5 ersetzt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ziel</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">ziel</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">entfernung_km</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">entfernung_km</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reisetage</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">reisetage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hotelpreis</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">hotelpreis</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+<p>Name und Reiseziel bleiben Text. Mit Entfernung und Tagen wird gerechnet, und sie sind laut Vorgabe ganze Zahlen: <code>int</code>. Der Hotelpreis hat Nachkommastellen: <code>float</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Verarbeitung – die Regeln in Python · 35 min</summary>
+<ol>
+<li>Lege die drei festen Werte aus den Regeln (Kilometerpauschale, Verpflegung pro Tag, Durchschnittstempo) als <strong>Konstanten in Großbuchstaben</strong> ganz oben im Programm an – jeweils mit einem Kommentar zur Einheit.</li>
+<li>Übersetze die <strong>Berechnungszeilen</strong> deines Pseudocodes in Python. Verwende im Rechenteil <strong>keine nackten Zahlen</strong> wie <code>0.30</code> oder <code>28</code>, sondern die Konstanten.</li>
+<li>Berechne die Fahrzeit mit <code>//</code> und <code>%</code>.</li>
+<li>Ergänze die Kontrollausgabe vorläufig um alle berechneten Werte – ohne Formatierung, einfach mit <code>print(fahrtkosten, verpflegung, …)</code>.</li>
+<li>Starte mit dem Normalfall (470, 3, 89.5). Welche Typen haben <code>fahrtkosten</code>, <code>verpflegung</code> und <code>stunden</code> – und warum?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Kontrollausgabe für den Normalfall die Werte 282.0, 84, 179.0, 545.0 sowie 5 und 52 enthält.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Zahl <code>2</code> für Hin- und Rückfahrt und die <code>60</code> Minuten einer Stunde dürfen als Zahl im Code stehen – sie ändern sich nie und erklären sich selbst. Pauschalen dagegen ändern sich jedes Jahr: Als Konstante musst du sie später nur an <strong>einer</strong> Stelle anpassen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Neu sind der Konstantenblock oben und der Verarbeitungsteil:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">KM_PAUSCHALE</span> <span class="o">=</span> <span class="mf">0.30</span>             <span class="c1"># Euro pro gefahrenem Kilometer</span>
+<span class="n">VERPFLEGUNG_PRO_TAG</span> <span class="o">=</span> <span class="mi">28</span>        <span class="c1"># Euro pro Reisetag</span>
+<span class="n">TEMPO</span> <span class="o">=</span> <span class="mi">80</span>                      <span class="c1"># km/h, angenommener Durchschnitt</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Verarbeitung</span>
+<span class="n">gefahrene_km</span> <span class="o">=</span> <span class="n">entfernung_km</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="n">fahrtkosten</span> <span class="o">=</span> <span class="n">gefahrene_km</span> <span class="o">*</span> <span class="n">KM_PAUSCHALE</span>
+<span class="n">verpflegung</span> <span class="o">=</span> <span class="n">reisetage</span> <span class="o">*</span> <span class="n">VERPFLEGUNG_PRO_TAG</span>
+<span class="n">naechte</span> <span class="o">=</span> <span class="n">reisetage</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">hotelkosten</span> <span class="o">=</span> <span class="n">naechte</span> <span class="o">*</span> <span class="n">hotelpreis</span>
+<span class="n">gesamt</span> <span class="o">=</span> <span class="n">fahrtkosten</span> <span class="o">+</span> <span class="n">verpflegung</span> <span class="o">+</span> <span class="n">hotelkosten</span>
+
+<span class="n">fahrzeit_min</span> <span class="o">=</span> <span class="n">entfernung_km</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">//</span> <span class="n">TEMPO</span>
+<span class="n">stunden</span> <span class="o">=</span> <span class="n">fahrzeit_min</span> <span class="o">//</span> <span class="mi">60</span>
+<span class="n">minuten</span> <span class="o">=</span> <span class="n">fahrzeit_min</span> <span class="o">%</span> <span class="mi">60</span>
+
+<span class="c1"># Kontrollausgabe – wird in Etappe 5 ersetzt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fahrtkosten</span><span class="p">,</span> <span class="n">verpflegung</span><span class="p">,</span> <span class="n">hotelkosten</span><span class="p">,</span> <span class="n">gesamt</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stunden</span><span class="p">,</span> <span class="n">minuten</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>282.0 84 179.0 545.0
+5 52
+</code></pre></div></td></tr></table></div>
+<p><strong>Typen:</strong> <code>fahrtkosten</code> ist ein <code>float</code>, weil mit <code>0.30</code> ein <code>float</code> an der Rechnung beteiligt ist. <code>verpflegung</code> ist <code>int</code> mal <code>int</code> und bleibt <code>int</code>. <code>stunden</code> ist ein <code>int</code>, weil <code>//</code> bei zwei ganzen Zahlen eine ganze Zahl liefert – mit <code>/</code> stünde dort <code>5.866…</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Ausgabe als Abrechnung formatieren · 30 min</summary>
+<ol>
+<li>Entferne <strong>alle</strong> Kontrollausgaben.</li>
+<li>Gib nach einer Leerzeile die Abrechnung aus. Sie soll enthalten: eine Kopfzeile mit dem Namen, Reiseziel mit Tagen und Nächten, die Fahrzeit, danach die drei Kostenposten und die Gesamtsumme.</li>
+<li>Alle Eurobeträge erscheinen mit <strong>genau zwei Nachkommastellen</strong>.</li>
+<li>Trenne Kopf, Posten und Summe durch Linien, die du mit <code>"=" * 40</code> bzw. <code>"-" * 40</code> erzeugst.</li>
+<li>Vergleiche dein fertiges Programm Zeile für Zeile mit dem Pseudocode: Stimmen Reihenfolge und Namen überein?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Abrechnung für den Normalfall alle Posten zeigt und mit <code>Gesamt: 545.00 Euro</code> (oder ähnlich) endet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Verwende durchgehend f-Strings; das Format für Geldbeträge ist <code>{betrag:.2f}</code>. Sollen die Beträge sauber untereinanderstehen, hilft der Exkurs „Spalten ausrichten" in Abschnitt 3.3 – nötig ist das nicht.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Reisekostenrechner: Abrechnung einer Dienstreise mit dem eigenen Auto</span>
+
+<span class="n">KM_PAUSCHALE</span> <span class="o">=</span> <span class="mf">0.30</span>             <span class="c1"># Euro pro gefahrenem Kilometer</span>
+<span class="n">VERPFLEGUNG_PRO_TAG</span> <span class="o">=</span> <span class="mi">28</span>        <span class="c1"># Euro pro Reisetag</span>
+<span class="n">TEMPO</span> <span class="o">=</span> <span class="mi">80</span>                      <span class="c1"># km/h, angenommener Durchschnitt</span>
+
+<span class="c1"># Eingabe</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Reisekostenrechner ===&quot;</span><span class="p">)</span>
+<span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Name: &quot;</span><span class="p">)</span>
+<span class="n">ziel</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Reiseziel: &quot;</span><span class="p">)</span>
+<span class="n">entfernung_km</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Einfache Entfernung in km: &quot;</span><span class="p">))</span>
+<span class="n">reisetage</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Anzahl Reisetage: &quot;</span><span class="p">))</span>
+<span class="n">hotelpreis</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Hotelpreis pro Nacht in Euro (mit Punkt, z. B. 89.5): &quot;</span><span class="p">))</span>
+
+<span class="c1"># Verarbeitung</span>
+<span class="n">gefahrene_km</span> <span class="o">=</span> <span class="n">entfernung_km</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="n">fahrtkosten</span> <span class="o">=</span> <span class="n">gefahrene_km</span> <span class="o">*</span> <span class="n">KM_PAUSCHALE</span>
+<span class="n">verpflegung</span> <span class="o">=</span> <span class="n">reisetage</span> <span class="o">*</span> <span class="n">VERPFLEGUNG_PRO_TAG</span>
+<span class="n">naechte</span> <span class="o">=</span> <span class="n">reisetage</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">hotelkosten</span> <span class="o">=</span> <span class="n">naechte</span> <span class="o">*</span> <span class="n">hotelpreis</span>
+<span class="n">gesamt</span> <span class="o">=</span> <span class="n">fahrtkosten</span> <span class="o">+</span> <span class="n">verpflegung</span> <span class="o">+</span> <span class="n">hotelkosten</span>
+
+<span class="n">fahrzeit_min</span> <span class="o">=</span> <span class="n">entfernung_km</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">//</span> <span class="n">TEMPO</span>
+<span class="n">stunden</span> <span class="o">=</span> <span class="n">fahrzeit_min</span> <span class="o">//</span> <span class="mi">60</span>
+<span class="n">minuten</span> <span class="o">=</span> <span class="n">fahrzeit_min</span> <span class="o">%</span> <span class="mi">60</span>
+
+<span class="c1"># Ausgabe</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reisekostenabrechnung für </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reiseziel: </span><span class="si">{</span><span class="n">ziel</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">reisetage</span><span class="si">}</span><span class="s2"> Tage, </span><span class="si">{</span><span class="n">naechte</span><span class="si">}</span><span class="s2"> Nächte)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fahrzeit je Strecke: ca. </span><span class="si">{</span><span class="n">stunden</span><span class="si">}</span><span class="s2"> h </span><span class="si">{</span><span class="n">minuten</span><span class="si">}</span><span class="s2"> min&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fahrtkosten (</span><span class="si">{</span><span class="n">gefahrene_km</span><span class="si">}</span><span class="s2"> km): </span><span class="si">{</span><span class="n">fahrtkosten</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Verpflegung: </span><span class="si">{</span><span class="n">verpflegung</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Übernachtung: </span><span class="si">{</span><span class="n">hotelkosten</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Gesamt: </span><span class="si">{</span><span class="n">gesamt</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe für den Normalfall:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code>========================================
+Reisekostenabrechnung für Aylin Demir
+Reiseziel: Hamburg (3 Tage, 2 Nächte)
+Fahrzeit je Strecke: ca. 5 h 52 min
+----------------------------------------
+Fahrtkosten (940 km): 282.00 Euro
+Verpflegung: 84.00 Euro
+Übernachtung: 179.00 Euro
+----------------------------------------
+Gesamt: 545.00 Euro
+========================================
+</code></pre></div></td></tr></table></div>
+<p><code>:.2f</code> funktioniert auch für den <code>int</code> in <code>verpflegung</code> – aus <code>84</code> wird <code>84.00</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Testen und Grenzen dokumentieren · 25 min</summary>
+<ol>
+<li>Führe <strong>alle</strong> Testfälle aus Etappe 2 aus und trage die tatsächlichen Ergebnisse in die Tabelle ein. Stimmt etwas nicht, suche den Fehler und teste danach <strong>alle</strong> Fälle erneut.</li>
+<li>Probiere gezielt diese Fehleingaben aus und notiere jeweils den <strong>Namen des Fehlers</strong>, die <strong>Meldung</strong> und die <strong>Ursache</strong> in eigenen Worten:</li>
+<li>Entfernung: <code>weit</code></li>
+<li>Entfernung: einfach nur <span class="keys"><kbd class="key-enter">Enter</kbd></span> drücken</li>
+<li>Hotelpreis: <code>89,50</code></li>
+<li>Gib bei den Reisetagen <code>0</code> ein. Das Programm stürzt <strong>nicht</strong> ab – aber was stimmt an der Abrechnung nicht?</li>
+<li>Schreibe drei Sätze für die Buchhaltung: Was kann das Programm, was muss man bei der Eingabe beachten, was fehlt noch?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Testprotokoll vollständig ausgefüllt ist und du die drei Fehlermeldungen sowie den Logikfehler erklären kannst.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Lies bei einer Fehlermeldung zuerst die <strong>letzte</strong> Zeile: Dort stehen der Name des Fehlers und der Text, an dem Python gescheitert ist. Die Zeile darüber zeigt, wo im Programm es passiert ist.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Die Testfälle 1 bis 4 liefern genau die erwarteten Werte.</p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Fehler</th>
+<th>Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entfernung <code>weit</code></td>
+<td><code>ValueError: invalid literal for int() with base 10: 'weit'</code></td>
+<td><code>int()</code> kann aus Buchstaben keine Zahl machen.</td>
+</tr>
+<tr>
+<td>Entfernung leer</td>
+<td><code>ValueError: invalid literal for int() with base 10: ''</code></td>
+<td>Auch ein leerer Text ist keine Zahl – in der Meldung stehen zwei Anführungszeichen ohne Inhalt.</td>
+</tr>
+<tr>
+<td>Hotelpreis <code>89,50</code></td>
+<td><code>ValueError: could not convert string to float: '89,50'</code></td>
+<td><code>float()</code> versteht nur den Punkt als Dezimaltrennzeichen.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>0 Reisetage:</strong> Das Programm rechnet <code>naechte = 0 - 1 = -1</code>. Die Hotelkosten werden <strong>negativ</strong> und verringern die Gesamtsumme. Python meldet nichts, denn rechnerisch ist alles in Ordnung – inhaltlich ist es Unsinn. Das ist ein <strong>Logikfehler</strong>: Er fällt nur auf, wenn jemand die Ausgabe prüft.</p>
+<p><strong>Für die Buchhaltung, zum Beispiel:</strong> Das Programm berechnet Fahrt-, Verpflegungs- und Hotelkosten einer Autoreise und gibt eine Abrechnung aus. Zahlen müssen ohne Einheit eingegeben werden, der Hotelpreis mit Punkt statt Komma, und die Reise muss mindestens einen Tag dauern. Fehleingaben werden noch nicht abgefangen – das Programm bricht dann mit einer Fehlermeldung ab oder rechnet mit unsinnigen Werten.</p>
+<p>Wie ein Programm solche Eingaben <strong>prüft</strong>, lernst du in Kapitel 4; wie es Fehler <strong>abfängt</strong>, in Kapitel 9.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Komma oder Punkt – beides erlauben · 20 min</summary>
+<p>In Deutschland tippt fast jeder <code>89,50</code>. Bringe dem Programm bei, damit umzugehen – ganz ohne Verzweigung.</p>
+<ol>
+<li>Texte haben eingebaute Helfer, sogenannte <strong>Methoden</strong>. Probiere in der REPL aus: <code>"89,50".replace(",", ".")</code>. Was liefert der Aufruf, und welchen Typ hat das Ergebnis?</li>
+<li>Baue <code>replace</code> so in die Hotelpreis-Eingabe ein, dass sowohl <code>89,50</code> als auch <code>89.50</code> funktionieren. Passe den Hinweis in der Frage an.</li>
+<li>Teste beide Schreibweisen. Was passiert bei <code>1.089,50</code>? Erkläre die Fehlermeldung.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> <code>89,50</code> und <code>89.50</code> dieselbe Abrechnung liefern und du erklären kannst, warum <code>1.089,50</code> scheitert.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Reihenfolge von innen nach außen: erst <code>input</code>, dann auf dem Text <code>replace</code>, dann <code>float</code>. Du darfst das in zwei Zeilen aufteilen – das ist oft besser lesbar als eine lange Zeile.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><code>"89,50".replace(",", ".")</code> liefert den Text <code>"89.50"</code> – immer noch ein <code>str</code>, aber jetzt in einer Form, die <code>float()</code> versteht.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">hotelpreis_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Hotelpreis pro Nacht in Euro (z. B. 89,50): &quot;</span><span class="p">)</span>
+<span class="n">hotelpreis</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">hotelpreis_text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;.&quot;</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+<p>Enthält die Eingabe gar kein Komma, ändert <code>replace</code> nichts – deshalb funktioniert <code>89.50</code> weiterhin.</p>
+<p><strong><code>1.089,50</code>:</strong> Aus dem Komma wird ein Punkt, es entsteht <code>"1.089.50"</code>. Zwei Punkte in einer Zahl versteht <code>float()</code> nicht: <code>ValueError: could not convert string to float: '1.089.50'</code>. Für Hotelpreise ist das verschmerzbar – es zeigt aber, dass Eingaben von Menschen vielfältiger sind, als man zuerst denkt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Lohnt sich die Bahn? · 20 min</summary>
+<p>Die Buchhaltung möchte wissen, ob eine Bahnfahrt günstiger gewesen wäre.</p>
+<ol>
+<li>Frage zusätzlich den <strong>Preis des Bahntickets</strong> für Hin- und Rückfahrt ab.</li>
+<li>Berechne die <strong>Differenz</strong> zwischen Fahrtkosten mit dem Auto und dem Bahnpreis.</li>
+<li>Speichere in einer Variable <code>auto_ist_guenstiger</code>, ob das Auto günstiger ist – als Ergebnis eines <strong>Vergleichs</strong>, nicht von Hand. Welchen Typ hat diese Variable?</li>
+<li>Gib beides unter der Abrechnung aus.</li>
+<li>Teste den Normalfall mit einem Bahnpreis von <code>199.80</code> und einmal mit <code>320</code>.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> für <code>199.80</code> die Differenz 82.20 Euro und <code>False</code> erscheint, für <code>320</code> eine negative Differenz und <code>True</code>.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ein Vergleich wie <code>a &lt; b</code> liefert direkt <code>True</code> oder <code>False</code> (Abschnitt 3.2) – du kannst das Ergebnis wie jeden anderen Wert einer Variable zuweisen und im f-String ausgeben.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># bei den Eingaben ergänzen</span>
+<span class="n">bahnpreis</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Bahnticket hin und zurück in Euro: &quot;</span><span class="p">))</span>
+
+<span class="c1"># bei der Verarbeitung ergänzen</span>
+<span class="n">differenz</span> <span class="o">=</span> <span class="n">fahrtkosten</span> <span class="o">-</span> <span class="n">bahnpreis</span>
+<span class="n">auto_ist_guenstiger</span> <span class="o">=</span> <span class="n">fahrtkosten</span> <span class="o">&lt;</span> <span class="n">bahnpreis</span>
+
+<span class="c1"># bei der Ausgabe ergänzen</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Auto minus Bahn: </span><span class="si">{</span><span class="n">differenz</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Auto günstiger als Bahn: </span><span class="si">{</span><span class="n">auto_ist_guenstiger</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Auto minus Bahn: 82.20 Euro
+Auto günstiger als Bahn: False
+</code></pre></div></td></tr></table></div>
+<p>Mit <code>320</code> lautet die Ausgabe <code>-38.00 Euro</code> und <code>True</code>. Die Variable <code>auto_ist_guenstiger</code> ist ein <code>bool</code>.</p>
+<p>Schöner wäre ein Satz wie „Die Bahn wäre 82,20 Euro günstiger gewesen" – dafür muss das Programm je nach Ergebnis <strong>unterschiedliche</strong> Texte ausgeben. Genau das ist das Thema von Kapitel 4.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 3 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Was gibt dieses Programm aus, wenn `3` und `4` eingetippt werden?&quot;, &quot;code&quot;: &quot;a = input(\&quot;Erste Zahl: \&quot;)\nb = input(\&quot;Zweite Zahl: \&quot;)\nprint(a + b)\n&quot;, &quot;options&quot;: [&quot;7&quot;, &quot;34&quot;, &quot;Es erscheint ein TypeError&quot;, &quot;3 4&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`input` liefert Text. Bei zwei Texten hängt `+` aneinander: aus `\&quot;3\&quot;` und `\&quot;4\&quot;` wird `\&quot;34\&quot;`.&quot;}, {&quot;q&quot;: &quot;Welchen Typ hat das Ergebnis von `6 / 2`?&quot;, &quot;options&quot;: [&quot;`int` – die Division geht ja auf&quot;, &quot;`float`&quot;, &quot;`str`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Die Division `/` liefert immer einen `float`, hier `3.0`. Eine ganze Zahl liefert `//`.&quot;}, {&quot;q&quot;: &quot;Was ergibt `17 // 5` und `17 % 5`?&quot;, &quot;options&quot;: [&quot;3.4 und 2&quot;, &quot;3 und 2&quot;, &quot;2 und 3&quot;, &quot;3 und 0.4&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;5 passt dreimal ganz in 17 (das ist 15), es bleibt der Rest 2.&quot;}, {&quot;q&quot;: &quot;Welche Aufrufe führen zu einem `ValueError`?&quot;, &quot;options&quot;: [&quot;`int(\&quot;12\&quot;)`&quot;, &quot;`int(\&quot;12.5\&quot;)`&quot;, &quot;`float(\&quot;12,5\&quot;)`&quot;, &quot;`float(\&quot;12\&quot;)`&quot;], &quot;correct&quot;: [1, 2], &quot;explain&quot;: &quot;`int()` akzeptiert als Text nur ganze Zahlen, und `float()` versteht nur den Punkt als Dezimaltrennzeichen.&quot;}, {&quot;q&quot;: &quot;Was gibt `print(2 + 3 * 2 ** 2)` aus?&quot;, &quot;options&quot;: [&quot;100&quot;, &quot;20&quot;, &quot;14&quot;, &quot;38&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Erst die Potenz (2 ** 2 = 4), dann Punktrechnung (3 * 4 = 12), dann Strichrechnung (2 + 12 = 14).&quot;}, {&quot;q&quot;: &quot;Welche Ausgabe erzeugt `print(f\&quot;{9.5:.2f} Euro\&quot;)`?&quot;, &quot;options&quot;: [&quot;9.5 Euro&quot;, &quot;9.50 Euro&quot;, &quot;{9.5:.2f} Euro&quot;, &quot;10 Euro&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`:.2f` zeigt die Zahl mit genau zwei Nachkommastellen an.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen zu lesbarem Code stimmen?&quot;, &quot;options&quot;: [&quot;Variablennamen schreibt man in Python üblicherweise in snake_case&quot;, &quot;Ein guter Kommentar wiederholt in Worten, was die Zeile tut&quot;, &quot;`Summe` und `summe` sind zwei verschiedene Variablen&quot;, &quot;Python ignoriert alles hinter einem `#` bis zum Zeilenende&quot;], &quot;correct&quot;: [0, 2, 3], &quot;explain&quot;: &quot;Kommentare sollen das **Warum** erklären oder Zusatzinformationen liefern – was die Zeile tut, steht schon im Code.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel2/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 2 – Vom Algorithmus zum ersten Programm">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 2 – Vom Algorithmus zum ersten Programm
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel4/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 4 – Verzweigungen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 4 – Verzweigungen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

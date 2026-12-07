@@ -1,0 +1,2584 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel3/">
+      
+      
+        <link rel="next" href="../kapitel5/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 4 – Verzweigungen - M3.1 Program: Kontrollstrukturen, erste Anwendung Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-4-verzweigungen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-header__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 4 – Verzweigungen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und Python
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Algorithmus zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Eingabe, Ausgabe und Variablen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Funktionen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Listen und Dictionaries
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Dateien lesen und schreiben
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Fehler finden und beheben
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-nav__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Algorithmus zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Eingabe, Ausgabe und Variablen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Verzweigungen
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#41-vergleiche-und-wahrheitswerte" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Vergleiche und Wahrheitswerte
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Vergleiche und Wahrheitswerte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#texte-vergleichen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Texte vergleichen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#die-falle-text-ist-keine-zahl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die Falle: Text ist keine Zahl
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-if-und-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 if und else
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 if und else">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#doppelpunkt-und-einruckung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Doppelpunkt und Einrückung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-ohne-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      if ohne else
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-mehrere-falle-elif" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Mehrere Fälle: elif
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Mehrere Fälle: elif">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#die-reihenfolge-entscheidet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die Reihenfolge entscheidet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elif-oder-mehrere-if" class="md-nav__link">
+    <span class="md-ellipsis">
+      elif oder mehrere if?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-bedingungen-verknupfen-and-or-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Bedingungen verknüpfen: and, or, not
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 Bedingungen verknüpfen: and, or, not">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kombinieren-oder-verschachteln" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kombinieren oder verschachteln?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-eingaben-prufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Eingaben prüfen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-typische-fehler-in-verzweigungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Typische Fehler in Verzweigungen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 Typische Fehler in Verzweigungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fehler-die-python-meldet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fehler, die Python meldet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fehler-die-python-nicht-meldet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fehler, die Python nicht meldet
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-verzweigungen-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Verzweigungen testen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Funktionen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Listen und Dictionaries
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Dateien lesen und schreiben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Fehler finden und beheben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-4-verzweigungen">Kapitel 4 – Verzweigungen<a class="headerlink" href="#kapitel-4-verzweigungen" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mit <strong>Vergleichsoperatoren</strong> Bedingungen formulieren, die <code>True</code> oder <code>False</code> ergeben</li>
+<li>Mit <strong><code>if</code></strong>, <strong><code>else</code></strong> und <strong><code>elif</code></strong> Entscheidungen programmieren – und verstehen, warum die <strong>Einrückung</strong> dabei zum Programm gehört</li>
+<li>Bedingungen mit <strong><code>and</code></strong>, <strong><code>or</code></strong> und <strong><code>not</code></strong> kombinieren oder Verzweigungen <strong>verschachteln</strong></li>
+<li><strong>Eingaben prüfen</strong>, bevor du mit ihnen rechnest</li>
+<li>Typische Fehler in Verzweigungen erkennen und aus den Pfaden <strong>Testfälle</strong> ableiten</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Bisher liefen unsere Programme stur von oben nach unten. Wo muss ein Programm <strong>entscheiden</strong>?
+Schreibt je ein Alltagsbeispiel als Satz mit <strong>„Wenn …, dann …, sonst …"</strong> in den Chat (Geldautomat, Online-Shop, Login …).</p>
+</div>
+<hr />
+<h2 id="41-vergleiche-und-wahrheitswerte">4.1 Vergleiche und Wahrheitswerte<a class="headerlink" href="#41-vergleiche-und-wahrheitswerte" title="Permanent link">&para;</a></h2>
+<p>Alle Programme aus Kapitel 3 hatten etwas gemeinsam: Jede Zeile wurde genau einmal ausgeführt, von oben nach unten. Ein Geldautomat, der <strong>immer</strong> Geld ausgibt – egal, ob die PIN stimmt –, wäre aber unbrauchbar. Programme müssen auf Situationen <strong>reagieren</strong> können.</p>
+<p>Dafür braucht das Programm zuerst eine <strong>Frage, die sich mit Ja oder Nein beantworten lässt</strong>: Ist die PIN richtig? Ist der Kontostand hoch genug? Solche Fragen stellst du mit <strong>Vergleichsoperatoren</strong>. Das Ergebnis ist immer ein Wahrheitswert – der Datentyp <code>bool</code> aus Kapitel 3 mit seinen beiden Werten <code>True</code> und <code>False</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>gleich</td>
+<td><code>7 == 7</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>ungleich</td>
+<td><code>7 != 7</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>kleiner als</td>
+<td><code>3 &lt; 5</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>größer als</td>
+<td><code>3 &gt; 5</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>kleiner oder gleich</td>
+<td><code>5 &lt;= 5</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>größer oder gleich</td>
+<td><code>4 &gt;= 5</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>Probiere es in der REPL aus – ein Vergleich ist ein Ausdruck wie jede Rechnung und liefert einen Wert:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">alter</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alter</span> <span class="o">==</span> <span class="mi">18</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ist_volljaehrig</span> <span class="o">=</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ist_volljaehrig</span>
+<span class="go">True</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title"><code>=</code> weist zu, <code>==</code> vergleicht</p>
+<p>Ein einzelnes Gleichheitszeichen <strong>speichert</strong> einen Wert in einer Variablen. Erst das doppelte <strong>fragt</strong>, ob zwei Werte gleich sind. Lies <code>alter = 18</code> als „alter <strong>wird</strong> 18" und <code>alter == 18</code> als „<strong>ist</strong> alter gleich 18?".</p>
+</div>
+<h3 id="texte-vergleichen">Texte vergleichen<a class="headerlink" href="#texte-vergleichen" title="Permanent link">&para;</a></h3>
+<p>Auch Texte lassen sich vergleichen. Python nimmt es dabei genau: Jedes Zeichen zählt, auch Groß- und Kleinschreibung und Leerzeichen.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Anna&quot;</span> <span class="o">==</span> <span class="s2">&quot;Anna&quot;</span><span class="p">)</span>     <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Anna&quot;</span> <span class="o">==</span> <span class="s2">&quot;anna&quot;</span><span class="p">)</span>     <span class="c1"># False – großes A ist nicht kleines a</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ja&quot;</span> <span class="o">==</span> <span class="s2">&quot;ja &quot;</span><span class="p">)</span>        <span class="c1"># False – das Leerzeichen am Ende zählt mit</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="die-falle-text-ist-keine-zahl">Die Falle: Text ist keine Zahl<a class="headerlink" href="#die-falle-text-ist-keine-zahl" title="Permanent link">&para;</a></h3>
+<p><code>input()</code> liefert immer Text (Kapitel 3). Vergleichst du diesen Text mit einer Zahl, passiert eines von zwei Dingen – beides ist nicht, was du willst:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">eingabe</span> <span class="o">=</span> <span class="s2">&quot;18&quot;</span>              <span class="c1"># so kommt der Wert von input()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">eingabe</span> <span class="o">==</span> <span class="mi">18</span><span class="p">)</span>        <span class="c1"># False – ein Text ist nie gleich einer Zahl</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eingabe</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">)</span>        <span class="c1"># TypeError: &#39;&gt;=&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</span>
+</code></pre></div></td></tr></table></div>
+<p><code>==</code> antwortet still mit <code>False</code>, die Größer-kleiner-Vergleiche brechen mit einem Fehler ab. Die Lösung kennst du schon: <strong>erst umwandeln, dann vergleichen</strong> – <code>int(eingabe) &gt;= 18</code>.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;True oder False? Fünf Vergleiche vorhersagen&quot;, &quot;prompt&quot;: &quot;Jede Zeile gibt einen Wahrheitswert aus. Schreibe die fünf Ausgaben untereinander.&quot;, &quot;code&quot;: &quot;punkte = 60\neingabe = \&quot;60\&quot;\nprint(punkte &gt;= 60)\nprint(punkte != 60)\nprint(eingabe == punkte)\nprint(int(eingabe) == punkte)\nprint(\&quot;Ja\&quot; == \&quot;ja\&quot;)\n&quot;, &quot;answer&quot;: &quot;True\nFalse\nFalse\nTrue\nFalse\n&quot;, &quot;hint&quot;: &quot;`eingabe` ist ein Text, `punkte` eine Zahl. Und Python schreibt Wahrheitswerte mit großem Anfangsbuchstaben.&quot;, &quot;explain&quot;: &quot;`60 &gt;= 60` stimmt, `60 != 60` nicht. Der Text `\&quot;60\&quot;` ist nie gleich der Zahl `60` – erst nach `int(...)` wird Zahl mit Zahl verglichen. Bei Texten zählt die Groß-/Kleinschreibung.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="42-if-und-else">4.2 <code>if</code> und <code>else</code><a class="headerlink" href="#42-if-und-else" title="Permanent link">&para;</a></h2>
+<p>Mit einer Bedingung allein passiert noch nichts. Erst eine <strong>Verzweigung</strong> hängt Konsequenzen daran: Abhängig von der Bedingung nimmt das Programm den einen oder den anderen Weg.</p>
+<pre class="mermaid"><code>flowchart TD
+    A([Alter einlesen]) --&gt; B{"alter &gt;= 18 ?"}
+    B -- ja --&gt; C[Ausgabe: volljährig]
+    B -- nein --&gt; D[Ausgabe: minderjährig]
+    C --&gt; E([weiter im Programm])
+    D --&gt; E</code></pre>
+<p>Das Muster kennst du aus dem Pseudocode in Kapitel 2. In Python sieht es fast genauso aus:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Pseudocode</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>WENN alter &gt;= 18 DANN
+    AUSGABE &quot;Du bist volljährig.&quot;
+SONST
+    AUSGABE &quot;Du bist minderjährig.&quot;
+ENDE WENN
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist volljährig.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist minderjährig.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Ist die Bedingung wahr, läuft der Block unter <code>if</code>, sonst der Block unter <code>else</code> – es wird also immer <strong>genau einer</strong> der beiden ausgeführt. Danach geht das Programm mit der nächsten nicht eingerückten Zeile normal weiter.</p>
+<h3 id="doppelpunkt-und-einruckung">Doppelpunkt und Einrückung<a class="headerlink" href="#doppelpunkt-und-einruckung" title="Permanent link">&para;</a></h3>
+<p>Zwei Dinge fallen auf, wenn du Pseudocode und Python vergleichst: Es gibt kein <code>DANN</code> und kein <code>ENDE WENN</code>. Python erkennt den Aufbau an zwei Merkmalen:</p>
+<ul>
+<li>Der <strong>Doppelpunkt</strong> am Ende der <code>if</code>- und der <code>else</code>-Zeile kündigt an: Jetzt folgt ein Block.</li>
+<li>Die <strong>Einrückung</strong> legt fest, welche Zeilen zum Block gehören: alle, die gleich weit eingerückt sind. Üblich sind <strong>4 Leerzeichen</strong> – VS Code setzt sie automatisch, sobald du nach dem Doppelpunkt <span class="keys"><kbd class="key-enter">Enter</kbd></span> drückst.</li>
+</ul>
+<p>Der Block endet einfach dort, wo die Einrückung wieder aufhört:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Alter: &quot;</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist volljährig.&quot;</span><span class="p">)</span>        <span class="c1"># gehört zum if</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du darfst wählen.&quot;</span><span class="p">)</span>          <span class="c1"># gehört auch zum if</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist minderjährig.&quot;</span><span class="p">)</span>      <span class="c1"># gehört zum else</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Danke für deine Angabe.&quot;</span><span class="p">)</span>        <span class="c1"># nicht eingerückt: läuft immer</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Einrückung ist in Python kein Schmuck</p>
+<p>In vielen Sprachen ist Einrückung nur eine Frage der Lesbarkeit – in Python <strong>verändert sie das Programm</strong>. Rückst du die letzte Zeile ein, gehört sie plötzlich zum <code>else</code>-Block und erscheint nur noch bei Minderjährigen. Was du siehst, ist also genau das, was Python ausführt.</p>
+</div>
+<h3 id="if-ohne-else"><code>if</code> ohne <code>else</code><a class="headerlink" href="#if-ohne-else" title="Permanent link">&para;</a></h3>
+<p>Der <code>else</code>-Teil ist freiwillig. Soll nur <strong>zusätzlich</strong> etwas passieren, lässt du ihn weg – trifft die Bedingung nicht zu, wird der Block einfach übersprungen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">bestellwert</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">versand</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">if</span> <span class="n">bestellwert</span> <span class="o">&gt;=</span> <span class="mi">100</span><span class="p">:</span>
+    <span class="n">versand</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gratisversand!&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Versand: </span><span class="si">{</span><span class="n">versand</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>       <span class="c1"># Versand: 0 Euro</span>
+</code></pre></div></td></tr></table></div>
+<p>Beachte, dass <code>versand</code> schon <strong>vor</strong> dem <code>if</code> einen Startwert bekommt. Würdest du die Variable erst im Block anlegen, gäbe es sie bei einem Bestellwert von 50 Euro gar nicht – und die letzte Zeile bräche mit <code>NameError: name 'versand' is not defined</code> ab. Faustregel: Braucht das Programm eine Variable auf jeden Fall, bekommt sie vor der Verzweigung einen Startwert oder in <strong>jedem</strong> Zweig einen Wert.</p>
+<hr />
+<h2 id="43-mehrere-falle-elif">4.3 Mehrere Fälle: <code>elif</code><a class="headerlink" href="#43-mehrere-falle-elif" title="Permanent link">&para;</a></h2>
+<p>Die Welt besteht selten aus nur zwei Möglichkeiten. Eine Wetter-App soll je nach Temperatur einen anderen Hinweis zeigen: Frost, kühl oder mild. Dafür hängst du weitere Bedingungen mit <strong><code>elif</code></strong> an – kurz für „else if", also „sonst, wenn":</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">temperatur</span> <span class="o">=</span> <span class="mi">8</span>
+
+<span class="k">if</span> <span class="n">temperatur</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">hinweis</span> <span class="o">=</span> <span class="s2">&quot;Frost – Glättegefahr&quot;</span>
+<span class="k">elif</span> <span class="n">temperatur</span> <span class="o">&lt;</span> <span class="mi">15</span><span class="p">:</span>
+    <span class="n">hinweis</span> <span class="o">=</span> <span class="s2">&quot;kühl – Jacke mitnehmen&quot;</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">hinweis</span> <span class="o">=</span> <span class="s2">&quot;mild&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">hinweis</span><span class="p">)</span>      <span class="c1"># kühl – Jacke mitnehmen</span>
+</code></pre></div></td></tr></table></div>
+<p>Python prüft die Bedingungen <strong>von oben nach unten</strong> und führt den <strong>ersten</strong> Block aus, dessen Bedingung zutrifft. Alle weiteren werden übersprungen – auch wenn ihre Bedingung ebenfalls wahr wäre. Das abschließende <code>else</code> fängt alles auf, was vorher nicht gepasst hat. Du darfst beliebig viele <code>elif</code> einfügen; <code>else</code> steht höchstens einmal und immer am Ende.</p>
+<p>Deshalb genügt in der zweiten Bedingung <code>temperatur &lt; 15</code>. Dass es mindestens 0 Grad sind, steht schon fest – sonst wäre das Programm gar nicht bis hierher gekommen. Geh den Notenrechner mit 73 Punkten Schritt für Schritt durch:</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Notenrechner mit 73 Punkten&quot;, &quot;intro&quot;: &quot;Achte darauf, welche Bedingungen geprüft werden – und welche Zeilen **gar nicht** ausgeführt werden.&quot;, &quot;code&quot;: &quot;punkte = 73\nif punkte &gt;= 90:\n    note = \&quot;sehr gut\&quot;\nelif punkte &gt;= 75:\n    note = \&quot;gut\&quot;\nelif punkte &gt;= 60:\n    note = \&quot;befriedigend\&quot;\nelse:\n    note = \&quot;nicht bestanden\&quot;\nprint(f\&quot;Note: {note}\&quot;)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;punkte&quot;: &quot;73&quot;}, &quot;note&quot;: &quot;Die Punktzahl wird festgelegt.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;Erste Prüfung: `73 &gt;= 90` ist **False**. Der eingerückte Block in Zeile 3 wird übersprungen.&quot;}, {&quot;line&quot;: 4, &quot;note&quot;: &quot;Zweite Prüfung: `73 &gt;= 75` ist **False**. Auch Zeile 5 wird übersprungen.&quot;}, {&quot;line&quot;: 6, &quot;note&quot;: &quot;Dritte Prüfung: `73 &gt;= 60` ist **True**. Jetzt geht es in den Block.&quot;}, {&quot;line&quot;: 7, &quot;set&quot;: {&quot;note&quot;: &quot;\&quot;befriedigend\&quot;&quot;}, &quot;note&quot;: &quot;Die Zuweisung wird ausgeführt – erst jetzt gibt es die Variable `note`.&quot;}, {&quot;line&quot;: 10, &quot;out&quot;: &quot;Note: befriedigend\n&quot;, &quot;note&quot;: &quot;Nach dem ersten Treffer ist die ganze Kette erledigt: Das `else` (Zeile 8–9) wird nicht mehr angeschaut. Weiter geht es mit der nächsten nicht eingerückten Zeile.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="die-reihenfolge-entscheidet">Die Reihenfolge entscheidet<a class="headerlink" href="#die-reihenfolge-entscheidet" title="Permanent link">&para;</a></h3>
+<p>Weil die erste passende Bedingung gewinnt, kann eine falsche Reihenfolge ganze Zweige unerreichbar machen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">punkte</span> <span class="o">=</span> <span class="mi">95</span>
+
+<span class="k">if</span> <span class="n">punkte</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;befriedigend&quot;</span><span class="p">)</span>       <span class="c1"># wird ausgegeben – 95 &gt;= 60 stimmt ja</span>
+<span class="k">elif</span> <span class="n">punkte</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;sehr gut&quot;</span><span class="p">)</span>           <span class="c1"># wird nie erreicht</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Vom Speziellen zum Allgemeinen</p>
+<p>Sortiere die Bedingungen so, dass der <strong>engste Fall zuerst</strong> kommt: bei „größer als" mit dem größten Grenzwert beginnen, bei „kleiner als" mit dem kleinsten. Python meldet hier keinen Fehler – so etwas findest du nur durch Testen.</p>
+</div>
+<h3 id="elif-oder-mehrere-if"><code>elif</code> oder mehrere <code>if</code>?<a class="headerlink" href="#elif-oder-mehrere-if" title="Permanent link">&para;</a></h3>
+<p>Eine <code>elif</code>-Kette beantwortet <strong>eine</strong> Frage mit mehreren möglichen Antworten – genau ein Block läuft. Mehrere <code>if</code> hintereinander sind dagegen <strong>unabhängige</strong> Fragen: Jede wird für sich geprüft, es können mehrere Blöcke laufen oder keiner.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">zahl</span> <span class="o">=</span> <span class="mi">12</span>
+
+<span class="k">if</span> <span class="n">zahl</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>                    <span class="c1"># Frage 1: Vorzeichen</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;positiv&quot;</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">zahl</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;negativ&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;null&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>               <span class="c1"># Frage 2, unabhängig von Frage 1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;gerade&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<details class="info">
+<summary>Exkurs: Feste Werte unterscheiden mit <code>match</code></summary>
+<p>Vergleichst du <strong>eine</strong> Variable mit einer Reihe fester Werte – etwa die Punkte eines Menüs –, kennt Python seit Version 3.10 eine zweite Schreibweise:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">auswahl</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Auswahl (1-3): &quot;</span><span class="p">)</span>
+
+<span class="k">match</span> <span class="n">auswahl</span><span class="p">:</span>
+    <span class="k">case</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Neues Spiel&quot;</span><span class="p">)</span>
+    <span class="k">case</span> <span class="s2">&quot;2&quot;</span> <span class="o">|</span> <span class="s2">&quot;3&quot;</span><span class="p">:</span>             <span class="c1"># zwei Werte, ein Block</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spiel laden&quot;</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>                     <span class="c1"># alles andere – wie else</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Auswahl&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Das liest sich wie eine Liste und entspricht dem <code>switch</code>, das du in M3.2 in C# kennenlernst. Alles, was <code>match</code> kann, geht auch mit <code>if</code>/<code>elif</code> – in diesem Modul bleiben wir deshalb bei <code>elif</code>.</p>
+</details>
+<hr />
+<h2 id="44-bedingungen-verknupfen-and-or-not">4.4 Bedingungen verknüpfen: <code>and</code>, <code>or</code>, <code>not</code><a class="headerlink" href="#44-bedingungen-verknupfen-and-or-not" title="Permanent link">&para;</a></h2>
+<p>Am Einlass eines Konzerts gelten zwei Regeln: mindestens 18 Jahre <strong>und</strong> ein Ticket. Hängt eine Entscheidung von mehreren Dingen ab, verknüpfst du die Einzelbedingungen mit den <strong>logischen Operatoren</strong>. In Python sind das einfach die englischen Wörter:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Bedeutung</th>
+<th>Wahr, wenn …</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and</code></td>
+<td>und</td>
+<td><strong>beide</strong> Seiten wahr sind</td>
+<td><code>alter &gt;= 18 and hat_ticket</code></td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>oder</td>
+<td><strong>mindestens eine</strong> Seite wahr ist</td>
+<td><code>tag == "Sa" or tag == "So"</code></td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>nicht</td>
+<td>die Bedingung <strong>falsch</strong> ist</td>
+<td><code>not hat_ticket</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">hat_ticket</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="ow">and</span> <span class="n">hat_ticket</span><span class="p">)</span>       <span class="c1"># False – das Ticket fehlt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="ow">or</span> <span class="n">hat_ticket</span><span class="p">)</span>        <span class="c1"># True – eine Seite reicht</span>
+<span class="nb">print</span><span class="p">(</span><span class="ow">not</span> <span class="n">hat_ticket</span><span class="p">)</span>                   <span class="c1"># True</span>
+</code></pre></div></td></tr></table></div>
+<p>Eine <code>bool</code>-Variable ist bereits eine fertige Bedingung. Schreibe <code>if hat_ticket:</code> statt <code>if hat_ticket == True:</code> und <code>if not hat_ticket:</code> statt <code>if hat_ticket == False:</code> – das liest sich wie ein Satz.</p>
+<p>Mischst du die Operatoren, gilt eine feste Rangfolge: erst die Vergleiche, dann <code>not</code>, dann <code>and</code>, zuletzt <code>or</code>. Merken musst du dir das nicht – <strong>setze Klammern</strong>, sobald <code>and</code> und <code>or</code> gemeinsam vorkommen. Dann sieht jeder sofort, was gemeint ist:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;AT&quot;</span> <span class="ow">or</span> <span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;CH&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">bestellwert</span> <span class="o">&gt;=</span> <span class="mi">100</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gratisversand in die Alpen&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Jede Seite braucht einen vollständigen Vergleich</p>
+<p>Im Deutschen sagst du: „Wenn die Antwort j oder J ist." In Python muss auf <strong>beiden</strong> Seiten von <code>or</code> eine vollständige Bedingung stehen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span> <span class="ow">or</span> <span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;J&quot;</span><span class="p">:</span>      <span class="c1"># richtig</span>
+<span class="k">if</span> <span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span> <span class="ow">or</span> <span class="s2">&quot;J&quot;</span><span class="p">:</span>                 <span class="c1"># läuft – ist aber IMMER wahr</span>
+</code></pre></div></td></tr></table></div>
+<p>Die zweite Zeile fragt: „Ist <code>antwort</code> gleich <code>"j"</code> – oder ist <code>"J"</code> wahr?" Ein nicht leerer Text gilt in Python als wahr, also läuft der Block bei jeder Eingabe. Kein Fehler, keine Warnung.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Bereiche in einem Zug prüfen</summary>
+<p>Ob ein Wert <strong>zwischen</strong> zwei Grenzen liegt, schreibst du mit <code>and</code>: <code>alter &gt;= 6 and alter &lt; 18</code>. Python erlaubt dafür auch die Schreibweise aus dem Mathematikunterricht:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="mi">6</span> <span class="o">&lt;=</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Jugendtarif&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Das bedeutet exakt dasselbe. In den meisten anderen Sprachen – auch in C# – gibt es diese Kurzform nicht.</p>
+</details>
+<h3 id="kombinieren-oder-verschachteln">Kombinieren oder verschachteln?<a class="headerlink" href="#kombinieren-oder-verschachteln" title="Permanent link">&para;</a></h3>
+<p>Statt zwei Bedingungen mit <code>and</code> zu <strong>einer</strong> zusammenzufassen, kannst du auch zwei <code>if</code> ineinander <strong>verschachteln</strong>. Der innere Block wird dann einfach eine Stufe weiter eingerückt:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Kombiniert</label><label for="__tabbed_2_2">Verschachtelt</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="ow">and</span> <span class="n">hat_ticket</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Einlass&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Kein Einlass&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">hat_ticket</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Einlass&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte erst ein Ticket kaufen.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Einlass erst ab 18.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Die kombinierte Fassung ist kürzer, kann aber nur <strong>eine</strong> Absage formulieren. Die verschachtelte weiß, <strong>woran</strong> es gescheitert ist, und gibt eine passende Meldung aus. Faustregel: kombinieren, wenn dich nur das Gesamtergebnis interessiert – verschachteln, wenn jeder Fall eine eigene Reaktion braucht. Mehr als zwei bis drei Ebenen werden allerdings schnell unlesbar.</p>
+<p>Bei der verschachtelten Fassung verrät allein die Einrückung, welches <code>else</code> zu welchem <code>if</code> gehört: Ein <code>else</code> gehört immer zu dem <code>if</code>, das <strong>genau gleich weit</strong> eingerückt ist.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;parsons&quot;, &quot;title&quot;: &quot;Einlasskontrolle: Zeilen und Einrückung ordnen&quot;, &quot;prompt&quot;: &quot;Bringe die Zeilen in die richtige Reihenfolge. Die Einrückung ist schon vorgegeben – sie verrät dir, welche Zeile in welchen Block gehört. Wer volljährig ist, aber kein Ticket hat, soll zum Ticketkauf geschickt werden.&quot;, &quot;lines&quot;: [&quot;alter = int(input(\&quot;Alter: \&quot;))&quot;, &quot;antwort = input(\&quot;Ticket vorhanden (j/n)? \&quot;)&quot;, &quot;if alter &gt;= 18:&quot;, &quot;    if antwort == \&quot;j\&quot;:&quot;, &quot;        print(\&quot;Einlass\&quot;)&quot;, &quot;    else:&quot;, &quot;        print(\&quot;Bitte erst ein Ticket kaufen.\&quot;)&quot;, &quot;else:&quot;, &quot;    print(\&quot;Einlass erst ab 18.\&quot;)&quot;], &quot;explain&quot;: &quot;Das eingerückte `else` gehört zum inneren `if` (Ticket), das nicht eingerückte zum äußeren (Alter). Ein `else` gehört immer zu dem `if`, das genau gleich weit eingerückt ist.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<details class="info">
+<summary>Exkurs: Der bedingte Ausdruck</summary>
+<p>Oft soll eine Verzweigung nur <strong>einen von zwei Werten</strong> auswählen. Dafür gibt es eine Kurzform in einer Zeile: <em>Wert wenn wahr</em> <code>if</code> <em>Bedingung</em> <code>else</code> <em>Wert wenn falsch</em>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;volljährig&quot;</span> <span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="k">else</span> <span class="s2">&quot;minderjährig&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>                                             <span class="c1"># volljährig</span>
+
+<span class="n">tage</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tage</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Tag&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">tage</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;Tage&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>       <span class="c1"># 1 Tag</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Ausdruck <strong>liefert einen Wert</strong> – er ersetzt kein <code>if</code>, das Anweisungen ausführt. Verwende ihn nur für kurze, eindeutige Fälle; sobald du beim Lesen stockst, ist <code>if</code>/<code>else</code> die bessere Wahl.</p>
+</details>
+<hr />
+<h2 id="45-eingaben-prufen">4.5 Eingaben prüfen<a class="headerlink" href="#45-eingaben-prufen" title="Permanent link">&para;</a></h2>
+<p>Bisher hast du Eingaben direkt umgewandelt: <code>int(input("Alter: "))</code>. Das geht gut, solange alle brav Zahlen eintippen. Gibt jemand <code>abc</code> ein oder drückt nur <span class="keys"><kbd class="key-enter">Enter</kbd></span>, bricht das Programm mit einem <code>ValueError</code> ab. Mit einer Verzweigung kannst du die Eingabe <strong>vorher prüfen</strong> – und nur umwandeln, wenn es gefahrlos möglich ist.</p>
+<p>Texte bringen dafür eingebaute Helfer mit, die du mit einem Punkt an den Text hängst:</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>liefert</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text.isdigit()</code></td>
+<td><code>True</code>, wenn der Text nur aus Ziffern besteht (und nicht leer ist)</td>
+<td><code>"42".isdigit()</code> → <code>True</code> · <code>"abc".isdigit()</code> → <code>False</code></td>
+</tr>
+<tr>
+<td><code>text.strip()</code></td>
+<td>den Text ohne Leerzeichen am Anfang und Ende</td>
+<td><code>" 42 ".strip()</code> → <code>"42"</code></td>
+</tr>
+<tr>
+<td><code>text.lower()</code></td>
+<td>den Text in Kleinbuchstaben</td>
+<td><code>"JA".lower()</code> → <code>"ja"</code></td>
+</tr>
+<tr>
+<td><code>text.upper()</code></td>
+<td>den Text in Großbuchstaben</td>
+<td><code>"de".upper()</code> → <code>"DE"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Damit entsteht ein Muster, das du ab jetzt in fast jedem Programm brauchst – <strong>erst prüfen, dann umwandeln</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Alter: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>          <span class="c1"># Leerzeichen am Rand entfernen</span>
+
+<span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>                    <span class="c1"># jetzt kann nichts mehr schiefgehen</span>
+    <span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist volljährig.&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist minderjährig.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><code>isdigit()</code> ist streng: Ein Minuszeichen, ein Komma oder ein Punkt sind keine Ziffern. <code>"-5"</code>, <code>"3,5"</code> und der leere Text ergeben alle <code>False</code>. Für Alter, Stückzahlen oder Gewichte in ganzen Kilogramm ist das genau richtig – negative Werte wären dort ohnehin ungültig.</p>
+<p>Bei Texteingaben nimmst du der Person vor dem Bildschirm das Rätselraten über Groß- und Kleinschreibung ab, indem du die Eingabe <strong>vereinheitlichst</strong>, bevor du vergleichst:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">antwort</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Weiter (j/n)? &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Weiter geht&#39;s.&quot;</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;n&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Abbruch.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte j oder n eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Jetzt zählen <code>j</code>, <code>J</code> und sogar <code>J</code> als Ja – mit einem einzigen Vergleich.</p>
+<div class="admonition info">
+<p class="admonition-title">Ausblick</p>
+<p>Das Programm meldet den Fehler bisher nur und endet dann. In Kapitel 5 lernst du, die Frage so lange zu <strong>wiederholen</strong>, bis die Eingabe passt. Und in Kapitel 9 kommt ein zweiter Weg hinzu, der auch Kommazahlen und negative Zahlen sauber abfängt.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;cloze&quot;, &quot;title&quot;: &quot;Erst prüfen, dann umwandeln: Lücken füllen&quot;, &quot;prompt&quot;: &quot;Das Programm soll bei `abc` oder einer leeren Eingabe nicht abstürzen. Ergänze die Lücken.&quot;, &quot;code&quot;: &quot;eingabe = input(\&quot;Stückzahl: \&quot;).[[strip]]()\n\nif eingabe.[[isdigit]]():\n    anzahl = [[int]](eingabe)\n    if anzahl [[&gt;=]] 10:\n        print(\&quot;Mengenrabatt ab 10 Stück!\&quot;)\n    print(f\&quot;Bestellt: {anzahl} Stück\&quot;)\n[[else]]:\n    print(\&quot;Bitte eine ganze Zahl eingeben.\&quot;)\n&quot;, &quot;explain&quot;: &quot;`strip()` entfernt Leerzeichen am Rand, `isdigit()` prüft, ob nur Ziffern übrig sind. Erst dann ist `int(...)` gefahrlos. Das `else` gehört zum äußeren `if` – es steht genau so weit links.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="46-typische-fehler-in-verzweigungen">4.6 Typische Fehler in Verzweigungen<a class="headerlink" href="#46-typische-fehler-in-verzweigungen" title="Permanent link">&para;</a></h2>
+<p>Bei Verzweigungen gibt es zwei Sorten von Fehlern. Die einen bemerkt Python sofort und weigert sich zu starten – lästig, aber harmlos, denn die Meldung zeigt auf die Stelle. Die anderen sind tückisch: Das Programm <strong>läuft</strong>, tut aber nicht, was du wolltest.</p>
+<h3 id="fehler-die-python-meldet">Fehler, die Python meldet<a class="headerlink" href="#fehler-die-python-meldet" title="Permanent link">&para;</a></h3>
+<p><strong>Fehlender Doppelpunkt.</strong> Der häufigste Tippfehler der ersten Wochen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>    if alter &gt;= 18
+                  ^
+SyntaxError: expected &#39;:&#39;
+</code></pre></div></td></tr></table></div>
+<p><strong><code>=</code> statt <code>==</code>.</strong> In einer Bedingung ist eine Zuweisung nicht erlaubt. Python schlägt sogar die Korrektur vor:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>    if alter = 18:
+       ^^^^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant &#39;==&#39; or &#39;:=&#39; instead of &#39;=&#39;?
+</code></pre></div></td></tr></table></div>
+<p><strong>Fehlende oder schiefe Einrückung.</strong> Nach dem Doppelpunkt <strong>muss</strong> mindestens eine eingerückte Zeile folgen, und alle Zeilen eines Blocks müssen gleich weit eingerückt sein:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>IndentationError: expected an indented block after &#39;if&#39; statement on line 2
+IndentationError: unexpected indent
+</code></pre></div></td></tr></table></div>
+<p>Lies bei solchen Meldungen zuerst die <strong>Zeilennummer</strong> und schau dir diese Zeile und die direkt darüber an.</p>
+<h3 id="fehler-die-python-nicht-meldet">Fehler, die Python nicht meldet<a class="headerlink" href="#fehler-die-python-nicht-meldet" title="Permanent link">&para;</a></h3>
+<p><strong>1. Eine Zeile steht außerhalb des Blocks.</strong> Die Einrückung fehlt, also läuft die Zeile immer:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zu jung.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte geh nach Hause.&quot;</span><span class="p">)</span>      <span class="c1"># läuft auch bei alter = 30</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>2. Text mit Zahl verglichen.</strong> Die Eingabe wurde nicht umgewandelt – <code>==</code> ergibt dann still <code>False</code> (Abschnitt 4.1):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Alter: &quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">alter</span> <span class="o">==</span> <span class="mi">18</span><span class="p">:</span>                     <span class="c1"># &quot;18&quot; == 18 ist False – der Block läuft nie</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Glückwunsch zur Volljährigkeit!&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>3. Unvollständiges <code>or</code>.</strong> <code>antwort == "j" or "J"</code> ist immer wahr (Abschnitt 4.4).</p>
+<p><strong>4. Überlappende Bereiche in falscher Reihenfolge.</strong> Der allgemeine Fall steht vor dem speziellen und fängt ihn ab (Abschnitt 4.3).</p>
+<p>Gegen die zweite Sorte hilft nur eines: <strong>testen</strong> – und zwar gezielt. Wie das geht, zeigt der nächste Abschnitt.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Drei Logikfehler in if-Anweisungen finden&quot;, &quot;prompt&quot;: &quot;Dieses Programm lässt sich starten – macht aber an drei Stellen nicht, was gemeint ist. Finde die Zeilen.&quot;, &quot;code&quot;: &quot;alter = input(\&quot;Alter: \&quot;)\nif alter == 18:\n    print(\&quot;Glückwunsch zur Volljährigkeit!\&quot;)\n\nantwort = input(\&quot;Newsletter (j/n)? \&quot;)\nif antwort == \&quot;j\&quot; or \&quot;J\&quot;:\n    print(\&quot;Newsletter abonniert.\&quot;)\n\npunkte = int(input(\&quot;Punkte: \&quot;))\nif punkte &lt; 50:\n    print(\&quot;Leider nicht bestanden.\&quot;)\nprint(\&quot;Bitte melde dich zur Nachprüfung an.\&quot;)\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 2, &quot;explain&quot;: &quot;`alter` ist ein Text – `input()` liefert immer `str`. `\&quot;18\&quot; == 18` ist `False`, der Block läuft **nie**. Richtig: die Eingabe mit `int(...)` umwandeln.&quot;}, {&quot;line&quot;: 6, &quot;explain&quot;: &quot;Rechts von `or` steht kein Vergleich, sondern nur der Text `\&quot;J\&quot;` – und ein nicht leerer Text gilt als wahr. Der Block läuft **immer**. Gemeint war `antwort == \&quot;j\&quot; or antwort == \&quot;J\&quot;`.&quot;}, {&quot;line&quot;: 12, &quot;explain&quot;: &quot;Die Zeile ist nicht eingerückt und gehört deshalb nicht mehr zum `if`. Auch wer bestanden hat, wird zur Nachprüfung geschickt.&quot;}], &quot;explain&quot;: &quot;Python meldet bei keiner dieser Stellen einen Fehler. Solche Logikfehler findest du nur, wenn du jeden Pfad gezielt testest.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<details class="info">
+<summary>Exkurs: Was Python alles als „wahr" ansieht</summary>
+<p>Hinter <code>if</code> darf nicht nur ein <code>bool</code> stehen. Python bewertet <strong>jeden</strong> Wert als wahr oder falsch: Als falsch gelten <code>0</code>, <code>0.0</code>, der leere Text <code>""</code> und <code>None</code> – alles andere ist wahr.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Name: &quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">name</span><span class="p">:</span>                        <span class="c1"># wahr, sobald mindestens ein Zeichen eingegeben wurde</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hallo </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Geübte Python-Entwickler nutzen das gern. Für den Anfang gilt: Schreibe lieber aus, was du meinst – <code>if name != "":</code> oder <code>if anzahl &gt; 0:</code> –, dann überrascht dich die Regel nicht an anderer Stelle (siehe Fehler 3).</p>
+</details>
+<hr />
+<h2 id="47-verzweigungen-testen">4.7 Verzweigungen testen<a class="headerlink" href="#47-verzweigungen-testen" title="Permanent link">&para;</a></h2>
+<p>Ein Programm ohne Verzweigung hat genau einen Weg – ein Testlauf zeigt, ob er funktioniert. Jede Verzweigung schafft zusätzliche <strong>Pfade</strong>: Der Wetter-Hinweis aus Abschnitt 4.3 hat drei, der Notenrechner vier. Ein einzelner Testlauf prüft davon nur einen.</p>
+<p>So leitest du Testfälle systematisch ab – am besten schon aus dem Pseudocode, <strong>bevor</strong> du programmierst:</p>
+<ol>
+<li><strong>Jeder Pfad einmal:</strong> ein Testfall pro <code>if</code>-, <code>elif</code>- und <code>else</code>-Block.</li>
+<li><strong>Grenzwerte:</strong> der Grenzwert selbst sowie der Wert direkt <strong>darunter</strong> und <strong>darüber</strong> – dort versteckt sich <code>&gt;</code> statt <code>&gt;=</code>.</li>
+<li><strong>Ungültige Eingaben:</strong> Text statt Zahl, negative Werte, leere Eingabe.</li>
+</ol>
+<p>Beispiel für das Programm aus Abschnitt 4.5 mit <code>if alter &gt;= 18:</code></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Eingabe</th>
+<th>Warum dieser Fall?</th>
+<th>Erwartete Ausgabe</th>
+<th>Tatsächlich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>30</code></td>
+<td>Normalfall „wahr"</td>
+<td>Du bist volljährig.</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>17</code></td>
+<td>direkt unter der Grenze</td>
+<td>Du bist minderjährig.</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>18</code></td>
+<td>genau die Grenze</td>
+<td>Du bist volljährig.</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>19</code></td>
+<td>direkt über der Grenze</td>
+<td>Du bist volljährig.</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>abc</code></td>
+<td>ungültige Eingabe</td>
+<td>Bitte eine ganze Zahl eingeben.</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><em>(nur Enter)</em></td>
+<td>leere Eingabe</td>
+<td>Bitte eine ganze Zahl eingeben.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Trage die <strong>erwartete Ausgabe</strong> ein, <strong>bevor</strong> du das Programm startest. Diese Tabellenform brauchst du in den Praxis-Teilen immer wieder.</p>
+<p>Warum sind die Grenzwerte so wichtig? Hätte sich jemand vertippt und <code>alter &gt; 18</code> geschrieben, liefen die Testfälle 1, 2, 4, 5 und 6 fehlerfrei durch. Nur Testfall 3 – genau die 18 – deckt den Fehler auf. Die meisten Fehler in Verzweigungen sitzen an solchen Kanten.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Testfälle und Grenzwerte ableiten&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Ein Kinoprogramm prüft `if alter &gt;= 12:`. Welche drei Eingaben sind als **Grenzwerttests** am wertvollsten?&quot;, &quot;options&quot;: [&quot;5, 30 und 60&quot;, &quot;11, 12 und 13&quot;, &quot;0, 50 und 100&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Die Grenze selbst und die Werte direkt daneben decken auf, ob versehentlich `&gt;` statt `&gt;=` geschrieben wurde.&quot;}, {&quot;q&quot;: &quot;Eine Kette besteht aus einem `if`-Block, zwei `elif`-Blöcken und einem `else`-Block. Wie viele Testfälle brauchst du **mindestens**, damit jeder Block einmal durchlaufen wird?&quot;, &quot;options&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;4&quot;, &quot;8&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Vier Blöcke – vier Pfade. Für jeden Pfad braucht es mindestens eine Eingabe, die genau dort landet. Grenzwerte kommen noch hinzu.&quot;}, {&quot;q&quot;: &quot;Wann trägst du die **erwartete Ausgabe** in die Testtabelle ein?&quot;, &quot;options&quot;: [&quot;Nach dem Testlauf – dann weiß man, was herauskommt&quot;, &quot;Vor dem Testlauf – abgeleitet aus Anforderung oder Pseudocode&quot;, &quot;Gar nicht, die tatsächliche Ausgabe genügt&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Nur wenn die Erwartung vorher feststeht, kann der Test einen Fehler überhaupt aufdecken.&quot;}, {&quot;q&quot;: &quot;Ein Programm liest eine Stückzahl mit `isdigit()`-Prüfung ein. Welche Eingaben gehören als **ungültige Fälle** ins Testprotokoll?&quot;, &quot;options&quot;: [&quot;`abc`&quot;, &quot;nur Enter (leere Eingabe)&quot;, &quot;`-3`&quot;, &quot;`7`&quot;], &quot;correct&quot;: [0, 1, 2], &quot;explain&quot;: &quot;Text, leere Eingabe und negative Zahl müssen alle mit einer Meldung enden statt mit einem Absturz. `7` ist ein ganz normaler gültiger Fall.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Bei geteiltem Bildschirm bauen wir einen <strong>Mini-Taschenrechner</strong>:</p>
+<ol>
+<li>Zwei ganze Zahlen und ein Rechenzeichen einlesen, mit <code>if</code>/<code>elif</code> auswerten.</li>
+<li><code>else</code> für unbekannte Rechenzeichen ergänzen und bei <code>/</code> die Division durch 0 mit einem verschachtelten <code>if</code> abfangen.</li>
+<li>Einen Doppelpunkt löschen und eine Zeile falsch einrücken – die Fehlermeldungen gemeinsam lesen. Testfälle sammeln wir im Chat.</li>
+</ol>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Positiv, negativ oder null?</summary>
+<p>Schreibe ein Programm, das eine ganze Zahl einliest und zwei Dinge ausgibt:</p>
+<ol>
+<li>ob die Zahl <strong>positiv</strong>, <strong>negativ</strong> oder <strong>null</strong> ist,</li>
+<li>ob die Zahl <strong>gerade</strong> oder <strong>ungerade</strong> ist.</li>
+</ol>
+<p>Beispiel:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>Zahl: -7
+Die Zahl ist negativ.
+Die Zahl ist ungerade.
+</code></pre></div></td></tr></table></div>
+<p>Du darfst hier davon ausgehen, dass wirklich eine ganze Zahl eingegeben wird.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Das sind zwei voneinander unabhängige Fragen – also zwei getrennte Verzweigungen hintereinander. Für gerade/ungerade hilft der Rest-Operator <code>%</code> aus Kapitel 3.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">zahl</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zahl: &quot;</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">zahl</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Die Zahl ist positiv.&quot;</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">zahl</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Die Zahl ist negativ.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Die Zahl ist null.&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Die Zahl ist gerade.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Die Zahl ist ungerade.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Die erste Frage hat drei mögliche Antworten – deshalb <code>if</code>/<code>elif</code>/<code>else</code>. Die zweite ist davon unabhängig und bekommt ein eigenes <code>if</code>.</p>
+<p>Sinnvolle Tests: <code>5</code>, <code>-7</code>, <code>0</code>, <code>8</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Eintrittspreise im Schwimmbad</summary>
+<p>Ein Schwimmbad hat folgende Preise:</p>
+<table>
+<thead>
+<tr>
+<th>Alter</th>
+<th>Preis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unter 6 Jahre</td>
+<td>frei</td>
+</tr>
+<tr>
+<td>6 bis 17 Jahre</td>
+<td>3 Euro</td>
+</tr>
+<tr>
+<td>18 bis 64 Jahre</td>
+<td>6 Euro</td>
+</tr>
+<tr>
+<td>ab 65 Jahre</td>
+<td>4 Euro</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Schreibe ein Programm, das das Alter einliest und den Preis ausgibt.</li>
+<li>Ungültige Eingaben (Text, leere Eingabe oder negatives Alter) sollen mit einer Fehlermeldung beantwortet werden – das Programm darf <strong>nicht abstürzen</strong>.</li>
+<li>Erstelle eine <strong>Testfalltabelle</strong> mit allen Grenzwerten.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Prüfe die Gültigkeit <strong>zuerst</strong> mit <code>isdigit()</code> und wandle erst danach mit <code>int()</code> um. Wenn du die Kette aufsteigend sortierst (<code>&lt; 6</code>, <code>&lt; 18</code>, <code>&lt; 65</code>, sonst), brauchst du keine Bedingungen mit <code>and</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Alter: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Eintritt frei.&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Preis: 3 Euro&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">65</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Preis: 6 Euro&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Preis: 4 Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Ein negatives Alter musst du nicht eigens abfragen: <code>"-1".isdigit()</code> ist <code>False</code>, weil das Minuszeichen keine Ziffer ist. Die Umwandlung mit <code>int()</code> steht bewusst erst im <code>else</code>-Zweig – dort ist sicher, dass sie gelingt.</p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Warum</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td>unter der Grenze 6</td>
+<td>Eintritt frei.</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td>Grenze</td>
+<td>Preis: 3 Euro</td>
+</tr>
+<tr>
+<td><code>17</code></td>
+<td>unter der Grenze 18</td>
+<td>Preis: 3 Euro</td>
+</tr>
+<tr>
+<td><code>18</code></td>
+<td>Grenze</td>
+<td>Preis: 6 Euro</td>
+</tr>
+<tr>
+<td><code>64</code></td>
+<td>unter der Grenze 65</td>
+<td>Preis: 6 Euro</td>
+</tr>
+<tr>
+<td><code>65</code></td>
+<td>Grenze</td>
+<td>Preis: 4 Euro</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>kleinster gültiger Wert</td>
+<td>Eintritt frei.</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td>ungültig</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+<tr>
+<td><code>abc</code></td>
+<td>ungültig</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+<tr>
+<td><em>(nur Enter)</em></td>
+<td>leere Eingabe</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Taschenrechner mit Absicherung</summary>
+<p>Schreibe einen Taschenrechner für ganze Zahlen ab 0:</p>
+<ol>
+<li>Lies zwei ganze Zahlen und ein Rechenzeichen (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) ein.</li>
+<li>Werte das Rechenzeichen mit einer <strong><code>if</code>/<code>elif</code>-Kette</strong> aus und gib die vollständige Rechnung aus, z. B. <code>7 * 6 = 42</code>.</li>
+<li>Bei <code>/</code> und <code>%</code> darf <strong>nicht durch 0</strong> geteilt werden – gib stattdessen eine Meldung aus.</li>
+<li>Ein unbekanntes Rechenzeichen führt zur Meldung <code>Unbekanntes Rechenzeichen.</code></li>
+<li>Ist eine der beiden Zahlen keine gültige ganze Zahl, soll das Programm das melden und gar nicht erst rechnen.</li>
+</ol>
+<p>Überlege dir vor dem Programmieren mindestens <strong>acht Testfälle</strong> – jeder Pfad einmal.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>/</code> und <code>%</code> haben dieselbe Schutzprüfung. Du kannst sie <strong>vor</strong> die Rechenzeichen-Kette ziehen: <code>elif (zeichen == "/" or zeichen == "%") and b == 0:</code>. Die Klammern sind wichtig, weil <code>and</code> stärker bindet als <code>or</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">text_a</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Erste Zahl: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">zeichen</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Rechenzeichen: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">text_b</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zweite Zahl: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">text_a</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">text_b</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte nur ganze Zahlen eingeben.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text_a</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text_b</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;/&quot;</span> <span class="ow">or</span> <span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;%&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Division durch 0 ist nicht möglich.&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;+&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> + </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;-&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;*&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;/&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">zeichen</span> <span class="o">==</span> <span class="s2">&quot;%&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> % </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unbekanntes Rechenzeichen.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Prüfung auf 0 steht <strong>vor</strong> den Rechenzweigen – so kommt das Programm bei <code>8 / 0</code> gar nicht erst bis zur Division. Bei <code>7 / 2</code> erscheint <code>3.5</code>: <code>/</code> liefert in Python immer eine Kommazahl, auch <code>8 / 2</code> ergibt <code>4.0</code> (Kapitel 3).</p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Warum</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7</code>, <code>+</code>, <code>6</code></td>
+<td>Pfad <code>+</code></td>
+<td>7 + 6 = 13</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>-</code>, <code>9</code></td>
+<td>Pfad <code>-</code>, negatives Ergebnis</td>
+<td>7 - 9 = -2</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>*</code>, <code>6</code></td>
+<td>Pfad <code>*</code></td>
+<td>7 * 6 = 42</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>/</code>, <code>2</code></td>
+<td>Pfad <code>/</code></td>
+<td>7 / 2 = 3.5</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>%</code>, <code>2</code></td>
+<td>Pfad <code>%</code></td>
+<td>7 % 2 = 1</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>/</code>, <code>0</code></td>
+<td>Division durch 0</td>
+<td>Division durch 0 ist nicht möglich.</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>%</code>, <code>0</code></td>
+<td>Rest durch 0</td>
+<td>Division durch 0 ist nicht möglich.</td>
+</tr>
+<tr>
+<td><code>7</code>, <code>x</code>, <code>2</code></td>
+<td>unbekanntes Zeichen</td>
+<td>Unbekanntes Rechenzeichen.</td>
+</tr>
+<tr>
+<td><code>abc</code>, <code>+</code>, <code>2</code></td>
+<td>keine Zahl</td>
+<td>Bitte nur ganze Zahlen eingeben.</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Versandkostenrechner für einen Online-Shop</strong> · ca. 3 Stunden</p>
+<p>Ein Online-Shop für Fahrradteile möchte die Versandkosten automatisch berechnen. Du baust den Rechner Schritt für Schritt: erst planen, dann Testfälle festlegen, dann programmieren und am Ende systematisch testen. Du arbeitest <strong>allein und in deinem Tempo</strong>; Fragen stellst du im Chat. Am Ende liegen <strong>Pseudocode</strong>, ein <strong>ausgefülltes Testprotokoll</strong> und ein <strong>lauffähiges Programm</strong> vor.</p>
+<p>Die Fachabteilung liefert diese Regeln (Gewicht und Warenwert sind <strong>ganze Zahlen</strong> in kg bzw. Euro):</p>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gewicht</td>
+<td>bis 2 kg: 4 Euro · über 2 bis 10 kg: 7 Euro · über 10 bis 30 kg: 15 Euro · über 30 kg: kein Versand möglich</td>
+</tr>
+<tr>
+<td>Zielland</td>
+<td><code>DE</code>: kein Aufschlag · <code>AT</code> oder <code>CH</code>: 5 Euro Aufschlag · alle anderen Länder: 12 Euro Aufschlag</td>
+</tr>
+<tr>
+<td>Express</td>
+<td>auf Wunsch (<code>j</code>/<code>n</code>): 8 Euro Aufschlag</td>
+</tr>
+<tr>
+<td>Gratisversand</td>
+<td>Ab 100 Euro Warenwert entfällt der <strong>Gewichtspreis</strong> – aber nur bei Versand nach <code>DE</code>. Aufschläge bleiben.</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Regeln verstehen und Ablauf planen · 30 min</summary>
+<p>Noch kein VS Code – erst denken, dann tippen.</p>
+<ol>
+<li>Rechne <strong>von Hand</strong> drei Beispiele aus: (a) 5 kg, 20 Euro, <code>DE</code>, kein Express · (b) 5 kg, 20 Euro, <code>FR</code>, Express · (c) 5 kg, 150 Euro, <code>CH</code>, Express.</li>
+<li>Erstelle eine <strong>EVA-Übersicht</strong>: Welche vier Eingaben gibt es? Welche Teilbeträge werden berechnet? Was wird ausgegeben?</li>
+<li>Schreibe den Ablauf als <strong>Pseudocode</strong>. Markiere am Rand, wo du eine <code>if</code>/<code>elif</code>-Kette, wo ein einzelnes <code>if</code> und wo eine mit <code>and</code> oder <code>or</code> kombinierte Bedingung brauchst – und warum.</li>
+<li>Notiere <strong>zwei Fragen an die Fachabteilung</strong>, die die Regeln offenlassen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die drei Beispielergebnisse feststehen und dein Pseudocode alle vier Regeln enthält.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Zerlege das Ergebnis in drei Teilbeträge: <code>gewichtspreis</code>, <code>laenderaufschlag</code>, <code>expressaufschlag</code>. Jeder Teilbetrag bekommt seine eigene Verzweigung, am Ende wird addiert.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Beispiele:</strong> (a) 7 + 0 + 0 = <strong>7 Euro</strong> · (b) 7 + 12 + 8 = <strong>27 Euro</strong> · (c) 7 + 5 + 8 = <strong>20 Euro</strong> (Gratisversand gilt nur für <code>DE</code>).</p>
+<p><strong>EVA:</strong> Eingabe: Gewicht, Warenwert, Zielland, Express · Verarbeitung: Gewichtspreis, Länderaufschlag, Expressaufschlag, Gratisversand prüfen, Summe · Ausgabe: Versandkosten oder Hinweis.</p>
+<p><strong>Pseudocode:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>EINGABE gewicht, warenwert, land, express
+WENN gewicht &gt; 30 DANN
+    AUSGABE &quot;kein Versand möglich&quot;
+SONST
+    WENN gewicht &lt;= 2 DANN gewichtspreis ← 4          (if/elif-Kette: Bereiche)
+    SONST WENN gewicht &lt;= 10 DANN gewichtspreis ← 7
+    SONST gewichtspreis ← 15
+
+    WENN land = &quot;DE&quot; DANN laenderaufschlag ← 0         (if/elif-Kette, mittlerer Zweig mit or)
+    SONST WENN land = &quot;AT&quot; ODER land = &quot;CH&quot; DANN laenderaufschlag ← 5
+    SONST laenderaufschlag ← 12
+
+    WENN warenwert &gt;= 100 UND land = &quot;DE&quot; DANN gewichtspreis ← 0      (einzelnes if mit and)
+    WENN express = &quot;j&quot; DANN expressaufschlag ← 8 SONST expressaufschlag ← 0
+
+    AUSGABE gewichtspreis + laenderaufschlag + expressaufschlag
+ENDE WENN
+</code></pre></div></td></tr></table></div>
+<p><strong>Mögliche Rückfragen:</strong> Was gilt bei <code>de</code> in Kleinbuchstaben? Was, wenn bei Express etwas anderes als <code>j</code> oder <code>n</code> eingegeben wird? Sind 0 kg oder ein negativer Warenwert erlaubt?</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Testfälle ableiten · 30 min</summary>
+<p>Lege <strong>vor dem Programmieren</strong> fest, woran du später erkennst, dass dein Programm stimmt.</p>
+<ol>
+<li>Lege eine Tabelle mit den Spalten <strong>Gewicht · Warenwert · Land · Express · Warum dieser Test? · Erwartete Ausgabe · Tatsächliche Ausgabe · OK?</strong> an. Die letzten beiden Spalten bleiben noch leer.</li>
+<li>Trage mindestens <strong>12 Testfälle</strong> ein. Sie müssen abdecken: alle Gewichtsgrenzen (je einmal <strong>auf</strong> und <strong>knapp über</strong> der Grenze: 2/3, 10/11, 30/31), alle drei Ländergruppen, Express ja und nein, den Gratisversand (99 und 100 Euro, <code>DE</code> und nicht <code>DE</code>) und mindestens zwei ungültige Eingaben.</li>
+<li>Rechne jede erwartete Ausgabe <strong>von Hand</strong> aus.</li>
+<li>Gegenprobe: Geh die Regeltabelle aus der Einleitung Zeile für Zeile durch und hake ab, welcher deiner Testfälle die Regel prüft. Ergänze, was fehlt.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> jede Regel und jede Grenze durch mindestens einen Testfall abgedeckt ist.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ändere pro Testfall möglichst nur <strong>eine</strong> Sache gegenüber einem Normalfall (z. B. 5 kg, 20 Euro, <code>DE</code>, <code>n</code>). So siehst du später sofort, welche Regel kaputt ist.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Gewicht</th>
+<th>Wert</th>
+<th>Land</th>
+<th>Express</th>
+<th>Warum</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>Grenze 2 kg</td>
+<td>4 Euro</td>
+</tr>
+<tr>
+<td>3</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>knapp über 2 kg</td>
+<td>7 Euro</td>
+</tr>
+<tr>
+<td>10</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>Grenze 10 kg</td>
+<td>7 Euro</td>
+</tr>
+<tr>
+<td>11</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>knapp über 10 kg</td>
+<td>15 Euro</td>
+</tr>
+<tr>
+<td>30</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>Grenze 30 kg</td>
+<td>15 Euro</td>
+</tr>
+<tr>
+<td>31</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>zu schwer</td>
+<td>kein Versand</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>AT</td>
+<td>n</td>
+<td>Aufschlag AT/CH</td>
+<td>12 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>FR</td>
+<td>j</td>
+<td>sonstiges Land + Express</td>
+<td>27 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>100</td>
+<td>DE</td>
+<td>n</td>
+<td>Gratisversand, Grenze 100</td>
+<td>0 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>99</td>
+<td>DE</td>
+<td>n</td>
+<td>knapp unter 100</td>
+<td>7 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>150</td>
+<td>CH</td>
+<td>j</td>
+<td>Gratisversand gilt nur DE</td>
+<td>20 Euro</td>
+</tr>
+<tr>
+<td>abc</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>keine Zahl</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+<tr>
+<td>0</td>
+<td>20</td>
+<td>DE</td>
+<td>n</td>
+<td>Gewicht nicht positiv</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>-20</td>
+<td>DE</td>
+<td>n</td>
+<td>negativer Warenwert</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Eingaben absichern und Gewichtspreis berechnen · 35 min</summary>
+<p>Jetzt in VS Code: Lege in deinem Kursordner die Datei <code>versandkosten.py</code> an.</p>
+<ol>
+<li>Lies <strong>Gewicht</strong> und <strong>Warenwert</strong> zunächst als <strong>Text</strong> ein und entferne Leerzeichen am Rand.</li>
+<li>Prüfe zuerst die <strong>ungültigen Fälle</strong>: Eine der beiden Eingaben besteht nicht nur aus Ziffern, oder das Gewicht ist 0 → Ausgabe <code>Ungültige Eingabe.</code></li>
+<li>Prüfe danach den Sonderfall <strong>über 30 kg</strong> → <code>Pakete über 30 kg können nicht verschickt werden.</code></li>
+<li>Berechne im letzten <code>else</code>-Zweig den <strong>Gewichtspreis</strong> mit einer <code>if</code>/<code>elif</code>-Kette und gib ihn aus.</li>
+<li>Teste mit den Gewichten 2, 3, 10, 11, 30, 31, 0 und <code>abc</code>.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Gewichts-Testfälle aus Etappe 2 den richtigen Gewichtspreis liefern und keine Eingabe das Programm abstürzen lässt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Wandle erst mit <code>int()</code> um, <strong>nachdem</strong> <code>isdigit()</code> für beide Texte <code>True</code> geliefert hat – also im <code>else</code>-Zweig der Gültigkeitsprüfung. Achte auf die <strong>Reihenfolge</strong> der Bedingungen: Nach <code>gewicht &lt;= 2</code> genügt <code>gewicht &lt;= 10</code> – dass das Gewicht über 2 liegt, steht an dieser Stelle schon fest.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">gewicht_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Gewicht in kg: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">wert_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Warenwert in Euro: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">gewicht_text</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">wert_text</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">gewicht</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">gewicht_text</span><span class="p">)</span>
+    <span class="n">warenwert</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">wert_text</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">gewicht</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">gewicht</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Pakete über 30 kg können nicht verschickt werden.&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">gewicht</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">4</span>
+        <span class="k">elif</span> <span class="n">gewicht</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">7</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">15</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Gewichtspreis: </span><span class="si">{</span><span class="n">gewichtspreis</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Negative Zahlen fängt bereits <code>isdigit()</code> ab, weil das Minuszeichen keine Ziffer ist. Übrig bleibt nur das Gewicht 0 – ein Warenwert von 0 Euro ist dagegen erlaubt (z. B. bei einer Ersatzlieferung).</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Zielland, Express und Gratisversand ergänzen · 35 min</summary>
+<p>Das Programm wächst um die übrigen drei Regeln.</p>
+<ol>
+<li>Lies zusätzlich <strong>Zielland</strong> und <strong>Express</strong> (<code>j</code>/<code>n</code>) als Text ein – direkt nach dem Warenwert.</li>
+<li>Bestimme den <strong>Länderaufschlag</strong> mit einer <code>if</code>/<code>elif</code>-Kette. <code>AT</code> und <code>CH</code> teilen sich einen Zweig.</li>
+<li>Setze den <strong>Gratisversand</strong> um: Ab 100 Euro Warenwert <strong>und</strong> Zielland <code>DE</code> wird der Gewichtspreis 0.</li>
+<li>Bestimme den <strong>Expressaufschlag</strong> und gib statt des Gewichtspreises die <strong>Gesamtkosten</strong> aus: <code>Versandkosten: … Euro</code>.</li>
+<li>Probiere die drei Beispiele aus Etappe 1 aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Beispiele (a), (b) und (c) aus Etappe 1 die Ergebnisse 7, 27 und 20 Euro liefern.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Für <code>AT</code> und <code>CH</code> verknüpfst du zwei <strong>vollständige</strong> Vergleiche mit <code>or</code>. Für „alle anderen Länder" gibt es <code>else</code>. Der Gratisversand braucht eine <strong>kombinierte</strong> Bedingung mit <code>and</code> – und muss <strong>nach</strong> der Gewichtsberechnung stehen, sonst wird die 0 wieder überschrieben.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">gewicht_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Gewicht in kg: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">wert_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Warenwert in Euro: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">land</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zielland (z. B. DE): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">express</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Express (j/n): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">gewicht_text</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">wert_text</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">gewicht</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">gewicht_text</span><span class="p">)</span>
+    <span class="n">warenwert</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">wert_text</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">gewicht</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">gewicht</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Pakete über 30 kg können nicht verschickt werden.&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">gewicht</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">4</span>
+        <span class="k">elif</span> <span class="n">gewicht</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">7</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">15</span>
+
+        <span class="k">if</span> <span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;DE&quot;</span><span class="p">:</span>
+            <span class="n">laenderaufschlag</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;AT&quot;</span> <span class="ow">or</span> <span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;CH&quot;</span><span class="p">:</span>
+            <span class="n">laenderaufschlag</span> <span class="o">=</span> <span class="mi">5</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">laenderaufschlag</span> <span class="o">=</span> <span class="mi">12</span>
+
+        <span class="k">if</span> <span class="n">warenwert</span> <span class="o">&gt;=</span> <span class="mi">100</span> <span class="ow">and</span> <span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;DE&quot;</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">expressaufschlag</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">express</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span><span class="p">:</span>
+            <span class="n">expressaufschlag</span> <span class="o">=</span> <span class="mi">8</span>
+
+        <span class="n">gesamt</span> <span class="o">=</span> <span class="n">gewichtspreis</span> <span class="o">+</span> <span class="n">laenderaufschlag</span> <span class="o">+</span> <span class="n">expressaufschlag</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Versandkosten: </span><span class="si">{</span><span class="n">gesamt</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Variablen <code>gewichtspreis</code> und <code>laenderaufschlag</code> bekommen in <strong>jedem</strong> Zweig ihrer Kette einen Wert, <code>expressaufschlag</code> bekommt einen Startwert vor dem <code>if</code> – so existieren alle drei sicher, wenn am Ende addiert wird.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Testprotokoll ausfüllen und Code selbst prüfen · 30 min</summary>
+<p>Jetzt zeigt sich, ob Plan und Programm zusammenpassen.</p>
+<ol>
+<li>Führe <strong>alle</strong> Testfälle aus Etappe 2 durch und trage die <strong>tatsächliche Ausgabe</strong> und <strong>OK?</strong> ein.</li>
+<li>Weicht etwas ab: Entscheide zuerst, ob das <strong>Programm</strong> oder der <strong>Testfall</strong> falsch ist. Behebe den Fehler und führe danach <strong>alle</strong> Testfälle erneut durch – nicht nur den einen.</li>
+<li>Notiere mindestens <strong>eine Abweichung</strong>, die du gefunden hast, mit Ursache und Behebung.</li>
+<li><strong>Selbst-Review:</strong> Lies dein Programm von oben nach unten, als hätte es jemand anderes geschrieben, und beantworte schriftlich: Sind alle Namen sprechend? Ist überall mit genau 4 Leerzeichen pro Ebene eingerückt? Gibt es überflüssige oder überlappende Bedingungen? Ist jeder Zweig erreichbar? Halte <strong>zwei Verbesserungen</strong> fest und setze sie um.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> in der Spalte <strong>OK?</strong> überall „ja" steht und du zwei Verbesserungen aus dem Selbst-Review umgesetzt hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Typische Funde: <code>&lt;</code> statt <code>&lt;=</code> an einer Grenze, der Gratisversand wird <strong>vor</strong> der Gewichtsberechnung geprüft und danach wieder überschrieben, eine Zeile ist eine Ebene zu wenig eingerückt und läuft deshalb immer – oder <code>land == "AT" or "CH"</code>, was jedes Land zu Österreich macht.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mit dem Programm aus Etappe 4 liefern alle 14 Testfälle aus Etappe 2 die erwartete Ausgabe. Die ausgegebenen Texte lauten vollständig z. B. <code>Versandkosten: 27 Euro</code> bzw. <code>Pakete über 30 kg können nicht verschickt werden.</code></p>
+<p>Beispiel für einen dokumentierten Fehler:</p>
+<table>
+<thead>
+<tr>
+<th>Testfall</th>
+<th>Erwartet</th>
+<th>Tatsächlich</th>
+<th>Ursache</th>
+<th>Behebung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 kg, 20 Euro, DE, n</td>
+<td>7 Euro</td>
+<td>15 Euro</td>
+<td><code>gewicht &lt; 10</code> statt <code>gewicht &lt;= 10</code></td>
+<td>Vergleichsoperator korrigiert, alle Tests wiederholt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Review-Kriterien:</strong> Pseudocode und Programm haben denselben Aufbau; die Eingaben werden geprüft, bevor gerechnet wird; jede Variable hat einen sprechenden Namen; kein Zweig ist unerreichbar; die Einrückung zeigt auf einen Blick, was wozu gehört.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis selbst – Punkt für Punkt:</p>
+<ul>
+<li>Der <strong>Pseudocode</strong> aus Etappe 1 und das Programm haben denselben Aufbau.</li>
+<li>Das <strong>Testprotokoll</strong> ist vollständig, in der Spalte <strong>OK?</strong> steht überall „ja".</li>
+<li>Das Programm läuft mit einem <strong>Normalfall</strong> und reagiert auf eine <strong>ungültige Eingabe</strong> mit einer Meldung statt mit einem Absturz.</li>
+<li>Du kannst an einer Stelle im Code begründen, warum dort eine <code>elif</code>-Kette, ein einzelnes <code>if</code> oder ein verschachteltes <code>if</code> steht.</li>
+</ul>
+<p>Schreibe danach <strong>2–3 Sätze</strong> auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Sätze stehen.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ein gelungenes Ergebnis beantwortet drei Fragen: <strong>Was</strong> tut das Programm? <strong>Woher</strong> weißt du, dass es stimmt (Testprotokoll)? <strong>Was</strong> würdest du beim nächsten Mal anders machen?</p>
+<p>Zum Mitnehmen: Die offenen Fragen aus Etappe 1 (Kleinschreibung, unbekannte Express-Eingabe) sind <strong>Lücken in den Anforderungen</strong>. Die klärt man mit der Fachabteilung – nicht stillschweigend im Code.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Eingaben toleranter machen · 20 min</summary>
+<p>Bisher zählt <code>de</code> als „anderes Land", und bei Express gilt alles außer <code>j</code> als nein.</p>
+<ol>
+<li>Sorge dafür, dass die Länderkürzel unabhängig von der <strong>Groß-/Kleinschreibung</strong> erkannt werden (<code>de</code>, <code>De</code>, <code>DE</code>).</li>
+<li>Bei Express sollen nur <code>j</code>, <code>J</code>, <code>n</code> und <code>N</code> gültig sein – alles andere führt zu <code>Ungültige Eingabe.</code></li>
+<li>Ergänze dein Testprotokoll um mindestens <strong>vier</strong> passende Testfälle.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> <code>de</code> überall wie <code>DE</code> behandelt wird – auch beim Gratisversand –, <code>J</code> als Express zählt und die Express-Eingabe <code>x</code> abgelehnt wird.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Vereinheitliche die Eingaben <strong>einmal direkt beim Einlesen</strong> mit <code>.upper()</code> bzw. <code>.lower()</code> – dann bleiben alle Vergleiche weiter unten unverändert. Die Express-Prüfung gehört zu den ungültigen Fällen ganz oben.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Geänderte Stellen – der Rest des Programms bleibt unverändert:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">land</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zielland (z. B. DE): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="n">express</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Express (j/n): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">gewicht_text</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">wert_text</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">express</span> <span class="o">!=</span> <span class="s2">&quot;j&quot;</span> <span class="ow">and</span> <span class="n">express</span> <span class="o">!=</span> <span class="s2">&quot;n&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Eingabe.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">gewicht</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">gewicht_text</span><span class="p">)</span>
+    <span class="n">warenwert</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">wert_text</span><span class="p">)</span>
+    <span class="c1"># … weiter wie bisher …</span>
+</code></pre></div></td></tr></table></div>
+<p>Weil <code>land</code> jetzt immer in Großbuchstaben vorliegt, greifen die Länderprüfung <strong>und</strong> der Gratisversand ohne weitere Änderung. Das ist der Vorteil, Eingaben an <strong>einer</strong> Stelle zu vereinheitlichen, statt jeden Vergleich einzeln zu erweitern.</p>
+<p>Beachte das <code>and</code> in der Express-Prüfung: Ungültig ist die Eingabe, wenn sie <strong>weder</strong> <code>j</code> <strong>noch</strong> <code>n</code> ist. Mit <code>or</code> wäre die Bedingung immer wahr – irgendeinem der beiden Werte ist jede Eingabe ungleich.</p>
+<table>
+<thead>
+<tr>
+<th>Gewicht</th>
+<th>Wert</th>
+<th>Land</th>
+<th>Express</th>
+<th>Warum</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>de</td>
+<td>n</td>
+<td>Kleinschreibung</td>
+<td>7 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>100</td>
+<td>De</td>
+<td>n</td>
+<td>Gratisversand mit gemischter Schreibung</td>
+<td>0 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>DE</td>
+<td>J</td>
+<td>großes J</td>
+<td>15 Euro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>DE</td>
+<td>x</td>
+<td>unbekannte Express-Eingabe</td>
+<td>Ungültige Eingabe.</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Kostenaufstellung ausgeben · 15 min</summary>
+<p>Kundinnen und Kunden wollen sehen, <strong>wie</strong> sich die Versandkosten zusammensetzen.</p>
+<ol>
+<li>Gib vor der Gesamtsumme die drei Teilbeträge einzeln aus.</li>
+<li>Ist der Gewichtspreis wegen des Gratisversands entfallen, erscheint dahinter der Hinweis <code>(Gratisversand)</code>.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> für 5 kg, 150 Euro, <code>DE</code>, Express die Zeilen <code>Gewichtspreis: 0 Euro (Gratisversand)</code>, <code>Länderaufschlag: 0 Euro</code>, <code>Expressaufschlag: 8 Euro</code> und <code>Versandkosten: 8 Euro</code> erscheinen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ein Vergleich liefert einen Wahrheitswert, den du in einer Variablen speichern kannst: <code>gratis = warenwert &gt;= 100 and land == "DE"</code>. Diese Variable kannst du später ein zweites Mal als Bedingung verwenden.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Merke dir in einer <code>bool</code>-Variable, ob der Gratisversand gegriffen hat, und ersetze die Ausgabe am Ende. Die Zeilen stehen – wie bisher – im innersten <code>else</code>-Zweig und sind entsprechend eingerückt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>        <span class="n">gratis</span> <span class="o">=</span> <span class="n">warenwert</span> <span class="o">&gt;=</span> <span class="mi">100</span> <span class="ow">and</span> <span class="n">land</span> <span class="o">==</span> <span class="s2">&quot;DE&quot;</span>
+        <span class="k">if</span> <span class="n">gratis</span><span class="p">:</span>
+            <span class="n">gewichtspreis</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">expressaufschlag</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">express</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span><span class="p">:</span>
+            <span class="n">expressaufschlag</span> <span class="o">=</span> <span class="mi">8</span>
+
+        <span class="n">gesamt</span> <span class="o">=</span> <span class="n">gewichtspreis</span> <span class="o">+</span> <span class="n">laenderaufschlag</span> <span class="o">+</span> <span class="n">expressaufschlag</span>
+
+        <span class="k">if</span> <span class="n">gratis</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gewichtspreis: 0 Euro (Gratisversand)&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Gewichtspreis: </span><span class="si">{</span><span class="n">gewichtspreis</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Länderaufschlag: </span><span class="si">{</span><span class="n">laenderaufschlag</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expressaufschlag: </span><span class="si">{</span><span class="n">expressaufschlag</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Versandkosten: </span><span class="si">{</span><span class="n">gesamt</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 4 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Woran erkennt Python, welche Zeilen zu einem `if`-Block gehören?&quot;, &quot;options&quot;: [&quot;An geschweiften Klammern&quot;, &quot;An der Einrückung nach dem Doppelpunkt&quot;, &quot;Am Wort `end` hinter dem Block&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Der Doppelpunkt kündigt den Block an; alle gleich weit eingerückten Zeilen darunter gehören dazu. Der Block endet, wo die Einrückung aufhört.&quot;}, {&quot;q&quot;: &quot;Was wird ausgegeben?&quot;, &quot;code&quot;: &quot;punkte = 95\nif punkte &gt;= 60:\n    print(\&quot;befriedigend\&quot;)\nelif punkte &gt;= 90:\n    print(\&quot;sehr gut\&quot;)\n&quot;, &quot;options&quot;: [&quot;sehr gut&quot;, &quot;befriedigend und sehr gut&quot;, &quot;befriedigend&quot;, &quot;nichts&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Die erste zutreffende Bedingung gewinnt, der Rest der Kette wird übersprungen. Die Bedingungen stehen in der falschen Reihenfolge.&quot;}, {&quot;q&quot;: &quot;Was passiert bei der Eingabe `20`?&quot;, &quot;code&quot;: &quot;alter = input(\&quot;Alter: \&quot;)\nif alter &gt;= 18:\n    print(\&quot;volljährig\&quot;)\n&quot;, &quot;options&quot;: [&quot;Es wird `volljährig` ausgegeben&quot;, &quot;Es wird nichts ausgegeben&quot;, &quot;Das Programm bricht mit einem `TypeError` ab&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`input()` liefert den Text `\&quot;20\&quot;`. Text und Zahl lassen sich nicht mit `&gt;=` vergleichen – erst `int(alter)` macht daraus eine Zahl.&quot;}, {&quot;q&quot;: &quot;`regen = True`, `schirm = False`. Welcher Ausdruck ergibt `True`?&quot;, &quot;options&quot;: [&quot;`regen and schirm`&quot;, &quot;`regen and not schirm`&quot;, &quot;`not regen or schirm`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`not schirm` ist `True`, und `True and True` ergibt `True`. Die beiden anderen Ausdrücke ergeben `False`.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen stimmen?&quot;, &quot;options&quot;: [&quot;In einer `if`/`elif`/`else`-Kette läuft immer genau ein Block&quot;, &quot;`if antwort == \&quot;j\&quot; or \&quot;J\&quot;:` prüft, ob die Antwort j oder J ist&quot;, &quot;`\&quot;abc\&quot;.isdigit()` ergibt `False`&quot;, &quot;Ein fehlender Doppelpunkt hinter der Bedingung fällt erst beim Testen auf&quot;], &quot;correct&quot;: [0, 2], &quot;explain&quot;: &quot;Das unvollständige `or` ist immer wahr, weil der Text `\&quot;J\&quot;` als wahr gilt. Einen fehlenden Doppelpunkt meldet Python sofort als `SyntaxError` – das Programm startet gar nicht.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel3/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 3 – Eingabe, Ausgabe und Variablen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 3 – Eingabe, Ausgabe und Variablen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel5/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 5 – Schleifen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 5 – Schleifen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

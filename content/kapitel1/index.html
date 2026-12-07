@@ -1,0 +1,2113 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../kapitel2/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 1 – Programmiersprachen und Python - M3.1 Program: Kontrollstrukturen, erste Anwendung Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-1-programmiersprachen-und-python" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-header__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 1 – Programmiersprachen und Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und Python
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Algorithmus zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Eingabe, Ausgabe und Variablen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Funktionen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Listen und Dictionaries
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Dateien lesen und schreiben
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Fehler finden und beheben
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-nav__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und Python
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und Python
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-wozu-so-viele-programmiersprachen" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Wozu so viele Programmiersprachen?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Wozu so viele Programmiersprachen?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#von-der-maschine-zur-hochsprache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Von der Maschine zur Hochsprache
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fur-jede-aufgabe-das-passende-werkzeug" class="md-nav__link">
+    <span class="md-ellipsis">
+      Für jede Aufgabe das passende Werkzeug
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-programmierparadigmen" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Programmierparadigmen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Programmierparadigmen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dieselbe-aufgabe-drei-denkweisen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dieselbe Aufgabe, drei Denkweisen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mehrere-paradigmen-in-einer-sprache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mehrere Paradigmen in einer Sprache
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-compiler-und-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Compiler und Interpreter
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Compiler und Interpreter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#der-weg-eines-python-programms" class="md-nav__link">
+    <span class="md-ellipsis">
+      Der Weg eines Python-Programms
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#was-heit-das-fur-dich" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was heißt das für dich?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-python-im-uberblick" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Python im Überblick
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 Python im Überblick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lesbarkeit-als-programm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesbarkeit als Programm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wo-python-eingesetzt-wird" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wo Python eingesetzt wird
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wo-python-an-grenzen-stot" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wo Python an Grenzen stößt
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-statisch-oder-dynamisch-typisiert" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Statisch oder dynamisch typisiert?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-ausblick-was-diese-woche-auf-dich-zukommt" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Ausblick: Was diese Woche auf dich zukommt
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Algorithmus zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Eingabe, Ausgabe und Variablen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Funktionen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Listen und Dictionaries
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Dateien lesen und schreiben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Fehler finden und beheben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-1-programmiersprachen-und-python">Kapitel 1 – Programmiersprachen und Python<a class="headerlink" href="#kapitel-1-programmiersprachen-und-python" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Erklären, warum es Programmiersprachen gibt, und sie nach <strong>Zweck</strong> und <strong>Paradigma</strong> einordnen (imperativ, objektorientiert, funktional, Skript)</li>
+<li>Den Unterschied zwischen <strong>Compiler</strong> und <strong>Interpreter</strong> erklären</li>
+<li>Beschreiben, wie aus Python-Quellcode ein laufendes Programm wird</li>
+<li><strong>Python</strong> einordnen: Herkunft, Einsatzgebiete, Stärken und Grenzen</li>
+<li>Den Unterschied zwischen <strong>statischer</strong> und <strong>dynamischer Typisierung</strong> an einem Beispiel zeigen</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Welche Programmiersprachen kennst du bereits – auch nur dem Namen nach? Schreib sie in den Chat.
+Danach überlegen wir im Call: <strong>Warum gibt es eigentlich so viele verschiedene Sprachen?</strong></p>
+</div>
+<hr />
+<h2 id="11-wozu-so-viele-programmiersprachen">1.1 Wozu so viele Programmiersprachen?<a class="headerlink" href="#11-wozu-so-viele-programmiersprachen" title="Permanent link">&para;</a></h2>
+<p>Ein Prozessor kann erstaunlich wenig: Zahlen aus dem Speicher holen, sie addieren oder vergleichen, das Ergebnis ablegen und zu einer anderen Stelle im Programm springen. Jeder dieser Befehle ist für ihn nur ein Muster aus Nullen und Einsen – der <strong>Maschinencode</strong>.</p>
+<p>Menschen können so nicht arbeiten. Programmiersprachen sind deshalb eine <strong>Brücke</strong>: Wir schreiben auf, was wir meinen, und ein Übersetzungsprogramm macht daraus Befehle für die Maschine. Je weiter eine Sprache vom Prozessor entfernt ist, desto bequemer ist sie für uns.</p>
+<h3 id="von-der-maschine-zur-hochsprache">Von der Maschine zur Hochsprache<a class="headerlink" href="#von-der-maschine-zur-hochsprache" title="Permanent link">&para;</a></h3>
+<p>Dieselbe Aufgabe – „zähle zwei Zahlen zusammen und merke dir das Ergebnis" – auf drei Ebenen:</p>
+<table>
+<thead>
+<tr>
+<th>Ebene</th>
+<th>So sieht es aus</th>
+<th>Für wen gemacht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maschinencode</strong></td>
+<td><code>10001011 01000101 11111100 00000011 …</code></td>
+<td>für den Prozessor</td>
+</tr>
+<tr>
+<td><strong>Assembler</strong></td>
+<td><code>mov eax, [a]</code> · <code>add eax, [b]</code> · <code>mov [summe], eax</code></td>
+<td>für Menschen, aber sehr nah an der Maschine</td>
+</tr>
+<tr>
+<td><strong>Hochsprache</strong> (z. B. Python)</td>
+<td><code>summe = a + b</code></td>
+<td>für Menschen</td>
+</tr>
+</tbody>
+</table>
+<p>Die Hochsprache hat drei Vorteile: Sie ist <strong>lesbar</strong>, sie ist <strong>kürzer</strong>, und derselbe Quellcode lässt sich auf <strong>verschiedenen Prozessoren</strong> ausführen. Python, Java, JavaScript und C# sind alle Hochsprachen.</p>
+<h3 id="fur-jede-aufgabe-das-passende-werkzeug">Für jede Aufgabe das passende Werkzeug<a class="headerlink" href="#fur-jede-aufgabe-das-passende-werkzeug" title="Permanent link">&para;</a></h3>
+<p>Trotzdem gibt es nicht <em>die eine</em> Hochsprache. Ein Werkzeugkasten enthält auch nicht nur einen Hammer: Die Aufgaben sind zu verschieden.</p>
+<table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Worauf es ankommt</th>
+<th>Typische Sprachen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datenanalyse, KI, Automatisierung</td>
+<td>schnell etwas ausprobieren, viele Bibliotheken</td>
+<td><strong>Python</strong>, R</td>
+</tr>
+<tr>
+<td>Geschäftsanwendungen, Web-Backends</td>
+<td>Wartbarkeit, große Teams, Stabilität</td>
+<td>C#, Java</td>
+</tr>
+<tr>
+<td>Webseiten im Browser</td>
+<td>läuft in jedem Browser</td>
+<td>JavaScript, TypeScript</td>
+</tr>
+<tr>
+<td>Betriebssysteme, Treiber, Embedded</td>
+<td>Geschwindigkeit, Kontrolle über Hardware</td>
+<td>C, C++, Rust</td>
+</tr>
+<tr>
+<td>Systemadministration</td>
+<td>Abläufe automatisieren</td>
+<td>PowerShell, Bash, Python</td>
+</tr>
+<tr>
+<td>Datenbankabfragen</td>
+<td>Daten beschreiben und abfragen</td>
+<td>SQL</td>
+</tr>
+</tbody>
+</table>
+<p>In der Praxis entscheidet selten die Sprache allein. Mindestens genauso wichtig sind: Auf welcher <strong>Plattform</strong> soll das Programm laufen? Welche Sprache beherrscht das <strong>Team</strong>? Gibt es fertige <strong>Bibliotheken</strong> für das Problem? Und wie <strong>lange</strong> muss die Software gepflegt werden?</p>
+<p>Die Frage ist deshalb nie „Welche Sprache ist die beste?", sondern <strong>„Welche Sprache passt zu dieser Aufgabe?"</strong></p>
+<details class="info">
+<summary>Exkurs: Welche Sprache ist die beliebteste?</summary>
+<p>Dazu gibt es regelmäßig Ranglisten – und sie widersprechen sich. Der <strong>TIOBE-Index</strong> zählt Suchanfragen, die <strong>Stack-Overflow-Umfrage</strong> fragt Entwicklerinnen und Entwickler direkt, <strong>GitHub</strong> wertet aus, in welchen Sprachen öffentlicher Code geschrieben wird.</p>
+<p>Je nach Messmethode liegt eine andere Sprache vorn. Seit vielen Jahren tauchen aber dieselben Namen im oberen Bereich auf: Python, JavaScript, Java, C, C++ und C#. Für dich heißt das: Mit Python lernst du eine Sprache, die verbreitet ist und bleibt – und wer eine Sprache gründlich kann, lernt die zweite deutlich schneller. Genau das passiert im nächsten Modul mit C#.</p>
+</details>
+<hr />
+<h2 id="12-programmierparadigmen">1.2 Programmierparadigmen<a class="headerlink" href="#12-programmierparadigmen" title="Permanent link">&para;</a></h2>
+<p>Drei Leute sollen dasselbe Problem lösen und kommen mit drei völlig verschieden aufgebauten Programmen zurück – alle richtig. Der Unterschied liegt nicht in der Sprache, sondern in der <strong>Denkweise</strong>. Eine solche Denkweise heißt <strong>Paradigma</strong>: die Art, wie man ein Problem in ein Programm zerlegt.</p>
+<table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>Grundidee</th>
+<th>Beispiel-Sprachen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Imperativ / prozedural</strong></td>
+<td>Das Programm ist eine Folge von Anweisungen: „Tu erst dies, dann das." Variablen werden Schritt für Schritt verändert.</td>
+<td>C, Pascal</td>
+</tr>
+<tr>
+<td><strong>Objektorientiert (OOP)</strong></td>
+<td>Daten und das dazugehörige Verhalten werden zu <strong>Objekten</strong> gebündelt. Baupläne dafür heißen <strong>Klassen</strong>.</td>
+<td>Java, C#</td>
+</tr>
+<tr>
+<td><strong>Funktional</strong></td>
+<td>Das Programm besteht aus <strong>Funktionen</strong>, die Eingaben auf Ausgaben abbilden – möglichst ohne Daten zu verändern.</td>
+<td>Haskell, F#</td>
+</tr>
+<tr>
+<td><strong>Skriptsprachen</strong></td>
+<td>Kein eigenes Paradigma, sondern ein Einsatzzweck: kurze Programme, die schnell geschrieben und direkt ausgeführt werden.</td>
+<td>Python, PowerShell, Bash, JavaScript</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Bild aus der Küche hilft: <strong>Imperativ</strong> ist ein Rezept – Schritt 1, Schritt 2, Schritt 3. <strong>Objektorientiert</strong> ist eine Restaurantküche, in der jede Station (Grill, Salat, Dessert) ihre Zutaten hat und weiß, was sie damit tut. <strong>Funktional</strong> ist eine Formel: Aus denselben Zutaten entsteht immer dasselbe Ergebnis, und die Zutaten selbst bleiben unverändert.</p>
+<p>Die vierte Zeile der Tabelle fällt aus der Reihe. „Skriptsprache" sagt nichts über die Denkweise, sondern über den <strong>Gebrauch</strong>: Ein Skript ist ein kurzes Programm, das eine Aufgabe automatisiert – Dateien umbenennen, einen Bericht erzeugen, Benutzerkonten anlegen. Man schreibt es in eine Textdatei und führt es sofort aus, ohne Zwischenschritt. Ein Skript kann dabei imperativ, objektorientiert oder funktional aufgebaut sein.</p>
+<h3 id="dieselbe-aufgabe-drei-denkweisen">Dieselbe Aufgabe, drei Denkweisen<a class="headerlink" href="#dieselbe-aufgabe-drei-denkweisen" title="Permanent link">&para;</a></h3>
+<p>Die Aufgabe lautet: „Berechne die Summe der Zahlen 1 bis 5." Alle drei Fassungen sind Python – du musst den Code noch nicht verstehen, achte nur auf den <strong>Aufbau</strong>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Imperativ</label><label for="__tabbed_1_2">Objektorientiert</label><label for="__tabbed_1_3">Funktional</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="n">summe</span> <span class="o">=</span> <span class="n">summe</span> <span class="o">+</span> <span class="n">i</span>       <span class="c1"># Zustand Schritt für Schritt verändern</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summe</span><span class="p">)</span>                <span class="c1"># 15</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Ein Objekt kennt seine Daten und kann selbst etwas damit tun.</span>
+<span class="c1"># Die Klasse Zahlenreihe müsste man dafür erst schreiben.</span>
+<span class="n">reihe</span> <span class="o">=</span> <span class="n">Zahlenreihe</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reihe</span><span class="o">.</span><span class="n">berechne_summe</span><span class="p">())</span>    <span class="c1"># 15</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Beschreiben, WAS berechnet wird – nicht WIE Schritt für Schritt.</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)))</span>    <span class="c1"># 15</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Im imperativen Programm siehst du jeden einzelnen Schritt. Im objektorientierten fragst du ein Objekt nach dem Ergebnis. Im funktionalen beschreibst du nur noch das Ziel.</p>
+<h3 id="mehrere-paradigmen-in-einer-sprache">Mehrere Paradigmen in einer Sprache<a class="headerlink" href="#mehrere-paradigmen-in-einer-sprache" title="Permanent link">&para;</a></h3>
+<p>Die meisten modernen Sprachen legen sich nicht fest. <strong>Python ist eine Multiparadigmen-Sprache</strong>: Du kannst imperativ, objektorientiert und funktional programmieren – wie die drei Beispiele zeigen – und Python ist zugleich eine der beliebtesten Skriptsprachen. Dasselbe gilt für JavaScript und C#.</p>
+<p>In diesem Modul arbeiten wir fast ausschließlich <strong>imperativ</strong> – das ist die Grundlage für alles Weitere. Objektorientierung folgt in einem späteren Modul.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Welches Paradigma steckt dahinter?&quot;, &quot;prompt&quot;: &quot;Ordne jede Aussage dem passenden Begriff zu.&quot;, &quot;categories&quot;: [&quot;Imperativ&quot;, &quot;Objektorientiert&quot;, &quot;Funktional&quot;, &quot;Skriptsprache&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Das Programm ist eine Folge von Anweisungen, die Variablen Schritt für Schritt verändern.&quot;, &quot;cat&quot;: &quot;Imperativ&quot;}, {&quot;text&quot;: &quot;Daten und das zugehörige Verhalten werden in Klassen und Objekten gebündelt.&quot;, &quot;cat&quot;: &quot;Objektorientiert&quot;}, {&quot;text&quot;: &quot;Funktionen bilden Eingaben auf Ausgaben ab – möglichst ohne vorhandene Daten zu verändern.&quot;, &quot;cat&quot;: &quot;Funktional&quot;}, {&quot;text&quot;: &quot;Eine Administratorin schreibt 15 Zeilen Python, die jede Nacht alte Logdateien löschen.&quot;, &quot;cat&quot;: &quot;Skriptsprache&quot;, &quot;explain&quot;: &quot;Kurz, zweckgebunden, wird direkt ausgeführt – der klassische Einsatz einer Skriptsprache.&quot;}, {&quot;text&quot;: &quot;„Erst die Eingabe lesen, dann den Wert verdoppeln, dann das Ergebnis ausgeben.“&quot;, &quot;cat&quot;: &quot;Imperativ&quot;, &quot;explain&quot;: &quot;Eine feste Abfolge von Befehlen – das ist imperatives Denken.&quot;}, {&quot;text&quot;: &quot;Ein `Kunde` hat einen Namen und eine Adresse und kann selbst eine `Bestellung` aufgeben.&quot;, &quot;cat&quot;: &quot;Objektorientiert&quot;}, {&quot;text&quot;: &quot;Haskell und F# sind typische Vertreter.&quot;, &quot;cat&quot;: &quot;Funktional&quot;}, {&quot;text&quot;: &quot;Kein eigenes Paradigma, sondern ein Einsatzzweck – schnell geschrieben, ohne Build gestartet.&quot;, &quot;cat&quot;: &quot;Skriptsprache&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="13-compiler-und-interpreter">1.3 Compiler und Interpreter<a class="headerlink" href="#13-compiler-und-interpreter" title="Permanent link">&para;</a></h2>
+<p>Quellcode ist nur Text. Damit daraus ein laufendes Programm wird, muss ihn jemand in Befehle für die Maschine übersetzen. Dafür gibt es zwei Grundansätze – vergleichbar mit einem Buch und einem Gespräch:</p>
+<ul>
+<li>Ein <strong>Compiler</strong> arbeitet wie eine Buchübersetzerin: Sie übersetzt das <strong>ganze Werk vorab</strong>. Danach kann es jeder lesen, ohne dass sie dabei sein muss.</li>
+<li>Ein <strong>Interpreter</strong> arbeitet wie ein Simultandolmetscher: Er übersetzt <strong>Satz für Satz</strong>, während gesprochen wird – und muss bei jedem Gespräch wieder dabei sein.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Compiler</th>
+<th>Interpreter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arbeitsweise</td>
+<td>Übersetzt das <strong>gesamte Programm vorab</strong> in eine ausführbare Datei</td>
+<td>Liest das Programm und führt es <strong>Anweisung für Anweisung</strong> aus</td>
+</tr>
+<tr>
+<td>Zum Ausführen braucht man …</td>
+<td>nur die erzeugte Datei</td>
+<td>den Quellcode <strong>und</strong> den Interpreter</td>
+</tr>
+<tr>
+<td>Fehler</td>
+<td>Viele Fehler fallen <strong>vor dem Start</strong> auf</td>
+<td>Viele Fehler fallen erst auf, <strong>wenn die Zeile erreicht wird</strong></td>
+</tr>
+<tr>
+<td>Geschwindigkeit</td>
+<td>Ausführung meist schneller</td>
+<td>Ausführung meist langsamer</td>
+</tr>
+<tr>
+<td>Komfort</td>
+<td>Zusätzlicher Übersetzungsschritt (Build)</td>
+<td>Sofort ausprobieren, kein Build</td>
+</tr>
+<tr>
+<td>Typische Vertreter</td>
+<td>C, C++, Rust</td>
+<td><strong>Python</strong>, Bash, PowerShell, klassisches JavaScript</td>
+</tr>
+</tbody>
+</table>
+<p>Der wichtigste Unterschied für den Alltag steckt in der Zeile „Fehler". Ein Compiler liest und prüft das ganze Programm, bevor irgendetwas läuft: Ein falsch geschriebener Befehl in Zeile 500 fällt sofort auf – auch wenn diese Zeile nur einmal im Jahr ausgeführt würde. Ein Interpreter bemerkt denselben Fehler erst in dem Moment, in dem er bei Zeile 500 ankommt.</p>
+<h3 id="der-weg-eines-python-programms">Der Weg eines Python-Programms<a class="headerlink" href="#der-weg-eines-python-programms" title="Permanent link">&para;</a></h3>
+<p>Python ist eine <strong>Interpreter-Sprache</strong>. Das Programm, das deinen Code ausführt, heißt selbst <code>python</code> – du installierst es in Kapitel 2.</p>
+<pre class="mermaid"><code>flowchart LR
+    A([Quellcode&lt;br&gt;hallo.py]) --&gt;|"Start: python hallo.py"| B[Python-Interpreter&lt;br&gt;liest die Datei]
+    B --&gt; C[führt Anweisung&lt;br&gt;für Anweisung aus]
+    C --&gt; D([Ausgabe erscheint])</code></pre>
+<ol>
+<li>Du schreibst <strong>Quellcode</strong> in eine Textdatei mit der Endung <code>.py</code>.</li>
+<li>Du startest sie mit dem <strong>Python-Interpreter</strong>. Einen Build gibt es nicht.</li>
+<li>Der Interpreter prüft zuerst, ob die Datei <strong>formal</strong> richtig geschrieben ist – ob also zum Beispiel jede Klammer wieder geschlossen wird. Ist das nicht der Fall, startet das Programm gar nicht.</li>
+<li>Dann arbeitet er die Anweisungen <strong>von oben nach unten</strong> ab. Alles andere – etwa ein falsch geschriebener Befehl oder eine unmögliche Rechnung – fällt erst auf, wenn die betroffene Zeile an der Reihe ist.</li>
+</ol>
+<p>Was das praktisch bedeutet, zeigt dieses Programm. In Zeile 3 steht eine Rechnung, die nicht geht:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zeile 1 läuft&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zeile 2 läuft&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zeile 4 läuft&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>Zeile 1 läuft
+Zeile 2 läuft
+Traceback (most recent call last):
+  File &quot;beispiel.py&quot;, line 3, in &lt;module&gt;
+    print(10 / 0)
+          ~~~^~~
+ZeroDivisionError: division by zero
+</code></pre></div></td></tr></table></div>
+<p>Die ersten beiden Zeilen wurden <strong>bereits ausgeführt</strong>, bevor Python den Fehler bemerkt hat. Erst bei Zeile 3 bricht das Programm ab – Zeile 4 läuft nicht mehr. Die Fehlermeldung nennt die Datei, die Zeilennummer und die Ursache: Division durch null. Ein Compiler hätte das Programm als Ganzes übersetzt, bevor die erste Ausgabe erscheint.</p>
+<h3 id="was-heit-das-fur-dich">Was heißt das für dich?<a class="headerlink" href="#was-heit-das-fur-dich" title="Permanent link">&para;</a></h3>
+<p>Der fehlende Build ist der Grund, warum Python als einsteigerfreundlich gilt: schreiben, starten, Ergebnis sehen – in Sekunden. Der Preis dafür: Dass ein Programm <strong>startet</strong>, heißt noch lange nicht, dass es <strong>fehlerfrei</strong> ist. Ein Fehler kann in einem Programmteil schlummern, der beim Ausprobieren zufällig nie erreicht wurde. Deshalb gehört in diesem Modul zu jedem Programm das <strong>Testen</strong> – mit Testfällen, die jeden Weg durch das Programm mindestens einmal gehen.</p>
+<details class="info">
+<summary>Exkurs: Ganz so einfach ist es nicht – Bytecode und virtuelle Maschine</summary>
+<p>Streng genommen arbeitet Python in <strong>zwei Stufen</strong>. Der Interpreter übersetzt den Quelltext zuerst in einen kompakten Zwischencode, den <strong>Bytecode</strong>. Diesen führt dann die <strong>virtuelle Maschine</strong> von Python (kurz PVM) Befehl für Befehl aus. Aus <code>summe = a + b</code> wird ungefähr:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>LOAD_NAME    a        Wert von a laden
+LOAD_NAME    b        Wert von b laden
+BINARY_OP    +        beide addieren
+STORE_NAME   summe    Ergebnis unter dem Namen summe ablegen
+</code></pre></div></td></tr></table></div>
+<p>Diese Übersetzung passiert automatisch und unsichtbar bei jedem Start. Für Dateien, die ein Programm von anderen einbindet, hebt Python den Bytecode im Ordner <code>__pycache__</code> auf (Endung <code>.pyc</code>), damit der nächste Start schneller geht – wundere dich also nicht, wenn dieser Ordner später in deinen Projekten auftaucht.</p>
+<p>Der Bytecode erklärt auch Schritt 3 von oben: Um ihn zu erzeugen, muss Python die <strong>ganze Datei</strong> einmal lesen. Formale Fehler fallen deshalb auf, bevor die erste Zeile läuft.</p>
+<p>Sprachen wie Java und C# nutzen dieselbe Idee, erzeugen den Zwischencode aber in einem eigenen Build-Schritt und prüfen dabei deutlich mehr. „Compiler oder Interpreter?" ist also eher eine Skala als ein Entweder-oder. Python steht darauf klar auf der Interpreter-Seite.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Compiler, Interpreter und Python&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Was braucht man, um ein Python-Programm auf einem anderen Rechner auszuführen?&quot;, &quot;options&quot;: [&quot;Nur die `.py`-Datei – sie enthält bereits Maschinencode&quot;, &quot;Die `.py`-Datei und einen installierten Python-Interpreter&quot;, &quot;Einen Compiler, der die Datei zuerst in eine `.exe` übersetzt&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Eine `.py`-Datei ist reiner Text. Erst der Interpreter liest sie und führt die Anweisungen aus – deshalb muss er auf dem Rechner vorhanden sein.&quot;}, {&quot;q&quot;: &quot;In Zeile 40 eines Python-Programms steht versehentlich `prnt(\&quot;Fertig\&quot;)` statt `print(\&quot;Fertig\&quot;)`. Wann fällt der Fehler auf?&quot;, &quot;options&quot;: [&quot;Sofort beim Start, bevor die erste Zeile läuft&quot;, &quot;Erst wenn das Programm bei Zeile 40 ankommt&quot;, &quot;Gar nicht – Python korrigiert solche Tippfehler automatisch&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`prnt(...)` ist formal richtig geschrieben – es sieht aus wie ein normaler Befehl. Dass es ihn nicht gibt, merkt der Interpreter erst, wenn er die Zeile ausführen soll.&quot;}, {&quot;q&quot;: &quot;Was wird ausgegeben, bevor das Programm abbricht?&quot;, &quot;code&quot;: &quot;print(\&quot;A\&quot;)\nprint(\&quot;B\&quot;)\nprint(10 / 0)\nprint(\&quot;C\&quot;)\n&quot;, &quot;options&quot;: [&quot;Nichts – das Programm startet gar nicht&quot;, &quot;A&quot;, &quot;A und B&quot;, &quot;A, B und C&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Der Interpreter arbeitet von oben nach unten. Die ersten beiden Zeilen laufen, bei der Division durch null bricht er ab – Zeile 4 wird nicht mehr erreicht.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen treffen auf einen **Compiler** zu?&quot;, &quot;options&quot;: [&quot;Er übersetzt das gesamte Programm, bevor es startet&quot;, &quot;Er muss bei jeder Ausführung des Programms wieder mitlaufen&quot;, &quot;Viele Fehler meldet er schon vor dem ersten Start&quot;, &quot;Man kann Änderungen sofort ohne Zwischenschritt ausprobieren&quot;], &quot;correct&quot;: [0, 2], &quot;explain&quot;: &quot;Vorab übersetzen und früh prüfen sind die Kennzeichen des Compilers. Bei jeder Ausführung dabei sein und sofort ausprobieren können – das beschreibt den Interpreter.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="14-python-im-uberblick">1.4 Python im Überblick<a class="headerlink" href="#14-python-im-uberblick" title="Permanent link">&para;</a></h2>
+<p>Python wurde vom Niederländer <strong>Guido van Rossum</strong> entwickelt und erschien <strong>1991</strong>. Sein Ziel: eine Sprache, deren Code sich fast wie englischer Text liest und die man schnell lernt. Seit 2008 gibt es <strong>Python 3</strong>, mit dem wir arbeiten; die Vorgängerversion Python 2 wird nicht mehr gepflegt. Etwa einmal im Jahr erscheint eine neue Version (3.12, 3.13, 3.14 …) – alter Python-3-Code läuft dabei in aller Regel weiter. Entwickelt wird Python von einer weltweiten Gemeinschaft unter dem Dach der gemeinnützigen <em>Python Software Foundation</em>; die Sprache ist kostenlos und Open Source.</p>
+<table>
+<thead>
+<tr>
+<th>Eigenschaft</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interpretiert</strong></td>
+<td>Kein Build – der Interpreter führt den Quellcode direkt aus (siehe 1.3)</td>
+</tr>
+<tr>
+<td><strong>Dynamisch typisiert</strong></td>
+<td>Datentypen werden nicht hingeschrieben, sondern erst zur Laufzeit geprüft (mehr in 1.5)</td>
+</tr>
+<tr>
+<td><strong>Multiparadigmatisch</strong></td>
+<td>Imperativ, objektorientiert und funktional – und ideal für Skripte</td>
+</tr>
+<tr>
+<td><strong>Gut lesbar</strong></td>
+<td>Wenige Sonderzeichen; zusammengehörige Zeilen werden durch <strong>Einrückung</strong> gekennzeichnet</td>
+</tr>
+<tr>
+<td><strong>Plattformunabhängig</strong></td>
+<td>Derselbe Code läuft unter Windows, Linux und macOS</td>
+</tr>
+<tr>
+<td><strong>„Batteries included"</strong></td>
+<td>Eine große <strong>Standardbibliothek</strong> wird mitgeliefert – z. B. für Dateien, Datum, Mathematik und CSV</td>
+</tr>
+<tr>
+<td><strong>Automatische Speicherverwaltung</strong></td>
+<td>Python räumt nicht mehr benötigte Daten selbst auf</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lesbarkeit-als-programm">Lesbarkeit als Programm<a class="headerlink" href="#lesbarkeit-als-programm" title="Permanent link">&para;</a></h3>
+<p>Das auffälligste Merkmal siehst du, wenn dasselbe Programm in zwei Sprachen nebeneinandersteht. Es fragt nach dem Alter und gibt aus, ob die Person volljährig ist – links in Python, rechts in C#, das du im nächsten Modul kennenlernst:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">C#</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie alt bist du? &quot;</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist volljährig.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist minderjährig.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie alt bist du? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Du bist volljährig.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Du bist minderjährig.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Beide Programme tun dasselbe und sind gleich aufgebaut: fragen, Eingabe in eine Zahl umwandeln, vergleichen, ausgeben. Die Unterschiede liegen in der <strong>Schreibweise</strong>: C# nennt den Datentyp (<code>int alter</code>), beendet jede Anweisung mit einem Semikolon und fasst zusammengehörige Zeilen mit geschweiften Klammern ein. Python verzichtet auf all das. Eine Anweisung endet am Zeilenende, und was zum <code>if</code> gehört, erkennt Python daran, dass es <strong>eingerückt</strong> ist. Die Einrückung ist in Python also keine Geschmacksfrage, sondern Teil der Sprache – das wird dich ab Kapitel 4 täglich begleiten.</p>
+<h3 id="wo-python-eingesetzt-wird">Wo Python eingesetzt wird<a class="headerlink" href="#wo-python-eingesetzt-wird" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Typische Bibliotheken</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datenanalyse und Statistik</td>
+<td>pandas, NumPy, Matplotlib</td>
+<td>Umsatzdaten aus Excel-Dateien auswerten und als Diagramm darstellen</td>
+</tr>
+<tr>
+<td>Künstliche Intelligenz</td>
+<td>PyTorch, TensorFlow, scikit-learn</td>
+<td>Ein Modell trainieren, das Bilder erkennt</td>
+</tr>
+<tr>
+<td>Automatisierung und Administration</td>
+<td>Standardbibliothek</td>
+<td>Skript, das jede Nacht Logdateien auswertet und alte löscht</td>
+</tr>
+<tr>
+<td>Web-Backends</td>
+<td>Django, Flask, FastAPI</td>
+<td>Der Server hinter einer Webseite oder App</td>
+</tr>
+<tr>
+<td>Testen und Werkzeuge</td>
+<td>pytest</td>
+<td>Automatische Tests, Hilfsprogramme für die Kommandozeile</td>
+</tr>
+<tr>
+<td>Lehre und Wissenschaft</td>
+<td>Jupyter</td>
+<td>Erste Programmiersprache an vielen Schulen und Hochschulen</td>
+</tr>
+</tbody>
+</table>
+<p>Für Fachinformatikerinnen und Fachinformatiker ist Python vor allem ein <strong>Alltagswerkzeug</strong>: Daten umformen, Abläufe automatisieren, Systeme abfragen, schnell etwas ausprobieren. Genau solche Programme schreibst du in diesem Modul – zuerst auf der Konsole, am Ende mit Dateien.</p>
+<h3 id="wo-python-an-grenzen-stot">Wo Python an Grenzen stößt<a class="headerlink" href="#wo-python-an-grenzen-stot" title="Permanent link">&para;</a></h3>
+<p>Keine Sprache passt für alles. Python ist nicht die erste Wahl, wenn …</p>
+<ul>
+<li>es auf <strong>maximale Geschwindigkeit</strong> ankommt – ein interpretiertes Programm rechnet deutlich langsamer als ein kompiliertes. (Bibliotheken wie NumPy umgehen das, weil ihr Kern in C geschrieben ist.)</li>
+<li>das Programm direkt auf <strong>Hardware</strong> oder in sehr kleinen Geräten laufen soll – das ist die Domäne von C, C++ und Rust.</li>
+<li>eine Oberfläche <strong>im Browser</strong> oder eine <strong>Smartphone-App</strong> entstehen soll – dort herrschen JavaScript, Kotlin und Swift.</li>
+<li>ein <strong>sehr großes Programm</strong> über viele Jahre von vielen Leuten gepflegt wird – dann helfen die strengen Prüfungen eines Compilers, wie sie Java und C# mitbringen (siehe 1.5).</li>
+</ul>
+<details class="info">
+<summary>Exkurs: Woher kommt der Name Python?</summary>
+<p>Nicht von der Schlange: Guido van Rossum war Fan der britischen Komikergruppe <strong>Monty Python</strong> und suchte einen kurzen, einprägsamen Namen. Das Schlangen-Logo kam erst später dazu. In Python-Anleitungen findest du bis heute Anspielungen auf die Sketche – Beispielvariablen heißen dort gern <code>spam</code> und <code>eggs</code>.</p>
+<p>Die Grundhaltung der Sprache ist im „Zen of Python" festgehalten, einer Sammlung von 19 Leitsätzen. Zwei davon passen gut an den Anfang jeder Programmierlaufbahn: <em>„Readability counts"</em> – Lesbarkeit zählt – und <em>„Simple is better than complex"</em> – einfach ist besser als kompliziert.</p>
+</details>
+<p>Im folgenden Baustein gehst du ein kleines Python-Programm Zeile für Zeile durch:</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Ein erstes Python-Programm&quot;, &quot;intro&quot;: &quot;Klicke auf **Weiter** und beobachte rechts die Variablen und die Konsole. Du musst den Code noch nicht selbst schreiben können.&quot;, &quot;code&quot;: &quot;name = \&quot;Ada\&quot;\ngeburtsjahr = 1990\njahr = 2026\nalter = jahr - geburtsjahr\nprint(\&quot;Hallo\&quot;, name)\nprint(\&quot;Du wirst dieses Jahr\&quot;, alter)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;name&quot;: &quot;\&quot;Ada\&quot;&quot;}, &quot;note&quot;: &quot;Eine Variable `name` wird angelegt und bekommt den Text \&quot;Ada\&quot;. Einen Datentyp schreibst du in Python nicht dazu.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;geburtsjahr&quot;: &quot;1990&quot;}, &quot;note&quot;: &quot;Diesmal ist der Wert eine ganze Zahl. Python erkennt das am Wert selbst – ohne Anführungszeichen ist es eine Zahl.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;jahr&quot;: &quot;2026&quot;}, &quot;note&quot;: &quot;Noch eine ganze Zahl.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;alter&quot;: &quot;36&quot;}, &quot;note&quot;: &quot;Erst wird rechts gerechnet: 2026 − 1990 = 36. Dann wird das Ergebnis unter dem Namen `alter` gespeichert.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;Hallo Ada\n&quot;, &quot;note&quot;: &quot;`print` schreibt eine Zeile in die Konsole. Mehrere Angaben werden durch Kommas getrennt und mit einem Leerzeichen dazwischen ausgegeben.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;Du wirst dieses Jahr 36\n&quot;, &quot;note&quot;: &quot;Text und Zahl in einer Ausgabe – `print` kann beides anzeigen. Der Interpreter hat jede Zeile genau einmal ausgeführt, von oben nach unten.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="15-statisch-oder-dynamisch-typisiert">1.5 Statisch oder dynamisch typisiert?<a class="headerlink" href="#15-statisch-oder-dynamisch-typisiert" title="Permanent link">&para;</a></h2>
+<p>Im Vergleich aus Abschnitt 1.4 stand in C# <code>int alter</code>, in Python nur <code>alter</code>. Dahinter steckt – neben Compiler und Interpreter – der zweite große Unterschied zwischen Programmiersprachen.</p>
+<p>Ein <strong>Datentyp</strong> legt fest, welche Art von Wert vorliegt: eine ganze Zahl, ein Text, ein Wahrheitswert. Davon hängt ab, was man mit dem Wert tun darf – mit Zahlen kann man rechnen, mit Text nicht. Die Frage ist, <strong>wann</strong> der Typ feststeht und geprüft wird.</p>
+<ul>
+<li><strong>Statisch typisiert</strong> (z. B. C#, Java): Der Typ gehört zur <strong>Variable</strong>. Du legst ihn beim Anlegen fest, und er ändert sich nie. Der Compiler prüft <strong>vor dem Start</strong>, ob alles zusammenpasst.</li>
+<li><strong>Dynamisch typisiert</strong> (z. B. Python, JavaScript): Der Typ gehört zum <strong>Wert</strong>. Dieselbe Variable kann erst eine Zahl und später einen Text enthalten. Geprüft wird erst <strong>während der Ausführung</strong>, wenn die Zeile an der Reihe ist.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python – dynamisch</label><label for="__tabbed_3_2">C# – statisch</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">anzahl</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="s2">&quot;drei&quot;</span>      <span class="c1"># erlaubt – die Variable enthält jetzt Text</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;drei&quot;</span><span class="p">;</span><span class="w">     </span><span class="c1">// Compilerfehler: Text passt nicht in eine int-Variable</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>In C# startet das Programm gar nicht erst: Der Fehler steht mit Zeilennummer in der Fehlerliste. In Python sind beide Zeilen gültig. Ein Problem entsteht erst später, falls mit <code>anzahl</code> gerechnet werden soll – und nur, wenn diese Stelle im Programm tatsächlich ausgeführt wird:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">anzahl</span> <span class="o">=</span> <span class="s2">&quot;drei&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">anzahl</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>TypeError: can only concatenate str (not &quot;int&quot;) to str
+</code></pre></div></td></tr></table></div>
+<p>Python sagt hier sinngemäß: „An einen Text (<code>str</code>) kann ich nur Text anhängen, keine ganze Zahl (<code>int</code>)." Die Sprache ist also keineswegs gleichgültig gegenüber Typen – sie prüft sie nur <strong>spät</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Statisch (C#, Java)</th>
+<th>Dynamisch (Python)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Der Typ gehört …</td>
+<td>zur Variable</td>
+<td>zum Wert</td>
+</tr>
+<tr>
+<td>Der Typ steht fest …</td>
+<td>beim Schreiben des Codes</td>
+<td>erst zur Laufzeit</td>
+</tr>
+<tr>
+<td>Typfehler fallen auf …</td>
+<td>beim Build – immer, überall</td>
+<td>erst, wenn die Zeile läuft</td>
+</tr>
+<tr>
+<td>Schreibaufwand</td>
+<td>etwas mehr</td>
+<td>weniger</td>
+</tr>
+<tr>
+<td>Besonders stark bei …</td>
+<td>großen, langlebigen Programmen</td>
+<td>kurzen Skripten, schnellem Ausprobieren</td>
+</tr>
+</tbody>
+</table>
+<p>Kein Ansatz ist „besser". Dynamische Typisierung macht Python kurz und flexibel; statische Typisierung findet Fehler früher. Für dich folgt daraus eine Arbeitsregel, die das ganze Modul begleitet: Weil dir kein Compiler die Typen prüft, musst <strong>du</strong> wissen, was in deinen Variablen steckt – und es mit Tests überprüfen. Sprechende Namen wie <code>anzahl</code> oder <code>kundenname</code> helfen dabei mehr, als man anfangs glaubt.</p>
+<p><strong>Merke:</strong> In Python hat nicht die Variable einen Typ, sondern der <strong>Wert</strong>, der gerade darin liegt. Was das für die tägliche Arbeit bedeutet, siehst du ab Kapitel 3 – spätestens, wenn du eine Tastatureingabe in eine Zahl umwandeln musst.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Statisch oder dynamisch typisiert?&quot;, &quot;prompt&quot;: &quot;Auf welche Art der Typisierung trifft die Aussage zu?&quot;, &quot;categories&quot;: [&quot;Statisch&quot;, &quot;Dynamisch&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Der Datentyp wird beim Anlegen der Variable hingeschrieben und ändert sich nie.&quot;, &quot;cat&quot;: &quot;Statisch&quot;}, {&quot;text&quot;: &quot;Dieselbe Variable kann erst eine Zahl und später einen Text enthalten.&quot;, &quot;cat&quot;: &quot;Dynamisch&quot;}, {&quot;text&quot;: &quot;Python arbeitet so.&quot;, &quot;cat&quot;: &quot;Dynamisch&quot;}, {&quot;text&quot;: &quot;Ein Typfehler in einer selten genutzten Programmstelle fällt schon vor dem ersten Start auf.&quot;, &quot;cat&quot;: &quot;Statisch&quot;, &quot;explain&quot;: &quot;Der Compiler prüft alle Zeilen – auch die, die fast nie ausgeführt werden.&quot;}, {&quot;text&quot;: &quot;Ein Typfehler fällt erst auf, wenn die betroffene Zeile tatsächlich ausgeführt wird.&quot;, &quot;cat&quot;: &quot;Dynamisch&quot;, &quot;explain&quot;: &quot;Geprüft wird zur Laufzeit. Deshalb sind Tests in Python so wichtig.&quot;}, {&quot;text&quot;: &quot;Der Typ gehört zum Wert, nicht zur Variable.&quot;, &quot;cat&quot;: &quot;Dynamisch&quot;}, {&quot;text&quot;: &quot;C# und Java arbeiten so.&quot;, &quot;cat&quot;: &quot;Statisch&quot;}, {&quot;text&quot;: &quot;Man schreibt etwas mehr, bekommt dafür aber frühere Fehlermeldungen.&quot;, &quot;cat&quot;: &quot;Statisch&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="16-ausblick-was-diese-woche-auf-dich-zukommt">1.6 Ausblick: Was diese Woche auf dich zukommt<a class="headerlink" href="#16-ausblick-was-diese-woche-auf-dich-zukommt" title="Permanent link">&para;</a></h2>
+<p>Du kennst jetzt die Landkarte: Python ist eine <strong>interpretierte</strong>, <strong>dynamisch typisierte</strong> Hochsprache, die mehrere Paradigmen unterstützt und besonders oft für Skripte, Automatisierung und Daten eingesetzt wird. Ab dem nächsten Kapitel schreibst du selbst.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Kapitel</th>
+<th>Was du danach kannst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Montag</td>
+<td>1 · Programmiersprachen und Python<br>2 · Vom Algorithmus zum ersten Programm</td>
+<td>Sprachen einordnen; Abläufe in Pseudocode planen; ein erstes Programm schreiben und starten</td>
+</tr>
+<tr>
+<td>Dienstag</td>
+<td>3 · Eingabe, Ausgabe und Variablen<br>4 · Verzweigungen</td>
+<td>Werte einlesen, speichern, umwandeln und ausgeben; Programme Entscheidungen treffen lassen</td>
+</tr>
+<tr>
+<td>Mittwoch</td>
+<td>5 · Schleifen<br>6 · Funktionen</td>
+<td>Abläufe wiederholen; Programme in wiederverwendbare Bausteine zerlegen</td>
+</tr>
+<tr>
+<td>Donnerstag</td>
+<td>7 · Listen und Dictionaries<br>8 · Dateien lesen und schreiben</td>
+<td>Viele Werte verwalten; Ergebnisse dauerhaft in Text- und CSV-Dateien speichern</td>
+</tr>
+<tr>
+<td>Freitag</td>
+<td>9 · Fehler finden und beheben</td>
+<td>Fehlermeldungen lesen, Ursachen benennen und Programme robust machen</td>
+</tr>
+</tbody>
+</table>
+<p>Drei Dinge ziehen sich durch die ganze Woche: Du <strong>planst</strong>, bevor du tippst (Pseudocode). Du schreibst Code, den andere <strong>lesen</strong> können (sprechende Namen, saubere Einrückung, Kommentare). Und du <strong>testest</strong> jedes Programm mit Beispielwerten, statt dich darauf zu verlassen, dass es einmal gelaufen ist.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Ich teile meinen Bildschirm und zeige ein Python-Programm in Aktion – ihr schaut heute nur zu:</p>
+<ol>
+<li>Das Altersprogramm aus Abschnitt 1.4 starten – es läuft sofort, ohne Build.</li>
+<li>In die <strong>letzte</strong> Ausgabezeile einen Tippfehler einbauen (<code>prnt</code> statt <code>print</code>) und mit der Eingabe <code>30</code> starten: Das Programm läuft fehlerfrei durch. Schreibt in den Chat, <strong>warum</strong>.</li>
+<li>Noch einmal starten, diesmal mit der Eingabe <code>12</code> – jetzt erscheint die Fehlermeldung. Wir lesen sie gemeinsam.</li>
+<li>Zum Schluss eine schließende Klammer löschen: Jetzt startet das Programm gar nicht mehr. Was ist anders als beim Tippfehler?</li>
+</ol>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Sprachen einordnen</summary>
+<p>Erstelle eine Tabelle mit den Spalten <strong>Sprache</strong>, <strong>typischer Einsatzzweck</strong> und <strong>kompiliert oder interpretiert?</strong> für:</p>
+<p>Python, C#, JavaScript, C, PowerShell, SQL</p>
+<p>Fast alle Angaben findest du in den Tabellen der Abschnitte 1.1 und 1.3. Zwei Hinweise: <strong>C#</strong> wird kompiliert – allerdings zu einem Zwischencode (siehe Exkurs in 1.3). <strong>SQL</strong> passt in keine der beiden Schubladen – eine Abfrage wird vom Datenbanksystem ausgewertet. Trage beides so in die dritte Spalte ein.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Den Einsatzzweck liefert die Tabelle „Für jede Aufgabe das passende Werkzeug" in Abschnitt 1.1, die Übersetzung die Zeile „Typische Vertreter" in Abschnitt 1.3.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Sprache</th>
+<th>Typischer Einsatzzweck</th>
+<th>Kompiliert / interpretiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>Datenanalyse, KI, Automatisierung</td>
+<td>interpretiert (intern über Bytecode)</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>Geschäftsanwendungen, Web-Backends</td>
+<td>kompiliert (zu Zwischencode)</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Webseiten im Browser</td>
+<td>interpretiert (moderne Browser beschleunigen zusätzlich)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Betriebssysteme, Treiber, Embedded</td>
+<td>kompiliert (direkt zu Maschinencode)</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>Systemadministration</td>
+<td>interpretiert</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Datenbankabfragen</td>
+<td>wird vom Datenbanksystem ausgewertet</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Der Weg vom Quellcode zum Programm</summary>
+<p>Erkläre einer Person ohne IT-Kenntnisse in <strong>5–6 Sätzen</strong>, was passiert, wenn du ein Python-Programm startest – und worin sich das von einer kompilierten Sprache unterscheidet.</p>
+<p>Verwende dabei die Begriffe <strong>Quellcode</strong>, <strong>Interpreter</strong>, <strong>Anweisung für Anweisung</strong>, <strong>Compiler</strong> und <strong>Laufzeit</strong>.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Orientiere dich am Diagramm und an der Vergleichstabelle in Abschnitt 1.3. Der Vergleich mit Buchübersetzerin und Simultandolmetscher hilft – überlege, wer von beiden einen Fehler im letzten Kapitel früher bemerkt.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mögliche Lösung:</p>
+<p>Ich schreibe mein Programm als <strong>Quellcode</strong> – das ist Text in einer Datei, den Menschen lesen können. Wenn ich es starte, liest ein anderes Programm, der <strong>Interpreter</strong>, diese Datei. Er führt meine Befehle <strong>Anweisung für Anweisung</strong> von oben nach unten aus, ähnlich wie ein Dolmetscher, der Satz für Satz übersetzt. Deshalb kann ich eine Änderung sofort ausprobieren, ohne etwas vorzubereiten. Bei einer kompilierten Sprache übersetzt dagegen ein <strong>Compiler</strong> das ganze Programm vorab und findet dabei viele Fehler, bevor es überhaupt startet. In Python zeigen sich viele Fehler erst zur <strong>Laufzeit</strong> – also in dem Moment, in dem die fehlerhafte Zeile an der Reihe ist.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Statisch oder dynamisch?</summary>
+<p>Betrachte diese beiden Programme. Das zweite ist C# – die Sprache des nächsten Moduls; du musst sie nur lesen, nicht schreiben können.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Python</span>
+<span class="n">alter</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="n">alter</span> <span class="o">=</span> <span class="s2">&quot;dreißig&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">alter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// C#</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;dreißig&quot;</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Gut zu wissen: Python kann einen Text und eine Zahl <strong>nicht</strong> mit <code>+</code> verbinden – das führt zu einem Fehler (<code>TypeError</code>).</p>
+<ol>
+<li>Was passiert jeweils – und <strong>wann</strong> fällt das Problem auf?</li>
+<li>Welchen Vorteil und welchen Nachteil hat das Verhalten von Python?</li>
+<li>Angenommen, die fehlerhafte Zeile stünde in einem Programmteil, der nur am Jahresende ausgeführt wird. Was folgt daraus für die Arbeit mit Python?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Überlege für jede Zeile: Wird sie überhaupt ausgeführt? In Python entscheidet das der Programmablauf, in C# prüft der Compiler vorab alle Zeilen. Abschnitt 1.5 zeigt genau diesen Fall.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li><strong>Python:</strong> Zeile 1 und 2 laufen problemlos – die Variable enthält danach einfach einen Text statt einer Zahl. Erst in Zeile 3 bricht das Programm <strong>zur Laufzeit</strong> ab:</li>
+</ol>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>TypeError: can only concatenate str (not &quot;int&quot;) to str
+</code></pre></div></td></tr></table></div>
+<p><strong>C#:</strong> Das Programm startet gar nicht. Der <strong>Compiler</strong> meldet schon beim Build in Zeile 2 einen Fehler, weil ein Text nicht in eine <code>int</code>-Variable passt.</p>
+<ol>
+<li>
+<p><strong>Vorteil:</strong> Man schreibt weniger und kann sofort ausprobieren, ohne vorher Typen festzulegen. <strong>Nachteil:</strong> Der Fehler wird erst gefunden, wenn die Zeile läuft – im schlechtesten Fall beim Kunden.</p>
+</li>
+<li>
+<p>Der Fehler bliebe monatelang unentdeckt. Deshalb muss man Python-Programme <strong>gezielt testen</strong> – mit Testfällen, die jeden Programmteil mindestens einmal durchlaufen –, statt sich darauf zu verlassen, dass das Programm einmal fehlerfrei gestartet ist.</p>
+</li>
+</ol>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Technologie-Beratung im Softwarehaus</strong> · ca. 3 Stunden</p>
+<p>Du arbeitest in einem kleinen Softwarehaus. Bevor programmiert wird, müssen Kunden beraten werden: Welche Sprache passt zu welchem Vorhaben – und warum? In diesem Praxis-Teil baust du dir Schritt für Schritt die Grundlage dafür auf und gibst am Ende eine begründete Empfehlung ab.</p>
+<p>Du arbeitest <strong>allein und in deinem Tempo</strong>; Fragen stellst du im Chat. Lege ein Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende liegen <strong>zwei Sprach-Steckbriefe</strong>, ein <strong>Schaubild</strong> und eine überarbeitete, begründete <strong>Empfehlung für drei Kunden</strong> vor. Programmieren musst du heute noch nicht – Python installierst du in Kapitel 2.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Sprach-Steckbriefe recherchieren · 30 min</summary>
+<p>Erstelle zwei Steckbriefe: einen für <strong>Python</strong> und einen für eine zweite Sprache deiner Wahl aus dieser Liste: C#, JavaScript, Java, C, PowerShell.</p>
+<ol>
+<li>Lege für jede Sprache eine Tabelle mit diesen Zeilen an: <strong>Erscheinungsjahr</strong>, <strong>entwickelt von</strong>, <strong>typische Einsatzgebiete</strong> (mindestens drei), <strong>kompiliert oder interpretiert</strong>, <strong>statisch oder dynamisch typisiert</strong>, <strong>unterstützte Paradigmen</strong>, <strong>ein bekanntes Produkt, das damit entwickelt wurde</strong>.</li>
+<li>Die Angaben zu Python stehen fast alle in diesem Kapitel (Abschnitte 1.2 bis 1.5). Den Rest und die zweite Sprache recherchierst du im Netz: Als Quellen genügen der <strong>Wikipedia-Artikel</strong> der Sprache und ihre <strong>offizielle Webseite bzw. Dokumentation</strong>. Suchbegriffe: „<Sprache> Programmiersprache", „<Sprache> Typisierung", „<Sprache> Paradigmen", „mit <Sprache> entwickelt". Notiere zu jeder Angabe, <strong>woher</strong> sie stammt (Link oder Abschnitt im Wiki).</li>
+<li>Markiere zwei Angaben, bei denen du unterschiedliche oder unklare Aussagen gefunden hast.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> beide Steckbriefe vollständig sind und jede Zeile eine Quelle hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>In Wikipedia-Artikeln stehen Erscheinungsjahr, Entwickler, Typisierung und Paradigmen meist gesammelt im Infokasten rechts oben. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Exkurs in Abschnitt 1.3).</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mustersteckbrief Python:</p>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erscheinungsjahr</td>
+<td>1991 (Python 3: 2008)</td>
+</tr>
+<tr>
+<td>Entwickelt von</td>
+<td>Guido van Rossum; heute eine weltweite Gemeinschaft (Python Software Foundation)</td>
+</tr>
+<tr>
+<td>Einsatzgebiete</td>
+<td>Datenanalyse, KI, Automatisierung/Administration, Web-Backends</td>
+</tr>
+<tr>
+<td>Kompiliert / interpretiert</td>
+<td>interpretiert (intern: Quelltext → Bytecode → virtuelle Maschine)</td>
+</tr>
+<tr>
+<td>Typisierung</td>
+<td>dynamisch</td>
+</tr>
+<tr>
+<td>Paradigmen</td>
+<td>imperativ, objektorientiert, funktional – häufig als Skriptsprache genutzt</td>
+</tr>
+<tr>
+<td>Bekanntes Produkt</td>
+<td>Backend von Instagram, große Teile von YouTube</td>
+</tr>
+</tbody>
+</table>
+<p>Kurzfassung für die zweite Sprache:</p>
+<table>
+<thead>
+<tr>
+<th>Sprache</th>
+<th>Jahr</th>
+<th>Entwickelt von</th>
+<th>Einsatzgebiete</th>
+<th>Übersetzung</th>
+<th>Typisierung</th>
+<th>Paradigmen</th>
+<th>Bekanntes Produkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C#</td>
+<td>2002</td>
+<td>Microsoft</td>
+<td>Geschäftsanwendungen, Web-Backends, Spiele (Unity)</td>
+<td>kompiliert zu Zwischencode, der in einer Laufzeitumgebung läuft</td>
+<td>statisch</td>
+<td>objektorientiert, imperativ, funktional</td>
+<td>viele Unity-Spiele, die Webseite Stack Overflow</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>1995</td>
+<td>Brendan Eich (Netscape)</td>
+<td>Webseiten im Browser, Web-Server (Node.js), Apps</td>
+<td>interpretiert, in modernen Browsern zusätzlich beschleunigt</td>
+<td>dynamisch</td>
+<td>imperativ, objektorientiert, funktional</td>
+<td>Weboberflächen wie Google Maps</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>1995</td>
+<td>Sun Microsystems (heute Oracle)</td>
+<td>Unternehmenssoftware, Web-Backends, Android-Apps</td>
+<td>kompiliert zu Bytecode, der in der JVM läuft</td>
+<td>statisch</td>
+<td>objektorientiert, imperativ, funktional</td>
+<td>Minecraft (Java Edition)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1972</td>
+<td>Dennis Ritchie (Bell Labs)</td>
+<td>Betriebssysteme, Treiber, Embedded</td>
+<td>kompiliert direkt zu Maschinencode</td>
+<td>statisch</td>
+<td>imperativ / prozedural</td>
+<td>Linux-Kernel</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>2006</td>
+<td>Microsoft</td>
+<td>Systemadministration, Automatisierung, Cloud-Verwaltung</td>
+<td>interpretiert</td>
+<td>dynamisch</td>
+<td>imperativ, objektorientiert</td>
+<td>Verwaltungsskripte für Windows-Netzwerke</td>
+</tr>
+</tbody>
+</table>
+<p>Bewertungskriterien: alle Zeilen ausgefüllt, Quellen angegeben, mindestens drei unterschiedliche Einsatzgebiete, Mischformen bei der Übersetzung erkannt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Fremden Code lesen und vergleichen · 30 min</summary>
+<p>Eine Kollegin hat dieselbe kleine Aufgabe in zwei Sprachen gelöst:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Python</span>
+<span class="n">preis</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">summe</span> <span class="o">=</span> <span class="n">preis</span> <span class="o">*</span> <span class="n">anzahl</span>
+<span class="k">if</span> <span class="n">summe</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Versandkostenfrei&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Summe:&quot;</span><span class="p">,</span> <span class="n">summe</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// C#</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">summe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Versandkostenfrei&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Lesehilfe: <code>*</code> bedeutet „mal", <code>&gt;</code> „größer als". Die eingerückte Zeile unter <code>if</code> wird nur ausgeführt, wenn die Bedingung stimmt.</p>
+<ol>
+<li>Beschreibe in zwei Sätzen, <strong>was</strong> das Programm tut, und notiere die <strong>Ausgabe</strong>.</li>
+<li>Finde mindestens <strong>fünf Unterschiede</strong> in der Schreibweise und trage sie in eine Tabelle ein (Spalten: Merkmal, Python, C#).</li>
+<li>Gedankenexperiment: In beiden Programmen wird die erste Zeile so geändert, dass <code>preis</code> den Text <code>"vier"</code> statt der Zahl <code>4</code> bekommt. Was passiert jeweils – und <strong>wann</strong> fällt das Problem auf?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Ausgabe, Unterschiedstabelle und die Antwort zum Gedankenexperiment im Dokument stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Achte auf: Zeilenende, Blöcke, Angabe von Datentypen, Kommentarzeichen, Name des Ausgabebefehls, Klammern um die Bedingung. Für Teil 3 hilft die Kurzübung „Statisch oder dynamisch?".</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Das Programm multipliziert Preis und Anzahl. Liegt die Summe über 10, meldet es „Versandkostenfrei"; die Summe wird in jedem Fall ausgegeben.</p>
+<p><strong>Ausgabe (beide Programme):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Versandkostenfrei
+Summe: 12
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>Python</th>
+<th>C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datentyp</td>
+<td>wird nicht angegeben</td>
+<td>wird angegeben (<code>int preis</code>)</td>
+</tr>
+<tr>
+<td>Anweisungsende</td>
+<td>Zeilenende</td>
+<td>Semikolon</td>
+</tr>
+<tr>
+<td>Blöcke</td>
+<td>Doppelpunkt und Einrückung</td>
+<td>geschweifte Klammern</td>
+</tr>
+<tr>
+<td>Bedingung</td>
+<td>ohne Klammern</td>
+<td>in runden Klammern</td>
+</tr>
+<tr>
+<td>Ausgabe</td>
+<td><code>print(…)</code></td>
+<td><code>Console.WriteLine(…)</code></td>
+</tr>
+<tr>
+<td>Kommentar</td>
+<td><code>#</code></td>
+<td><code>//</code></td>
+</tr>
+<tr>
+<td>Text und Zahl ausgeben</td>
+<td>durch Komma getrennt</td>
+<td>mit <code>+</code> aneinandergehängt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gedankenexperiment:</strong> In C# meldet der <strong>Compiler</strong> schon beim Build einen Fehler – ein Text passt nicht in eine <code>int</code>-Variable; das Programm startet gar nicht. In Python startet das Programm und bricht erst <strong>zur Laufzeit</strong> ab, sobald mit dem Text wie mit einer Zahl gearbeitet wird. (Für Neugierige, das musstest du nicht wissen: <code>"vier" * 3</code> ergibt in Python sogar den Text <code>vierviervier</code>; der Abbruch kommt erst beim Vergleich <code>summe &gt; 10</code> mit der Meldung <code>TypeError: '&gt;' not supported between instances of 'str' and 'int'</code>.)</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Den Weg des Codes erklären · 30 min</summary>
+<p>Die Geschäftsführerin eines Kunden fragt: „Ihr Kollege sagt, bei Python könne man ‚einfach loslegen', bei anderen Sprachen müsse man erst ‚bauen'. Was heißt das – und ist das nun gut oder schlecht?"</p>
+<ol>
+<li>Zeichne ein Schaubild (Papier, Whiteboard-Tool oder Folie) mit <strong>zwei Wegen</strong> vom Quellcode zum laufenden Programm: oben der Weg mit einem <strong>Compiler</strong>, unten der Weg mit einem <strong>Interpreter</strong> (Python). Es muss die Begriffe <strong>Quellcode</strong>, <strong>Compiler</strong>, <strong>ausführbare Datei / Maschinencode</strong>, <strong>Interpreter</strong> und <strong>Anweisung für Anweisung</strong> enthalten.</li>
+<li>Markiere in beiden Wegen die Stelle, an der ein <strong>Tippfehler in einem Befehlsnamen</strong> auffällt.</li>
+<li>Schreibe darunter eine Erklärung in <strong>höchstens sechs Sätzen</strong> – ohne Fachbegriff, der nicht im selben Satz erklärt wird.</li>
+<li>Ergänze aus Sicht der Kundin je einen Vorteil und einen Nachteil des Interpreter-Wegs.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> eine Person ohne IT-Kenntnisse dein Schaubild in einer Minute nacherzählen könnte.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Der Vergleich aus Abschnitt 1.3 hilft: Die Buchübersetzerin liefert vorab das ganze Werk, der Simultandolmetscher übersetzt Satz für Satz. Wer von beiden bemerkt einen Fehler im letzten Kapitel früher?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Schaubild:</p>
+<ul>
+<li><strong>Compiler-Weg:</strong> Quellcode → <em>Compiler übersetzt und prüft alles (Build)</em> → ausführbare Datei mit Maschinencode → Programm läuft. Der Tippfehler fällt <strong>beim Build</strong> auf.</li>
+<li><strong>Interpreter-Weg (Python):</strong> Quellcode (<code>.py</code>) → <em>Interpreter liest die Datei</em> → führt Anweisung für Anweisung aus → Programm läuft. Der Tippfehler fällt <strong>erst während der Ausführung</strong> auf, wenn die Zeile erreicht wird.</li>
+</ul>
+<p>Mögliche Erklärung: „Wir schreiben ein Programm als Text, den Menschen lesen können. Der Rechner versteht diesen Text nicht direkt – er muss übersetzt werden. Manche Sprachen übersetzen das ganze Programm vorab mit einem Übersetzungsprogramm, dem Compiler; das nennt man ‚bauen'. Python wird stattdessen von einem Programm namens Interpreter gelesen, das die Befehle der Reihe nach sofort ausführt. Dadurch können wir Änderungen in Sekunden ausprobieren. Dafür zeigen sich manche Fehler erst, wenn die betroffene Stelle tatsächlich läuft – deshalb testen wir gründlich."</p>
+<p>Vorteil: schnelle Anpassungen, kurze Wege vom Wunsch zum Ergebnis. Nachteil: Fehler in selten genutzten Programmteilen bleiben ohne Tests länger unentdeckt; außerdem läuft das Programm langsamer.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Drei Kunden, drei Empfehlungen · 35 min</summary>
+<p>Drei Kunden fragen an:</p>
+<ul>
+<li><strong>Kunde A – Marktforschungsinstitut:</strong> möchte Umfragedaten aus Excel- und CSV-Dateien auswerten und Diagramme erzeugen. Die Auswertungen ändern sich fast wöchentlich.</li>
+<li><strong>Kunde B – Tischlerei (12 Mitarbeitende):</strong> möchte eine Windows-Anwendung mit Fenstern und Formularen zur Auftragsverwaltung, die mindestens zehn Jahre genutzt werden soll.</li>
+<li>
+<p><strong>Kunde C – Hersteller von Heizungsreglern:</strong> braucht die Steuerungssoftware für ein kleines Gerät mit sehr wenig Speicher, das in Millisekunden reagieren muss.</p>
+</li>
+<li>
+<p>Empfiehl für jeden Kunden eine Sprache und begründe in <strong>2–3 Sätzen</strong>. Verwende je mindestens zwei dieser Kriterien: Typisierung, Wartbarkeit, Entwicklungsgeschwindigkeit, Ausführungsgeschwindigkeit, Plattform, vorhandene Bibliotheken.</p>
+</li>
+<li>Nenne für jeden Kunden <strong>eine Alternative</strong> und erkläre, warum du sie nicht gewählt hast.</li>
+<li>Formuliere pro Kunde <strong>eine Rückfrage</strong>, die du vor der endgültigen Entscheidung stellen würdest.</li>
+<li>Ordne jedes Vorhaben ein: Ist es eher ein <strong>Skript</strong> oder eine <strong>große Anwendung</strong>? Welches <strong>Paradigma</strong> liegt nahe?</li>
+</ul>
+<p><strong>Fertig, wenn:</strong> für alle drei Kunden Empfehlung, Alternative, Rückfrage und Einordnung im Dokument stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Es gibt nicht die eine richtige Lösung – entscheidend ist die Begründung. Python ist nicht für jeden Kunden die beste Antwort: Abschnitt 1.4 nennt die Grenzen. Deine Steckbriefe aus Etappe 1 liefern weitere Argumente.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Kunde</th>
+<th>Empfehlung</th>
+<th>Begründung</th>
+<th>Alternative</th>
+<th>Einordnung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><strong>Python</strong></td>
+<td>Häufig wechselnde Auswertungen: schnelles Ausprobieren ohne Build, starke Bibliotheken für Daten und Diagramme</td>
+<td>C# – möglich, aber für wöchentlich neue Einmal-Auswertungen zu aufwendig</td>
+<td>Skripte, überwiegend imperativ</td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>C#</strong></td>
+<td>Langlebige Windows-Fachanwendung: statische Typisierung und Compilerprüfung erleichtern die Wartung über viele Jahre; gute Werkzeuge für Oberflächen</td>
+<td>Python – schneller begonnen, aber Typfehler fallen erst zur Laufzeit auf</td>
+<td>große Anwendung, objektorientiert</td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>C</strong> (oder C++/Rust)</td>
+<td>Sehr wenig Speicher, harte Zeitvorgaben, direkte Kontrolle über die Hardware – das verlangt eine kompilierte, hardwarenahe Sprache</td>
+<td>Python – zu langsam und zu speicherhungrig für dieses Gerät</td>
+<td>Steuerungsprogramm, imperativ</td>
+</tr>
+</tbody>
+</table>
+<p>Sinnvolle Rückfragen zielen auf Rahmenbedingungen: vorhandene Systeme, Kenntnisse im Haus, Budget, Betriebssystem, wer die Lösung später pflegt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Die eigenen Empfehlungen auf die Probe stellen · 25 min</summary>
+<p>Mach eine kurze Pause und lies deine drei Empfehlungen danach so, als hätte sie jemand anderes geschrieben.</p>
+<ol>
+<li>Prüfe je Kunde: Sind <strong>zwei Kriterien</strong> genannt? Ist die Begründung <strong>nachvollziehbar</strong> oder nur behauptet („ist besser", „ist moderner")?</li>
+<li>Schlüpfe in die Rolle des Kunden: Schreibe zu jeder Empfehlung <strong>ein Gegenargument</strong> oder <strong>eine kritische Nachfrage</strong> auf.</li>
+<li>Überarbeite deine Empfehlungen so, dass sie diese Einwände beantworten oder offen benennen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> zu jeder Empfehlung ein Einwand notiert ist und du deine Fassung mindestens an einer Stelle verbessert hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Gute Einwände sind konkret: nicht „zu teuer?", sondern „Wer im Betrieb kann die Anwendung in fünf Jahren noch pflegen?"</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Kriterien für die Selbstprüfung: Jede Empfehlung nennt zwei Kriterien, und Behauptungen wie „ist besser" sind durch eine Begründung ersetzt.</p>
+<p>Typische Einwände:</p>
+<table>
+<thead>
+<tr>
+<th>Kunde</th>
+<th>Möglicher Einwand</th>
+<th>Mögliche Antwort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>„Unsere Leute arbeiten nur mit Excel."</td>
+<td>Python liest Excel- und CSV-Dateien direkt; für einfache Auswertungen kann Excel vorerst genügen – als Rückfrage festhalten</td>
+</tr>
+<tr>
+<td>B</td>
+<td>„C# kennt bei uns niemand."</td>
+<td>Die Anwendung pflegt das Softwarehaus; entscheidend ist die langfristige Wartbarkeit</td>
+</tr>
+<tr>
+<td>C</td>
+<td>„Python lernt doch heute jeder – warum nicht damit?"</td>
+<td>Auf dem Gerät fehlen Speicher und Rechenleistung für einen Interpreter; Python eignet sich höchstens für Testwerkzeuge am PC</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Dokument anhand dieser Checkliste:</p>
+<ul>
+<li>Die Steckbriefe aus Etappe 1 sind vollständig und haben Quellen.</li>
+<li>Der Codevergleich aus Etappe 2 enthält die Ausgabe, mindestens fünf Unterschiede und die Antwort zum Gedankenexperiment.</li>
+<li>Das Schaubild aus Etappe 3 zeigt beide Wege und kommt ohne unerklärte Fachbegriffe aus.</li>
+<li>Jede der drei Empfehlungen nennt Sprache, zwei Kriterien, eine verworfene Alternative und eine Rückfrage.</li>
+</ul>
+<p>Schreibe zum Schluss <strong>2–3 Sätze</strong>: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Reflexion im Dokument steht.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Eine gute Empfehlung nennt zuerst die Empfehlung, dann die Begründung – nicht umgekehrt. Sie kommt ohne unerklärte Fachbegriffe aus und sagt offen, was noch geklärt werden muss.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Ein vierter Kunde · 20 min</summary>
+<p><strong>Kunde D – IT-Abteilung eines Mittelständlers:</strong> möchte, dass jede Nacht automatisch Benutzerkonten aus einer Liste angelegt und alte Sicherungsdateien gelöscht werden. Im Haus laufen Windows- und Linux-Server.</p>
+<ol>
+<li>Recherchiere, welche Sprachen für solche Verwaltungsaufgaben üblich sind. Suchbegriffe: „Skriptsprache Systemadministration", „PowerShell Linux", „Bash Skript", „Python Automatisierung"; als Quellen genügen die Wikipedia-Artikel und die offiziellen Webseiten.</li>
+<li>Gib eine Empfehlung ab – nach demselben Muster wie in Etappe 4.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Empfehlung, Alternative und Rückfrage für Kunde D im Dokument stehen.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Naheliegend: <strong>Python</strong> – läuft unverändert auf Windows und Linux, bringt in der Standardbibliothek Werkzeuge für Dateien mit und ist gut lesbar, wenn mehrere Personen die Skripte pflegen. Alternative: <strong>PowerShell</strong> – unter Windows mit direktem Zugriff auf die Benutzerverwaltung oft noch kürzer, in gemischten Umgebungen aber weniger verbreitet; <strong>Bash</strong> nur für die Linux-Seite. Rückfrage: Wo werden die Benutzerkonten verwaltet (z. B. Active Directory), und welche Skriptsprache beherrscht das Team bereits?</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Paradigmen im eigenen Alltag · 20 min</summary>
+<p>Beschreibe einen Ablauf aus deinem Alltag (z. B. Kaffee kochen, Wäsche waschen) auf drei Arten:</p>
+<ol>
+<li><strong>Imperativ:</strong> als nummerierte Folge von Anweisungen.</li>
+<li><strong>Objektorientiert:</strong> Welche „Objekte" gibt es, welche Eigenschaften haben sie, was können sie tun?</li>
+<li><strong>Funktional:</strong> als „Formel" – was geht hinein, was kommt heraus?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> alle drei Beschreibungen vorliegen und du in einem Satz sagen kannst, worin sie sich unterscheiden.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Beispiel Kaffee kochen. <strong>Imperativ:</strong> 1. Wasser einfüllen, 2. Filter einsetzen, 3. Pulver einfüllen, 4. Maschine einschalten, 5. warten, 6. Kaffee eingießen. <strong>Objektorientiert:</strong> Die <code>Kaffeemaschine</code> hat einen Wasserstand und einen Zustand (an/aus) und kann <code>bruehen</code>; die <code>Tasse</code> hat ein Fassungsvermögen und kann gefüllt werden. <strong>Funktional:</strong> <code>kaffee = bruehen(wasser, pulver)</code> – aus denselben Zutaten entsteht immer dasselbe Ergebnis.</p>
+<p>Unterschied: Imperativ steht die <strong>Reihenfolge der Schritte</strong> im Mittelpunkt, objektorientiert die <strong>beteiligten Dinge</strong> mit ihren Daten und Fähigkeiten, funktional der <strong>Zusammenhang zwischen Eingabe und Ergebnis</strong>.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 1 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Warum gibt es so viele verschiedene Programmiersprachen?&quot;, &quot;options&quot;: [&quot;Weil jeder Prozessor nur genau eine Sprache versteht&quot;, &quot;Weil die Aufgaben verschieden sind – jede Sprache hat andere Stärken&quot;, &quot;Weil ältere Sprachen nach einigen Jahren nicht mehr funktionieren&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Die Frage ist nie „Welche Sprache ist die beste?\&quot;, sondern „Welche passt zu dieser Aufgabe?\&quot; – dazu kommen Plattform, Team und vorhandene Bibliotheken.&quot;}, {&quot;q&quot;: &quot;Was bedeutet „dynamisch typisiert“?&quot;, &quot;options&quot;: [&quot;Variablen können ihren Wert nie ändern&quot;, &quot;Der Datentyp gehört zum Wert und wird erst zur Laufzeit geprüft&quot;, &quot;Das Programm läuft besonders schnell&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;In Python schreibst du keine Typen hin. Ob eine Operation zum Typ passt, prüft der Interpreter erst, wenn die Zeile ausgeführt wird.&quot;}, {&quot;q&quot;: &quot;Eine Datenanalystin möchte schnell eine CSV-Datei auswerten und ein Diagramm erzeugen. Welche Sprache liegt nahe?&quot;, &quot;options&quot;: [&quot;Python&quot;, &quot;C&quot;, &quot;Assembler&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Für Datenanalyse und schnelles Ausprobieren ist Python mit seinen Bibliotheken das übliche Werkzeug.&quot;}, {&quot;q&quot;: &quot;Welche Paradigmen unterstützt Python?&quot;, &quot;options&quot;: [&quot;Nur imperativ&quot;, &quot;Nur objektorientiert&quot;, &quot;Imperativ, objektorientiert und funktional&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Python ist eine Multiparadigmen-Sprache – und wird sehr häufig als Skriptsprache eingesetzt. Wir starten imperativ.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen über Python stimmen?&quot;, &quot;options&quot;: [&quot;Python-Programme brauchen vor dem Start einen Build&quot;, &quot;Zusammengehörige Zeilen werden durch Einrückung gekennzeichnet&quot;, &quot;Python läuft unter Windows, Linux und macOS&quot;, &quot;Python ist für Treiber und Betriebssysteme die erste Wahl&quot;], &quot;correct&quot;: [1, 2], &quot;explain&quot;: &quot;Python wird ohne Build direkt vom Interpreter ausgeführt. Für hardwarenahe, besonders schnelle Programme nimmt man kompilierte Sprachen wie C, C++ oder Rust.&quot;}, {&quot;q&quot;: &quot;Für welches Vorhaben ist Python **am wenigsten** geeignet?&quot;, &quot;options&quot;: [&quot;Ein Skript, das jede Nacht Dateien sichert&quot;, &quot;Die Auswertung von Umfragedaten&quot;, &quot;Die Steuerung eines Mikrocontrollers mit sehr wenig Speicher, bei der es auf Mikrosekunden ankommt&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Wo maximale Geschwindigkeit und direkte Kontrolle über die Hardware gefragt sind, stößt eine interpretierte Sprache an ihre Grenzen.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Übersicht">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Übersicht
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel2/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 2 – Vom Algorithmus zum ersten Programm">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 2 – Vom Algorithmus zum ersten Programm
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

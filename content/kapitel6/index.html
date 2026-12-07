@@ -1,0 +1,2779 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel5/">
+      
+      
+        <link rel="next" href="../kapitel7/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 6 – Funktionen - M3.1 Program: Kontrollstrukturen, erste Anwendung Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-6-funktionen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-header__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 6 – Funktionen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und Python
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Algorithmus zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Eingabe, Ausgabe und Variablen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Funktionen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Listen und Dictionaries
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Dateien lesen und schreiben
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Fehler finden und beheben
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-nav__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Algorithmus zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Eingabe, Ausgabe und Variablen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Funktionen
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Funktionen
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#61-warum-funktionen-und-wie-sie-aufgebaut-sind" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Warum Funktionen – und wie sie aufgebaut sind
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 Warum Funktionen – und wie sie aufgebaut sind">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#der-aufbau-einer-funktion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Der Aufbau einer Funktion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erst-definieren-dann-aufrufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Erst definieren, dann aufrufen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-aufruf-parameter-und-ruckgabewert" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Aufruf, Parameter und Rückgabewert
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 Aufruf, Parameter und Rückgabewert">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-und-argumente" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parameter und Argumente
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-und-funktionen-ohne-ruckgabe" class="md-nav__link">
+    <span class="md-ellipsis">
+      return und Funktionen ohne Rückgabe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-ist-nicht-print" class="md-nav__link">
+    <span class="md-ellipsis">
+      return ist nicht print
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-standardwerte-und-benannte-argumente" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Standardwerte und benannte Argumente
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 Standardwerte und benannte Argumente">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#benannte-argumente" class="md-nav__link">
+    <span class="md-ellipsis">
+      Benannte Argumente
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-lokale-variablen-und-gultigkeitsbereich" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Lokale Variablen und Gültigkeitsbereich
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 Lokale Variablen und Gültigkeitsbereich">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lokal-heit-nur-in-der-funktion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lokal heißt: nur in der Funktion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variablen-des-hauptprogramms" class="md-nav__link">
+    <span class="md-ellipsis">
+      Variablen des Hauptprogramms
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-ein-programm-mit-funktionen-strukturieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Ein Programm mit Funktionen strukturieren
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-funktionen-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Funktionen testen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 Funktionen testen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tests-die-sich-selbst-prufen-assert" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tests, die sich selbst prüfen: assert
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Listen und Dictionaries
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Dateien lesen und schreiben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Fehler finden und beheben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-6-funktionen">Kapitel 6 – Funktionen<a class="headerlink" href="#kapitel-6-funktionen" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Logik mit <strong><code>def</code></strong> in <strong>Funktionen</strong> kapseln, statt Code zu kopieren</li>
+<li>Funktionen mit <strong>Parametern</strong> und <strong>Rückgabewerten</strong> schreiben und aufrufen</li>
+<li><strong><code>return</code></strong> von <strong><code>print</code></strong> unterscheiden und erklären, woher <code>None</code> kommt</li>
+<li><strong>Standardwerte</strong> und <strong>benannte Argumente</strong> einsetzen</li>
+<li>Erklären, wo <strong>lokale Variablen</strong> gültig sind</li>
+<li>Ein Programm nach dem Muster <strong>Eingabe → Verarbeitung → Ausgabe</strong> gliedern, <strong>dokumentieren</strong> und Funktionen mit <strong>Beispielwerten testen</strong></li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>In Kapitel 5 hast du den Block „fragen, prüfen, wiederholen" kennengelernt. In einem Programm mit drei Eingaben steht er dreimal fast identisch da.
+Schreib in den Chat: <strong>Was passiert, wenn darin ein Fehler steckt – oder die Fehlermeldung anders lauten soll?</strong></p>
+</div>
+<hr />
+<h2 id="61-warum-funktionen-und-wie-sie-aufgebaut-sind">6.1 Warum Funktionen – und wie sie aufgebaut sind<a class="headerlink" href="#61-warum-funktionen-und-wie-sie-aufgebaut-sind" title="Permanent link">&para;</a></h2>
+<p>Bisher stand dein gesamter Code einfach untereinander in der Datei. Bei zwanzig Zeilen ist das in Ordnung, bei zweihundert findet niemand mehr etwas wieder. Dazu kommt das Problem aus dem Einstieg: Kopierter Code enthält kopierte Fehler – und jede Änderung muss an jeder Kopie einzeln erfolgen.</p>
+<p>Eine <strong>Funktion</strong> ist ein benannter Block von Anweisungen. Du schreibst ihn <strong>einmal</strong> und rufst ihn über seinen Namen <strong>beliebig oft</strong> auf.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Vorher: alles kopiert</label><label for="__tabbed_1_2">Nachher: mit Funktion</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">flaeche_bad</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bad: </span><span class="si">{</span><span class="n">flaeche_bad</span><span class="si">}</span><span class="s2"> m²&quot;</span><span class="p">)</span>
+<span class="n">flaeche_kueche</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Küche: </span><span class="si">{</span><span class="n">flaeche_kueche</span><span class="si">}</span><span class="s2"> m²&quot;</span><span class="p">)</span>
+<span class="n">flaeche_flur</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Flur: </span><span class="si">{</span><span class="n">flaeche_flur</span><span class="si">}</span><span class="s2"> m²&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">zeige_flaeche</span><span class="p">(</span><span class="n">raum</span><span class="p">,</span> <span class="n">laenge</span><span class="p">,</span> <span class="n">breite</span><span class="p">):</span>
+    <span class="n">flaeche</span> <span class="o">=</span> <span class="n">laenge</span> <span class="o">*</span> <span class="n">breite</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">raum</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">flaeche</span><span class="si">}</span><span class="s2"> m²&quot;</span><span class="p">)</span>
+
+
+<span class="n">zeige_flaeche</span><span class="p">(</span><span class="s2">&quot;Bad&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>        <span class="c1"># Bad: 6 m²</span>
+<span class="n">zeige_flaeche</span><span class="p">(</span><span class="s2">&quot;Küche&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>      <span class="c1"># Küche: 12 m²</span>
+<span class="n">zeige_flaeche</span><span class="p">(</span><span class="s2">&quot;Flur&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>       <span class="c1"># Flur: 5 m²</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Soll die Ausgabe künftig „qm" statt „m²" lauten, änderst du in der zweiten Fassung <strong>eine</strong> Zeile. Funktionen bringen damit drei Vorteile: <strong>keine Wiederholungen</strong>, ein Hauptprogramm, das sich liest wie ein <strong>Inhaltsverzeichnis</strong>, und Bausteine, die sich <strong>einzeln testen</strong> lassen.</p>
+<p>Du benutzt Funktionen schon seit Montag: <code>print(...)</code>, <code>input(...)</code>, <code>int(...)</code> und <code>range(...)</code> sind Funktionen, die Python mitbringt. Neu ist nur, dass du jetzt eigene schreibst.</p>
+<h3 id="der-aufbau-einer-funktion">Der Aufbau einer Funktion<a class="headerlink" href="#der-aufbau-einer-funktion" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">addiere</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>            <span class="c1"># Funktionskopf: def, Name, Parameterliste, Doppelpunkt</span>
+    <span class="n">summe</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>             <span class="c1"># Rumpf – eingerückt</span>
+    <span class="k">return</span> <span class="n">summe</span>              <span class="c1"># Ergebnis zurückgeben</span>
+
+
+<span class="n">ergebnis</span> <span class="o">=</span> <span class="n">addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>      <span class="c1"># Aufruf</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ergebnis</span><span class="p">)</span>               <span class="c1"># 7</span>
+</code></pre></div></td></tr></table></div>
+<p>Die erste Zeile heißt <strong>Funktionskopf</strong>. Er besteht aus vier Teilen:</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Im Beispiel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schlüsselwort</strong></td>
+<td><code>def</code></td>
+<td>kurz für <em>define</em> – „hier wird eine Funktion definiert"</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td><code>addiere</code></td>
+<td>snake_case wie bei Variablen, beginnt mit einem Verb – <code>berechne_summe</code>, <code>zeige_menue</code>, <code>ist_gueltig</code></td>
+</tr>
+<tr>
+<td><strong>Parameterliste</strong></td>
+<td><code>(a, b)</code></td>
+<td>welche Werte die Funktion erwartet. Leere Klammern <code>()</code>, wenn sie nichts braucht</td>
+</tr>
+<tr>
+<td><strong>Doppelpunkt</strong></td>
+<td><code>:</code></td>
+<td>leitet den Block ein – wie bei <code>if</code>, <code>while</code> und <code>for</code></td>
+</tr>
+</tbody>
+</table>
+<p>Darunter folgt der <strong>Rumpf</strong>: alle Zeilen, die um vier Leerzeichen eingerückt sind. Die erste Zeile, die wieder ganz links beginnt, gehört nicht mehr zur Funktion. Zwischen einer Funktion und dem übrigen Code lässt man üblicherweise <strong>zwei Leerzeilen</strong> – das ist reine Lesbarkeit, Python verlangt es nicht.</p>
+<h3 id="erst-definieren-dann-aufrufen">Erst definieren, dann aufrufen<a class="headerlink" href="#erst-definieren-dann-aufrufen" title="Permanent link">&para;</a></h3>
+<p>Python liest eine Datei von oben nach unten. Bei einem <code>def</code> merkt es sich die Funktion nur – <strong>ausgeführt</strong> wird der Rumpf erst beim Aufruf. Deshalb muss die Definition im Ablauf <strong>vor</strong> dem ersten Aufruf stehen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">begruesse</span><span class="p">(</span><span class="s2">&quot;Mia&quot;</span><span class="p">)</span>              <span class="c1"># NameError: name &#39;begruesse&#39; is not defined</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">begruesse</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hallo </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Regel für deine Programme: <strong>oben</strong> alle Funktionen, <strong>darunter</strong> das Hauptprogramm, das sie aufruft.</p>
+<div class="admonition info">
+<p class="admonition-title">DRY – Don't Repeat Yourself</p>
+<p>Wenn du Code <strong>kopierst und leicht anpasst</strong>, fehlt fast immer eine Funktion. Was sich zwischen den Kopien unterscheidet, wird zum <strong>Parameter</strong>.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;cloze&quot;, &quot;title&quot;: &quot;Eine Funktion vervollständigen&quot;, &quot;prompt&quot;: &quot;Ergänze die fehlenden Teile. Die Funktion rechnet einen Bruttopreis in den Nettopreis zurück und wird danach zweimal aufgerufen.&quot;, &quot;code&quot;: &quot;[[def]] berechne_netto(brutto, steuersatz)[[:]]\n    netto = brutto / (1 + steuersatz / 100)\n    [[return]] netto\n\n\npreis = berechne_netto(119, 19)\nprint([[preis]])\nprint(berechne_netto(107, [[7]]))     # Buch mit 7 % Steuer\n&quot;, &quot;explain&quot;: &quot;`def` leitet die Definition ein, der Doppelpunkt beendet den Funktionskopf. `return` liefert das Ergebnis an die Aufrufstelle – dort wird es in `preis` gespeichert oder direkt an `print` weitergereicht. Beim zweiten Aufruf ist `7` das Argument für den Parameter `steuersatz`.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="62-aufruf-parameter-und-ruckgabewert">6.2 Aufruf, Parameter und Rückgabewert<a class="headerlink" href="#62-aufruf-parameter-und-ruckgabewert" title="Permanent link">&para;</a></h2>
+<p>Eine Funktion zu schreiben bewirkt noch nichts – sie läuft erst, wenn sie <strong>aufgerufen</strong> wird. Was passiert bei <code>ergebnis = addiere(3, 4)</code> genau?</p>
+<ol>
+<li>Das Programm <strong>springt</strong> aus dem Hauptprogramm in die Funktion <code>addiere</code>.</li>
+<li>Die Parameter erhalten die übergebenen Werte: <code>a</code> wird 3, <code>b</code> wird 4.</li>
+<li>Der Rumpf läuft von oben nach unten.</li>
+<li><code>return summe</code> beendet die Funktion und schickt den Wert 7 <strong>zurück an die Aufrufstelle</strong>.</li>
+<li>Dort steht jetzt sinngemäß <code>ergebnis = 7</code> – das Hauptprogramm läuft weiter.</li>
+</ol>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Ein Funktionsaufruf Schritt für Schritt&quot;, &quot;intro&quot;: &quot;Achte darauf, **wann** der Rumpf der Funktion läuft – und was mit `a`, `b` und `summe` nach dem `return` passiert.&quot;, &quot;code&quot;: &quot;def addiere(a, b):\n    summe = a + b\n    return summe\n\n\nx = 3\nergebnis = addiere(x, 4)\nprint(ergebnis)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;note&quot;: &quot;Python liest das `def` und **merkt sich** die Funktion `addiere`. Der Rumpf (Zeile 2–3) wird jetzt noch **nicht** ausgeführt.&quot;}, {&quot;line&quot;: 6, &quot;set&quot;: {&quot;x&quot;: &quot;3&quot;}, &quot;note&quot;: &quot;Das Hauptprogramm beginnt: `x` bekommt den Wert 3.&quot;}, {&quot;line&quot;: 7, &quot;note&quot;: &quot;Rechts vom `=` steht ein Aufruf. Bevor zugewiesen werden kann, **springt** das Programm in die Funktion. Die Argumente sind der Wert von `x` (3) und die 4.&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;a (lokal)&quot;: &quot;3&quot;, &quot;b (lokal)&quot;: &quot;4&quot;}, &quot;note&quot;: &quot;Die Parameter bekommen die Werte der Argumente: `a` ist 3, `b` ist 4. Beide sind lokale Variablen von `addiere`.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;summe (lokal)&quot;: &quot;7&quot;}, &quot;note&quot;: &quot;Der Rumpf läuft: `3 + 4` ergibt 7. Auch `summe` ist lokal.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`return summe` beendet die Funktion und schickt den Wert **7** zurück an die Aufrufstelle in Zeile 7.&quot;}, {&quot;line&quot;: 7, &quot;del&quot;: [&quot;a (lokal)&quot;, &quot;b (lokal)&quot;, &quot;summe (lokal)&quot;], &quot;set&quot;: {&quot;ergebnis&quot;: &quot;7&quot;}, &quot;note&quot;: &quot;Zurück im Hauptprogramm: Der Aufruf wird durch seinen Rückgabewert ersetzt – sinngemäß steht hier `ergebnis = 7`. Die lokalen Variablen der Funktion gibt es nicht mehr.&quot;}, {&quot;line&quot;: 8, &quot;out&quot;: &quot;7\n&quot;, &quot;note&quot;: &quot;Das Hauptprogramm läuft normal weiter und gibt das Ergebnis aus.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="parameter-und-argumente">Parameter und Argumente<a class="headerlink" href="#parameter-und-argumente" title="Permanent link">&para;</a></h3>
+<p>Die <strong>Parameter</strong> <code>a</code> und <code>b</code> sind die Platzhalter in der Definition. Die <strong>Argumente</strong> <code>3</code> und <code>4</code> sind die konkreten Werte beim Aufruf. Die Anzahl muss zusammenpassen – sonst bricht Python an der Aufrufstelle mit einem <code>TypeError</code> ab:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>         <span class="c1"># passt: zwei Argumente für zwei Parameter</span>
+<span class="n">addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>            <span class="c1"># TypeError: addiere() missing 1 required positional argument: &#39;b&#39;</span>
+<span class="n">addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>      <span class="c1"># TypeError: addiere() takes 2 positional arguments but 3 were given</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Meldungen sind wörtlich zu nehmen: Beim ersten Fehler <strong>fehlt</strong> das Argument für <code>b</code>, beim zweiten wurden drei Werte übergeben, obwohl die Funktion nur zwei annimmt.</p>
+<p>Als Argument darf alles stehen, was einen Wert liefert: ein fester Wert, eine Variable, eine Rechnung oder sogar ein weiterer Funktionsaufruf – <code>addiere(preis, 2 * menge)</code> oder <code>addiere(int(input("Zahl: ")), 10)</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Python prüft die Typen nicht beim Aufruf</p>
+<p>Welchen Datentyp ein Parameter haben soll, steht nirgends im Funktionskopf. <code>addiere("3", 4)</code> wird deshalb zunächst akzeptiert – der Fehler tritt erst <strong>im Rumpf</strong> auf, wenn <code>"3" + 4</code> gerechnet werden soll. Umso wichtiger sind sprechende Parameternamen und Tests.</p>
+</div>
+<h3 id="return-und-funktionen-ohne-ruckgabe"><code>return</code> und Funktionen ohne Rückgabe<a class="headerlink" href="#return-und-funktionen-ohne-ruckgabe" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Mit Rückgabewert</label><label for="__tabbed_2_2">Ohne Rückgabewert</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verdopple</span><span class="p">(</span><span class="n">zahl</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">zahl</span> <span class="o">*</span> <span class="mi">2</span>
+
+
+<span class="c1"># Aufruf: Das Ergebnis wird weiterverwendet</span>
+<span class="n">doppelt</span> <span class="o">=</span> <span class="n">verdopple</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span>           <span class="c1"># 42</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">verdopple</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>               <span class="c1"># 10 – direkt ausgeben geht auch</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">zeige_trennlinie</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+
+
+<span class="c1"># Aufruf: steht als eigene Anweisung</span>
+<span class="n">zeige_trennlinie</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<ul>
+<li><code>return</code> <strong>beendet</strong> die Funktion sofort und liefert den Wert dahinter an die Aufrufstelle.</li>
+<li>Eine Funktion mit Rückgabewert <strong>liefert</strong> nur – sie gibt nichts auf dem Bildschirm aus. Wer das Ergebnis nicht speichert oder weiterverwendet, verliert es.</li>
+<li>Eine Funktion ohne <code>return</code> <strong>tut</strong> etwas (zum Beispiel ausgeben), liefert aber nichts Brauchbares.</li>
+</ul>
+<h3 id="return-ist-nicht-print"><code>return</code> ist nicht <code>print</code><a class="headerlink" href="#return-ist-nicht-print" title="Permanent link">&para;</a></h3>
+<p>Das ist die häufigste Verwechslung in diesem Kapitel. <code>print</code> zeigt einen Wert <strong>dem Menschen</strong> vor dem Bildschirm. <code>return</code> gibt einen Wert <strong>dem Programm</strong> zurück, damit es damit weiterarbeiten kann.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">flaeche_mit_print</span><span class="p">(</span><span class="n">laenge</span><span class="p">,</span> <span class="n">breite</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">laenge</span> <span class="o">*</span> <span class="n">breite</span><span class="p">)</span>            <span class="c1"># zeigt 12 an – und liefert nichts</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">flaeche_mit_return</span><span class="p">(</span><span class="n">laenge</span><span class="p">,</span> <span class="n">breite</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">laenge</span> <span class="o">*</span> <span class="n">breite</span>            <span class="c1"># liefert 12 – und zeigt nichts an</span>
+
+
+<span class="n">kosten</span> <span class="o">=</span> <span class="n">flaeche_mit_return</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mi">25</span>    <span class="c1"># 300 – mit dem Ergebnis lässt sich rechnen</span>
+<span class="n">kosten</span> <span class="o">=</span> <span class="n">flaeche_mit_print</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mi">25</span>     <span class="c1"># zeigt 12 an, dann TypeError</span>
+</code></pre></div></td></tr></table></div>
+<p>Die letzte Zeile scheitert, weil jede Funktion <strong>ohne</strong> <code>return</code> automatisch den besonderen Wert <strong><code>None</code></strong> zurückgibt – „nichts". Und <code>None * 25</code> kann Python nicht rechnen. Siehst du irgendwo ein unerwartetes <code>None</code> in der Ausgabe, fehlt fast immer ein <code>return</code>.</p>
+<p>Enthält die Funktion eine Verzweigung, braucht <strong>jeder</strong> Weg ein <code>return</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">bewerte</span><span class="p">(</span><span class="n">punkte</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">punkte</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;bestanden&quot;</span>        <span class="c1"># Funktion endet hier</span>
+    <span class="k">return</span> <span class="s2">&quot;nicht bestanden&quot;</span>      <span class="c1"># wird nur erreicht, wenn die Bedingung falsch war</span>
+</code></pre></div></td></tr></table></div>
+<p>Fehlt die letzte Zeile, liefert <code>bewerte(30)</code> kein Ergebnis, sondern <code>None</code> – ohne jede Fehlermeldung.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;return oder print – was wird ausgegeben?&quot;, &quot;code&quot;: &quot;def quadrat_a(zahl):\n    print(zahl * zahl)\n\n\ndef quadrat_b(zahl):\n    return zahl * zahl\n\n\nx = quadrat_a(3)\ny = quadrat_b(4)\nprint(x)\nprint(y)\n&quot;, &quot;answer&quot;: &quot;9\nNone\n16\n&quot;, &quot;hint&quot;: &quot;Welche der beiden Funktionen gibt selbst etwas aus? Und was liefert eine Funktion, die kein `return` hat?&quot;, &quot;explain&quot;: &quot;`quadrat_a` gibt beim Aufruf die 9 aus, liefert aber nichts zurück – `x` ist deshalb `None`. `quadrat_b` gibt beim Aufruf **nichts** aus, liefert aber 16; sichtbar wird der Wert erst durch `print(y)`.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="63-standardwerte-und-benannte-argumente">6.3 Standardwerte und benannte Argumente<a class="headerlink" href="#63-standardwerte-und-benannte-argumente" title="Permanent link">&para;</a></h2>
+<p>Ein Shop rechnet Nettopreise in Bruttopreise um. Fast immer gilt der Steuersatz 19 %, nur bei Büchern und Lebensmitteln sind es 7 %. Muss man die 19 deshalb bei jedem Aufruf hinschreiben? Nein – ein Parameter kann einen <strong>Standardwert</strong> bekommen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">berechne_brutto</span><span class="p">(</span><span class="n">netto</span><span class="p">,</span> <span class="n">steuersatz</span><span class="o">=</span><span class="mi">19</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">netto</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">steuersatz</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">berechne_brutto</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>        <span class="c1"># 119.0 – steuersatz ist 19</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">berechne_brutto</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>     <span class="c1"># 107.0 – steuersatz ist 7</span>
+</code></pre></div></td></tr></table></div>
+<p>Lässt du das Argument weg, gilt der Standardwert; gibst du eines an, ersetzt es ihn. Das kennst du bereits von <code>print</code>: Dessen Parameter <code>sep</code> und <code>end</code> haben die Standardwerte <code>" "</code> und <code>"\n"</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Standardwerte stehen hinten</p>
+<p>Parameter <strong>mit</strong> Standardwert müssen in der Parameterliste <strong>hinter</strong> denen ohne stehen. <code>def berechne_brutto(steuersatz=19, netto):</code> ist ein <code>SyntaxError</code> – Python könnte beim Aufruf <code>berechne_brutto(100)</code> nicht entscheiden, welcher Parameter gemeint ist.</p>
+</div>
+<h3 id="benannte-argumente">Benannte Argumente<a class="headerlink" href="#benannte-argumente" title="Permanent link">&para;</a></h3>
+<p>Bisher hat die <strong>Position</strong> entschieden: das erste Argument für den ersten Parameter, das zweite für den zweiten. Du darfst beim Aufruf aber auch den <strong>Namen</strong> des Parameters dazuschreiben:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">begruesse</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">gruss</span><span class="o">=</span><span class="s2">&quot;Hallo&quot;</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">gruss</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+
+<span class="n">begruesse</span><span class="p">(</span><span class="s2">&quot;Mia&quot;</span><span class="p">)</span>                          <span class="c1"># Hallo, Mia!</span>
+<span class="n">begruesse</span><span class="p">(</span><span class="s2">&quot;Mia&quot;</span><span class="p">,</span> <span class="s2">&quot;Guten Morgen&quot;</span><span class="p">)</span>          <span class="c1"># Guten Morgen, Mia!</span>
+<span class="n">begruesse</span><span class="p">(</span><span class="s2">&quot;Mia&quot;</span><span class="p">,</span> <span class="n">gruss</span><span class="o">=</span><span class="s2">&quot;Moin&quot;</span><span class="p">)</span>            <span class="c1"># Moin, Mia!</span>
+<span class="n">begruesse</span><span class="p">(</span><span class="n">gruss</span><span class="o">=</span><span class="s2">&quot;Servus&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Mia&quot;</span><span class="p">)</span>     <span class="c1"># Servus, Mia! – Reihenfolge egal</span>
+</code></pre></div></td></tr></table></div>
+<p>Benannte Argumente machen Aufrufe <strong>lesbar</strong>: Bei <code>berechne_brutto(100, steuersatz=7)</code> muss niemand in der Definition nachschlagen, was die 7 bedeutet. Auch das kennst du schon – <code>print("a", "b", sep="-")</code> ist ein Aufruf mit benanntem Argument.</p>
+<p>Zwei Regeln gelten beim Mischen:</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Ergebnis</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>begruesse("Mia", gruss="Moin")</code></td>
+<td>funktioniert</td>
+<td>erst Position, dann Name</td>
+</tr>
+<tr>
+<td><code>begruesse(gruss="Moin", "Mia")</code></td>
+<td><code>SyntaxError</code></td>
+<td>nach einem benannten Argument darf kein Positionsargument mehr folgen</td>
+</tr>
+<tr>
+<td><code>begruesse("Mia", name="Ben")</code></td>
+<td><code>TypeError</code></td>
+<td><code>name</code> bekäme zwei Werte – einmal per Position, einmal per Name</td>
+</tr>
+<tr>
+<td><code>begruesse()</code></td>
+<td><code>TypeError</code></td>
+<td><code>name</code> hat keinen Standardwert und fehlt</td>
+</tr>
+</tbody>
+</table>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Funktioniert der Aufruf – oder gibt es einen Fehler?&quot;, &quot;prompt&quot;: &quot;Gegeben ist `def berechne_rabatt(preis, prozent=10):`. Ordne jeden Aufruf ein.&quot;, &quot;categories&quot;: [&quot;funktioniert&quot;, &quot;Fehler&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;berechne_rabatt(200)&quot;, &quot;cat&quot;: &quot;funktioniert&quot;, &quot;explain&quot;: &quot;`prozent` hat einen Standardwert und darf fehlen.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt(200, 25)&quot;, &quot;cat&quot;: &quot;funktioniert&quot;, &quot;explain&quot;: &quot;Zwei Positionsargumente für zwei Parameter – die 25 ersetzt den Standardwert.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt()&quot;, &quot;cat&quot;: &quot;Fehler&quot;, &quot;explain&quot;: &quot;`preis` hat keinen Standardwert: `TypeError: … missing 1 required positional argument: &#x27;preis&#x27;`.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt(200, prozent=25)&quot;, &quot;cat&quot;: &quot;funktioniert&quot;, &quot;explain&quot;: &quot;Erst ein Positionsargument, dann ein benanntes – die übliche, gut lesbare Form.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt(prozent=25, 200)&quot;, &quot;cat&quot;: &quot;Fehler&quot;, &quot;explain&quot;: &quot;`SyntaxError`: Nach einem benannten Argument darf kein Positionsargument mehr folgen.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt(prozent=25, preis=200)&quot;, &quot;cat&quot;: &quot;funktioniert&quot;, &quot;explain&quot;: &quot;Sind alle Argumente benannt, ist die Reihenfolge egal.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt(200, 25, 5)&quot;, &quot;cat&quot;: &quot;Fehler&quot;, &quot;explain&quot;: &quot;Drei Argumente für zwei Parameter: `TypeError: … takes from 1 to 2 positional arguments but 3 were given`.&quot;}, {&quot;text&quot;: &quot;berechne_rabatt(200, preis=100)&quot;, &quot;cat&quot;: &quot;Fehler&quot;, &quot;explain&quot;: &quot;`preis` bekäme zwei Werte – einmal per Position, einmal per Name: `TypeError: … got multiple values for argument &#x27;preis&#x27;`.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="64-lokale-variablen-und-gultigkeitsbereich">6.4 Lokale Variablen und Gültigkeitsbereich<a class="headerlink" href="#64-lokale-variablen-und-gultigkeitsbereich" title="Permanent link">&para;</a></h2>
+<p>Eine Funktion soll den Punktestand verdoppeln. Sie rechnet richtig – und trotzdem steht danach der alte Wert da. Dieser Effekt überrascht fast jeden, der mit Funktionen anfängt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verdopple_falsch</span><span class="p">(</span><span class="n">zahl</span><span class="p">):</span>
+    <span class="n">zahl</span> <span class="o">=</span> <span class="n">zahl</span> <span class="o">*</span> <span class="mi">2</span>               <span class="c1"># ändert nur die lokale Variable zahl</span>
+
+
+<span class="n">punkte</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">verdopple_falsch</span><span class="p">(</span><span class="n">punkte</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">punkte</span><span class="p">)</span>                     <span class="c1"># 10 – unverändert!</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Parameter <code>zahl</code> ist eine <strong>eigene Variable</strong>, die beim Aufruf den Wert 10 bekommt. Weist die Funktion ihrem Parameter etwas Neues zu, bleibt die Variable des Aufrufers unberührt. Ein Ergebnis kommt nur über <code>return</code> zurück – richtig wäre also <code>punkte = verdopple(punkte)</code> mit der Funktion aus Abschnitt 6.2.</p>
+<h3 id="lokal-heit-nur-in-der-funktion">Lokal heißt: nur in der Funktion<a class="headerlink" href="#lokal-heit-nur-in-der-funktion" title="Permanent link">&para;</a></h3>
+<p>Parameter und alle Variablen, denen du <strong>in</strong> einer Funktion etwas zuweist, sind <strong>lokal</strong>: Sie entstehen beim Aufruf und verschwinden, sobald die Funktion endet. Außerhalb sind sie unbekannt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">addiere</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">summe</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">summe</span>
+
+
+<span class="n">addiere</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summe</span><span class="p">)</span>                      <span class="c1"># NameError: name &#39;summe&#39; is not defined</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Antwort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kennt das Hauptprogramm die Variable <code>summe</code> aus <code>addiere</code>?</td>
+<td>Nein – <code>NameError</code>.</td>
+</tr>
+<tr>
+<td>Dürfen zwei Funktionen je eine Variable <code>summe</code> haben?</td>
+<td>Ja – es sind zwei völlig verschiedene Variablen.</td>
+</tr>
+<tr>
+<td>Wie kommt ein Wert <strong>hinein</strong> in eine Funktion?</td>
+<td>Als Argument über einen Parameter.</td>
+</tr>
+<tr>
+<td>Wie kommt ein Wert <strong>heraus</strong>?</td>
+<td>Über <code>return</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Diese Abschottung ist gewollt: Eine Funktion kann nicht versehentlich Variablen einer anderen verändern. Du musst beim Schreiben nur die Funktion selbst im Kopf haben, nicht das ganze Programm.</p>
+<h3 id="variablen-des-hauptprogramms">Variablen des Hauptprogramms<a class="headerlink" href="#variablen-des-hauptprogramms" title="Permanent link">&para;</a></h3>
+<p>Variablen, die außerhalb aller Funktionen entstehen, heißen <strong>global</strong>. Eine Funktion kann sie <strong>lesen</strong> – technisch funktioniert das:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">steuersatz</span> <span class="o">=</span> <span class="mi">19</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_brutto</span><span class="p">(</span><span class="n">netto</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">netto</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">steuersatz</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>     <span class="c1"># liest die globale Variable</span>
+</code></pre></div></td></tr></table></div>
+<p>Guter Stil ist es nicht. Die Funktion hängt jetzt von etwas ab, das irgendwo anders im Programm steht: Ihr Ergebnis lässt sich aus dem Aufruf <code>berechne_brutto(100)</code> nicht mehr vorhersagen, und testen kannst du sie nur, wenn die globale Variable passend gesetzt ist. Die Fassung aus Abschnitt 6.3 mit dem Parameter <code>steuersatz=19</code> ist die bessere.</p>
+<div class="admonition info">
+<p class="admonition-title">Die Regel für dieses Modul</p>
+<p>Alles, was eine Funktion braucht, bekommt sie als <strong>Parameter</strong>. Alles, was sie liefert, gibt sie mit <strong><code>return</code></strong> zurück. Globale Variablen verwenden wir nur für feste Werte, die sich nie ändern.</p>
+</div>
+<details class="info">
+<summary>Exkurs: <code>global</code> – wenn die Funktion doch eine globale Variable ändern soll</summary>
+<p>Versucht eine Funktion, einer globalen Variable etwas zuzuweisen, legt Python stattdessen eine <strong>neue lokale</strong> Variable an. Das führt zu einer verwirrenden Meldung:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">zaehler</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">erhoehe</span><span class="p">():</span>
+    <span class="n">zaehler</span> <span class="o">=</span> <span class="n">zaehler</span> <span class="o">+</span> <span class="mi">1</span>     <span class="c1"># UnboundLocalError: cannot access local variable &#39;zaehler&#39; ...</span>
+
+
+<span class="n">erhoehe</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<p>Wegen der Zuweisung gilt <code>zaehler</code> in der ganzen Funktion als lokal – und hat rechts vom <code>=</code> noch keinen Wert. Mit der Zeile <code>global zaehler</code> am Anfang des Rumpfs ließe sich das erzwingen. In fremdem Code wirst du das sehen; für eigene Funktionen ist <code>zaehler = erhoehe(zaehler)</code> mit <code>return</code> fast immer die klarere Lösung.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Vier Fehler rund um Funktionen&quot;, &quot;prompt&quot;: &quot;Das Programm soll von 200 Euro den Rabatt abziehen und den Endpreis ausgeben. Finde die vier fehlerhaften Zeilen.&quot;, &quot;code&quot;: &quot;def berechne_rabatt(preis, prozent=10)\n    rabatt = preis * prozent / 100\n    print(rabatt)\n\n\nendpreis = 200 - berechne_rabatt(200)\nprint(rabatt)\nendpreis = 200 - berechne_rabatt(prozent=20, 200)\nprint(endpreis)\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 1, &quot;explain&quot;: &quot;Am Ende des Funktionskopfs fehlt der **Doppelpunkt** – ein `SyntaxError`, das Programm startet gar nicht erst.&quot;}, {&quot;line&quot;: 3, &quot;explain&quot;: &quot;Die Funktion gibt den Rabatt nur **aus**, liefert ihn aber nicht zurück. In Zeile 6 käme `None` an, und `200 - None` endet mit einem `TypeError`. Richtig: `return rabatt`.&quot;}, {&quot;line&quot;: 7, &quot;explain&quot;: &quot;`rabatt` ist eine **lokale** Variable von `berechne_rabatt`. Im Hauptprogramm ist sie unbekannt: `NameError`.&quot;}, {&quot;line&quot;: 8, &quot;explain&quot;: &quot;Nach einem benannten Argument darf kein Positionsargument folgen (`SyntaxError`). Richtig: `berechne_rabatt(200, prozent=20)`.&quot;}], &quot;explain&quot;: &quot;Zwei der Fehler (Zeile 1 und 8) meldet Python sofort beim Start als `SyntaxError`. Die anderen beiden zeigen sich erst, wenn die jeweilige Zeile ausgeführt wird.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="65-ein-programm-mit-funktionen-strukturieren">6.5 Ein Programm mit Funktionen strukturieren<a class="headerlink" href="#65-ein-programm-mit-funktionen-strukturieren" title="Permanent link">&para;</a></h2>
+<p>Wie zerlegt man ein Programm sinnvoll in Funktionen? Die beste Vorlage kennst du seit Kapitel 2: das <strong>EVA-Prinzip</strong>. Ein gut gegliedertes Programm zeigt es direkt im Code: Das Hauptprogramm enthält nur die Abfolge der Schritte, die Details stecken in <strong>Eingabe-</strong>, <strong>Verarbeitungs-</strong> und <strong>Ausgabe-Funktionen</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Aufgabe</th>
+<th>Typische Namen</th>
+<th>Nutzt <code>input</code>/<code>print</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Eingabe</strong></td>
+<td>fragt, prüft, liefert einen gültigen Wert</td>
+<td><code>lies_ganzzahl</code>, <code>lies_preis</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><strong>Verarbeitung</strong></td>
+<td>rechnet oder entscheidet, liefert ein Ergebnis</td>
+<td><code>berechne_flaeche</code>, <code>ist_volljaehrig</code></td>
+<td><strong>nein</strong></td>
+</tr>
+<tr>
+<td><strong>Ausgabe</strong></td>
+<td>zeigt Ergebnisse an</td>
+<td><code>zeige_ergebnis</code>, <code>zeige_menue</code></td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<p>Verarbeitungs-Funktionen kommen ohne <code>input</code> und <code>print</code> aus – so kannst du sie mit festen Werten testen (Abschnitt 6.6) und später in einem Programm mit Fenstern oder einer Webseite wiederverwenden.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl</span><span class="p">(</span><span class="n">frage</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fragt so lange, bis eine ganze Zahl ab 0 eingegeben wurde.&quot;&quot;&quot;</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">frage</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl eingeben.&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_flaeche</span><span class="p">(</span><span class="n">laenge</span><span class="p">,</span> <span class="n">breite</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt die Fläche eines Rechtecks zurück.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">laenge</span> <span class="o">*</span> <span class="n">breite</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">laenge</span> <span class="o">=</span> <span class="n">lies_ganzzahl</span><span class="p">(</span><span class="s2">&quot;Länge in m: &quot;</span><span class="p">)</span>            <span class="c1"># Eingabe</span>
+    <span class="n">breite</span> <span class="o">=</span> <span class="n">lies_ganzzahl</span><span class="p">(</span><span class="s2">&quot;Breite in m: &quot;</span><span class="p">)</span>
+    <span class="n">flaeche</span> <span class="o">=</span> <span class="n">berechne_flaeche</span><span class="p">(</span><span class="n">laenge</span><span class="p">,</span> <span class="n">breite</span><span class="p">)</span>        <span class="c1"># Verarbeitung</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fläche: </span><span class="si">{</span><span class="n">flaeche</span><span class="si">}</span><span class="s2"> m²&quot;</span><span class="p">)</span>                    <span class="c1"># Ausgabe</span>
+
+
+<span class="n">main</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<p>Drei Dinge sind neu:</p>
+<p><strong>Das Eingabe-Muster als Funktion.</strong> <code>lies_ganzzahl</code> ist die Schleife „wiederholen bis gültig" aus Kapitel 5 – nur steht sie jetzt <strong>einmal</strong> im Programm und wird zweimal aufgerufen. Das <code>return</code> mitten in der Schleife beendet Schleife und Funktion zugleich; ein <code>break</code> ist nicht mehr nötig. Die unterschiedliche Frage ist der Parameter.</p>
+<p><strong>Der Docstring.</strong> Der Text in dreifachen Anführungszeichen direkt unter dem Funktionskopf heißt <strong>Docstring</strong>. Er beschreibt in einem Satz, <strong>was</strong> die Funktion tut – nicht, wie. VS Code zeigt ihn an, wenn du mit der Maus über einen Aufruf fährst, und <code>help(berechne_flaeche)</code> gibt ihn in der REPL aus.</p>
+<p><strong>Die Funktion <code>main</code>.</strong> Auch das Hauptprogramm steckt in einer Funktion; ganz unten steht nur noch der Aufruf <code>main()</code>. So sind <code>laenge</code>, <code>breite</code> und <code>flaeche</code> lokale Variablen von <code>main</code> – keine andere Funktion kann sie versehentlich benutzen. Der Name <code>main</code> ist eine Konvention, kein Schlüsselwort.</p>
+<div class="admonition info">
+<p class="admonition-title">Eine Funktion – eine Aufgabe</p>
+<p>Brauchst du im Namen ein „und" (<code>lies_und_berechne_und_zeige</code>), sind es eigentlich mehrere Funktionen. Passt die Funktion nicht mehr auf eine Bildschirmseite, gilt dasselbe.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Die Zeile <code>if __name__ == '__main__':</code></summary>
+<p>In fast jedem größeren Python-Programm endet die Datei so:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<p>Python setzt die Variable <code>__name__</code> automatisch: Sie hat den Wert <code>"__main__"</code>, wenn die Datei <strong>direkt gestartet</strong> wird. Wird die Datei dagegen von einer anderen Datei aus eingebunden, um ihre Funktionen wiederzuverwenden, hat <code>__name__</code> einen anderen Wert – und <code>main()</code> läuft dann nicht ungefragt los. Solange dein Programm aus einer einzigen Datei besteht, verhalten sich beide Schreibweisen gleich.</p>
+</details>
+<details class="info">
+<summary>Exkurs: Mehrere Werte zurückgeben</summary>
+<p>Hinter <code>return</code> dürfen mehrere Werte stehen, durch Komma getrennt. Beim Aufruf verteilst du sie auf ebenso viele Variablen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">kleinste_und_groesste</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+
+
+<span class="n">kleinste</span><span class="p">,</span> <span class="n">groesste</span> <span class="o">=</span> <span class="n">kleinste_und_groesste</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kleinste</span><span class="p">,</span> <span class="n">groesste</span><span class="p">)</span>         <span class="c1"># 3 9</span>
+</code></pre></div></td></tr></table></div>
+<p>Genau genommen liefert die Funktion <strong>einen</strong> Wert – ein <em>Tupel</em> aus zwei Teilen, das Python beim Zuweisen wieder auspackt. Tupel lernst du in Kapitel 7 kennen.</p>
+</details>
+<hr />
+<h2 id="66-funktionen-testen">6.6 Funktionen testen<a class="headerlink" href="#66-funktionen-testen" title="Permanent link">&para;</a></h2>
+<p>Ein Programm aus einem Stück kannst du nur als Ganzes testen: starten, Eingaben tippen, Ausgabe ablesen. Eine Verarbeitungs-Funktion dagegen lässt sich <strong>einzeln</strong> prüfen – mit festen Beispielwerten, ganz ohne Tastatur. Die Testfälle leitest du ab wie in Kapitel 4: jeder Pfad einmal, dazu die Grenzwerte.</p>
+<p>Beispiel: Eine Funktion ermittelt den Eintrittspreis im Schwimmbad.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ermittle_preis</span><span class="p">(</span><span class="n">alter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt den Eintrittspreis in Euro zurück.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">elif</span> <span class="n">alter</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">3</span>
+    <span class="k">return</span> <span class="mi">6</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Testtabelle hat pro Zeile einen <strong>Aufruf</strong> und das <strong>erwartete Ergebnis</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Aufruf</th>
+<th>Warum dieser Fall?</th>
+<th>Erwartet</th>
+<th>Tatsächlich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ermittle_preis(5)</code></td>
+<td>direkt unter der Grenze 6</td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ermittle_preis(6)</code></td>
+<td>genau die Grenze</td>
+<td><code>3</code></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ermittle_preis(17)</code></td>
+<td>direkt unter der Grenze 18</td>
+<td><code>3</code></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>ermittle_preis(18)</code></td>
+<td>genau die Grenze</td>
+<td><code>6</code></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>ermittle_preis(40)</code></td>
+<td>Normalfall Erwachsene</td>
+<td><code>6</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Die Spalte <strong>Tatsächlich</strong> füllst du am schnellsten in der REPL oder mit ein paar <code>print</code>-Zeilen am Dateiende: <code>print(ermittle_preis(5))</code>.</p>
+<h3 id="tests-die-sich-selbst-prufen-assert">Tests, die sich selbst prüfen: <code>assert</code><a class="headerlink" href="#tests-die-sich-selbst-prufen-assert" title="Permanent link">&para;</a></h3>
+<p>Fünf Ausgaben mit einer Tabelle zu vergleichen ist mühsam – und nach jeder Änderung an der Funktion müsstest du es wiederholen. Mit <strong><code>assert</code></strong> („stelle sicher") prüft Python selbst:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">assert</span> <span class="n">ermittle_preis</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="k">assert</span> <span class="n">ermittle_preis</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
+<span class="k">assert</span> <span class="n">ermittle_preis</span><span class="p">(</span><span class="mi">17</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
+<span class="k">assert</span> <span class="n">ermittle_preis</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span>
+<span class="k">assert</span> <span class="n">ermittle_preis</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Tests bestanden.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Hinter <code>assert</code> steht eine Bedingung. Ist sie <strong>wahr</strong>, passiert nichts und es geht weiter. Ist sie <strong>falsch</strong>, bricht das Programm an dieser Zeile mit einem <code>AssertionError</code> ab – die Zeilennummer in der Fehlermeldung verrät, welcher Testfall gescheitert ist. Erscheint am Ende „Alle Tests bestanden.", stimmen alle fünf.</p>
+<p>Hätte sich jemand vertippt und <code>alter &lt;= 6</code> geschrieben, würde der zweite <code>assert</code> anschlagen: Genau die Grenze deckt den Fehler auf.</p>
+<div class="admonition warning">
+<p class="admonition-title">Vorsicht bei Kommazahlen</p>
+<p>Rechnen mit <code>float</code> ist nicht immer exakt: <code>0.1 + 0.2 == 0.3</code> ergibt <code>False</code>. Vergleiche Kommazahlen in Tests deshalb gerundet – zum Beispiel <code>assert round(durchschnitt, 2) == 1.67</code>.</p>
+</div>
+<p>Mit <code>assert</code> testest du nur Funktionen, die etwas <strong>zurückgeben</strong>. Auch deshalb lohnt die Trennung aus Abschnitt 6.5: Was rechnet oder entscheidet, steht in Verarbeitungs-Funktionen mit <code>return</code> – und ist damit automatisch testbar. Eingabe- und Ausgabe-Funktionen prüfst du weiterhin von Hand mit einem Testprotokoll.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Funktionen mit Beispielwerten testen&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Die Funktion `ist_volljaehrig(alter)` soll ab 18 Jahren `True` liefern. Welche `assert`-Zeile deckt auf, dass jemand versehentlich `alter &gt; 18` geschrieben hat?&quot;, &quot;options&quot;: [&quot;`assert ist_volljaehrig(30) == True`&quot;, &quot;`assert ist_volljaehrig(18) == True`&quot;, &quot;`assert ist_volljaehrig(5) == False`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Nur genau an der Grenze unterscheiden sich `&gt;` und `&gt;=`. Mit 30 und 5 liefern beide Fassungen dasselbe.&quot;}, {&quot;q&quot;: &quot;Was passiert, wenn die Bedingung hinter `assert` **wahr** ist?&quot;, &quot;options&quot;: [&quot;Python gibt `True` aus&quot;, &quot;Nichts – das Programm läuft mit der nächsten Zeile weiter&quot;, &quot;Das Programm endet mit der Meldung „Test bestanden“&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`assert` meldet sich nur im Fehlerfall – dann mit einem `AssertionError` und der Zeilennummer. Deshalb lohnt ein abschließendes `print(\&quot;Alle Tests bestanden.\&quot;)`.&quot;}, {&quot;q&quot;: &quot;Welche Funktion lässt sich am einfachsten mit `assert` testen?&quot;, &quot;options&quot;: [&quot;Eine Funktion, die mit `input` einen Wert einliest&quot;, &quot;Eine Funktion, die ihr Ergebnis mit `print` ausgibt&quot;, &quot;Eine Funktion, die nur aus ihren Parametern rechnet und das Ergebnis mit `return` liefert&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`assert` vergleicht den **Rückgabewert** mit der Erwartung. Verarbeitungs-Funktionen ohne `input` und `print` sind deshalb direkt testbar.&quot;}, {&quot;q&quot;: &quot;Warum ist `assert berechne_durchschnitt(1, 2, 2) == 1.67` vermutlich ein schlechter Test?&quot;, &quot;options&quot;: [&quot;Weil `assert` nur ganze Zahlen vergleichen kann&quot;, &quot;Weil das genaue Ergebnis 1.6666… ist – verglichen werden sollte der gerundete Wert&quot;, &quot;Weil eine Funktion höchstens zwei Parameter haben darf&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;5 / 3 ergibt `1.6666666666666667`. Der Test wird erst sinnvoll mit `round(berechne_durchschnitt(1, 2, 2), 2) == 1.67`.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Bei geteiltem Bildschirm bauen wir einen <strong>Temperatur-Umrechner</strong> um:</p>
+<ol>
+<li>Ausgangspunkt ist ein Programm ohne Funktionen, in dem die Umrechnungsformel dreimal kopiert ist.</li>
+<li>Wir ziehen <code>celsius_in_fahrenheit(celsius)</code> und <code>lies_ganzzahl(frage)</code> heraus und lassen ein <code>return</code> absichtlich weg – woran erkennen wir den Fehler?</li>
+<li>Wir schreiben drei <code>assert</code>-Zeilen (0 °C, 100 °C, −40 °C) und bauen einen Tippfehler in die Formel ein. Welche Zeile meldet sich?</li>
+</ol>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Erste eigene Funktionen</summary>
+<p>Schreibe ein Programm mit drei Funktionen und rufe jede im Hauptprogramm mindestens einmal auf:</p>
+<ol>
+<li><code>begruesse(name)</code> – gibt <code>Hallo &lt;name&gt;!</code> aus (kein Rückgabewert).</li>
+<li><code>berechne_rechteck_flaeche(laenge, breite)</code> – gibt die Fläche <strong>zurück</strong>.</li>
+<li><code>ist_gerade(zahl)</code> – gibt <code>True</code> zurück, wenn die Zahl gerade ist, sonst <code>False</code>.</li>
+</ol>
+<p>Notiere für jede Funktion: Welche Parameter hat sie? Gibt sie etwas zurück – und wenn ja, welchen Datentyp?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Gibt die Funktion nur etwas aus → <code>print</code> im Rumpf, kein <code>return</code>. Liefert sie ein Ergebnis → <code>return</code>. Gerade Zahlen erkennst du mit dem Rest-Operator <code>%</code> aus Kapitel 3. Denke daran: erst alle Funktionen definieren, darunter die Aufrufe.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">begruesse</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hallo </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_rechteck_flaeche</span><span class="p">(</span><span class="n">laenge</span><span class="p">,</span> <span class="n">breite</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">laenge</span> <span class="o">*</span> <span class="n">breite</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ist_gerade</span><span class="p">(</span><span class="n">zahl</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span>
+
+
+<span class="n">begruesse</span><span class="p">(</span><span class="s2">&quot;Ada&quot;</span><span class="p">)</span>
+
+<span class="n">flaeche</span> <span class="o">=</span> <span class="n">berechne_rechteck_flaeche</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fläche: </span><span class="si">{</span><span class="n">flaeche</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ist 7 gerade? </span><span class="si">{</span><span class="n">ist_gerade</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ist 8 gerade? </span><span class="si">{</span><span class="n">ist_gerade</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>Hallo Ada!
+Fläche: 20
+Ist 7 gerade? False
+Ist 8 gerade? True
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Parameter</th>
+<th>Rückgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>begruesse</code></td>
+<td><code>name</code></td>
+<td>keine (liefert <code>None</code>)</td>
+</tr>
+<tr>
+<td><code>berechne_rechteck_flaeche</code></td>
+<td><code>laenge</code>, <code>breite</code></td>
+<td>Zahl (<code>int</code>, bei Kommazahlen <code>float</code>)</td>
+</tr>
+<tr>
+<td><code>ist_gerade</code></td>
+<td><code>zahl</code></td>
+<td>Wahrheitswert (<code>bool</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Der Vergleich <code>zahl % 2 == 0</code> ergibt bereits <code>True</code> oder <code>False</code> – ein <code>if</code> mit zwei <code>return</code>-Zeilen ist nicht nötig.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Taxi-Fahrpreis mit Standardwert und Tests</summary>
+<p>Ein Taxiunternehmen rechnet so ab: <strong>4 Euro</strong> Grundpreis plus <strong>2 Euro</strong> je Kilometer. Bei Nachtfahrten kommt ein <strong>Zuschlag von 5 Euro</strong> dazu.</p>
+<ol>
+<li>Schreibe eine Funktion <code>berechne_fahrpreis(kilometer, nachtfahrt=False)</code>, die den Preis <strong>zurückgibt</strong>. Sie enthält weder <code>input</code> noch <code>print</code>.</li>
+<li>Lege eine Testtabelle mit mindestens <strong>vier</strong> Aufrufen und den von Hand berechneten Ergebnissen an – darunter 0 Kilometer und eine Nachtfahrt.</li>
+<li>Setze die Tabelle in <code>assert</code>-Zeilen um. Am Ende soll <code>Alle Tests bestanden.</code> erscheinen.</li>
+<li>Ergänze ein Hauptprogramm, das die Kilometer und <code>Nachtfahrt? (j/n)</code> einliest und den Preis ausgibt. Rufe die Funktion dabei mit einem <strong>benannten Argument</strong> auf.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Starte im Rumpf mit <code>preis = 4 + 2 * kilometer</code> und erhöhe <code>preis</code> nur, wenn <code>nachtfahrt</code> wahr ist. Im Hauptprogramm liefert der Vergleich <code>antwort == "j"</code> genau den Wahrheitswert, den der Parameter braucht.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Rechnung</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>berechne_fahrpreis(0)</code></td>
+<td>4 + 0</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>berechne_fahrpreis(1)</code></td>
+<td>4 + 2</td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>berechne_fahrpreis(10)</code></td>
+<td>4 + 20</td>
+<td><code>24</code></td>
+</tr>
+<tr>
+<td><code>berechne_fahrpreis(10, True)</code></td>
+<td>4 + 20 + 5</td>
+<td><code>29</code></td>
+</tr>
+<tr>
+<td><code>berechne_fahrpreis(0, nachtfahrt=True)</code></td>
+<td>4 + 0 + 5</td>
+<td><code>9</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">berechne_fahrpreis</span><span class="p">(</span><span class="n">kilometer</span><span class="p">,</span> <span class="n">nachtfahrt</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt den Fahrpreis in Euro zurück.&quot;&quot;&quot;</span>
+    <span class="n">preis</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">kilometer</span>
+    <span class="k">if</span> <span class="n">nachtfahrt</span><span class="p">:</span>
+        <span class="n">preis</span> <span class="o">=</span> <span class="n">preis</span> <span class="o">+</span> <span class="mi">5</span>
+    <span class="k">return</span> <span class="n">preis</span>
+
+
+<span class="k">assert</span> <span class="n">berechne_fahrpreis</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
+<span class="k">assert</span> <span class="n">berechne_fahrpreis</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span>
+<span class="k">assert</span> <span class="n">berechne_fahrpreis</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="mi">24</span>
+<span class="k">assert</span> <span class="n">berechne_fahrpreis</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="mi">29</span>
+<span class="k">assert</span> <span class="n">berechne_fahrpreis</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nachtfahrt</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="mi">9</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Tests bestanden.&quot;</span><span class="p">)</span>
+
+<span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Kilometer: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+    <span class="n">antwort</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Nachtfahrt? (j/n): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">preis</span> <span class="o">=</span> <span class="n">berechne_fahrpreis</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">),</span> <span class="n">nachtfahrt</span><span class="o">=</span><span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fahrpreis: </span><span class="si">{</span><span class="n">preis</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Weil die Funktion nur rechnet und mit <code>return</code> liefert, lässt sie sich ohne Tastatur testen. Das Hauptprogramm kümmert sich um Eingabe und Ausgabe – und bleibt dadurch kurz.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Stromtarife – ein Programm in Funktionen zerlegen</summary>
+<p>Das folgende Programm vergleicht zwei Stromtarife. Es funktioniert – aber die Eingabeprüfung fehlt, und die Kostenformel steht zweimal da:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">verbrauch</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Jahresverbrauch in kWh: &quot;</span><span class="p">))</span>
+
+<span class="n">kosten_a</span> <span class="o">=</span> <span class="mi">120</span> <span class="o">+</span> <span class="n">verbrauch</span> <span class="o">*</span> <span class="mi">30</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tarif A: </span><span class="si">{</span><span class="n">kosten_a</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+
+<span class="n">kosten_b</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">verbrauch</span> <span class="o">*</span> <span class="mi">34</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tarif B: </span><span class="si">{</span><span class="n">kosten_b</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">kosten_a</span> <span class="o">&lt;</span> <span class="n">kosten_b</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tarif A ist günstiger.&quot;</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">kosten_b</span> <span class="o">&lt;</span> <span class="n">kosten_a</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tarif B ist günstiger.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Beide Tarife kosten gleich viel.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Tarif A kostet 120 Euro Grundpreis im Jahr und 30 Cent je kWh, Tarif B 60 Euro und 34 Cent je kWh.</p>
+<ol>
+<li>Zerlege das Programm nach dem <strong>EVA-Prinzip</strong> in Funktionen: eine Eingabe-Funktion, die so lange fragt, bis eine ganze Zahl eingegeben wurde, zwei Verarbeitungs-Funktionen (Jahreskosten berechnen · günstigeren Tarif bestimmen) und <code>main()</code>.</li>
+<li>Jede Funktion bekommt einen <strong>Docstring</strong>.</li>
+<li>Teste die beiden Verarbeitungs-Funktionen mit <code>assert</code>. Finde dafür von Hand den Verbrauch, bei dem beide Tarife <strong>gleich teuer</strong> sind – und teste genau diesen Wert sowie je einen darunter und darüber.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Kostenformel ist beide Male dieselbe – was sich unterscheidet (Grundpreis, Cent je kWh), wird zum Parameter. Die Vergleichs-Funktion bekommt zwei Kostenbeträge und gibt einen <strong>Text</strong> zurück; ausgegeben wird er erst in <code>main()</code>. Gleichstand: 120 + 0,30 · x = 60 + 0,34 · x.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Gleichstand: 60 = 0,04 · x, also bei <strong>1500 kWh</strong> (beide Tarife kosten dann 570 Euro).</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl</span><span class="p">(</span><span class="n">frage</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fragt so lange, bis eine ganze Zahl ab 0 eingegeben wurde.&quot;&quot;&quot;</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">frage</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl eingeben.&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_jahreskosten</span><span class="p">(</span><span class="n">verbrauch</span><span class="p">,</span> <span class="n">grundpreis</span><span class="p">,</span> <span class="n">cent_je_kwh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt die Jahreskosten eines Stromtarifs in Euro zurück.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">grundpreis</span> <span class="o">+</span> <span class="n">verbrauch</span> <span class="o">*</span> <span class="n">cent_je_kwh</span> <span class="o">/</span> <span class="mi">100</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bestimme_guenstigeren</span><span class="p">(</span><span class="n">kosten_a</span><span class="p">,</span> <span class="n">kosten_b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt als Text zurück, welcher der beiden Tarife günstiger ist.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">kosten_a</span> <span class="o">&lt;</span> <span class="n">kosten_b</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Tarif A ist günstiger.&quot;</span>
+    <span class="k">elif</span> <span class="n">kosten_b</span> <span class="o">&lt;</span> <span class="n">kosten_a</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Tarif B ist günstiger.&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;Beide Tarife kosten gleich viel.&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">verbrauch</span> <span class="o">=</span> <span class="n">lies_ganzzahl</span><span class="p">(</span><span class="s2">&quot;Jahresverbrauch in kWh: &quot;</span><span class="p">)</span>              <span class="c1"># Eingabe</span>
+    <span class="n">kosten_a</span> <span class="o">=</span> <span class="n">berechne_jahreskosten</span><span class="p">(</span><span class="n">verbrauch</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>               <span class="c1"># Verarbeitung</span>
+    <span class="n">kosten_b</span> <span class="o">=</span> <span class="n">berechne_jahreskosten</span><span class="p">(</span><span class="n">verbrauch</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">34</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tarif A: </span><span class="si">{</span><span class="n">kosten_a</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>                                 <span class="c1"># Ausgabe</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tarif B: </span><span class="si">{</span><span class="n">kosten_b</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bestimme_guenstigeren</span><span class="p">(</span><span class="n">kosten_a</span><span class="p">,</span> <span class="n">kosten_b</span><span class="p">))</span>
+
+
+<span class="k">assert</span> <span class="n">berechne_jahreskosten</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">120</span>
+<span class="k">assert</span> <span class="n">berechne_jahreskosten</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">420</span>
+<span class="k">assert</span> <span class="n">berechne_jahreskosten</span><span class="p">(</span><span class="mi">1500</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">570</span>
+<span class="k">assert</span> <span class="n">berechne_jahreskosten</span><span class="p">(</span><span class="mi">1500</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">34</span><span class="p">)</span> <span class="o">==</span> <span class="mi">570</span>
+<span class="k">assert</span> <span class="n">bestimme_guenstigeren</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">420</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;Tarif A ist günstiger.&quot;</span>
+<span class="k">assert</span> <span class="n">bestimme_guenstigeren</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;Tarif B ist günstiger.&quot;</span>
+<span class="k">assert</span> <span class="n">bestimme_guenstigeren</span><span class="p">(</span><span class="mi">570</span><span class="p">,</span> <span class="mi">570</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;Beide Tarife kosten gleich viel.&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Tests bestanden.&quot;</span><span class="p">)</span>
+
+<span class="n">main</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<p>Was sich verbessert hat:</p>
+<ul>
+<li>Die Kostenformel steht <strong>einmal</strong> da; ein dritter Tarif ist eine einzige zusätzliche Zeile in <code>main()</code>.</li>
+<li><code>abc</code> als Eingabe führt nicht mehr zum Absturz.</li>
+<li>Die Rechnung und der Vergleich sind getestet, ohne dass jemand etwas eintippen musste. Unter 1500 kWh ist Tarif B günstiger (z. B. 1000 kWh: 420 zu 400 Euro), darüber Tarif A.</li>
+</ul>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Der Notenrechner – ein Programm aus Funktionen, von der Idee bis zum Test</strong> · ca. 3 Stunden</p>
+<p>Eine Dozentin möchte nach jeder Klausur schnell sehen, wie eine Lerngruppe abgeschnitten hat. Du entwickelst dafür ein kleines, vollständiges Programm nach dem Muster <strong>Eingabe → Verarbeitung → Ausgabe</strong> – und zwar so, wie man es im Beruf tut: erst planen, dann Testfälle festlegen, dann Funktion für Funktion umsetzen, dokumentieren und testen. Du arbeitest <strong>allein und in deinem Tempo</strong>; Fragen stellst du im Chat. Am Ende liegen <strong>Pseudocode</strong>, ein <strong>dokumentiertes Programm</strong> und ein <strong>ausgefülltes Testprotokoll</strong> vor.</p>
+<table>
+<thead>
+<tr>
+<th>Anforderung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eingabe</td>
+<td>Anzahl der Noten (1 bis 20), danach jede Note einzeln (ganze Zahl von 1 bis 6)</td>
+</tr>
+<tr>
+<td>Verarbeitung</td>
+<td>Durchschnitt, beste Note, schlechteste Note; <strong>bestanden</strong> ist, wer einen Durchschnitt bis einschließlich 4,0 hat</td>
+</tr>
+<tr>
+<td>Ausgabe</td>
+<td>Durchschnitt (auf höchstens zwei Nachkommastellen gerundet), beste und schlechteste Note, <code>bestanden</code> oder <code>nicht bestanden</code></td>
+</tr>
+<tr>
+<td>Robustheit</td>
+<td>Keine Eingabe bringt das Programm zum Absturz; bei ungültiger Eingabe wird erneut gefragt</td>
+</tr>
+<tr>
+<td>Wiederholung</td>
+<td>Nach der Auswertung fragt das Programm <code>Noch einmal? (j/n)</code></td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Planen – EVA-Übersicht, Pseudocode und Testfälle · 40 min</summary>
+<p>Noch kein VS Code – erst der Plan.</p>
+<ol>
+<li>Erstelle eine <strong>EVA-Übersicht</strong> als Tabelle: Was wird eingegeben, was verarbeitet, was ausgegeben? Notiere darunter, welche Eingaben <strong>ungültig</strong> sind.</li>
+<li>Schreibe den Ablauf als <strong>Pseudocode</strong>. Überlege dabei: Wie findest du die beste und die schlechteste Note, ohne alle Noten zu speichern? Das Suchmuster dafür kennst du aus Kapitel 5.</li>
+<li>Lege eine <strong>Testfalltabelle</strong> mit den Spalten <strong>Nr. · Art · Eingabe · Erwartetes Ergebnis · Tatsächlich · OK?</strong> an und trage mindestens <strong>6 Testfälle</strong> ein: Normalfall, Grenzwerte (eine einzige Note; Durchschnitt genau 4,0 und knapp darüber), Rundung und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Pseudocode alle fünf Anforderungen enthält und jeder Testfall ein von Hand berechnetes erwartetes Ergebnis hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Beste und schlechteste Note: Starte <code>beste</code> beim <strong>schlechtesten</strong> möglichen Wert (6) und <code>schlechteste</code> beim <strong>besten</strong> (1). Jede eingelesene Note wird damit verglichen und ersetzt den gemerkten Wert, wenn sie besser bzw. schlechter ist.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>EVA-Übersicht</strong></p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Verarbeitung</th>
+<th>Ausgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anzahl der Noten (1–20)</td>
+<td>Summe bilden</td>
+<td>Durchschnitt</td>
+</tr>
+<tr>
+<td>Je eine Note (1–6)</td>
+<td>Beste und schlechteste Note ermitteln</td>
+<td>Beste und schlechteste Note</td>
+</tr>
+<tr>
+<td>Wiederholen? (j/n)</td>
+<td>Durchschnitt berechnen, bestanden prüfen</td>
+<td><code>bestanden</code> / <code>nicht bestanden</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ungültig: Text statt Zahl, leere Eingabe, Anzahl außerhalb 1–20, Note außerhalb 1–6.</p>
+<p><strong>Pseudocode</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code>antwort ← &quot;j&quot;
+SOLANGE antwort = &quot;j&quot;
+    anzahl ← LIES_GANZZAHL_IM_BEREICH(&quot;Wie viele Noten?&quot;, 1, 20)
+    summe ← 0, beste ← 6, schlechteste ← 1
+    FÜR i VON 1 BIS anzahl
+        note ← LIES_GANZZAHL_IM_BEREICH(&quot;Note i&quot;, 1, 6)
+        summe ← summe + note
+        WENN note &lt; beste DANN beste ← note
+        WENN note &gt; schlechteste DANN schlechteste ← note
+    ENDE FÜR
+    durchschnitt ← summe / anzahl
+    AUSGABE durchschnitt, beste, schlechteste
+    WENN durchschnitt &lt;= 4,0 DANN AUSGABE &quot;bestanden&quot; SONST AUSGABE &quot;nicht bestanden&quot;
+    antwort ← EINGABE &quot;Noch einmal? (j/n)&quot;
+ENDE SOLANGE
+</code></pre></div></td></tr></table></div>
+<p><strong>Testfälle</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Art</th>
+<th>Eingabe</th>
+<th>Erwartetes Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Normalfall</td>
+<td>3 Noten: 2, 3, 1 – dann <code>n</code></td>
+<td>Durchschnitt 2,0 · beste 1 · schlechteste 3 · bestanden</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grenzwert Anzahl</td>
+<td>1 Note: 4</td>
+<td>Durchschnitt 4,0 · beste 4 · schlechteste 4 · bestanden</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Grenzwert Bestehen</td>
+<td>2 Noten: 4, 5</td>
+<td>Durchschnitt 4,5 · nicht bestanden</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rundung</td>
+<td>3 Noten: 1, 2, 2</td>
+<td>Durchschnitt 1,67</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fehleingabe Anzahl</td>
+<td><code>0</code>, <code>21</code>, <code>abc</code>, dann <code>1</code> und Note 2</td>
+<td>Dreimal Hinweis, danach normale Auswertung</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Fehleingabe Note</td>
+<td>Anzahl 1; Noten <code>7</code>, <code>0</code>, <code>x</code>, leere Eingabe, dann <code>6</code></td>
+<td>Viermal Hinweis, Durchschnitt 6,0 · nicht bestanden</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Wiederholung</td>
+<td>nach der Auswertung <code>j</code></td>
+<td>Programm fragt erneut nach der Anzahl</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – main() als Inhaltsverzeichnis und Platzhalter-Funktionen · 30 min</summary>
+<p>Jetzt in VS Code: neue Datei <code>notenrechner.py</code>. Du schreibst zuerst das <strong>Gerüst</strong> – so, wie du <code>main()</code> später gern lesen würdest.</p>
+<ol>
+<li>Lege aus deinem Pseudocode die <strong>Funktionen</strong> fest: Name, Parameter, Rückgabe. Du brauchst mindestens eine Eingabe-Funktion, zwei Verarbeitungs-Funktionen und eine Ausgabe-Funktion.</li>
+<li>Schreibe <code>main()</code> mit den <strong>Aufrufen</strong> dieser Funktionen und den Kommentaren <code># Eingabe</code>, <code># Verarbeitung</code>, <code># Ausgabe</code>. Das Einlesen der einzelnen Noten und die Wiederholung lässt du noch weg.</li>
+<li>Lege jede Funktion als <strong>Platzhalter</strong> an: Der Rumpf gibt nur einen festen Wert zurück bzw. einen Hinweistext aus.</li>
+<li>Starte das Programm.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm ohne Fehler startet und die Platzhalter-Texte ausgibt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Funktionen stehen <strong>über</strong> <code>main()</code>, der Aufruf <code>main()</code> ist die letzte Zeile der Datei. Ein Rumpf darf nicht leer sein – für den Platzhalter genügt <code>return 0</code>, <code>return False</code> oder <code>return minimum</code>. Die Namen <code>min</code> und <code>max</code> sind schon an eingebaute Funktionen vergeben; nimm für die Parameter besser <code>minimum</code> und <code>maximum</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Aufgabe</th>
+<th>Art</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lies_ganzzahl_im_bereich(frage, minimum, maximum)</code></td>
+<td>fragt, bis eine gültige Zahl kommt; gibt sie zurück</td>
+<td>Eingabe</td>
+</tr>
+<tr>
+<td><code>berechne_durchschnitt(summe, anzahl)</code></td>
+<td>gibt den Durchschnitt zurück</td>
+<td>Verarbeitung</td>
+</tr>
+<tr>
+<td><code>ist_bestanden(durchschnitt)</code></td>
+<td>gibt <code>True</code> oder <code>False</code> zurück</td>
+<td>Verarbeitung</td>
+</tr>
+<tr>
+<td><code>zeige_auswertung(durchschnitt, beste, schlechteste)</code></td>
+<td>gibt das Ergebnis aus, liefert nichts</td>
+<td>Ausgabe</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="n">frage</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(Eingabe fehlt noch: </span><span class="si">{</span><span class="n">frage</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">minimum</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_durchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span> <span class="n">anzahl</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ist_bestanden</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">):</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">zeige_auswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span> <span class="n">beste</span><span class="p">,</span> <span class="n">schlechteste</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(Auswertung fehlt noch)&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="c1"># Eingabe</span>
+    <span class="n">anzahl</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="s2">&quot;Wie viele Noten (1-20)? &quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">beste</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="n">schlechteste</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="c1"># Das Einlesen der einzelnen Noten folgt in Etappe 3</span>
+
+    <span class="c1"># Verarbeitung</span>
+    <span class="n">durchschnitt</span> <span class="o">=</span> <span class="n">berechne_durchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span> <span class="n">anzahl</span><span class="p">)</span>
+
+    <span class="c1"># Ausgabe</span>
+    <span class="n">zeige_auswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span> <span class="n">beste</span><span class="p">,</span> <span class="n">schlechteste</span><span class="p">)</span>
+
+
+<span class="n">main</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>(Eingabe fehlt noch: Wie viele Noten (1-20)? )
+(Auswertung fehlt noch)
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Die Eingabe – abgesichert einlesen · 30 min</summary>
+<p>Der erste Platzhalter wird echt.</p>
+<ol>
+<li>Implementiere <code>lies_ganzzahl_im_bereich</code> mit dem Muster aus Abschnitt 6.5: <code>while True</code> mit <code>isdigit()</code> – erweitert um die Prüfung auf <code>minimum</code> und <code>maximum</code>. Der Hinweistext nennt die erlaubten Grenzen.</li>
+<li>Ergänze in <code>main()</code> die <code>for</code>-Schleife, die jede Note einliest, zur Summe addiert und beste sowie schlechteste Note fortschreibt. Die Frage soll die laufende Nummer enthalten: <code>Note 1 (1-6):</code>.</li>
+<li>Gib <strong>vorübergehend</strong> eine Kontrollzeile aus: Summe, beste und schlechteste Note.</li>
+<li>Teste mit den Noten 2, 3, 1 und mit den Fehleingaben aus deinen Testfällen 5 und 6.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> für die Noten 2, 3, 1 die Kontrollzeile Summe 6, beste 1 und schlechteste 3 zeigt und Fehleingaben abgelehnt werden.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Dieselbe Funktion liest <strong>beides</strong>: die Anzahl (Grenzen 1 und 20) und jede Note (Grenzen 1 und 6). Genau dafür sind Parameter da. Wandle erst mit <code>int()</code> um, <strong>nachdem</strong> <code>isdigit()</code> zugestimmt hat – und gib die Zahl nur zurück, wenn sie auch im Bereich liegt.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Die Funktion:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="n">frage</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">frage</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">zahl</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">zahl</span> <span class="o">&gt;=</span> <span class="n">minimum</span> <span class="ow">and</span> <span class="n">zahl</span> <span class="o">&lt;=</span> <span class="n">maximum</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">zahl</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bitte eine ganze Zahl von </span><span class="si">{</span><span class="n">minimum</span><span class="si">}</span><span class="s2"> bis </span><span class="si">{</span><span class="n">maximum</span><span class="si">}</span><span class="s2"> eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Hinweis steht <strong>hinter</strong> dem <code>if</code>, auf der Ebene der Schleife: Er wird in beiden Fehlerfällen erreicht – keine Zahl oder Zahl außerhalb des Bereichs. Bei einer gültigen Zahl hat das <code>return</code> die Funktion vorher schon verlassen.</p>
+<p>Ergänzung in <code>main()</code> (anstelle des Kommentars aus Etappe 2):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">anzahl</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">note</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Note </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> (1-6): &quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+        <span class="n">summe</span> <span class="o">+=</span> <span class="n">note</span>
+        <span class="k">if</span> <span class="n">note</span> <span class="o">&lt;</span> <span class="n">beste</span><span class="p">:</span>
+            <span class="n">beste</span> <span class="o">=</span> <span class="n">note</span>
+        <span class="k">if</span> <span class="n">note</span> <span class="o">&gt;</span> <span class="n">schlechteste</span><span class="p">:</span>
+            <span class="n">schlechteste</span> <span class="o">=</span> <span class="n">note</span>
+
+    <span class="c1"># Kontrollzeile – wird in Etappe 4 wieder entfernt</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Summe: </span><span class="si">{</span><span class="n">summe</span><span class="si">}</span><span class="s2">, beste: </span><span class="si">{</span><span class="n">beste</span><span class="si">}</span><span class="s2">, schlechteste: </span><span class="si">{</span><span class="n">schlechteste</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe für 2, 3, 1: <code>Summe: 6, beste: 1, schlechteste: 3</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Verarbeitung und Ausgabe · 35 min</summary>
+<p>Die übrigen Platzhalter werden gefüllt.</p>
+<ol>
+<li><code>berechne_durchschnitt</code> gibt den Durchschnitt als Kommazahl zurück. Die Funktion enthält <strong>kein</strong> <code>print</code>.</li>
+<li><code>ist_bestanden</code> gibt <code>True</code> zurück, wenn der Durchschnitt höchstens 4,0 beträgt.</li>
+<li><code>zeige_auswertung</code> gibt Durchschnitt, beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür <code>ist_bestanden</code> auf. Zum Runden nutzt du die eingebaute Funktion <code>round</code>: <code>round(durchschnitt, 2)</code> gibt den Wert auf zwei Nachkommastellen gerundet zurück (aus 1.6666… wird 1.67) – du kannst den Aufruf direkt in den f-String einbauen.</li>
+<li>Entferne die Kontrollzeile aus Etappe 3.</li>
+<li>Lege um den Inhalt von <code>main()</code> eine <code>while</code>-Schleife: Nach der Auswertung fragt das Programm <code>Noch einmal? (j/n):</code> und läuft bei <code>j</code> erneut.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Noten 4 und 5 den Durchschnitt <code>4.5</code> und <code>nicht bestanden</code> liefern und <code>j</code> einen neuen Durchgang startet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Der Operator <code>/</code> liefert in Python immer eine Kommazahl – auch <code>6 / 3</code> ergibt <code>2.0</code>. Für die Wiederholung: Setze <code>antwort = "j"</code> <strong>vor</strong> die Schleife, dann ist die Bedingung <code>antwort == "j"</code> beim ersten Mal wahr. Mit <code>.strip().lower()</code> zählt auch ein großes <code>J</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="n">frage</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">frage</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">zahl</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">zahl</span> <span class="o">&gt;=</span> <span class="n">minimum</span> <span class="ow">and</span> <span class="n">zahl</span> <span class="o">&lt;=</span> <span class="n">maximum</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">zahl</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bitte eine ganze Zahl von </span><span class="si">{</span><span class="n">minimum</span><span class="si">}</span><span class="s2"> bis </span><span class="si">{</span><span class="n">maximum</span><span class="si">}</span><span class="s2"> eingeben.&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_durchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span> <span class="n">anzahl</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">summe</span> <span class="o">/</span> <span class="n">anzahl</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ist_bestanden</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">durchschnitt</span> <span class="o">&lt;=</span> <span class="mf">4.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">zeige_auswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span> <span class="n">beste</span><span class="p">,</span> <span class="n">schlechteste</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Durchschnitt:       </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Beste Note:         </span><span class="si">{</span><span class="n">beste</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Schlechteste Note:  </span><span class="si">{</span><span class="n">schlechteste</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ist_bestanden</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ergebnis:           bestanden&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ergebnis:           nicht bestanden&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">antwort</span> <span class="o">=</span> <span class="s2">&quot;j&quot;</span>
+    <span class="k">while</span> <span class="n">antwort</span> <span class="o">==</span> <span class="s2">&quot;j&quot;</span><span class="p">:</span>
+        <span class="c1"># Eingabe</span>
+        <span class="n">anzahl</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="s2">&quot;Wie viele Noten (1-20)? &quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+        <span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">beste</span> <span class="o">=</span> <span class="mi">6</span>               <span class="c1"># startet beim schlechtesten möglichen Wert</span>
+        <span class="n">schlechteste</span> <span class="o">=</span> <span class="mi">1</span>        <span class="c1"># startet beim besten möglichen Wert</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">anzahl</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">note</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Note </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> (1-6): &quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+            <span class="n">summe</span> <span class="o">+=</span> <span class="n">note</span>
+            <span class="k">if</span> <span class="n">note</span> <span class="o">&lt;</span> <span class="n">beste</span><span class="p">:</span>
+                <span class="n">beste</span> <span class="o">=</span> <span class="n">note</span>
+            <span class="k">if</span> <span class="n">note</span> <span class="o">&gt;</span> <span class="n">schlechteste</span><span class="p">:</span>
+                <span class="n">schlechteste</span> <span class="o">=</span> <span class="n">note</span>
+
+        <span class="c1"># Verarbeitung</span>
+        <span class="n">durchschnitt</span> <span class="o">=</span> <span class="n">berechne_durchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span> <span class="n">anzahl</span><span class="p">)</span>
+
+        <span class="c1"># Ausgabe</span>
+        <span class="n">zeige_auswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span> <span class="n">beste</span><span class="p">,</span> <span class="n">schlechteste</span><span class="p">)</span>
+
+        <span class="n">antwort</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Noch einmal? (j/n): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+
+<span class="n">main</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe für die Noten 4 und 5:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>Durchschnitt:       4.5
+Beste Note:         4
+Schlechteste Note:  5
+Ergebnis:           nicht bestanden
+</code></pre></div></td></tr></table></div>
+<p>Python schreibt Kommazahlen mit <strong>Punkt</strong> (<code>4.5</code>); ein glatter Durchschnitt erscheint als <code>2.0</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Dokumentieren, testen und selbst prüfen · 30 min</summary>
+<p>Ein Programm ist erst fertig, wenn andere es verstehen und du belegen kannst, dass es stimmt.</p>
+<ol>
+<li><strong>Dokumentieren:</strong> Ergänze ganz oben einen <strong>Kopfkommentar</strong> (Programmname, Autor, Datum, Beschreibung in einem Satz) und in jeder Funktion einen <strong>Docstring</strong>, der in einem Satz sagt, was sie tut.</li>
+<li><strong>Automatisch testen:</strong> Schreibe für die beiden Verarbeitungs-Funktionen mindestens <strong>sechs</strong> <code>assert</code>-Zeilen – mit den Grenzwerten aus deiner Testfalltabelle. Setze sie direkt <strong>über</strong> den Aufruf <code>main()</code> und beende sie mit <code>print("Alle Tests bestanden.")</code>.</li>
+<li><strong>Von Hand testen:</strong> Führe alle Testfälle aus Etappe 1 durch und trage <strong>Tatsächlich</strong> und <strong>OK?</strong> ein. Bei einer Abweichung: Fehler beheben und <strong>alle</strong> Testfälle wiederholen.</li>
+<li><strong>Selbst-Review:</strong> Lies nur <code>main()</code> – ohne in die Funktionen zu schauen. Verstehst du den Ablauf allein aus den Funktionsnamen? Benenne um, was unklar ist.</li>
+<li>Halte in zwei Sätzen fest, <strong>welche Schritte</strong> du von der Anforderung bis zum getesteten Programm gegangen bist.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> jede Funktion einen Docstring hat, <code>Alle Tests bestanden.</code> erscheint und in der Spalte <strong>OK?</strong> überall „ja" steht.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ein guter Docstring beschreibt das <strong>Was</strong>, nicht das Wie: „Fragt so lange, bis eine ganze Zahl von minimum bis maximum eingegeben wurde" – nicht „while-Schleife mit isdigit". Für den Rundungs-Testfall vergleichst du den gerundeten Wert: <code>round(berechne_durchschnitt(5, 3), 2) == 1.67</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Kopfkommentar und Docstrings:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
+<span class="c1"># Programm:     Notenrechner</span>
+<span class="c1"># Autor:        Vorname Nachname</span>
+<span class="c1"># Datum:        TT.MM.JJJJ</span>
+<span class="c1"># Beschreibung: Liest Noten ein und gibt Durchschnitt, beste</span>
+<span class="c1">#               und schlechteste Note sowie das Ergebnis aus.</span>
+<span class="c1"># ------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="n">frage</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fragt so lange, bis eine ganze Zahl von minimum bis maximum eingegeben wurde.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">berechne_durchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span> <span class="n">anzahl</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt den Durchschnitt als Kommazahl zurück.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ist_bestanden</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt True zurück, wenn der Durchschnitt zum Bestehen reicht.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">zeige_auswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span> <span class="n">beste</span><span class="p">,</span> <span class="n">schlechteste</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gibt die Auswertung auf dem Bildschirm aus.&quot;&quot;&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p>(Der Docstring steht jeweils als erste Zeile im Rumpf, darunter folgt der Code aus Etappe 4.)</p>
+<p><strong>Automatische Tests</strong> – direkt über <code>main()</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">assert</span> <span class="n">berechne_durchschnitt</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mf">2.0</span>
+<span class="k">assert</span> <span class="n">berechne_durchschnitt</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mf">4.0</span>
+<span class="k">assert</span> <span class="nb">round</span><span class="p">(</span><span class="n">berechne_durchschnitt</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.67</span>
+<span class="k">assert</span> <span class="n">ist_bestanden</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">==</span> <span class="kc">True</span>
+<span class="k">assert</span> <span class="n">ist_bestanden</span><span class="p">(</span><span class="mf">4.0</span><span class="p">)</span> <span class="o">==</span> <span class="kc">True</span>
+<span class="k">assert</span> <span class="n">ist_bestanden</span><span class="p">(</span><span class="mf">4.5</span><span class="p">)</span> <span class="o">==</span> <span class="kc">False</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Tests bestanden.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Testprotokoll:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Art</th>
+<th>Eingabe</th>
+<th>Erwartetes Ergebnis</th>
+<th>Tatsächlich</th>
+<th>OK?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Normalfall</td>
+<td>3 Noten: 2, 3, 1 – dann <code>n</code></td>
+<td>Durchschnitt 2,0 · beste 1 · schlechteste 3 · bestanden</td>
+<td>wie erwartet (<code>2.0</code>)</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grenzwert Anzahl</td>
+<td>1 Note: 4</td>
+<td>Durchschnitt 4,0 · beste 4 · schlechteste 4 · bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Grenzwert Bestehen</td>
+<td>2 Noten: 4, 5</td>
+<td>Durchschnitt 4,5 · nicht bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rundung</td>
+<td>3 Noten: 1, 2, 2</td>
+<td>Durchschnitt 1,67</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fehleingabe Anzahl</td>
+<td><code>0</code>, <code>21</code>, <code>abc</code>, dann <code>1</code> und Note 2</td>
+<td>Dreimal Hinweis, danach normale Auswertung</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Fehleingabe Note</td>
+<td>Anzahl 1; Noten <code>7</code>, <code>0</code>, <code>x</code>, leere Eingabe, dann <code>6</code></td>
+<td>Viermal Hinweis, Durchschnitt 6,0 · nicht bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Wiederholung</td>
+<td>nach der Auswertung <code>j</code></td>
+<td>Programm fragt erneut nach der Anzahl</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Die Schritte:</strong> Anforderungen klären (EVA) → Pseudocode → Testfälle ableiten → Gerüst mit Platzhaltern → Funktion für Funktion umsetzen und jeweils starten → dokumentieren → automatisch und von Hand testen, Ergebnisse protokollieren.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis selbst – Punkt für Punkt:</p>
+<ul>
+<li><code>main()</code> ist kurz und liest sich wie ein Inhaltsverzeichnis: <strong>Eingabe → Verarbeitung → Ausgabe</strong>.</li>
+<li>Es gibt mindestens vier sinnvoll benannte Funktionen; die Verarbeitungs-Funktionen enthalten weder <code>input</code> noch <code>print</code>.</li>
+<li>Keine Funktion greift auf Variablen einer anderen zu – alles läuft über <strong>Parameter</strong> und <strong><code>return</code></strong>.</li>
+<li>Das Programm läuft mit <strong>gültigen Eingaben</strong>, und keine <strong>Fehleingabe</strong> führt zum Absturz.</li>
+<li>Kopfkommentar und Docstrings sind vorhanden; die <code>assert</code>-Tests laufen durch; das <strong>Testprotokoll</strong> ist vollständig.</li>
+</ul>
+<p>Schreibe danach <strong>2–3 Sätze</strong> auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Sätze stehen.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Woran man ein gelungenes Ergebnis erkennt: <code>main()</code> ist kurz und liest sich wie ein Inhaltsverzeichnis; die Funktionen tragen Verben im Namen und haben je <strong>eine</strong> Aufgabe; gerechnet und entschieden wird nur in Funktionen mit <code>return</code>; keine Eingabe führt zum Absturz; die Grenzwerte sind getestet; Pseudocode und Programm passen zusammen; das Testprotokoll ist vollständig.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Ein Standardwert für die untere Grenze · 15 min</summary>
+<p>In beiden Aufrufen von <code>lies_ganzzahl_im_bereich</code> ist die untere Grenze 1. Das lässt sich abkürzen.</p>
+<ol>
+<li>Gib dem Parameter <code>minimum</code> den <strong>Standardwert 1</strong>. Achtung: Dafür muss sich die Reihenfolge der Parameter ändern – warum?</li>
+<li>Stelle beide Aufrufe in <code>main()</code> um, sodass sie nur noch zwei Argumente haben.</li>
+<li>Probiere zusätzlich einen Aufruf mit <strong>benanntem Argument</strong> aus, der eine Zahl von 0 bis 10 einliest.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm sich unverändert verhält und beide Aufrufe in <code>main()</code> nur noch zwei Argumente haben.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Parameter mit Standardwert stehen <strong>hinter</strong> denen ohne (Abschnitt 6.3). Wer die Reihenfolge der Parameter ändert, muss <strong>jeden</strong> vorhandenen Aufruf anpassen – sonst landen die Werte beim falschen Parameter.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="n">frage</span><span class="p">,</span> <span class="n">maximum</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fragt so lange, bis eine ganze Zahl von minimum bis maximum eingegeben wurde.&quot;&quot;&quot;</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">frage</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">zahl</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">zahl</span> <span class="o">&gt;=</span> <span class="n">minimum</span> <span class="ow">and</span> <span class="n">zahl</span> <span class="o">&lt;=</span> <span class="n">maximum</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">zahl</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bitte eine ganze Zahl von </span><span class="si">{</span><span class="n">minimum</span><span class="si">}</span><span class="s2"> bis </span><span class="si">{</span><span class="n">maximum</span><span class="si">}</span><span class="s2"> eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Aufrufe in <code>main()</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">anzahl</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="s2">&quot;Wie viele Noten (1-20)? &quot;</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">note</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Note </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> (1-6): &quot;</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Mit benanntem Argument:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">punkte</span> <span class="o">=</span> <span class="n">lies_ganzzahl_im_bereich</span><span class="p">(</span><span class="s2">&quot;Punkte (0-10): &quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><code>minimum</code> muss ans Ende rücken, weil <code>maximum</code> keinen Standardwert hat – <code>def …(frage, minimum=1, maximum):</code> wäre ein <code>SyntaxError</code>. Gefährlich an der Umstellung: Ein vergessener alter Aufruf <code>…("…", 1, 6)</code> läuft ohne Fehlermeldung weiter, hat jetzt aber <code>maximum = 1</code> und <code>minimum = 6</code> – keine Eingabe wäre mehr gültig. Deshalb nach jedem Umbau die Testfälle wiederholen.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Den Durchschnitt in Worten ausgeben · 20 min</summary>
+<p>Ergänze die Auswertung um eine Zeile wie <code>In Worten:          gut</code>.</p>
+<ol>
+<li>Schreibe eine Funktion <code>ermittle_notentext</code>, die den Durchschnitt entgegennimmt und einen Text <strong>zurückgibt</strong>: bis 1,5 <code>sehr gut</code> · bis 2,5 <code>gut</code> · bis 3,5 <code>befriedigend</code> · bis 4,0 <code>ausreichend</code> · darüber <code>nicht ausreichend</code>.</li>
+<li>Rufe sie in <code>zeige_auswertung</code> auf.</li>
+<li>Ergänze fünf <code>assert</code>-Zeilen für die neuen Grenzen – <strong>bevor</strong> du das Programm von Hand ausprobierst.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> <code>Alle Tests bestanden.</code> erscheint, die Noten 1 und 2 <code>sehr gut</code> ergeben und die Noten 4 und 5 <code>nicht ausreichend</code>.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Eine <code>elif</code>-Kette von der besten zur schlechtesten Stufe genügt – wie bei den Bereichen in Kapitel 4. Weil jedes <code>return</code> die Funktion sofort beendet, braucht der letzte Fall kein <code>else</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ermittle_notentext</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Übersetzt den Durchschnitt in eine Notenstufe.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">durchschnitt</span> <span class="o">&lt;=</span> <span class="mf">1.5</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;sehr gut&quot;</span>
+    <span class="k">elif</span> <span class="n">durchschnitt</span> <span class="o">&lt;=</span> <span class="mf">2.5</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;gut&quot;</span>
+    <span class="k">elif</span> <span class="n">durchschnitt</span> <span class="o">&lt;=</span> <span class="mf">3.5</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;befriedigend&quot;</span>
+    <span class="k">elif</span> <span class="n">durchschnitt</span> <span class="o">&lt;=</span> <span class="mf">4.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;ausreichend&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;nicht ausreichend&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p>Neue Zeile in <code>zeige_auswertung</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;In Worten:          </span><span class="si">{</span><span class="n">ermittle_notentext</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Tests:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">assert</span> <span class="n">ermittle_notentext</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;sehr gut&quot;</span>
+<span class="k">assert</span> <span class="n">ermittle_notentext</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;gut&quot;</span>
+<span class="k">assert</span> <span class="n">ermittle_notentext</span><span class="p">(</span><span class="mf">1.67</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;gut&quot;</span>
+<span class="k">assert</span> <span class="n">ermittle_notentext</span><span class="p">(</span><span class="mf">4.0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;ausreichend&quot;</span>
+<span class="k">assert</span> <span class="n">ermittle_notentext</span><span class="p">(</span><span class="mf">4.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;nicht ausreichend&quot;</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Noten</th>
+<th>Durchschnitt</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>1,5</td>
+<td>sehr gut</td>
+</tr>
+<tr>
+<td>2, 3</td>
+<td>2,5</td>
+<td>gut</td>
+</tr>
+<tr>
+<td>1, 2, 2</td>
+<td>1,67</td>
+<td>gut</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4,0</td>
+<td>ausreichend</td>
+</tr>
+<tr>
+<td>4, 5</td>
+<td>4,5</td>
+<td>nicht ausreichend</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 6 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Wann wird der Rumpf einer Funktion ausgeführt?&quot;, &quot;options&quot;: [&quot;Sobald Python die Zeile mit `def` liest&quot;, &quot;Bei jedem Aufruf der Funktion&quot;, &quot;Einmal ganz am Ende des Programms&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Bei `def` merkt sich Python die Funktion nur. Der Rumpf läuft erst beim Aufruf – und zwar bei jedem aufs Neue.&quot;}, {&quot;q&quot;: &quot;Was wird ausgegeben?&quot;, &quot;code&quot;: &quot;def verdopple(zahl):\n    zahl = zahl * 2\n\n\npunkte = 10\nergebnis = verdopple(punkte)\nprint(punkte, ergebnis)\n&quot;, &quot;options&quot;: [&quot;20 20&quot;, &quot;10 20&quot;, &quot;10 None&quot;, &quot;20 None&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Der Parameter `zahl` ist eine lokale Variable – `punkte` bleibt 10. Und weil ein `return` fehlt, liefert die Funktion `None`.&quot;}, {&quot;q&quot;: &quot;Was ist der Unterschied zwischen Parameter und Argument?&quot;, &quot;options&quot;: [&quot;Es gibt keinen – beide Wörter bedeuten dasselbe&quot;, &quot;Der Parameter ist der Platzhalter in der Definition, das Argument der konkrete Wert beim Aufruf&quot;, &quot;Parameter stehen hinter `return`, Argumente in den Klammern&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;In `def addiere(a, b)` sind `a` und `b` Parameter. Beim Aufruf `addiere(3, 4)` sind 3 und 4 die Argumente.&quot;}, {&quot;q&quot;: &quot;Gegeben ist `def zeige_preis(betrag, waehrung=\&quot;Euro\&quot;):`. Welche Aufrufe funktionieren?&quot;, &quot;options&quot;: [&quot;`zeige_preis(20)`&quot;, &quot;`zeige_preis(20, waehrung=\&quot;CHF\&quot;)`&quot;, &quot;`zeige_preis(waehrung=\&quot;CHF\&quot;, 20)`&quot;, &quot;`zeige_preis()`&quot;], &quot;correct&quot;: [0, 1], &quot;explain&quot;: &quot;Der Standardwert darf fehlen oder per Name ersetzt werden. Ein Positionsargument nach einem benannten ist ein `SyntaxError`, und `betrag` ohne Standardwert muss immer angegeben werden.&quot;}, {&quot;q&quot;: &quot;Was meldet Python hier?&quot;, &quot;code&quot;: &quot;def berechne_flaeche(laenge, breite):\n    flaeche = laenge * breite\n    return flaeche\n\n\nberechne_flaeche(3, 4)\nprint(flaeche)\n&quot;, &quot;options&quot;: [&quot;Es wird 12 ausgegeben&quot;, &quot;Es wird None ausgegeben&quot;, &quot;NameError: name &#x27;flaeche&#x27; is not defined&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`flaeche` ist lokal und existiert nur, solange die Funktion läuft. Der Rückgabewert wurde außerdem nirgends gespeichert – richtig wäre `flaeche = berechne_flaeche(3, 4)`.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen über gut strukturierte Programme stimmen?&quot;, &quot;options&quot;: [&quot;Verarbeitungs-Funktionen kommen ohne `input` und `print` aus&quot;, &quot;Ein Docstring beschreibt in einem Satz, was die Funktion tut&quot;, &quot;Funktionen sollten möglichst viele globale Variablen verändern&quot;, &quot;Die Definition einer Funktion muss im Ablauf vor ihrem ersten Aufruf stehen&quot;], &quot;correct&quot;: [0, 1, 3], &quot;explain&quot;: &quot;Was eine Funktion braucht, bekommt sie über Parameter; was sie liefert, gibt sie mit `return` zurück. Globale Variablen zu verändern macht Programme schwer durchschaubar.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel5/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 5 – Schleifen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 5 – Schleifen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel7/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 7 – Listen und Dictionaries">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 7 – Listen und Dictionaries
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2396 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel4/">
+      
+      
+        <link rel="next" href="../kapitel6/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 5 – Schleifen - M3.1 Program: Kontrollstrukturen, erste Anwendung Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-5-schleifen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-header__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 5 – Schleifen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und Python
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Algorithmus zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Eingabe, Ausgabe und Variablen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Funktionen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Listen und Dictionaries
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Dateien lesen und schreiben
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Fehler finden und beheben
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" class="md-nav__button md-logo" aria-label="M3.1 Program: Kontrollstrukturen, erste Anwendung Python" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.1 Program: Kontrollstrukturen, erste Anwendung Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Algorithmus zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Eingabe, Ausgabe und Variablen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Schleifen
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Schleifen
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#51-die-while-schleife" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Die while-Schleife
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Die while-Schleife">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#die-endlosschleife" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die Endlosschleife
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-eingaben-wiederholen-bis-sie-stimmen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Eingaben wiederholen, bis sie stimmen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-for-und-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 for und range()
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 for und range()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-uber-die-zeichen-eines-textes" class="md-nav__link">
+    <span class="md-ellipsis">
+      for über die Zeichen eines Textes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-oder-while" class="md-nav__link">
+    <span class="md-ellipsis">
+      for oder while?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-break-und-continue" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 break und continue
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 break und continue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#break-die-schleife-sofort-verlassen" class="md-nav__link">
+    <span class="md-ellipsis">
+      break – die Schleife sofort verlassen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#continue-nur-diesen-durchlauf-uberspringen" class="md-nav__link">
+    <span class="md-ellipsis">
+      continue – nur diesen Durchlauf überspringen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-drei-muster-zahlen-summieren-suchen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 Drei Muster: Zählen, Summieren, Suchen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 Drei Muster: Zählen, Summieren, Suchen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zählen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summieren
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suchen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suchen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-verschachtelte-schleifen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 Verschachtelte Schleifen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-typische-fehler-und-wie-du-schleifen-testest" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 Typische Fehler – und wie du Schleifen testest
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 Typische Fehler – und wie du Schleifen testest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schleifen-testen-null-einer-viele" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schleifen testen: null, einer, viele
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Funktionen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Listen und Dictionaries
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Dateien lesen und schreiben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Fehler finden und beheben
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-5-schleifen">Kapitel 5 – Schleifen<a class="headerlink" href="#kapitel-5-schleifen" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wiederholte Abläufe mit <strong><code>while</code></strong> und <strong><code>for</code></strong> programmieren</li>
+<li>Mit <strong><code>range()</code></strong> zählen – vorwärts, rückwärts und in Schritten</li>
+<li>Schleifen mit <strong><code>break</code></strong> vorzeitig beenden und mit <strong><code>continue</code></strong> einen Durchlauf überspringen</li>
+<li>Die Standardmuster <strong>Zählen, Summieren und Suchen</strong> erkennen und selbst anwenden</li>
+<li>Eingaben <strong>so lange wiederholen</strong>, bis sie gültig sind</li>
+<li>Typische Schleifenfehler <strong>erkennen, vermeiden und gezielt testen</strong></li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Die Zahlen von 1 bis 5 gibst du mit fünf <code>print</code>-Zeilen aus. <strong>Und wenn es 5.000 sein sollen – oder so viele, wie der Benutzer eingibt?</strong>
+Schreib in den Chat: Wo begegnet dir im Alltag das Muster „Wiederhole, solange …" oder „Für jedes … tue …"?</p>
+</div>
+<hr />
+<h2 id="51-die-while-schleife">5.1 Die <code>while</code>-Schleife<a class="headerlink" href="#51-die-while-schleife" title="Permanent link">&para;</a></h2>
+<p>Bisher lief jedes Programm einmal von oben nach unten durch – mit Verzweigungen höchstens auf verschiedenen Wegen. Viele Aufgaben bestehen aber aus Wiederholungen: so lange fragen, bis die Eingabe stimmt; jeden Monat Zinsen berechnen; von 10 herunterzählen. Den Code dafür zu kopieren scheitert spätestens, wenn die Anzahl erst beim Ausführen feststeht.</p>
+<p>Eine <strong>Schleife</strong> wiederholt einen Block von Anweisungen. Der Block heißt <strong>Rumpf</strong>, ein einzelner Durchgang <strong>Durchlauf</strong> (oder <em>Iteration</em>). Die einfachste Schleife ist <code>while</code>: Sie wiederholt den Rumpf, <strong>solange</strong> eine Bedingung wahr ist.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">zahl</span> <span class="o">=</span> <span class="mi">3</span>                <span class="c1"># Startwert</span>
+<span class="k">while</span> <span class="n">zahl</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>         <span class="c1"># Bedingung: wird VOR jedem Durchlauf geprüft</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">zahl</span><span class="p">)</span>         <span class="c1"># 3, dann 2, dann 1</span>
+    <span class="n">zahl</span> <span class="o">-=</span> <span class="mi">1</span>           <span class="c1"># Veränderung – ohne diese Zeile: Endlosschleife!</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start!&quot;</span><span class="p">)</span>         <span class="c1"># erst hier geht es weiter, wenn zahl &gt; 0 falsch ist</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Aufbau gleicht dem <code>if</code> aus Kapitel 4: Bedingung, <strong>Doppelpunkt</strong>, darunter der <strong>eingerückte</strong> Block. Der Unterschied: Nach dem Block springt Python <strong>zurück zum Schleifenkopf</strong> und prüft die Bedingung erneut. Erst wenn sie falsch ist, geht es mit der ersten nicht eingerückten Zeile weiter.</p>
+<pre class="mermaid"><code>flowchart TD
+    A([Start]) --&gt; B{Bedingung&lt;br&gt;wahr?}
+    B -- ja --&gt; C[Rumpf ausführen]
+    C --&gt; B
+    B -- nein --&gt; D([weiter hinter der Schleife])</code></pre>
+<p>Weil die Bedingung <strong>am Anfang</strong> steht, kann es sein, dass der Rumpf <strong>kein einziges Mal</strong> läuft – etwa wenn <code>zahl</code> schon mit 0 startet. Die Schreibweise <code>zahl -= 1</code> ist die Kurzform von <code>zahl = zahl - 1</code>; genauso gibt es <code>+=</code>, <code>*=</code> und <code>/=</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Drei Zutaten</p>
+<p>Jede Schleife braucht einen <strong>Startwert</strong>, eine <strong>Bedingung</strong> und eine <strong>Veränderung</strong>, die die Bedingung irgendwann falsch macht. Fehlt eine davon, läuft die Schleife gar nicht – oder für immer.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Countdown mit while&quot;, &quot;intro&quot;: &quot;Achte darauf, wie oft Zeile 2 ausgeführt wird – die Bedingung wird vor **jedem** Durchlauf geprüft.&quot;, &quot;code&quot;: &quot;zahl = 3\nwhile zahl &gt; 0:\n    print(zahl)\n    zahl -= 1\nprint(\&quot;Start!\&quot;)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;zahl&quot;: &quot;3&quot;}, &quot;note&quot;: &quot;Der Startwert wird einmal vor der Schleife festgelegt.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;Bedingung prüfen: `3 &gt; 0` ist **True** – der Rumpf wird ausgeführt.&quot;}, {&quot;line&quot;: 3, &quot;out&quot;: &quot;3\n&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;zahl&quot;: &quot;2&quot;}, &quot;note&quot;: &quot;`zahl -= 1` verringert den Wert um 1. Danach geht es zurück zum Schleifenkopf.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`2 &gt; 0` ist **True** – nächster Durchlauf.&quot;}, {&quot;line&quot;: 3, &quot;out&quot;: &quot;2\n&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;zahl&quot;: &quot;1&quot;}}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`1 &gt; 0` ist **True** – nächster Durchlauf.&quot;}, {&quot;line&quot;: 3, &quot;out&quot;: &quot;1\n&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;zahl&quot;: &quot;0&quot;}}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`0 &gt; 0` ist **False** – die Schleife endet. Die Bedingung wurde viermal geprüft, der Rumpf dreimal ausgeführt.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;Start!\n&quot;, &quot;note&quot;: &quot;Das Programm läuft mit der ersten nicht eingerückten Zeile hinter der Schleife weiter.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="die-endlosschleife">Die Endlosschleife<a class="headerlink" href="#die-endlosschleife" title="Permanent link">&para;</a></h3>
+<p>Fehlt die Veränderung oder läuft sie in die falsche Richtung, bleibt die Bedingung für immer wahr. Das Programm „hängt" und gibt endlos dasselbe aus:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>            <span class="c1"># gibt endlos 1 aus</span>
+                        <span class="c1"># i += 1 fehlt – die Bedingung bleibt für immer wahr</span>
+</code></pre></div></td></tr></table></div>
+<p>Im Terminal brichst du ein solches Programm mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> ab. Python meldet dann <code>KeyboardInterrupt</code> – das ist kein Fehler in deinem Code, sondern nur die Quittung für den Abbruch.</p>
+<p>Probiere im Labor aus – <strong>erst vorhersagen, dann einstellen</strong>:</p>
+<ol>
+<li>Start <code>0</code>, Bedingung <code>&lt;</code>, Grenze <code>5</code>, Schrittweite <code>1</code>: Wie viele Durchläufe – und welchen Wert hat <code>i</code> danach?</li>
+<li>Ändere nur die Bedingung auf <code>&lt;=</code>. Was ändert sich?</li>
+<li>Zähle rückwärts von 10 bis 1.</li>
+<li>Was passiert bei Schrittweite <code>0</code>?</li>
+</ol>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;loop&quot;, &quot;title&quot;: &quot;while-Schleife ausprobieren&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="52-eingaben-wiederholen-bis-sie-stimmen">5.2 Eingaben wiederholen, bis sie stimmen<a class="headerlink" href="#52-eingaben-wiederholen-bis-sie-stimmen" title="Permanent link">&para;</a></h2>
+<p>In Kapitel 4 hast du Eingaben mit <code>.isdigit()</code> geprüft und bei einem Fehler eine Meldung ausgegeben – danach war das Programm zu Ende. Freundlicher ist es, <strong>noch einmal zu fragen</strong>. Wie oft das nötig ist, weiß vorher niemand: ein klarer Fall für <code>while</code>.</p>
+<p>Das Problem dabei: Du musst erst fragen, bevor du prüfen kannst. Die Abbruchbedingung steht also nicht am Anfang, sondern <strong>mitten im Rumpf</strong>. Dafür schreibt man in Python eine absichtliche Endlosschleife und verlässt sie mit <strong><code>break</code></strong>, sobald die Eingabe passt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>                                     <span class="c1"># läuft, bis break erreicht wird</span>
+    <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie alt bist du? &quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="k">break</span>                                   <span class="c1"># gültig – Schleife verlassen</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Das war keine ganze Zahl.&quot;</span><span class="p">)</span>          <span class="c1"># nur bei ungültiger Eingabe</span>
+
+<span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>                            <span class="c1"># hier ist die Umwandlung sicher</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Nächstes Jahr bist du </span><span class="si">{</span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><code>while True</code> hat eine Bedingung, die immer wahr ist. Der einzige Ausgang ist das <code>break</code> – es beendet die Schleife sofort, und das Programm macht hinter ihr weiter. Dieses Muster – <strong>fragen, prüfen, wiederholen</strong> – brauchst du ab jetzt in jedem Programm, das Zahlen einliest.</p>
+<p>Soll die Zahl zusätzlich in einem Bereich liegen, erweiterst du die Prüfung mit <code>and</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">120</span><span class="p">:</span>
+    <span class="k">break</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Reihenfolge ist wichtig: <code>int(eingabe)</code> wird nur ausgewertet, wenn <code>isdigit()</code> schon wahr ist – bei <code>"abc"</code> käme es sonst zum Absturz.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Pseudocode</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>WIEDERHOLE
+    EINGABE eingabe
+    WENN eingabe ungültig DANN
+        AUSGABE &quot;Das war keine ganze Zahl.&quot;
+    ENDE WENN
+BIS eingabe gültig
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie alt bist du? &quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="k">break</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Das war keine ganze Zahl.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Im Pseudocode erkennst du die Schleifen an ihren Schlüsselwörtern: <code>SOLANGE bedingung … ENDE SOLANGE</code> wird zu <code>while bedingung:</code>, <code>WIEDERHOLE … BIS bedingung</code> zu <code>while True:</code> mit <code>break</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Genau ein Ausgang</p>
+<p>Eine <code>while True</code>-Schleife ist erlaubt und üblich – solange es einen <strong>gut sichtbaren</strong> Ausgang gibt. Vergisst du das <code>break</code> oder steht es in einem Zweig, der nie erreicht wird, hast du eine echte Endlosschleife.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;parsons&quot;, &quot;title&quot;: &quot;Eingabeschleife zusammensetzen&quot;, &quot;prompt&quot;: &quot;Das Programm soll so lange nach einer Stückzahl fragen, bis eine ganze Zahl ab 1 eingegeben wird. Bringe die Zeilen in die richtige Reihenfolge – die Einrückung ist schon vorgegeben.&quot;, &quot;lines&quot;: [&quot;while True:&quot;, &quot;    eingabe = input(\&quot;Stückzahl: \&quot;)&quot;, &quot;    if eingabe.isdigit() and int(eingabe) &gt;= 1:&quot;, &quot;        break&quot;, &quot;    print(\&quot;Bitte eine ganze Zahl ab 1 eingeben.\&quot;)&quot;, &quot;anzahl = int(eingabe)&quot;, &quot;print(f\&quot;{anzahl} Stück notiert.\&quot;)&quot;], &quot;explain&quot;: &quot;Erst fragen, dann prüfen: Bei gültiger Eingabe verlässt `break` die Schleife, sonst folgt der Hinweis und der nächste Durchlauf. Die Umwandlung mit `int()` steht **hinter** der Schleife – dort ist sicher, dass `eingabe` nur aus Ziffern besteht.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="53-for-und-range">5.3 <code>for</code> und <code>range()</code><a class="headerlink" href="#53-for-und-range" title="Permanent link">&para;</a></h2>
+<p>Beim Zählen mit <code>while</code> stehen Startwert, Bedingung und Veränderung an drei verschiedenen Stellen – und die Veränderung vergisst man leicht. Wenn du <strong>vorher weißt, wie oft</strong> wiederholt wird, ist <code>for</code> die erste Wahl:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>            <span class="c1"># 0, 1, 2, 3, 4</span>
+</code></pre></div></td></tr></table></div>
+<p>Lies die Zeile als Satz: „<strong>Für jedes</strong> <code>i</code> <strong>in</strong> der Zahlenfolge <code>range(5)</code> …". Die <strong>Schleifenvariable</strong> <code>i</code> bekommt in jedem Durchlauf automatisch den nächsten Wert – du musst weder hochzählen noch eine Bedingung formulieren. Eine Endlosschleife ist mit <code>for</code> praktisch ausgeschlossen.</p>
+<p><code>range()</code> liefert die Zahlenfolge. Es gibt drei Formen:</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Bedeutung</th>
+<th>Werte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range(5)</code></td>
+<td>von 0 bis <strong>vor</strong> 5</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>range(1, 6)</code></td>
+<td>von 1 bis <strong>vor</strong> 6</td>
+<td>1, 2, 3, 4, 5</td>
+</tr>
+<tr>
+<td><code>range(0, 21, 5)</code></td>
+<td>von 0 bis vor 21 in Fünferschritten</td>
+<td>0, 5, 10, 15, 20</td>
+</tr>
+<tr>
+<td><code>range(10, 0, -1)</code></td>
+<td>rückwärts von 10 bis <strong>vor</strong> 0</td>
+<td>10, 9, …, 1</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Der Endwert gehört nicht dazu</p>
+<p><code>range(1, 5)</code> endet bei <strong>4</strong>. Für „von 1 bis einschließlich n" schreibst du <code>range(1, n + 1)</code>. Der Vorteil dieser Regel: <code>range(5)</code> läuft genau <strong>5-mal</strong> – die Zahl in der Klammer ist die Anzahl der Durchläufe.</p>
+</div>
+<p>Die Namen der drei Angaben sind <strong>Start</strong>, <strong>Stopp</strong> und <strong>Schrittweite</strong>. Passt die Richtung nicht zusammen – etwa <code>range(5, 0)</code> ohne negative Schrittweite –, ist die Folge einfach <strong>leer</strong>: Der Rumpf läuft kein einziges Mal, eine Fehlermeldung gibt es nicht.</p>
+<p>Brauchst du die Zahl im Rumpf gar nicht, sondern willst nur etwas mehrfach tun, schreibst du trotzdem <code>for i in range(3):</code> – die Variable bleibt dann eben ungenutzt.</p>
+<p>Probiere im Labor aus – wieder <strong>erst vorhersagen</strong>:</p>
+<ol>
+<li><code>range(2, 10)</code>: erster Wert, letzter Wert, Anzahl der Durchläufe?</li>
+<li>Welche Angaben liefern genau 10, 8, 6, 4, 2?</li>
+<li>Was passiert bei <code>range(5, 0)</code> – und was bei Schrittweite <code>0</code>?</li>
+</ol>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;range&quot;, &quot;title&quot;: &quot;range() ausprobieren&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<h3 id="for-uber-die-zeichen-eines-textes"><code>for</code> über die Zeichen eines Textes<a class="headerlink" href="#for-uber-die-zeichen-eines-textes" title="Permanent link">&para;</a></h3>
+<p><code>for</code> kann nicht nur Zahlenfolgen durchlaufen. Ein Text ist für Python eine <strong>Folge einzelner Zeichen</strong> – die Schleifenvariable bekommt nacheinander jedes Zeichen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">wort</span> <span class="o">=</span> <span class="s2">&quot;Python&quot;</span>
+<span class="k">for</span> <span class="n">zeichen</span> <span class="ow">in</span> <span class="n">wort</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">zeichen</span><span class="p">)</span>      <span class="c1"># P, y, t, h, o, n – jedes in einer eigenen Zeile</span>
+</code></pre></div></td></tr></table></div>
+<p>Es gibt hier keinen Zähler und keine Grenzen, die falsch sein könnten: Die Schleife besucht <strong>jedes Zeichen genau einmal</strong>. In Kapitel 7 wirst du auf dieselbe Weise Listen durchlaufen.</p>
+<h3 id="for-oder-while"><code>for</code> oder <code>while</code>?<a class="headerlink" href="#for-oder-while" title="Permanent link">&para;</a></h3>
+<p>Jede <code>for</code>-Schleife lässt sich auch als <code>while</code> schreiben – dieselbe Aufgabe, zwei Schreibweisen:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">for</label><label for="__tabbed_2_2">while</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Die Wahl ist eine Frage der <strong>Lesbarkeit</strong>: Die passende Schleife zeigt dem Leser sofort, was gemeint ist.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Schleife</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anzahl der Durchläufe steht <strong>vorher fest</strong> („10-mal", „von 1 bis n")</td>
+<td><code>for</code> mit <code>range()</code></td>
+</tr>
+<tr>
+<td><strong>Jedes Zeichen</strong> eines Textes (später: jedes Element einer Liste)</td>
+<td><code>for … in …</code></td>
+</tr>
+<tr>
+<td>Wiederholen, <strong>solange</strong> etwas gilt – eventuell auch gar nicht</td>
+<td><code>while bedingung:</code></td>
+</tr>
+<tr>
+<td><strong>Mindestens einmal</strong> ausführen, Abbruch mittendrin (Eingaben, Menüs)</td>
+<td><code>while True:</code> mit <code>break</code></td>
+</tr>
+</tbody>
+</table>
+<p>Im Pseudocode steht für die Zählschleife meist <code>FÜR i VON 1 BIS n … ENDE FÜR</code> – in Python wird daraus <code>for i in range(1, n + 1):</code>.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Welche Werte liefert range()?&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Welche Werte durchläuft `i` bei `for i in range(4):`?&quot;, &quot;options&quot;: [&quot;1, 2, 3, 4&quot;, &quot;0, 1, 2, 3&quot;, &quot;0, 1, 2, 3, 4&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`range(4)` beginnt bei 0 und endet **vor** der 4. Das sind genau vier Durchläufe.&quot;}, {&quot;q&quot;: &quot;Die Zahlen von 1 bis **einschließlich** 10 sollen ausgegeben werden. Welcher Schleifenkopf passt?&quot;, &quot;options&quot;: [&quot;`for i in range(10):`&quot;, &quot;`for i in range(1, 10):`&quot;, &quot;`for i in range(1, 11):`&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Der Stopp-Wert gehört nicht mehr dazu – für „bis einschließlich 10“ muss dort 11 stehen.&quot;}, {&quot;q&quot;: &quot;Wie oft läuft der Rumpf bei `for i in range(10, 0, -2):`?&quot;, &quot;options&quot;: [&quot;5-mal (10, 8, 6, 4, 2)&quot;, &quot;6-mal (10, 8, 6, 4, 2, 0)&quot;, &quot;gar nicht&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Rückwärts in Zweierschritten bis **vor** die 0: 10, 8, 6, 4, 2.&quot;}, {&quot;q&quot;: &quot;Was passiert bei `for i in range(5, 1):`?&quot;, &quot;options&quot;: [&quot;Python meldet einen Fehler&quot;, &quot;Die Schleife zählt automatisch rückwärts: 5, 4, 3, 2&quot;, &quot;Der Rumpf wird kein einziges Mal ausgeführt&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Ohne negative Schrittweite zählt `range` aufwärts. Von 5 aus ist die 1 nicht erreichbar – die Folge ist leer, ganz ohne Fehlermeldung.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="54-break-und-continue">5.4 <code>break</code> und <code>continue</code><a class="headerlink" href="#54-break-und-continue" title="Permanent link">&para;</a></h2>
+<p>Du suchst unter tausend Bestellnummern eine bestimmte und findest sie an dritter Stelle. Die restlichen 997 noch zu prüfen wäre Zeitverschwendung. Für solche Fälle gibt es zwei Anweisungen, die in den normalen Ablauf einer Schleife eingreifen. Beide funktionieren in <code>while</code> <strong>und</strong> <code>for</code>.</p>
+<h3 id="break-die-schleife-sofort-verlassen"><code>break</code> – die Schleife sofort verlassen<a class="headerlink" href="#break-die-schleife-sofort-verlassen" title="Permanent link">&para;</a></h3>
+<p><code>break</code> kennst du aus Abschnitt 5.2: Es beendet die <strong>gesamte Schleife</strong> sofort. Das Programm macht hinter der Schleife weiter.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">201</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">17</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erste durch 17 teilbare Zahl: </span><span class="si">{</span><span class="n">zahl</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>     <span class="c1"># 102</span>
+        <span class="k">break</span>                                              <span class="c1"># gefunden – der Rest interessiert nicht mehr</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="continue-nur-diesen-durchlauf-uberspringen"><code>continue</code> – nur diesen Durchlauf überspringen<a class="headerlink" href="#continue-nur-diesen-durchlauf-uberspringen" title="Permanent link">&para;</a></h3>
+<p><code>continue</code> überspringt den <strong>Rest des aktuellen Durchlaufs</strong> und macht mit dem nächsten weiter – bei <code>for</code> mit dem nächsten Wert, bei <code>while</code> mit der nächsten Prüfung der Bedingung.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">continue</span>        <span class="c1"># gerade Zahlen überspringen</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>            <span class="c1"># 1, 3, 5</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>break</code></th>
+<th><code>continue</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wirkung</td>
+<td>beendet die <strong>ganze</strong> Schleife</td>
+<td>beendet nur den <strong>aktuellen</strong> Durchlauf</td>
+</tr>
+<tr>
+<td>Danach geht es weiter …</td>
+<td>hinter der Schleife</td>
+<td>mit dem nächsten Durchlauf</td>
+</tr>
+<tr>
+<td>Typischer Einsatz</td>
+<td>Suche abbrechen, Eingabeschleife verlassen</td>
+<td>einzelne Werte auslassen</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Sparsam einsetzen</p>
+<p>Viele <code>break</code> und <code>continue</code> machen eine Schleife schwer lesbar. Nutze sie dort, wo sie den Code <strong>einfacher</strong> machen. Vorsicht bei <code>continue</code> in einer <code>while</code>-Schleife: Steht die Veränderung (<code>i += 1</code>) <strong>hinter</strong> dem <code>continue</code>, wird sie übersprungen – und du hast eine Endlosschleife.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;break und continue im Zusammenspiel&quot;, &quot;intro&quot;: &quot;Welche Zahlen werden ausgegeben? Überlege erst selbst und prüfe dann Schritt für Schritt.&quot;, &quot;code&quot;: &quot;for i in range(1, 7):\n    if i == 2:\n        continue\n    if i == 5:\n        break\n    print(i)\nprint(\&quot;Fertig\&quot;)\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;1&quot;}, &quot;note&quot;: &quot;`range(1, 7)` liefert die Werte 1 bis 6. `i` bekommt den ersten Wert.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`1 == 2` ist False – der Block wird übersprungen.&quot;}, {&quot;line&quot;: 4, &quot;note&quot;: &quot;`1 == 5` ist False.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;1\n&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;2&quot;}, &quot;note&quot;: &quot;Zurück zum Schleifenkopf: `i` bekommt den nächsten Wert.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`2 == 2` ist **True**.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`continue`: Der Rest dieses Durchlaufs wird übersprungen – es geht direkt mit dem nächsten Wert weiter.&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;3&quot;}, &quot;note&quot;: &quot;Die 2 wurde nicht ausgegeben.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`3 == 2` ist False.&quot;}, {&quot;line&quot;: 4, &quot;note&quot;: &quot;`3 == 5` ist False.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;3\n&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;4&quot;}}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`4 == 2` ist False.&quot;}, {&quot;line&quot;: 4, &quot;note&quot;: &quot;`4 == 5` ist False.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;4\n&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;5&quot;}}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`5 == 2` ist False.&quot;}, {&quot;line&quot;: 4, &quot;note&quot;: &quot;`5 == 5` ist **True**.&quot;}, {&quot;line&quot;: 5, &quot;note&quot;: &quot;`break`: Die Schleife wird sofort komplett verlassen – obwohl `range(1, 7)` noch die 6 liefern würde.&quot;}, {&quot;line&quot;: 7, &quot;out&quot;: &quot;Fertig\n&quot;, &quot;note&quot;: &quot;Die 5 und die 6 wurden nie ausgegeben. `i` behält nach der Schleife seinen letzten Wert 5.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<details class="info">
+<summary>Exkurs: <code>for … else</code> – der Zweig für „nichts gefunden“</summary>
+<p>Python erlaubt ein <code>else</code> hinter einer Schleife. Es wird ausgeführt, wenn die Schleife <strong>normal zu Ende</strong> gelaufen ist – also <strong>nicht</strong> durch <code>break</code> verlassen wurde:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">23</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">17</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Gefunden: </span><span class="si">{</span><span class="n">zahl</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Keine passende Zahl im Bereich.&quot;</span><span class="p">)</span>    <span class="c1"># wird ausgegeben</span>
+</code></pre></div></td></tr></table></div>
+<p>Das ist praktisch für Suchen, aber selbst erfahrene Entwickler stolpern über die Bedeutung. In diesem Modul verwenden wir stattdessen eine Merkvariable (Abschnitt 5.5).</p>
+</details>
+<hr />
+<h2 id="55-drei-muster-zahlen-summieren-suchen">5.5 Drei Muster: Zählen, Summieren, Suchen<a class="headerlink" href="#55-drei-muster-zahlen-summieren-suchen" title="Permanent link">&para;</a></h2>
+<p>Fast alle Schleifen, die dir im Berufsalltag begegnen, sind Varianten von drei Mustern. Allen gemeinsam ist eine <strong>Merkvariable</strong>, die du <strong>vor</strong> der Schleife mit einem Startwert anlegst und im Rumpf veränderst. Als Beispiel dient ein Würfelprotokoll – jede Ziffer ist ein Wurf:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">wuerfe</span> <span class="o">=</span> <span class="s2">&quot;3625146&quot;</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="zahlen">Zählen<a class="headerlink" href="#zahlen" title="Permanent link">&para;</a></h3>
+<p>Wie oft trifft etwas zu? Der Zähler startet bei 0 und wächst bei jedem Treffer um 1.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">anzahl_sechsen</span> <span class="o">=</span> <span class="mi">0</span>                  <span class="c1"># Zähler – muss VOR der Schleife stehen</span>
+<span class="k">for</span> <span class="n">wurf</span> <span class="ow">in</span> <span class="n">wuerfe</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">wurf</span> <span class="o">==</span> <span class="s2">&quot;6&quot;</span><span class="p">:</span>
+        <span class="n">anzahl_sechsen</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">anzahl_sechsen</span><span class="p">)</span>               <span class="c1"># 2</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="summieren">Summieren<a class="headerlink" href="#summieren" title="Permanent link">&para;</a></h3>
+<p>Wie groß ist alles zusammen? Die Summe startet bei 0, in jedem Durchlauf kommt ein Wert dazu.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">wurf</span> <span class="ow">in</span> <span class="n">wuerfe</span><span class="p">:</span>
+    <span class="n">summe</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">wurf</span><span class="p">)</span>              <span class="c1"># das Zeichen &quot;3&quot; wird zur Zahl 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summe</span><span class="p">)</span>                        <span class="c1"># 27</span>
+</code></pre></div></td></tr></table></div>
+<p>Stünde <code>summe = 0</code> <strong>im</strong> Rumpf, würde die Variable in jedem Durchlauf wieder auf 0 gesetzt – am Ende bliebe nur der letzte Wert übrig. Mit Zähler und Summe zusammen berechnest du auch den <strong>Durchschnitt</strong>: Summe geteilt durch Anzahl.</p>
+<h3 id="suchen">Suchen<a class="headerlink" href="#suchen" title="Permanent link">&para;</a></h3>
+<p>Beim Suchen gibt es zwei Varianten.</p>
+<p><strong>Der erste Treffer:</strong> Du merkst dir die Fundstelle und brichst mit <code>break</code> ab. Der Startwert der Merkvariable bedeutet „noch nichts gefunden" – üblich ist <code>-1</code> oder <code>0</code>, also ein Wert, der als echtes Ergebnis nicht vorkommen kann.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">erste_sechs</span> <span class="o">=</span> <span class="mi">0</span>                     <span class="c1"># 0 bedeutet: (noch) keine Sechs gefunden</span>
+<span class="n">nummer</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">wurf</span> <span class="ow">in</span> <span class="n">wuerfe</span><span class="p">:</span>
+    <span class="n">nummer</span> <span class="o">+=</span> <span class="mi">1</span>                     <span class="c1"># der wievielte Wurf ist das?</span>
+    <span class="k">if</span> <span class="n">wurf</span> <span class="o">==</span> <span class="s2">&quot;6&quot;</span><span class="p">:</span>
+        <span class="n">erste_sechs</span> <span class="o">=</span> <span class="n">nummer</span>
+        <span class="k">break</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">erste_sechs</span><span class="p">)</span>                  <span class="c1"># 2</span>
+</code></pre></div></td></tr></table></div>
+<p>Nach der Schleife prüfst du mit <code>if erste_sechs == 0:</code>, ob die Suche erfolglos war – diesen Fall darfst du nie vergessen.</p>
+<p><strong>Der größte (oder kleinste) Wert:</strong> Du merkst dir den bisherigen Rekord und ersetzt ihn, sobald ein besserer Wert kommt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">hoechster</span> <span class="o">=</span> <span class="mi">0</span>                       <span class="c1"># kleiner als jeder mögliche Wurf</span>
+<span class="k">for</span> <span class="n">wurf</span> <span class="ow">in</span> <span class="n">wuerfe</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">wurf</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">hoechster</span><span class="p">:</span>
+        <span class="n">hoechster</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">wurf</span><span class="p">)</span>       <span class="c1"># neuen Höchstwert merken</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hoechster</span><span class="p">)</span>                    <span class="c1"># 6</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Der Startwert entscheidet</p>
+<p>Beim Maximum muss der Startwert <strong>kleiner</strong> sein als alle möglichen Werte, beim Minimum <strong>größer</strong>. Wer bei Temperaturen das Maximum mit 0 startet, bekommt an einem Frosttag das falsche Ergebnis 0. Sicherer ist es, mit dem <strong>ersten echten Wert</strong> zu starten.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Das geht doch auch kürzer?</summary>
+<p>Für viele dieser Aufgaben bringt Python fertige Werkzeuge mit: <code>wuerfe.count("6")</code> zählt, und für Listen (Kapitel 7) gibt es <code>sum()</code>, <code>min()</code> und <code>max()</code>. Im Alltag nutzt du sie selbstverständlich.</p>
+<p>Die Muster von Hand zu beherrschen bleibt trotzdem wichtig: Sobald die Aufgabe nur ein wenig abweicht – „zähle alle Würfe über 3, aber nur bis zur ersten 1" –, hilft kein fertiges Werkzeug mehr. Außerdem sind sie Standardstoff in Prüfungsaufgaben mit Pseudocode.</p>
+</details>
+<hr />
+<h2 id="56-verschachtelte-schleifen">5.6 Verschachtelte Schleifen<a class="headerlink" href="#56-verschachtelte-schleifen" title="Permanent link">&para;</a></h2>
+<p>Für alles Tabellenartige – Zeilen und Spalten – brauchst du eine Schleife <strong>in</strong> einer Schleife. Die äußere bestimmt die Zeile, die innere läuft für <strong>jede</strong> Zeile alle Spalten komplett durch:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">zeile</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">spalte</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">zeile</span> <span class="o">*</span> <span class="n">spalte</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>      <span class="c1"># end=&quot; &quot;: in derselben Zeile bleiben</span>
+    <span class="nb">print</span><span class="p">()</span>                                 <span class="c1"># Zeile abschließen</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>1 2 3 4 
+2 4 6 8 
+3 6 9 12 
+</code></pre></div></td></tr></table></div>
+<p>Bei 3 äußeren und 4 inneren Durchläufen wird die innerste Zeile 3 · 4 = <strong>12-mal</strong> ausgeführt. Die beiden Schleifenvariablen brauchen verschiedene, sprechende Namen – <code>zeile</code> und <code>spalte</code> sagen mehr als <code>i</code> und <code>j</code>.</p>
+<p>Achte auf die Einrückung: Das <code>print()</code> ohne Argumente steht auf der Ebene der <strong>inneren</strong> <code>for</code>-Zeile. Es gehört damit zum Rumpf der äußeren Schleife und läuft einmal pro Zeile. Eine Ebene tiefer eingerückt, würde es nach jeder einzelnen Zahl einen Zeilenumbruch erzeugen.</p>
+<p>In verschachtelten Schleifen wirken <code>break</code> und <code>continue</code> nur auf die <strong>innerste</strong> Schleife, in der sie stehen.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Was geben die verschachtelten Schleifen aus?&quot;, &quot;code&quot;: &quot;for zeile in range(1, 4):\n    for spalte in range(zeile):\n        print(\&quot;*\&quot;, end=\&quot;\&quot;)\n    print()\n&quot;, &quot;answer&quot;: &quot;*\n**\n***\n&quot;, &quot;hint&quot;: &quot;Die innere Schleife läuft `zeile`-mal: in der ersten Zeile einmal, in der zweiten zweimal …&quot;, &quot;explain&quot;: &quot;Die äußere Schleife liefert 1, 2 und 3. Die innere gibt jeweils so viele Sterne aus, wie `zeile` angibt – ohne Zeilenumbruch. Das `print()` dahinter gehört zur äußeren Schleife und schließt jede Zeile ab.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Bei geteiltem Bildschirm bauen wir eine <strong>abgesicherte Einmaleins-Reihe</strong>:</p>
+<ol>
+<li>Start mit <code>reihe = int(input("Welche Reihe? "))</code> – mit der Eingabe <code>abc</code> zum Absturz bringen.</li>
+<li><code>while True</code> mit <code>isdigit()</code> und <code>break</code> darum legen, dann den Bereich 1 bis 10 ergänzen.</li>
+<li>Die Reihe mit <code>for i in range(1, 11)</code> ausgeben – und absichtlich <code>range(1, 10)</code> schreiben: Wer findet den Fehler zuerst?</li>
+</ol>
+</div>
+<hr />
+<h2 id="57-typische-fehler-und-wie-du-schleifen-testest">5.7 Typische Fehler – und wie du Schleifen testest<a class="headerlink" href="#57-typische-fehler-und-wie-du-schleifen-testest" title="Permanent link">&para;</a></h2>
+<p>Schleifenfehler sind tückisch: Python meldet meist nichts, und das Programm läuft – nur einmal zu oft, einmal zu wenig oder ohne Ende.</p>
+<p><strong>1. Die Endlosschleife.</strong> Die Veränderung fehlt, steht falsch eingerückt <strong>hinter</strong> der Schleife oder läuft in die falsche Richtung (Abschnitt 5.1).</p>
+<p><strong>2. Der Off-by-one-Fehler.</strong> Ein Durchlauf zu viel oder zu wenig – meist, weil der Stopp-Wert von <code>range()</code> nicht mitgezählt wird oder <code>&lt;</code> und <code>&lt;=</code> verwechselt wurden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>      <span class="c1"># soll 1 bis 10 ausgeben – endet aber bei 9</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>3. Der Startwert im Rumpf.</strong> Zähler oder Summe werden in jedem Durchlauf zurückgesetzt (Abschnitt 5.5).</p>
+<p><strong>4. Falsche Einrückung.</strong> Eine Zeile, die eine Ebene zu weit links steht, gehört nicht mehr zum Rumpf und läuft nur <strong>einmal</strong> – nach der Schleife. Eine Zeile zu weit rechts läuft dagegen in <strong>jedem</strong> Durchlauf:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="n">summe</span> <span class="o">+=</span> <span class="n">i</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">summe</span><span class="p">)</span>            <span class="c1"># zu weit eingerückt: gibt 1, 3 und 6 aus statt nur 6</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="schleifen-testen-null-einer-viele">Schleifen testen: null, einer, viele<a class="headerlink" href="#schleifen-testen-null-einer-viele" title="Permanent link">&para;</a></h3>
+<p>Bei Verzweigungen hast du Testfälle aus den <strong>Pfaden</strong> abgeleitet. Bei Schleifen kommt die <strong>Anzahl der Durchläufe</strong> dazu. Drei Fälle decken die meisten Fehler auf:</p>
+<table>
+<thead>
+<tr>
+<th>Testfall</th>
+<th>Beispiel: Summe von 1 bis n</th>
+<th>Was er aufdeckt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>kein</strong> Durchlauf</td>
+<td>n = 0 → Summe 0</td>
+<td>Absturz oder falscher Startwert, wenn der Rumpf nie läuft</td>
+</tr>
+<tr>
+<td><strong>genau ein</strong> Durchlauf</td>
+<td>n = 1 → Summe 1</td>
+<td>Off-by-one-Fehler am Anfang</td>
+</tr>
+<tr>
+<td><strong>viele</strong> Durchläufe</td>
+<td>n = 100 → Summe 5050</td>
+<td>Fehler in der Veränderung, Off-by-one am Ende</td>
+</tr>
+</tbody>
+</table>
+<p>Dazu kommen bei Suchmustern die Fälle <strong>„Treffer ganz vorn"</strong>, <strong>„Treffer ganz hinten"</strong> und <strong>„kein Treffer"</strong>. Frage dich bei jeder Schleife: Was ist der <strong>erste</strong> Wert, was der <strong>letzte</strong>? Und was passiert bei <strong>null</strong> Durchläufen?</p>
+<details class="info">
+<summary>Exkurs: Einer Schleife bei der Arbeit zusehen</summary>
+<p>Wenn eine Schleife nicht tut, was sie soll, hilft Zusehen mehr als Grübeln. Die einfachste Methode: Setze <strong>vorübergehend</strong> ein <code>print</code> in den Rumpf, das die wichtigen Variablen zeigt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="n">summe</span> <span class="o">+=</span> <span class="n">i</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;i=</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">, summe=</span><span class="si">{</span><span class="n">summe</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>      <span class="c1"># Kontrollausgabe – später wieder löschen</span>
+</code></pre></div></td></tr></table></div>
+<p>So erkennst du sofort, ob die Schleife einmal zu oft läuft oder sich eine Variable gar nicht bewegt. In Kapitel 9 lernst du den <strong>Debugger</strong> von VS Code kennen, der dasselbe ohne zusätzliche Zeilen leistet.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Vier Schleifen, vier Fehler&quot;, &quot;prompt&quot;: &quot;Jede der vier Schleifen enthält genau einen Fehler – die Kommentare sagen, was gemeint war. Python meldet bei keinem davon einen Fehler. Klicke die fehlerhaften Zeilen an.&quot;, &quot;code&quot;: &quot;# 1: die Zahlen 0 bis 4 ausgeben\ni = 0\nwhile i &lt; 5:\n    print(i)\ni += 1\n\n# 2: die Zahlen 1 bis 10 ausgeben\nfor k in range(1, 10):\n    print(k)\n\n# 3: Countdown von 10 bis 1\nn = 10\nwhile n &gt; 0:\n    print(n)\n    n += 1\n\n# 4: Summe von 1 bis 3 berechnen\nfor zahl in range(1, 4):\n    summe = 0\n    summe += zahl\nprint(summe)\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 5, &quot;explain&quot;: &quot;Die Zeile ist nicht eingerückt und gehört deshalb nicht zum Rumpf. `i` bleibt 0 – eine Endlosschleife, die pausenlos 0 ausgibt.&quot;}, {&quot;line&quot;: 8, &quot;explain&quot;: &quot;Off-by-one: `range(1, 10)` endet bei 9, weil der Stopp-Wert nicht dazugehört. Richtig ist `range(1, 11)`.&quot;}, {&quot;line&quot;: 15, &quot;explain&quot;: &quot;`n` wird größer statt kleiner – die Bedingung `n &gt; 0` bleibt wahr. Für einen Countdown muss es `n -= 1` heißen.&quot;}, {&quot;line&quot;: 19, &quot;explain&quot;: &quot;Der Startwert steht **im** Rumpf: `summe` wird in jedem Durchlauf wieder auf 0 gesetzt. Am Ende steht dort 3 statt 6. Die Zeile gehört vor die Schleife.&quot;}], &quot;explain&quot;: &quot;Keiner dieser Fehler erzeugt eine Fehlermeldung. Deshalb lohnt es sich, bei jeder Schleife Start, Ende, Veränderung und Einrückung bewusst zu prüfen – und mit null, einem und vielen Durchläufen zu testen.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Zählen mit for und range</summary>
+<p>Schreibe ein Programm mit drei <code>for</code>-Schleifen:</p>
+<ol>
+<li>Gib die Zahlen von <strong>1 bis 10</strong> aus – jede in einer eigenen Zeile.</li>
+<li>Gib die Zahlen von <strong>10 bis 1</strong> rückwärts in <strong>einer</strong> Zeile aus, getrennt durch Leerzeichen. Schließe die Zeile danach mit <code>print()</code> ab – ohne Argumente gibt das nur den Zeilenumbruch aus.</li>
+<li>Gib alle <strong>geraden</strong> Zahlen von 2 bis 20 aus.</li>
+</ol>
+<p>Notiere vor dem Start für jede Schleife: Was ist der erste, was der letzte ausgegebene Wert – und wie viele Durchläufe sind es?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Der Stopp-Wert von <code>range()</code> gehört nicht mehr dazu: „bis einschließlich 10" heißt <code>range(1, 11)</code>. Rückwärts zählst du mit negativer Schrittweite, z. B. <code>range(10, 0, -1)</code>. Mit <code>print(i, end=" ")</code> bleibt die Ausgabe in derselben Zeile.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># 1. Vorwärts</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+<span class="c1"># 2. Rückwärts in einer Zeile</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># 3. Gerade Zahlen</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Alle drei Schleifen laufen genau <strong>10-mal</strong>. Für die geraden Zahlen wäre auch <code>range(1, 21)</code> mit der Prüfung <code>if i % 2 == 0:</code> möglich – die Schrittweite 2 ist kürzer und spart die Hälfte der Durchläufe.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Die Spardose</summary>
+<p>Ein Programm soll die Einwürfe in eine Spardose mitzählen. Wie viele es werden, steht vorher nicht fest.</p>
+<ol>
+<li>Frage in einer Schleife immer wieder nach einem Betrag in <strong>Cent</strong> (ganze Zahl größer als 0). Die Eingabe <code>ende</code> beendet die Erfassung – auch als <code>Ende</code> oder <code>ENDE</code>.</li>
+<li>Ungültige Eingaben (<code>abc</code>, <code>0</code>, leere Eingabe) führen zu einem Hinweis, zählen aber <strong>nicht</strong> als Einwurf. Danach wird einfach weitergefragt.</li>
+<li>Gib am Schluss aus: <strong>Anzahl</strong> der Einwürfe, <strong>Summe</strong>, <strong>größten</strong> Einwurf und den <strong>Durchschnitt</strong>.</li>
+<li>Wurde gar nichts eingeworfen, erscheint stattdessen die Meldung <code>Es wurde nichts eingeworfen.</code> – überlege, warum dieser Fall eine eigene Behandlung <strong>braucht</strong>.</li>
+</ol>
+<p>Welche der drei Muster aus Abschnitt 5.5 stecken in dieser Aufgabe? Lege drei Testfälle fest: kein Einwurf, ein Einwurf, mehrere Einwürfe mit Fehleingaben dazwischen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>while True:</code> mit zwei Abzweigungen: <code>break</code> bei <code>ende</code>, <code>continue</code> bei ungültiger Eingabe. Zähler, Summe und Höchstwert legst du <strong>vor</strong> der Schleife mit 0 an. Mit <code>.strip().lower()</code> wird aus <code>ENDE</code> ein <code>ende</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">summe</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">groesster</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># jeder gültige Einwurf ist größer als 0</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Betrag in Cent (ende zum Beenden): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">eingabe</span> <span class="o">==</span> <span class="s2">&quot;ende&quot;</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl größer als 0 eingeben.&quot;</span><span class="p">)</span>
+        <span class="k">continue</span>            <span class="c1"># zurück zum Schleifenkopf, nichts wird gezählt</span>
+    <span class="n">betrag</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+    <span class="n">summe</span> <span class="o">+=</span> <span class="n">betrag</span>         <span class="c1"># Summieren</span>
+    <span class="n">anzahl</span> <span class="o">+=</span> <span class="mi">1</span>             <span class="c1"># Zählen</span>
+    <span class="k">if</span> <span class="n">betrag</span> <span class="o">&gt;</span> <span class="n">groesster</span><span class="p">:</span>  <span class="c1"># Suchen: größter Wert</span>
+        <span class="n">groesster</span> <span class="o">=</span> <span class="n">betrag</span>
+
+<span class="k">if</span> <span class="n">anzahl</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Es wurde nichts eingeworfen.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Einwürfe: </span><span class="si">{</span><span class="n">anzahl</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Summe: </span><span class="si">{</span><span class="n">summe</span><span class="si">}</span><span class="s2"> Cent&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Größter Einwurf: </span><span class="si">{</span><span class="n">groesster</span><span class="si">}</span><span class="s2"> Cent&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Durchschnitt: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">summe</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">anzahl</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> Cent&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Ohne die Prüfung <code>anzahl == 0</code> würde der Durchschnitt durch 0 teilen – das Programm stürzt mit einem <code>ZeroDivisionError</code> ab. <code>round(wert, 1)</code> rundet auf eine Nachkommastelle.</p>
+<table>
+<thead>
+<tr>
+<th>Eingaben</th>
+<th>Warum</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ende</code></td>
+<td>kein Durchlauf mit Einwurf</td>
+<td>Es wurde nichts eingeworfen.</td>
+</tr>
+<tr>
+<td><code>20</code>, <code>ende</code></td>
+<td>genau ein Einwurf</td>
+<td>Einwürfe 1 · Summe 20 · Größter 20 · Durchschnitt 20.0</td>
+</tr>
+<tr>
+<td><code>50</code>, <code>200</code>, <code>abc</code>, <code>0</code>, <code>100</code>, <code>ENDE</code></td>
+<td>viele, mit Fehleingaben</td>
+<td>zwei Hinweise · Einwürfe 3 · Summe 350 · Größter 200 · Durchschnitt 116.7</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Primzahlen suchen</summary>
+<p>Eine <strong>Primzahl</strong> ist eine ganze Zahl ab 2, die nur durch 1 und durch sich selbst teilbar ist (2, 3, 5, 7, 11 …).</p>
+<ol>
+<li>Gib alle Primzahlen von <strong>2 bis 50</strong> in einer Zeile aus und darunter ihre Anzahl.</li>
+<li>Finde die <strong>erste Primzahl, die größer als 1000 ist</strong>. Danach soll nicht weitergesucht werden.</li>
+<li>Begründe für jede Schleife in einem Satz, warum du <code>for</code> oder <code>while</code> gewählt hast – und wo ein <code>break</code> Arbeit spart.</li>
+</ol>
+<p>Verwende keine fertigen Hilfsmittel aus dem Internet – nur Schleifen, Verzweigungen und den Rest-Operator <code>%</code>.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ob eine Zahl prim ist, ist eine <strong>Suche</strong>: Gibt es zwischen 2 und <code>zahl - 1</code> einen Teiler? Lege vor der inneren Schleife eine Merkvariable <code>ist_prim = True</code> an und setze sie auf <code>False</code>, sobald <code>zahl % teiler == 0</code> gilt – dann genügt ein <code>break</code>. Für Teil 2 weißt du nicht, wie weit du zählen musst: Das spricht für <code>while</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Teil 1: alle Primzahlen von 2 bis 50</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">51</span><span class="p">):</span>               <span class="c1"># Anzahl der Kandidaten steht fest: for</span>
+    <span class="n">ist_prim</span> <span class="o">=</span> <span class="kc">True</span>                     <span class="c1"># Annahme: prim, bis ein Teiler auftaucht</span>
+    <span class="k">for</span> <span class="n">teiler</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">zahl</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="n">teiler</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ist_prim</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">break</span>                       <span class="c1"># ein Teiler genügt – Suche beenden</span>
+    <span class="k">if</span> <span class="n">ist_prim</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">zahl</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+        <span class="n">anzahl</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Anzahl: </span><span class="si">{</span><span class="n">anzahl</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Teil 2: erste Primzahl über 1000</span>
+<span class="n">kandidat</span> <span class="o">=</span> <span class="mi">1001</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>                             <span class="c1"># unbekannt, wie viele Kandidaten nötig sind: while</span>
+    <span class="n">ist_prim</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">for</span> <span class="n">teiler</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">kandidat</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">kandidat</span> <span class="o">%</span> <span class="n">teiler</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ist_prim</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">break</span>                       <span class="c1"># verlässt nur die innere for-Schleife</span>
+    <span class="k">if</span> <span class="n">ist_prim</span><span class="p">:</span>
+        <span class="k">break</span>                           <span class="c1"># verlässt die while-Schleife</span>
+    <span class="n">kandidat</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erste Primzahl über 1000: </span><span class="si">{</span><span class="n">kandidat</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Erwartete Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 
+Anzahl: 15
+Erste Primzahl über 1000: 1009
+</code></pre></div></td></tr></table></div>
+<p>Drei Dinge lohnen einen zweiten Blick:</p>
+<ul>
+<li><code>ist_prim = True</code> steht <strong>in</strong> der äußeren Schleife – die Merkvariable muss für jede Zahl neu starten. Das ist der gewollte Gegenfall zum Fehler „Startwert im Rumpf".</li>
+<li>Für <code>zahl = 2</code> ist <code>range(2, 2)</code> leer: Die innere Schleife läuft <strong>null-mal</strong>, <code>ist_prim</code> bleibt <code>True</code>. Genau so soll es sein.</li>
+<li>Die beiden <code>break</code> in Teil 2 wirken auf verschiedene Schleifen – jedes nur auf die innerste, in der es steht.</li>
+</ul>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Der Sparplan-Simulator</strong> · ca. 3 Stunden</p>
+<p>Eine Verbraucherberatung möchte Ratsuchenden zeigen, was regelmäßiges Sparen bewirkt. Dafür baust du ein kleines Programm fürs Terminal: Es zeigt ein Menü, führt die gewählte Berechnung aus und läuft so lange, bis es ausdrücklich beendet wird. Du baust es Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Du arbeitest <strong>allein und in deinem Tempo</strong>; Fragen stellst du im Chat. Am Ende liegen <strong>Pseudocode</strong>, ein <strong>ausgefülltes Testprotokoll</strong> und ein <strong>lauffähiges Programm</strong> vor.</p>
+<p>So soll das Menü aussehen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>=== Sparplan-Simulator ===
+1 - Sparverlauf Jahr für Jahr
+2 - Wie lange bis zum Sparziel?
+0 - Beenden
+Deine Wahl:
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Sparverlauf</strong></td>
+<td>fragt nach jährlicher Einzahlung (1 bis 10000 Euro), Zinssatz (0 bis 15 Prozent) und Laufzeit (1 bis 40 Jahre); gibt für <strong>jedes Jahr</strong> das Guthaben aus, am Ende die Summe der Einzahlungen und der Zinsen</td>
+</tr>
+<tr>
+<td><strong>2 Sparziel</strong></td>
+<td>fragt nach jährlicher Einzahlung, Zinssatz und Sparziel (1 bis 1000000 Euro); gibt aus, nach <strong>wie vielen Jahren</strong> das Ziel erreicht ist und wie hoch das Guthaben dann ist</td>
+</tr>
+<tr>
+<td><strong>0 Beenden</strong></td>
+<td>verabschiedet sich und beendet das Programm</td>
+</tr>
+<tr>
+<td><strong>Immer</strong></td>
+<td>Das Menü erscheint nach jeder Aktion erneut. Jede Zahleneingabe wird abgesichert: Bei ungültiger Eingabe wird erneut gefragt. Eine unbekannte Menüauswahl führt zu einem Hinweis.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Die Rechenregel der Beratung:</strong> Das Konto startet mit 0 Euro. Am Ende jedes Jahres gibt es zuerst <strong>Zinsen auf das bisherige Guthaben</strong> (<code>guthaben * zinssatz / 100</code>), danach kommt die <strong>Einzahlung</strong> dazu. Alle Eingaben sind ganze Zahlen.</p>
+<p><strong>Ausgabe von Geldbeträgen:</strong> Durch die Zinsen entstehen Kommazahlen. Im f-String rundest du die Anzeige mit dem Zusatz <code>:.2f</code> auf zwei Nachkommastellen: <code>print(f"{guthaben:.2f} Euro")</code> gibt für <code>3152.5</code> den Text <code>3152.50 Euro</code> aus. Der Wert der Variable bleibt dabei unverändert.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Ablauf planen und Testfälle ableiten · 40 min</summary>
+<p>Noch kein VS Code – erst der Plan.</p>
+<ol>
+<li>Rechne <strong>von Hand</strong> den Sparverlauf für 1000 Euro Einzahlung, 5 Prozent Zinsen und 3 Jahre aus. Wie hoch sind am Ende Guthaben und Zinsen insgesamt?</li>
+<li>Schreibe <strong>Pseudocode</strong> für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis <code>0</code>. Schleifen notierst du als <code>SOLANGE bedingung … ENDE SOLANGE</code>, <code>WIEDERHOLE … BIS bedingung</code> oder <code>FÜR i VON 1 BIS n … ENDE FÜR</code>.</li>
+<li>Lege für jede der folgenden Stellen die <strong>Schleifenart</strong> fest und begründe sie in einem Satz: (a) Menü wiederholen, (b) Eingabe so lange erfragen, bis sie gültig ist, (c) Sparverlauf über die Laufzeit, (d) Jahre zählen bis zum Sparziel.</li>
+<li>Lege eine <strong>Testfalltabelle</strong> mit den Spalten <strong>Nr. · Eingaben · Erwartetes Ergebnis · Art · Tatsächlich · OK?</strong> an und trage mindestens <strong>8 Testfälle</strong> ein: Normalfälle, Grenzwerte (Laufzeit 1, Zinssatz 0, Ziel genau erreicht) und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus – wähle dafür einfache Zahlen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Handergebnis für die drei Jahre feststeht, der Pseudocode das Beenden mit <code>0</code> enthält und die Tabelle für jeden Menüpunkt mindestens einen Normalfall und eine Fehleingabe hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Frage dich bei jeder Schleife: Steht die Anzahl der Durchläufe vorher fest (→ <code>for</code> mit <code>range</code>)? Oder wird wiederholt, solange etwas gilt (→ <code>while</code>)? Muss der Rumpf mindestens einmal laufen, mit Abbruch mittendrin (→ <code>while True</code> mit <code>break</code>)? Bei Zinssatz 0 lässt sich alles im Kopf rechnen – ideal für Grenzwert-Tests.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Handrechnung:</strong> Jahr 1: 0 Zinsen + 1000 = <strong>1000,00</strong> · Jahr 2: 50 Zinsen + 1000 = <strong>2050,00</strong> · Jahr 3: 102,50 Zinsen + 1000 = <strong>3152,50</strong>. Eingezahlt 3000 Euro, Zinsen 152,50 Euro.</p>
+<p><strong>Pseudocode der Menüschleife:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>WIEDERHOLE
+    Menü ausgeben
+    EINGABE wahl
+    WENN wahl = &quot;1&quot; DANN
+        Sparverlauf
+    SONST WENN wahl = &quot;2&quot; DANN
+        Sparziel
+    SONST WENN wahl = &quot;0&quot; DANN
+        AUSGABE Verabschiedung
+    SONST
+        AUSGABE &quot;Ungültige Auswahl&quot;
+    ENDE WENN
+BIS wahl = &quot;0&quot;
+</code></pre></div></td></tr></table></div>
+<p><strong>Schleifenarten:</strong> (a) <code>while True</code> mit <code>break</code> – das Menü muss mindestens einmal erscheinen, der Ausgang liegt mitten im Rumpf · (b) <code>while True</code> mit <code>break</code> – erst fragen, dann prüfen · (c) <code>for</code> mit <code>range</code> – die Laufzeit steht vor der Schleife fest · (d) <code>while</code> – niemand weiß vorher, wie viele Jahre nötig sind.</p>
+<p><strong>Testfälle:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Eingaben</th>
+<th>Erwartetes Ergebnis</th>
+<th>Art</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>1</code>, <code>1000</code>, <code>5</code>, <code>3</code></td>
+<td><code>1000.00</code>, <code>2050.00</code>, <code>3152.50</code> · eingezahlt 3000, Zinsen 152.50 · Menü erscheint erneut</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>1</code>, <code>1000</code>, <code>0</code>, <code>1</code></td>
+<td>eine Zeile: <code>1000.00</code> · Zinsen 0.00</td>
+<td>Grenzwert</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>1</code>, <code>0</code>, <code>abc</code>, <code>200</code>, <code>16</code>, <code>2</code>, <code>41</code>, <code>2</code></td>
+<td>vier Hinweise, dann <code>200.00</code>, <code>404.00</code> · Zinsen 4.00</td>
+<td>Fehleingabe</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>2</code>, <code>1000</code>, <code>5</code>, <code>10000</code></td>
+<td>Ziel nach 9 Jahren, Guthaben 11026.56</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>2</code>, <code>1000</code>, <code>0</code>, <code>1000</code></td>
+<td>Ziel nach 1 Jahr, Guthaben 1000.00</td>
+<td>Grenzwert (Ziel genau erreicht)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>2</code>, <code>1000</code>, <code>0</code>, <code>1001</code></td>
+<td>Ziel nach 2 Jahren, Guthaben 2000.00</td>
+<td>Grenzwert (knapp darüber)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>9</code></td>
+<td>Hinweis „Ungültige Auswahl", Menü erscheint erneut</td>
+<td>Fehleingabe</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>x</code></td>
+<td>Hinweis „Ungültige Auswahl", Menü erscheint erneut</td>
+<td>Fehleingabe</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>0</code></td>
+<td>Verabschiedung, Programm endet</td>
+<td>Normalfall</td>
+</tr>
+</tbody>
+</table>
+<p>Den Wert in Testfall 4 musst du nicht von Hand ausrechnen – es genügt eine Abschätzung: Ohne Zinsen wären es 10 Jahre, mit Zinsen muss es etwas schneller gehen.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Das Menügerüst · 30 min</summary>
+<p>Jetzt in VS Code: neue Datei <code>sparplan.py</code>.</p>
+<ol>
+<li>Gib das Menü in einer <code>while True</code>-Schleife aus und lies die Wahl mit <code>input()</code> ein. Die Wahl bleibt ein <strong>Text</strong> – du vergleichst mit <code>"1"</code>, <code>"2"</code> und <code>"0"</code>. So kann bei der Eingabe <code>x</code> nichts abstürzen.</li>
+<li>Verzweige mit <code>if</code>/<code>elif</code>/<code>else</code>: Die Fälle <code>"1"</code> und <code>"2"</code> geben vorerst nur einen Platzhalter aus (z. B. <code>Sparverlauf – kommt noch.</code>), der Fall <code>"0"</code> verabschiedet sich und verlässt die Schleife, <code>else</code> meldet eine ungültige Auswahl.</li>
+<li>Entferne mit <code>.strip()</code> Leerzeichen am Rand der Eingabe.</li>
+<li>Teste: <code>1</code>, <code>9</code>, <code>x</code>, leere Eingabe, <code>0</code>.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Menü nach jeder Eingabe wieder erscheint und nur <code>0</code> das Programm beendet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Das <code>break</code> steht im Zweig für <code>"0"</code>, <strong>nach</strong> der Verabschiedung. Ein <code>print()</code> ohne Argumente am Anfang des Rumpfs setzt eine Leerzeile vor das Menü – das macht mehrere Durchläufe lesbarer.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Sparplan-Simulator ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1 - Sparverlauf Jahr für Jahr&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2 - Wie lange bis zum Sparziel?&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;0 - Beenden&quot;</span><span class="p">)</span>
+    <span class="n">wahl</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Deine Wahl: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sparverlauf – kommt noch.&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;2&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sparziel – kommt noch.&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Viel Erfolg beim Sparen!&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Auswahl – bitte 0, 1 oder 2 eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Weil <code>wahl</code> ein Text bleibt, ist keine Umwandlung nötig – und damit auch keine Absicherung. Alles, was nicht genau <code>"0"</code>, <code>"1"</code> oder <code>"2"</code> ist, landet im <code>else</code>-Zweig.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Menüpunkt 1 – der Sparverlauf · 35 min</summary>
+<p>Der erste Platzhalter wird durch echten Code ersetzt.</p>
+<ol>
+<li>Frage im Zweig für <code>"1"</code> nach <strong>Einzahlung</strong> (1 bis 10000), <strong>Zinssatz</strong> (0 bis 15) und <strong>Laufzeit</strong> (1 bis 40). Sichere jede Eingabe mit dem Muster aus Abschnitt 5.2 ab: <code>while True</code>, Prüfung mit <code>isdigit()</code> <strong>und</strong> dem erlaubten Bereich, <code>break</code> bei Erfolg, sonst ein Hinweis.</li>
+<li>Berechne den Verlauf mit einer <code>for</code>-Schleife über die Jahre nach der Rechenregel aus der Einleitung. Gib in jedem Durchlauf eine Zeile aus: <code>Jahr 2: 2050.00 Euro</code>.</li>
+<li>Summiere nebenbei die <strong>Zinsen</strong> und gib nach der Schleife aus: <code>Eingezahlt: 3000 Euro, Zinsen: 152.50 Euro</code>.</li>
+<li>Führe die Testfälle 1 bis 3 aus deiner Tabelle durch.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Eingaben <code>0</code>, <code>abc</code> und <code>41</code> an der passenden Stelle abgelehnt werden und dein Handergebnis aus Etappe 1 (3152.50 Euro nach drei Jahren) herauskommt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Achte auf die Einrückung: Alles in diesem Zweig steht <strong>zwei Ebenen</strong> tief (Menüschleife + <code>if</code>), der Rumpf der Eingabeschleifen sogar drei. Die Startwerte <code>guthaben = 0</code> und <code>zinsen_gesamt = 0</code> gehören <strong>vor</strong> die <code>for</code>-Schleife. Berechne die Zinsen des Jahres zuerst in einer eigenen Variable – du brauchst sie zweimal.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Neuer Zweig für <code>"1"</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Jährliche Einzahlung in Euro (1-10000): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">10000</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 10000 eingeben.&quot;</span><span class="p">)</span>
+    <span class="n">einzahlung</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zinssatz in Prozent (0-15): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">15</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 0 bis 15 eingeben.&quot;</span><span class="p">)</span>
+    <span class="n">zinssatz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Laufzeit in Jahren (1-40): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">40</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 40 eingeben.&quot;</span><span class="p">)</span>
+    <span class="n">jahre</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+    <span class="n">guthaben</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">zinsen_gesamt</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">jahr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">jahre</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">zinsen</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">*</span> <span class="n">zinssatz</span> <span class="o">/</span> <span class="mi">100</span>
+        <span class="n">guthaben</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">+</span> <span class="n">zinsen</span> <span class="o">+</span> <span class="n">einzahlung</span>
+        <span class="n">zinsen_gesamt</span> <span class="o">+=</span> <span class="n">zinsen</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Jahr </span><span class="si">{</span><span class="n">jahr</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">guthaben</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Eingezahlt: </span><span class="si">{</span><span class="n">einzahlung</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">jahre</span><span class="si">}</span><span class="s2"> Euro, Zinsen: </span><span class="si">{</span><span class="n">zinsen_gesamt</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Laufzeit soll von 1 bis einschließlich <code>jahre</code> zählen – deshalb <code>range(1, jahre + 1)</code>. Beim Zinssatz genügt als Bereichsprüfung <code>&lt;= 15</code>: Negative Zahlen lässt <code>isdigit()</code> ohnehin nicht durch, und die 0 ist erlaubt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Menüpunkt 2 – wie lange bis zum Sparziel? · 30 min</summary>
+<p>Hier steht die Anzahl der Durchläufe <strong>nicht</strong> vorher fest – genau das soll das Programm ja herausfinden.</p>
+<ol>
+<li>Frage im Zweig für <code>"2"</code> abgesichert nach <strong>Einzahlung</strong>, <strong>Zinssatz</strong> und <strong>Sparziel</strong> (1 bis 1000000).</li>
+<li>Lass das Guthaben in einer <code>while</code>-Schleife Jahr für Jahr wachsen, <strong>solange</strong> es kleiner als das Ziel ist, und zähle die Jahre mit.</li>
+<li>Ausgabe: <code>Ziel erreicht nach 9 Jahr(en): 11026.56 Euro</code>.</li>
+<li>Überlege <strong>vor</strong> dem ersten Start: Kann diese Schleife endlos laufen? Wodurch ist das ausgeschlossen?</li>
+<li>Probiere alle Menüpunkte nacheinander in <strong>einem</strong> Programmlauf aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Testfälle 4 bis 6 aus deiner Tabelle stimmen – insbesondere „Ziel genau erreicht" (1 Jahr) und „knapp darüber" (2 Jahre).</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Bedingung lautet <code>guthaben &lt; ziel</code> – nicht <code>&lt;=</code>: Ist das Ziel genau erreicht, soll Schluss sein. Der Jahreszähler startet bei 0 und wächst in jedem Durchlauf um 1.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Sparplan-Simulator ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1 - Sparverlauf Jahr für Jahr&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2 - Wie lange bis zum Sparziel?&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;0 - Beenden&quot;</span><span class="p">)</span>
+    <span class="n">wahl</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Deine Wahl: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Jährliche Einzahlung in Euro (1-10000): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">10000</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 10000 eingeben.&quot;</span><span class="p">)</span>
+        <span class="n">einzahlung</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zinssatz in Prozent (0-15): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">15</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 0 bis 15 eingeben.&quot;</span><span class="p">)</span>
+        <span class="n">zinssatz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Laufzeit in Jahren (1-40): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">40</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 40 eingeben.&quot;</span><span class="p">)</span>
+        <span class="n">jahre</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+        <span class="n">guthaben</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">zinsen_gesamt</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">jahr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">jahre</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">zinsen</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">*</span> <span class="n">zinssatz</span> <span class="o">/</span> <span class="mi">100</span>
+            <span class="n">guthaben</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">+</span> <span class="n">zinsen</span> <span class="o">+</span> <span class="n">einzahlung</span>
+            <span class="n">zinsen_gesamt</span> <span class="o">+=</span> <span class="n">zinsen</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Jahr </span><span class="si">{</span><span class="n">jahr</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">guthaben</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Eingezahlt: </span><span class="si">{</span><span class="n">einzahlung</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">jahre</span><span class="si">}</span><span class="s2"> Euro, Zinsen: </span><span class="si">{</span><span class="n">zinsen_gesamt</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;2&quot;</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Jährliche Einzahlung in Euro (1-10000): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">10000</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 10000 eingeben.&quot;</span><span class="p">)</span>
+        <span class="n">einzahlung</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Zinssatz in Prozent (0-15): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">15</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 0 bis 15 eingeben.&quot;</span><span class="p">)</span>
+        <span class="n">zinssatz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Sparziel in Euro (1-1000000): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1000000</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 1000000 eingeben.&quot;</span><span class="p">)</span>
+        <span class="n">ziel</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+        <span class="n">guthaben</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">jahre</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">guthaben</span> <span class="o">&lt;</span> <span class="n">ziel</span><span class="p">:</span>
+            <span class="n">guthaben</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">+</span> <span class="n">guthaben</span> <span class="o">*</span> <span class="n">zinssatz</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">+</span> <span class="n">einzahlung</span>
+            <span class="n">jahre</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ziel erreicht nach </span><span class="si">{</span><span class="n">jahre</span><span class="si">}</span><span class="s2"> Jahr(en): </span><span class="si">{</span><span class="n">guthaben</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro&quot;</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Viel Erfolg beim Sparen!&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ungültige Auswahl – bitte 0, 1 oder 2 eingeben.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Zu Schritt 4:</strong> Die Einzahlung ist mindestens 1 Euro, der Zinssatz nie negativ – das Guthaben wächst also in jedem Durchlauf um mindestens 1 Euro, und das Ziel ist auf 1000000 begrenzt. Ohne die Eingabeprüfung wäre das anders: Mit Einzahlung 0 bliebe das Guthaben für immer bei 0. Die abgesicherten Eingaben schützen also auch vor einer Endlosschleife.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Testprotokoll ausfüllen und Code selbst prüfen · 30 min</summary>
+<ol>
+<li>Führe <strong>alle</strong> Testfälle aus Etappe 1 durch und trage <strong>Tatsächlich</strong> und <strong>OK?</strong> ein.</li>
+<li>Weicht etwas ab: Behebe den Fehler und führe danach <strong>alle</strong> Testfälle erneut durch.</li>
+<li>Teste gezielt die <strong>Grenzen</strong> jeder Eingabe: Einzahlung 1 und 10000, Zinssatz 0 und 15, Laufzeit 1 und 40 – außerdem die Werte direkt außerhalb (0, 10001, 16, 41).</li>
+<li><strong>Härtetest:</strong> Probiere an jeder Zahlenabfrage diese Eingaben aus und notiere, was passiert: leere Eingabe (nur <span class="keys"><kbd class="key-enter">Enter</kbd></span>), <code>1.5</code>, <code>-3</code> und <code>200</code> mit Leerzeichen davor und dahinter.</li>
+<li><strong>Selbst-Review:</strong> Geh jede Schleife durch und beantworte schriftlich: Warum genau diese Schleifenart? Wodurch endet sie – droht irgendwo eine Endlosschleife?</li>
+<li>Markiere in deinem Code alle Stellen, die sich <strong>fast wörtlich wiederholen</strong>, und zähle sie.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> in der Spalte <strong>OK?</strong> überall „ja" steht und du die wiederholten Blöcke gezählt hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Typische Funde: Off-by-one (<code>range(1, jahre)</code> – das letzte Jahr fehlt), die Zinsen werden <strong>nach</strong> der Einzahlung berechnet, <code>guthaben</code> wird beim zweiten Aufruf eines Menüpunkts nicht wieder auf 0 gesetzt, oder <code>&lt;=</code> statt <code>&lt;</code> beim Sparziel.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mit dem Programm aus Etappe 4 liefern alle neun Testfälle das erwartete Ergebnis.</p>
+<p>Ergänzende Grenzwert-Tests:</p>
+<table>
+<thead>
+<tr>
+<th>Eingaben</th>
+<th>Erwartetes Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code>, <code>1</code>, <code>0</code>, <code>1</code></td>
+<td><code>Jahr 1: 1.00 Euro</code> · eingezahlt 1, Zinsen 0.00</td>
+</tr>
+<tr>
+<td><code>1</code>, <code>10000</code>, <code>15</code>, <code>40</code></td>
+<td>40 Zeilen, letzte: <code>Jahr 40: 17790903.08 Euro</code></td>
+</tr>
+<tr>
+<td><code>1</code>, <code>10001</code>, <code>500</code>, <code>16</code>, <code>3</code>, <code>0</code>, <code>2</code></td>
+<td>drei Hinweise, dann zwei Jahreszeilen</td>
+</tr>
+<tr>
+<td><code>2</code>, <code>500</code>, <code>3</code>, <code>1</code></td>
+<td>Ziel nach 1 Jahr, Guthaben 500.00</td>
+</tr>
+<tr>
+<td><code>2</code>, <code>1200</code>, <code>4</code>, <code>20000</code></td>
+<td>Ziel nach 14 Jahren, Guthaben 21950.29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Härtetest:</strong> leere Eingabe → Hinweis · <code>1.5</code> → Hinweis (der Punkt ist keine Ziffer) · <code>-3</code> → Hinweis (das Minuszeichen ist keine Ziffer) · <code>200</code> → wird akzeptiert, weil <code>.strip()</code> die Leerzeichen entfernt. Ohne <code>.strip()</code> würde <code>isdigit()</code> auch diese Eingabe ablehnen.</p>
+<p><strong>Beobachtung zu Schritt 6:</strong> Der Block „fragen, prüfen, wiederholen" steht <strong>sechsmal</strong> fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du sechs Stellen ändern. Genau dieses Problem lösen in Kapitel 6 die <strong>Funktionen</strong>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis selbst – Punkt für Punkt:</p>
+<ul>
+<li>Ein kompletter Durchlauf klappt: ein Menüpunkt mit gültigen Eingaben, einer mit Fehleingaben, dann beenden mit <code>0</code>.</li>
+<li>Das <strong>Testprotokoll</strong> ist vollständig, in der Spalte <strong>OK?</strong> steht überall „ja".</li>
+<li>Zu jeder Schleife kannst du in einem Satz sagen, warum du diese Schleifenart gewählt hast und wodurch sie endet.</li>
+<li>Die Variablennamen sind sprechend, die Einrückung ist einheitlich (4 Leerzeichen pro Ebene).</li>
+<li>Du hast notiert, wie oft der Block „fragen, prüfen, wiederholen" in deinem Programm steht.</li>
+</ul>
+<p>Schreibe danach <strong>2–3 Sätze</strong> auf: Was lief gut? Was war schwierig? Was würdest du als Nächstes verbessern?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Sätze stehen.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ein gelungenes Ergebnis beantwortet drei Fragen: <strong>Was</strong> tut das Programm? <strong>Woher</strong> weißt du, dass es stimmt (Testprotokoll)? <strong>Wo</strong> würdest du es als Nächstes verbessern?</p>
+<p>Die Zahl aus dem letzten Punkt brauchst du im nächsten Kapitel: Kapitel 6 beginnt genau mit diesem mehrfach vorhandenen Block.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Menüpunkt 3 – Zinssätze im Vergleich · 20 min</summary>
+<p>Eine Schleife <strong>in</strong> einer Schleife (Abschnitt 5.6): Zeige als Tabelle, was aus 1000 Euro jährlicher Einzahlung bei verschiedenen Zinssätzen und Laufzeiten wird.</p>
+<ol>
+<li>Ergänze im Menü die Zeile <code>3 - Zinssätze im Vergleich</code> und passe den Hinweis im <code>else</code>-Zweig an.</li>
+<li>Die äußere Schleife läuft über die Zinssätze 0, 2, 4 und 6 Prozent, die nächste über die Laufzeiten 5, 10, 15 und 20 Jahre. Für jede Kombination berechnet eine <strong>dritte</strong> Schleife das Guthaben.</li>
+<li>Gib jede Zinsstufe als eine Zeile aus. Trenne die Werte mit einem Tabulator: Der Text <code>"\t"</code> rückt die nächste Ausgabe an die nächste Spaltenposition. Runde die Beträge mit <code>:.0f</code> auf ganze Euro.</li>
+<li>Kontrolliere die Zeile für 0 Prozent im Kopf.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Zeile für 0 % die Werte 5000, 10000, 15000 und 20000 zeigt und die Zeile für 6 % mit 36786 endet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>guthaben = 0</code> muss für <strong>jede Kombination</strong> neu gesetzt werden – es steht also in der mittleren Schleife, direkt vor der innersten. Mit <code>end=""</code> bleibt <code>print</code> in der Zeile; ein <code>print()</code> nach der mittleren Schleife schließt sie ab. Brauchst du die Schleifenvariable nicht, genügt <code>range(laufzeit)</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">elif</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;3&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zins   5 Jahre  10 Jahre  15 Jahre  20 Jahre&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">zinssatz</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">zinssatz</span><span class="si">}</span><span class="s2"> %&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">laufzeit</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+            <span class="n">guthaben</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">for</span> <span class="n">jahr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">laufzeit</span><span class="p">):</span>
+                <span class="n">guthaben</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">+</span> <span class="n">guthaben</span> <span class="o">*</span> <span class="n">zinssatz</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">+</span> <span class="mi">1000</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{</span><span class="n">guthaben</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>Zins   5 Jahre  10 Jahre  15 Jahre  20 Jahre
+0 % 5000    10000   15000   20000
+2 % 5204    10950   17293   24297
+4 % 5416    12006   20024   29778
+6 % 5637    13181   23276   36786
+</code></pre></div></td></tr></table></div>
+<p>Die innerste Zeile wird 4 · (5 + 10 + 15 + 20) = 200-mal ausgeführt. Ob die Spalten sauber untereinanderstehen, hängt von der Tabulatorbreite deines Terminals ab.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Menüpunkt 4 – ab welchem Zinssatz verdoppelt sich das Geld? · 20 min</summary>
+<p>Ein <strong>Suchmuster</strong> (Abschnitt 5.5): Gesucht ist der <strong>kleinste</strong> Zinssatz von 0 bis 15 Prozent, bei dem das Guthaben am Ende mindestens <strong>doppelt so hoch</strong> ist wie die Summe der Einzahlungen (1000 Euro pro Jahr).</p>
+<ol>
+<li>Ergänze den Menüpunkt <code>4 - Verdopplung suchen</code> und frage abgesichert nach der Laufzeit (1 bis 40 Jahre).</li>
+<li>Probiere die Zinssätze der Reihe nach durch. Beim <strong>ersten Treffer</strong> merkst du dir den Zinssatz und brichst die Suche mit <code>break</code> ab.</li>
+<li>Behandle den Fall <strong>„kein Treffer"</strong> mit einer eigenen Meldung.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> für 20 Jahre <code>Ab 7 % Zinsen</code> gemeldet wird, für 40 Jahre <code>Ab 4 % Zinsen</code> – und für 5 Jahre die Meldung erscheint, dass das Doppelte nicht erreicht wird.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Lege vor der Suche <code>gefunden = -1</code> an – der Wert bedeutet „noch nichts gefunden". Ein echter Zinssatz kann nie -1 sein, deshalb erkennst du nach der Schleife sicher, ob die Suche erfolgreich war. Das <code>break</code> steht in der <strong>äußeren</strong> Schleife über die Zinssätze, nicht in der inneren über die Jahre.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">elif</span> <span class="n">wahl</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span><span class="p">:</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Laufzeit in Jahren (1-40): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">eingabe</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">40</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte eine ganze Zahl von 1 bis 40 eingeben.&quot;</span><span class="p">)</span>
+    <span class="n">jahre</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">eingabe</span><span class="p">)</span>
+
+    <span class="n">gefunden</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="k">for</span> <span class="n">zinssatz</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+        <span class="n">guthaben</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">jahr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">jahre</span><span class="p">):</span>
+            <span class="n">guthaben</span> <span class="o">=</span> <span class="n">guthaben</span> <span class="o">+</span> <span class="n">guthaben</span> <span class="o">*</span> <span class="n">zinssatz</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">+</span> <span class="mi">1000</span>
+        <span class="k">if</span> <span class="n">guthaben</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">jahre</span><span class="p">:</span>
+            <span class="n">gefunden</span> <span class="o">=</span> <span class="n">zinssatz</span>
+            <span class="k">break</span>
+
+    <span class="k">if</span> <span class="n">gefunden</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bis 15 % wird das Doppelte der Einzahlungen nicht erreicht.&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ab </span><span class="si">{</span><span class="n">gefunden</span><span class="si">}</span><span class="s2"> % Zinsen: </span><span class="si">{</span><span class="n">guthaben</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Euro bei </span><span class="si">{</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">jahre</span><span class="si">}</span><span class="s2"> Euro Einzahlungen&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Weitere Proben: 10 Jahre → <code>Ab 15 % Zinsen: 20303.72 Euro bei 10000 Euro Einzahlungen</code> · 1 Jahr → kein Treffer (im ersten Jahr gibt es noch gar keine Zinsen).</p>
+<p>Nach dem <code>break</code> enthält <code>guthaben</code> noch den Wert des Treffers – deshalb kann die Ausgabe ihn direkt verwenden. Die Merkvariable <code>gefunden</code> startet bei -1 und nicht bei 0, weil 0 Prozent ein gültiger Zinssatz ist.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 5 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Wie oft wird „Hallo“ ausgegeben?&quot;, &quot;code&quot;: &quot;for i in range(4):\n    print(\&quot;Hallo\&quot;)\n&quot;, &quot;options&quot;: [&quot;3-mal&quot;, &quot;4-mal&quot;, &quot;5-mal&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`i` nimmt die Werte 0, 1, 2 und 3 an – das sind vier Durchläufe. Die Zahl in `range(4)` ist die Anzahl der Durchläufe.&quot;}, {&quot;q&quot;: &quot;Wann wird bei `while` die Bedingung geprüft?&quot;, &quot;options&quot;: [&quot;Vor jedem Durchlauf – ist sie gleich zu Beginn falsch, läuft der Rumpf gar nicht&quot;, &quot;Nach jedem Durchlauf – der Rumpf läuft deshalb mindestens einmal&quot;, &quot;Nur ein einziges Mal, ganz am Anfang&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;`while` prüft am Schleifenkopf. Soll der Rumpf mindestens einmal laufen, nimmt man `while True:` mit `break`.&quot;}, {&quot;q&quot;: &quot;Was bewirkt `continue` in einer Schleife?&quot;, &quot;options&quot;: [&quot;Die Schleife wird sofort komplett beendet&quot;, &quot;Das Programm wird beendet&quot;, &quot;Der Rest des aktuellen Durchlaufs wird übersprungen, die Schleife läuft mit dem nächsten Durchlauf weiter&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`continue` überspringt nur den aktuellen Durchlauf. Komplett verlassen wird die Schleife mit `break`.&quot;}, {&quot;q&quot;: &quot;Was gibt dieses Programm aus?&quot;, &quot;code&quot;: &quot;x = 1\nwhile x &lt; 20:\n    x = x * 2\nprint(x)\n&quot;, &quot;options&quot;: [&quot;16&quot;, &quot;20&quot;, &quot;32&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`x` wird 2, 4, 8, 16 – und weil `16 &lt; 20` noch wahr ist, ein weiteres Mal verdoppelt: 32. Erst dann ist die Bedingung falsch.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen stimmen?&quot;, &quot;options&quot;: [&quot;Der Startwert eines Zählers oder einer Summe gehört **vor** die Schleife&quot;, &quot;`range(1, 5)` liefert die Werte 1, 2, 3, 4 und 5&quot;, &quot;Eine `for`-Schleife kann auch die Zeichen eines Textes durchlaufen&quot;, &quot;In verschachtelten Schleifen beendet `break` alle Schleifen auf einmal&quot;], &quot;correct&quot;: [0, 2], &quot;explain&quot;: &quot;Der Stopp-Wert von `range` gehört nicht dazu (1 bis 4), und `break` verlässt nur die innerste Schleife, in der es steht.&quot;}, {&quot;q&quot;: &quot;Du testest eine Schleife, die die Summe von 1 bis n berechnet. Welche Werte für n sind als Testfälle am wertvollsten?&quot;, &quot;options&quot;: [&quot;50, 60 und 70&quot;, &quot;0, 1 und ein größerer Wert wie 100&quot;, &quot;Nur 100 – wenn das stimmt, stimmt alles&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Null, ein und viele Durchläufe: Die Randfälle 0 und 1 decken falsche Startwerte und Off-by-one-Fehler auf, die bei großen Werten leicht untergehen.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel4/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 4 – Verzweigungen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 4 – Verzweigungen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel6/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 6 – Funktionen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 6 – Funktionen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
